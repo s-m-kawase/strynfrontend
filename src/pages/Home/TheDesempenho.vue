@@ -28,7 +28,7 @@ import OCard from 'src/components/Card/OCard.vue'
 const PedidosPorHorario = defineAsyncComponent(() =>
   import('src/pages/Home/charts/PedidosPorHorario.vue')
 )
-const dados = ref([
+const dados = [
   {
     id: 1,
     numero_pedido: 5,
@@ -53,7 +53,7 @@ const dados = ref([
     itens: null,
     cliente: 2,
   },
-])
+]
 </script>
 
 <style lang="sass"></style>

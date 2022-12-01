@@ -1,17 +1,12 @@
 <template>
-  <apexchart
-    type="bar"
-    height="166"
-    :options="chartOptions"
-    :series="series"
-  ></apexchart>
+  <apexchart type="bar" height="166" :options="chartOptions" :series="series">
+  </apexchart>
 </template>
 
 <script setup>
-import { defineProps } from 'vue'
-
-defineProps({
-  dados: Array,
+import { ref, defineProps } from 'vue'
+const props = defineProps({
+  dados: String,
 })
 
 const colors = ['#3377FF']
