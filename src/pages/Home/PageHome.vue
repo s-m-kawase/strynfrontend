@@ -2,12 +2,12 @@
   <q-layout view="hHh Lpr fFf" class="layout-home">
     <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
     <BaseHeader></BaseHeader>
-    <StoreHeader @tree-points-click="openModalRight"></StoreHeader>
 
     <q-page-container
       class="home-page-container"
       style="padding-top: var(--top-size)"
     >
+      <StoreHeader @tree-points-click="openModalRight"></StoreHeader>
       <div class="main-container">
         <TabLink></TabLink>
         <TheAcompanhamento class="mt-16"></TheAcompanhamento>
@@ -32,9 +32,11 @@ import TheDesempenho from 'src/pages/Home/TheDesempenho.vue'
 <style lang="sass">
 
 body
-  --top-size: calc(var(--header-kanban-height) + var(--header-base-height))
+  --top-size: calc(var(--header-base-height))
+  --bottom-size: 3rem
 
 .home-page-container
   margin-left: var(--Nv0-sidebar-width)
-  height: calc(100vh - var(--top-size))
+  min-height: calc(100vh - var(--top-size))
+  padding-bottom: var(--bottom-size) !important
 </style>

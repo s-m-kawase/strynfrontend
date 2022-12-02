@@ -9,12 +9,70 @@
         Desempenho
       </h1>
     </div>
+    <div class="graficos-wrapper mt-32 grid grid-cols-2 sm:grid-cols-1 gap-16">
+      <CardCharts title="Pedidos por Horário" :dados="dados">
+        <PedidosPorHorario />
+      </CardCharts>
+      <CardCharts title="Pedidos por Dia">
+        <PedidosPorDia />
+      </CardCharts>
+      <CardCharts title="Vendas do Dia">
+        <VendasDoDia />
+      </CardCharts>
+      <CardCharts title="Vendas do Mês">
+        <VendasDoMes />
+      </CardCharts>
+    </div>
   </OCard>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, defineAsyncComponent } from 'vue'
+import CardCharts from './CardCharts.vue'
 import OCard from 'src/components/Card/OCard.vue'
+
+const PedidosPorHorario = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/PedidosPorHorario.vue')
+)
+
+const PedidosPorDia = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/PedidosPorDia.vue')
+)
+
+const VendasDoMes = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/VendasMes.vue')
+)
+
+const VendasDoDia = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/VendasDia.vue')
+)
+
+const dados = [
+  {
+    id: 1,
+    numero_pedido: 5,
+    data_criacao: '2022-11-18',
+    horario: '09:00',
+    numero_mesa: 15,
+    sub_total: '10.00',
+    total: '15.00',
+    tempo_estimado: 1,
+    itens: null,
+    cliente: 2,
+  },
+  {
+    id: 2,
+    numero_pedido: 5,
+    data_criacao: '2022-11-18',
+    horario: '10:00',
+    numero_mesa: 15,
+    sub_total: '10.00',
+    total: '15.00',
+    tempo_estimado: 1,
+    itens: null,
+    cliente: 2,
+  },
+]
 </script>
 
 <style lang="sass"></style>

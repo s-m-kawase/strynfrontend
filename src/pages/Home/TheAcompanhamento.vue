@@ -9,6 +9,63 @@
         Acompanhamento
       </h1>
     </div>
+    <div class="grid grid-cols-2 gap-16 justify-between mt-32">
+      <div
+        class="pedidos-hoje rounded-md grid grid-cols-2 border-b-4 border-primary-pure w-full"
+      >
+        <div
+          class="card rounded-tl-md flex flex-col border border-neutral-30 p-24"
+        >
+          <h3 class="text-neutral-80 text-title-5 !font-light">
+            Pedidos de hoje
+          </h3>
+          <p class="text-title-6 text-neutral-75 !font-light mt-6">
+            <span class="text-neutral-100 text-title-6">12</span> Pedidos
+          </p>
+          <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
+            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+          </p>
+        </div>
+        <div
+          class="card flex rounded-tr-md flex-col border border-neutral-30 p-24"
+        >
+          <h3 class="text-neutral-80 text-title-5 !font-light">
+            Ticket médio de hoje
+          </h3>
+
+          <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
+            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+          </p>
+        </div>
+      </div>
+      <div
+        class="pedidos-mes rounded-md grid grid-cols-2 border-b-4 border-primary-pure w-full"
+      >
+        <div
+          class="card rounded-tl-md flex flex-col border border-neutral-30 p-24"
+        >
+          <h3 class="text-neutral-80 text-title-5 !font-light">
+            Pedidos de novembro
+          </h3>
+          <p class="text-title-6 text-neutral-75 !font-light mt-6">
+            <span class="text-neutral-100 text-title-6">0</span> Pedidos
+          </p>
+          <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
+            <span class="text-title-6 text-neutral-75">R$</span> 0,00
+          </p>
+        </div>
+        <div
+          class="card flex rounded-tr-md flex-col border border-neutral-30 p-24"
+        >
+          <h3 class="text-neutral-80 text-title-5 !font-light">
+            Ticket médio de novembro
+          </h3>
+          <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
+            <span class="text-title-6 text-neutral-75">R$</span> 0,00
+          </p>
+        </div>
+      </div>
+    </div>
   </OCard>
 </template>
 

@@ -11,6 +11,8 @@ module.exports = {
       white: withOpacity('--white'),
       transparent: 'rgba(255, 255, 255, 0)',
       'neutral-100': withOpacity('--neutral-100'),
+      'neutral-80': withOpacity('--neutral-80'),
+      'neutral-75': withOpacity('--neutral-75'),
       'neutral-70': withOpacity('--neutral-70'),
       'neutral-60': withOpacity('--neutral-60'),
       'neutral-30': withOpacity('--neutral-30'),

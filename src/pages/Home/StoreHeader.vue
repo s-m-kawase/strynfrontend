@@ -1,5 +1,5 @@
 <template>
-  <q-header class="store-header">
+  <q-header class="store-header static">
     <div class="flex items-center justify-between w-full py-40">
       <div class="main-container">
         <div class="flex items-center">
@@ -38,8 +38,8 @@ const tab = ref('quadro')
   align-items: center
   padding: .5625rem 1rem
   background: var(--store-header-bg)
-  width: calc(100% - var(--Nv0-sidebar-width))
-  margin-left: auto
+  // width: calc(100% - var(--Nv0-sidebar-width))
+  // margin-left: auto
   color: var(--header-color)
   border-bottom: 1px solid rgba(var(--white),0.1) !important
 
