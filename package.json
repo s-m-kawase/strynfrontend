@@ -1,9 +1,9 @@
 {
-  "name": "hub-novadata",
+  "name": "stryn",
   "version": "0.0.1",
   "description": ".novadata design system",
-  "productName": "HUB .novadata",
-  "author": "VamoCodar",
+  "productName": "Stryn",
+  "author": "brunobarross",
   "private": true,
   "scripts": {
     "lint": "eslint --ext .js,.vue ./",

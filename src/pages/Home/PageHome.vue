@@ -33,8 +33,10 @@ import TheDesempenho from 'src/pages/Home/TheDesempenho.vue'
 
 body
   --top-size: calc(var(--header-base-height))
+  --bottom-size: 3rem
 
 .home-page-container
   margin-left: var(--Nv0-sidebar-width)
-  height: calc(100vh - var(--top-size))
+  min-height: calc(100vh - var(--top-size))
+  padding-bottom: var(--bottom-size) !important
 </style>

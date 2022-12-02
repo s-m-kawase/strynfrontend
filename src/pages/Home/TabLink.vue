@@ -1,6 +1,6 @@
 <template>
   <q-card
-    class="p-16 w-full !shadow-transparent border border-neutral-30 rounded-md flex items-center"
+    class="p-16 w-full !shadow-transparent border border-neutral-30 rounded-md flex items-center cursor-pointer"
   >
     <div class="flex items-center">
       <div

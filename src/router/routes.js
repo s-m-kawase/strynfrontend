@@ -2,6 +2,7 @@ import DesignSystem from 'src/pages/DesignSystem/DesignSystem.vue'
 import LayoutKanban from 'src/layouts/LayoutKanban.vue'
 import PageHome from 'src/pages/Home/PageHome.vue'
 import PageKanban from 'src/pages/Kanban/PageKanban.vue'
+import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
 
 const routes = [
   {
@@ -12,6 +13,12 @@ const routes = [
   {
     path: '/',
     component: PageHome,
+
+  },
+
+  {
+    path: '/cardapio',
+    component: PageCardapio,
 
   },
 

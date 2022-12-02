@@ -5,9 +5,6 @@
 
 <script setup>
 import { ref, defineProps } from 'vue'
-const props = defineProps({
-  dados: String,
-})
 
 const colors = ['#3377FF']
 
@@ -18,6 +15,9 @@ const series = [
 ]
 const chartOptions = {
   chart: {
+    toolbar: {
+      show: false,
+    },
     events: {
       click: function (chart, w, e) {
         // console.log(chart, w, e)

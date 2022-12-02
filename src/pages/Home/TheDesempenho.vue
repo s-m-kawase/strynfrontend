@@ -14,7 +14,13 @@
         <PedidosPorHorario />
       </CardCharts>
       <CardCharts title="Pedidos por Dia">
-        <PedidosPorHorario />
+        <PedidosPorDia />
+      </CardCharts>
+      <CardCharts title="Vendas do Dia">
+        <VendasDoDia />
+      </CardCharts>
+      <CardCharts title="Vendas do Mês">
+        <VendasDoMes />
       </CardCharts>
     </div>
   </OCard>
@@ -26,8 +32,21 @@ import CardCharts from './CardCharts.vue'
 import OCard from 'src/components/Card/OCard.vue'
 
 const PedidosPorHorario = defineAsyncComponent(() =>
-  import('src/pages/Home/charts/PedidosPorHorario.vue')
+  import('src/pages/Home/charts/bar/PedidosPorHorario.vue')
 )
+
+const PedidosPorDia = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/PedidosPorDia.vue')
+)
+
+const VendasDoMes = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/VendasMes.vue')
+)
+
+const VendasDoDia = defineAsyncComponent(() =>
+  import('src/pages/Home/charts/bar/VendasDia.vue')
+)
+
 const dados = [
   {
     id: 1,
