@@ -35,6 +35,8 @@ body
   --top-size: calc(var(--header-base-height))
   --bottom-size: 3rem
 
+
+
 .home-page-container
   margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))

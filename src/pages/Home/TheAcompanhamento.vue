@@ -1,13 +1,11 @@
 <template>
   <OCard>
-    <div class="titulo flex items-center">
+    <div class="flex items-center">
       <q-icon
         size="1.5rem"
         name="svguse:/icons.svg#icon-chart-analytics-curcor-user"
       ></q-icon>
-      <h1 class="ml-12 text-title-2 text-neutral-100 !font-light">
-        Acompanhamento
-      </h1>
+      <h1 class="ml-12 titulo text-title-2">Acompanhamento</h1>
     </div>
     <div class="grid grid-cols-2 gap-16 justify-between mt-32">
       <div
@@ -74,4 +72,9 @@ import { ref } from 'vue'
 import OCard from 'src/components/Card/OCard.vue'
 </script>
 
-<style lang="sass"></style>
+<style lang="sass">
+.titulo
+  margin-left: .75rem
+  color: rgb(var(--neutral-100))
+  font-weight: 300 !important
+</style>
