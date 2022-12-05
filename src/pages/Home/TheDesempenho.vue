@@ -1,13 +1,11 @@
 <template>
   <OCard>
-    <div class="titulo flex items-center">
+    <div class="flex items-center">
       <q-icon
         size="1.5rem"
         name="svguse:/icons.svg#icon-home-house-price-chart-analytics"
       ></q-icon>
-      <h1 class="ml-12 text-title-2 text-neutral-100 !font-light">
-        Desempenho
-      </h1>
+      <h1 class="ml-12 text-title-2 titulo">Desempenho</h1>
     </div>
     <div class="graficos-wrapper mt-32 grid grid-cols-2 sm:grid-cols-1 gap-16">
       <CardCharts title="Pedidos por Horário" :dados="dados">
@@ -75,4 +73,9 @@ const dados = [
 ]
 </script>
 
-<style lang="sass"></style>
+<style lang="sass">
+.titulo
+  margin-left: .75rem
+  color: rgb(var(--neutral-100))
+  font-weight: 300 !important
+</style>

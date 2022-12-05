@@ -3,7 +3,7 @@ const menuList = [
     title: 'Home',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-home-house-price-chart-analytics',
-    href: '/home',
+    href: '/',
   },
   {
     title: 'Pedidos',
@@ -15,14 +15,14 @@ const menuList = [
     title: 'Financeiro',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-dollar-cash-circle',
-    href: '/home',
+    href: '/financeiro',
   },
 
   {
     title: 'Cardápio',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-menu-restaurant',
-    href: '/home',
+    href: '/cardapio',
   },
   // {
   //   title: 'Financeiro',

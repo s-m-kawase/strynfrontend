@@ -1,6 +1,7 @@
 <template>
-  <q-card
-    class="p-16 w-full !shadow-transparent border border-neutral-30 rounded-md flex items-center cursor-pointer"
+  <q-item
+    class="bg-white p-16 w-full !shadow-transparent border border-neutral-30 rounded-md flex items-center cursor-pointer"
+    :to="link"
   >
     <div class="flex items-center">
       <div
@@ -27,13 +28,14 @@
         />
       </svg>
     </div>
-  </q-card>
+  </q-item>
 </template>
 
 <script setup>
 const props = defineProps({
   name: String,
   title: String,
+  link: String,
 })
 </script>
 
