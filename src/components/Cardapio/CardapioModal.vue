@@ -1,13 +1,14 @@
 <template>
   <q-dialog v-model="dialog" :position="position">
-    <OCard class="w-[40vw] h-full rounded-none !max-h-screen">
-      <HeaderModal title="Estrogonoff de frango com arroz e batata a dorê!" />
-      <div class="border-b border-neutral-30 mt-16">
+    <OCard class="w-[60vw] h-full rounded-none !max-h-screen px-0">
+      <div class="px-24">
+        <HeaderModal title="Estrogonoff de frango com arroz e batata a dorê!" />
         <CardapioModalTabs />
       </div>
-
-      <q-form ref="form" class="mt-32">
-        <div class="grid grid-cols-12 gap-16">
+      <q-form ref="form">
+        <div
+          class="grid grid-cols-12 gap-16 pt-32 pb-24 px-24 border-b border-neutral-30"
+        >
           <div class="col-span-8">
             <o-select
               v-model="model"
@@ -76,7 +77,7 @@
                 class="w-full h-[237px]"
               ></q-img>
               <label
-                class="bg-primary-pure-10 input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16"
+                class="bg-primary-pure-10 input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
                 for="input_file_1 "
                 @click="handleClickInLabel"
               >
@@ -94,15 +95,46 @@
               ref="inputFile"
               class="invisible"
             />
-
-            <!-- <q-file
-              name="input_image"
-              clear-icon=""
-              v-model="image"
-              label="Pick one file"
-              filled
-              @update:model-value="handleUpload()"
-            ></q-file> -->
+          </div>
+        </div>
+        <div class="p-24">
+          <h3 class="text-title-4 text-neutral-100 !font-light">
+            Pra qual tamanho de fome é esse item
+          </h3>
+          <p class="text-paragraph-2 text-neutral-75 !font-light">
+            Dê mais detalhes para que o cliente possa planejar a refeição
+          </p>
+          <div class="flex items-center mt-24 gap-24">
+            <o-radio
+              size="sm"
+              val="Não se aplica"
+              v-model="value"
+              label="Não se aplica"
+            ></o-radio>
+            <o-radio
+              size="sm"
+              val="1 pessoa"
+              v-model="value"
+              label="1 pessoa"
+            ></o-radio>
+            <o-radio
+              size="sm"
+              val="2 pessoas"
+              v-model="value"
+              label="2 pessoas"
+            ></o-radio>
+            <o-radio
+              size="sm"
+              val="3 pessoa"
+              v-model="value"
+              label="3 pessoa"
+            ></o-radio>
+            <o-radio
+              size="sm"
+              val="4 pessoas"
+              v-model="value"
+              label="4 pessoas"
+            ></o-radio>
           </div>
         </div>
       </q-form>
@@ -118,6 +150,7 @@ import HeaderModal from './HeaderModal.vue'
 import CardapioModalTabs from './CardapioModalTabs.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
+import ORadio from 'src/components/Radio/ORadio.vue'
 const image = ref(null)
 const imageUrl = ref('')
 const inputFile = ref(null)
