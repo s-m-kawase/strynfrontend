@@ -193,6 +193,9 @@ function toggleActiveOnLis(current) {
   overflow: var(--Nv0-sidebar-overflow)
   display: flex
   flex-direction: column
+  @media (max-width: 599px)
+    display: none
+
   .showHeader &
     --sidebar-top:51px
 
