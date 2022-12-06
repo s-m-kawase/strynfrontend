@@ -4,7 +4,7 @@
     <BaseHeader></BaseHeader>
     <q-page-container
       class="cardapio-page-container"
-      style="padding-top: var(--top-size)"
+      style="padding-top: var(--top-size-cardapio)"
     >
       <div class="main-container">
         <OCard>
@@ -23,7 +23,7 @@
               </p>
             </div>
             <div class="col-2">
-              <OButton size="md" primary @click="open('top')"
+              <OButton size="md" primary @click="open('right')"
                 >Novo item ao cardápio</OButton
               >
             </div>
@@ -33,7 +33,11 @@
       <router-view />
     </q-page-container>
   </q-layout>
-  <CardapioModal ref="modal"></CardapioModal>
+  <CardapioModal
+    ref="modal"
+    :position="position"
+    v-model="dialog"
+  ></CardapioModal>
 </template>
 
 <script setup>
@@ -45,8 +49,8 @@ import OCard from 'src/components/Card/OCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import CardapioModal from 'src/components/Cardapio/CardapioModal.vue'
 
-const dialog = ref(false)
-const position = ref('top')
+const dialog = ref(true)
+const position = ref('right')
 
 function open(pos) {
   position.value = pos
@@ -57,7 +61,7 @@ function open(pos) {
 <style lang="sass">
 
 body
-  --top-size: calc(var(--header-base-height) + 3rem)
+  --top-size-cardapio: calc(var(--header-base-height) + 3rem)
   --bottom-size: 3rem
 
 .cardapio-page-container
