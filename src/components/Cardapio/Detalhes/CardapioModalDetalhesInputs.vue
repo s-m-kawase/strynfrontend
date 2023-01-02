@@ -13,7 +13,6 @@
     class="w-full mt-32"
     label="Nome do prato*"
     size="lg"
-    v-model="inputNomedoPrato"
     placeholder="Novo item ao cardápio"
     type="text"
     required
@@ -24,7 +23,6 @@
     class="w-full mt-32"
     label="Descrição"
     size="lg"
-    v-model="inputDescricaoPrato"
     type="textarea"
     name="descricao_prato"
     placeholder="Descreva seu item"
@@ -33,7 +31,6 @@
     class="w-full mt-32"
     label="Preço*"
     size="lg"
-    v-model="inputPrecodoPrato"
     placeholder="R$"
     type="text"
     required
@@ -44,7 +41,6 @@
     class="w-full mt-32"
     label="Código "
     size="lg"
-    v-model="inputPrecodoPrato"
     placeholder="Digite o código do item"
     type="text"
     required
