@@ -76,15 +76,15 @@ onMounted(() => {
     Nv0: sidebar.value,
     body: document.body,
   }
-  animate = logoAnimation('.OSidebar')
-  animate.logoAnimationToNDT.play().progress(1)
+  // animate = logoAnimation('.OSidebar')
+  // animate.logoAnimationToNDT.play().progress(1)
 })
 
 watch(showHeader, () => {
   if (!showHeader.value) {
     $.body.classList.add('showHeader')
-    animate = logoAnimation('.header-top')
-    animate.logoAnimationToNDT.play().progress(1)
+    // animate = logoAnimation('.header-top')
+    // animate.logoAnimationToNDT.play().progress(1)
   } else {
     $.body.classList.remove('showHeader')
   }
@@ -108,10 +108,10 @@ watch(
   (hover) => {
     if (hover) {
       $.body.classList.add('sidebar-active')
-      animate.logoAnimationToNovadata.play().timeScale(1.1)
+      // animate.logoAnimationToNovadata.play().timeScale(1.1)
     } else {
       $.body.classList.remove('sidebar-active')
-      animate.logoAnimationToNovadata.reverse()
+      // animate.logoAnimationToNovadata.reverse()
     }
   }
 )
@@ -208,9 +208,9 @@ function toggleActiveOnLis(current) {
 
 // Header
 .OSidebar-header
-  padding: 1.5rem .5rem 1.5rem
+  padding: .75rem .5rem
   border-bottom: var(--Nv0-sidebar-border)
-  height: var(--sidebar-header-height)
+  // height: var(--sidebar-header-height)
 
 //itens
 .Nv0-ul

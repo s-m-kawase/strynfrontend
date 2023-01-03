@@ -2,13 +2,13 @@
   <q-menu class="overflow-x-hidden">
     <q-list padding class="select-none min-w-[200px]">
       <q-item dense class="items-center">
-        <p class="text-headline-3">Settings</p>
+        <p class="text-headline-3">Ajustes</p>
       </q-item>
 
       <q-item tag="label">
         <q-item-section avatar class="flex items-center flex-row">
-          <q-toggle v-model="darkMode"></q-toggle>
-          <p class="text-paragraph-2">Dark Mode</p>
+          <!-- <q-toggle v-model="darkMode"></q-toggle> -->
+          <p class="text-paragraph-2">Sem opção</p>
         </q-item-section>
       </q-item>
     </q-list>
