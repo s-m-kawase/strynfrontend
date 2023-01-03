@@ -7,32 +7,38 @@
       style="padding-top: var(--top-size-cardapio)"
     >
       <div class="main-container">
-        <OCard>
-          <div class="flex items-center justify-between">
-            <div class="col-1">
-              <div class="flex items-center">
-                <q-icon
-                  size="1.5rem"
-                  name="svguse:/icons.svg#icon-menu-restaurant"
-                ></q-icon>
-                <h1 class="text-title-2 titulo">Cardápio</h1>
+        <div class="border border-neutral-30 rounded-md overflow-hidden">
+          <div class="bg-white p-24">
+            <div class="flex items-center justify-between">
+              <div class="col-1">
+                <div class="flex items-center">
+                  <q-icon
+                    size="1.5rem"
+                    name="svguse:/icons.svg#icon-menu-restaurant"
+                  ></q-icon>
+                  <h1 class="text-title-2 titulo">Cardápio</h1>
+                </div>
+                <p class="subtitulo text-title-6 mt-6">
+                  Este é o seu cardápio. Aqui você define quais itens os
+                  clientes vão poder pedir pelo Stryn.
+                </p>
               </div>
-              <p class="subtitulo text-title-6 mt-6">
-                Este é o seu cardápio. Aqui você define quais itens os clientes
-                vão poder pedir pelo Stryn.
-              </p>
-            </div>
-            <div class="col-2">
-              <OButton size="md" primary @click="open('right')"
-                >Novo item ao cardápio</OButton
-              >
+              <div class="col-2">
+                <OButton size="md" primary @click="open('right')"
+                  >Novo item ao cardápio</OButton
+                >
+              </div>
             </div>
           </div>
-        </OCard>
+          <div class="bg-neutral-10 p-24">
+            <CardapioItensTabela />
+          </div>
+        </div>
       </div>
       <router-view />
     </q-page-container>
   </q-layout>
+
   <CardapioModal
     ref="modal"
     :position="position"
@@ -48,6 +54,7 @@ import menuList from 'src/utils/menuList.js'
 import OCard from 'src/components/Card/OCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import CardapioModal from 'src/components/Cardapio/CardapioModal.vue'
+import CardapioItensTabela from 'src/components/Cardapio/Detalhes/CardapioItensTabela.vue'
 
 const dialog = ref(true)
 const position = ref('right')
