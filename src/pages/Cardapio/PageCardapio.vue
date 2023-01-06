@@ -56,7 +56,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import CardapioModal from 'src/components/Cardapio/CardapioModal.vue'
 import CardapioItensTabela from 'src/components/Cardapio/Detalhes/CardapioItensTabela.vue'
 
-const dialog = ref(true)
+const dialog = ref(false)
 const position = ref('right')
 
 function open(pos) {

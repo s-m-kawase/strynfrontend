@@ -7,9 +7,9 @@ export const useVisaoExpandida = defineStore('visaoExpandida', () => {
 
   onMounted(() => {
     if (LocalStorage.has('visaoExpandida')) {
-      visaoExpandida.value = LocalStorage.getItem('visaoExpandida') 
+      visaoExpandida.value = LocalStorage.getItem('visaoExpandida')
     } else {
-      LocalStorage.set('visaoExpandida',visaoExpandida.value)
+      LocalStorage.set('visaoExpandida', visaoExpandida.value)
     }
   })
 
@@ -19,3 +19,4 @@ export const useVisaoExpandida = defineStore('visaoExpandida', () => {
 
   return { visaoExpandida }
 })
+

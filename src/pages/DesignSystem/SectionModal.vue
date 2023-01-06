@@ -35,8 +35,12 @@
         <o-card class="modal-content q-dialog-plugin">
           <div class="px-24">
             <div class="header-modal">
-              <h1 class="text-title-3">{{ title }}</h1>
-              <button type="button" class="cursor-pointer">
+              <h1 class="text-title-3">Modal</h1>
+              <button
+                type="button"
+                class="cursor-pointer"
+                @click="modal.dialogRef.hide()"
+              >
                 <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
               </button>
             </div>
@@ -61,32 +65,39 @@ const props = defineProps(['title', 'code'])
 
 const modal = ref(null)
 
-const fechou = () => {
-  alert('oi')
-}
+defineExpose(modal)
 
-const code = ``
+// const useConsole = (condicional) => {
+//   const isOpen = ref(false)
+//   isOpen.value = condicional
+//   return {
+//     isOpen,
+//   }
+// }
+
+// const { isOpen } = useConsole(true)
+
+// console.log(isOpen.value)
+
+const fechou = () => {}
+
+const code = `
+  <o-modal ref="modal" @hide="fechou">
+    <o-card class="modal-content q-dialog-plugin">
+      <div class="px-24">
+        <div class="header-modal">
+          <h1 class="text-title-3">Modal</h1>
+            <button
+              type="button"
+              class="cursor-pointer"
+              @click="modal.dialogRef.hide()"
+              >
+                <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
+            </button>
+        </div>
+      </div>
+      <!-- Restante do conteudo -->
+    </o-card>
+  </o-modal>
+`
 </script>
-
-<style lang="sass">
-.q-dialog__inner
-  padding: 0 !important
-
-.modal-content
-  max-width: 850px
-  width: 55vw
-  height: 100%
-  border-radius: none
-  max-height: 100vh !important
-  padding-left: 0
-  padding-right: 0
-  display: flex
-  flex-direction: column
-  flex-wrap: nowrap
-
-
-.header-modal
-  display: flex
-  align-items: center
-  justify-content: space-between
-</style>
