@@ -1,8 +1,10 @@
 <template>
-  <img src="src/assets/img/logo-stryn.png" alt="" class="logo-ndt" />
+  <img :src="Logo" alt="" class="logo-ndt" />
 </template>
 
-<script setup></script>
+<script setup>
+import Logo from 'src/assets/img/logo-stryn.png'
+</script>
 
 <style lang="sass">
 

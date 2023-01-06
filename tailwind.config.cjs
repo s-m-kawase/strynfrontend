@@ -27,8 +27,10 @@ module.exports = {
       'alert-error-10': withOpacity('--alert-error-10'),
       'alert-error': withOpacity('--alert-error'),
 
-      'alert-warning-10': withOpacity('--alert-warning-10'),
-      'alert-warning': withOpacity('--alert-warning'),
+      'alert-warning-light-10': withOpacity('--alert-warning-light-10'),
+      'alert-warning-light': withOpacity('--alert-warning-light'),
+      'alert-warning-dark': withOpacity('--alert-warning-dark'),
+      'alert-warning-dark-10': withOpacity('--alert-warning-dark-10'),
 
       'alert-success-10': withOpacity('--alert-success-10'),
       'alert-success': withOpacity('--alert-success'),

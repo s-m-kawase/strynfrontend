@@ -1,8 +1,10 @@
 <template>
-  <q-dialog v-model="dialog" :position="position">
-    <OCard class="modal-content">
+  <q-dialog :position="position">
+    <o-card class="modal-content">
       <div class="px-24">
-        <HeaderModal title="Estrogonoff de frango com arroz e batata a dorê!" />
+        <header-modal
+          title="Estrogonoff de frango com arroz e batata a dorê!"
+        />
         <div class="border-b border-neutral-30 mt-16">
           <q-tabs
             v-model="tab"
@@ -81,7 +83,7 @@
           <OButton size="lg" primary>Salvar alterações</OButton>
         </q-card-actions>
       </q-form>
-    </OCard>
+    </o-card>
   </q-dialog>
 </template>
 
