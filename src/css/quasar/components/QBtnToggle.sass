@@ -1,2 +1,56 @@
+
 .q-btn-toggle
   position: relative
+  &:before
+    content: ''
+    display: block
+    position: absolute
+    left: 0
+    right: 0
+    top: 0
+    bottom: 0
+    border-radius: inherit
+    box-shadow: $button-shadow
+
+  .q-btn
+    border-radius: 6px !important
+    display: inline-flex
+    flex-direction: column
+    align-items: stretch
+    position: relative
+    border: 0
+    vertical-align: middle
+    font-size: $button-font-size
+    line-height: $button-line-height
+    text-decoration: none
+    // color: inherit
+    background: transparent
+    font-weight: $button-font-weight
+  // text-transform: uppercase
+    text-align: center
+    width: max-content
+    height: max-content
+    cursor: default
+    padding: $button-padding
+    letter-spacing: -0.02em
+
+  .q-btn + .q-btn
+    margin-left: .5rem
+
+  .q-btn:hover
+    color: rgb(var(--white)) !important
+  // min-height: 2.572em
+  .q-btn.q-hoverable:hover
+    & > .q-focus-helper
+      background: $primary
+      color: rgb(var(--white)) !important
+
+    // &:focus
+    //   outline: 1px solid rgba(var(--neutral-100),0.8) !important
+
+    // &:hover
+    //   outline: 1px solid transparent !important
+
+    // &[primary]
+    //   background: $primary
+    //   color: rgb(var(--white))

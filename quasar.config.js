@@ -11,7 +11,7 @@
 const { configure } = require('quasar/wrappers')
 const path = require('path')
 
-module.exports = configure(function (/* ctx */) {
+module.exports = configure(function (ctx) {
   return {
     eslint: {
       // fix: true,
@@ -72,7 +72,9 @@ module.exports = configure(function (/* ctx */) {
 
       // publicPath: 'dist/spa',
       // analyze: true,
-      // env: {},
+      env: {
+        API_URL: ctx.dev ? 'http://localhost:8000/api/' : ''
+      },
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,

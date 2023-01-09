@@ -1,18 +1,24 @@
 <template>
-  <o-table :rows="rows" :columns="columns" row-key="name" primary>
+  <o-table
+    :rows="rows"
+    :columns="columns"
+    row-key="name"
+    primary
+    class="my-sticky-column-table"
+  >
     <template v-slot:body="props">
       <q-tr :props="props">
-        <q-td key="name" :props="props">
-          <div class="flex gap-8 items-center">
-            <div class="img-prato">
+        <q-td key="item" :props="props">
+          <div class="flex flex-nowrap gap-8 items-center">
+            <div class="img-prato flex-shrink-0">
               <img src="src/assets/img/strogoff-bonzao.jpg" alt="" />
             </div>
             <div class="text">
-              <h1 class="text-paragraph-2 text-neutral-100">
-                Estrogonoff de frango com arroz e batata a dorê!
-              </h1>
-              <p class="text-paragraph-3 text-neutral-75 mt-4">
-                Estrogonoff de peito de frango com arroz branco e batata a dorê!
+              <h3 class="text-paragraph-2 text-neutral-100">
+                {{ props.row.item.titulo }}
+              </h3>
+              <p class="text-paragraph-3 text-neutral-75 mt-4 two-lines white">
+                {{ props.row.item.descricao }}
               </p>
             </div>
           </div>
@@ -35,14 +41,22 @@
           </div>
         </q-td>
         <q-td key="status_venda" :props="props" :auto-width="true">
-          <o-button size="lg" primary>Adicionar ao carrinho</o-button>
+          <o-button-table
+            size="sm"
+            toggle-color="primary"
+            toggle-text-color="white"
+            text-color="neutral-60"
+            v-model="props.row.status_venda"
+            @update:model-value="setStatusVenda"
+          >
+          </o-button-table>
         </q-td>
         <q-td key="acoes" :props="props">
           <o-button
             size="sm"
             secondary
             icon="sym_r_search"
-            class="shadow-sm !p-0 w-32 h-32"
+            class="shadow-sm !p-0 w-32 h-32 !text-24"
           >
           </o-button>
         </q-td>
@@ -52,20 +66,25 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OInput from 'src/components/Input/OInput.vue'
+import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+
+const { getCardapio, itensCardapio, setCardapio, isLoading } =
+  useCardapioStore()
 
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
-const filter = ref('')
+
 const columns = [
   {
-    style: ['width: auto', 'paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'name',
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'item',
     required: true,
     label: 'Item',
     align: 'left',
@@ -75,21 +94,21 @@ const columns = [
   },
 
   {
-    style: ['width: auto', 'paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'preco',
     label: 'Preço',
     field: 'preco',
     align: 'left',
   },
   {
-    style: ['width: auto', 'paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'status_venda',
     label: 'Status de venda',
     field: 'status_venda',
     align: 'left',
   },
   {
-    style: ['width: auto', 'paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'acoes',
     label: 'Ações',
     field: 'acoes',
@@ -99,11 +118,27 @@ const columns = [
 
 const rows = [
   {
-    name: 'Frozen Yogurt',
-    acoes: '',
+    item: {
+      titulo: 'Estrogonoff de frango com arroz e batata a dorê!',
+      descricao:
+        'Estrogonoff de peito de frango com arroz branco e batata a dorê!',
+    },
+    status_venda: 'pausado',
+    acoes: 123123123,
+    preco: (4.0).toFixed(2),
+  },
+  {
+    item: {
+      titulo: 'Fettucine ao molho a bolonesa!',
+      descricao:
+        'Nosso Fettucine ao nosso delicioso molho bolonhesa, super caprichado! Foto Ilustrativa - Prato Individual. ',
+    },
+    status_venda: 'pausado',
+    acoes: 1212,
     preco: (4.0).toFixed(2),
   },
 ]
+
 function wrapCsvValue(val, formatFn, row) {
   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
 
@@ -150,6 +185,21 @@ const exportTable = () => {
     })
   }
 }
+
+const statusVenda = ref('pausado')
+
+function setStatusVenda(status) {
+  if (status === 'ativar') {
+    console.log('ativo')
+  } else {
+    console.log('inativo')
+  }
+}
+
+onMounted(() => {
+  getCardapio()
+})
+
 const code = `
 
 //A table usa as mesma props que o Qtable, apenas usar o wrapper OTable
@@ -171,8 +221,8 @@ const code = `
     left: 0
     right: 0
     bottom: 0
+    width: 5.25rem
+      height: 4rem
   & > img
       border-radius: 6px
-      width: 5.25rem
-      height: 4rem
 </style>

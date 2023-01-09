@@ -51,6 +51,7 @@
           </OButton>
         </div>
       </div>
+
       <syntax-highlight :code="code"></syntax-highlight>
 
       <!--  <pre class="mt-32" v-highlightjs="codeBTN"><code class="vue"></code></pre> -->
@@ -62,6 +63,7 @@
 import { ref } from 'vue'
 import SyntaxHighlight from 'src/components/DesignSystem/SyntaxHighlight.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
 const code = `<script>
 import oButton from "src/components/OButton.vue";
