@@ -143,8 +143,8 @@ watch(sectionActive, (val) => {
 })
 onMounted(() => {
   if (sectionActive.value === 'menuMultiLevel') drawer.value.hide()
-  const animation = logoAnimation('.header-top')
-  animation.logoAnimationToNDT.play().progress(1)
+  // const animation = logoAnimation('.header-top')
+  // animation.logoAnimationToNDT.play().progress(1)
 })
 
 const list = [

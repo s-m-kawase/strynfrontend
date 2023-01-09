@@ -177,4 +177,4 @@ const code = `import OInput from "../../components/OInput.vue";
 </script>
 
 <style lang="sass"></style>
-import { ref }                      from 'vue'
+import { ref } from 'vue'

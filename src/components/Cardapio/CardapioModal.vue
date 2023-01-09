@@ -1,18 +1,18 @@
 <template>
-  <q-dialog v-model="dialog" :position="position">
-    <OCard class="modal-content">
+  <o-modal ref="modal" @hide="null">
+    <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
-        <HeaderModal title="Estrogonoff de frango com arroz e batata a dorê!" />
-        <div class="border-b border-neutral-30 mt-16">
-          <q-tabs
-            v-model="tab"
-            class="text-neutral-100 dark:text-white/90 h-40 text-paragraph-1 w-max"
-            dense
-            active-color="primary-pure"
+        <div class="header-modal">
+          <h1 class="text-title-3">
+            Estrogonoff de frango com arroz e batata a dorê!
+          </h1>
+          <button
+            type="button"
+            class="cursor-pointer"
+            @click="modal.dialogRef.hide()"
           >
-            <q-tab name="detalhes" label="Detalhes"></q-tab>
-            <q-tab name="complementos" label="Complementos"></q-tab>
-          </q-tabs>
+            <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
+          </button>
         </div>
       </div>
       <q-form ref="form" class="flex flex-col h-full">
@@ -81,24 +81,26 @@
           <OButton size="lg" primary>Salvar alterações</OButton>
         </q-card-actions>
       </q-form>
-    </OCard>
-  </q-dialog>
+    </o-card>
+  </o-modal>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/OCard.vue'
-import HeaderModal from 'src/components/Cardapio/HeaderModal.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import CardapioModalDetalhesInputs from 'src/components/Cardapio/Detalhes/CardapioModalDetalhesInputs.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import CardapioModalDetalhesFoto from 'src/components/Cardapio/Detalhes/CardapioModalDetalhesFoto.vue'
+const tamanhoFome = ref([])
+const tab = ref('detalhes')
+
+const modal = ref(null)
 
 defineProps({
   position: String,
 })
-const tamanhoFome = ref([])
-const tab = ref('detalhes')
 </script>
 
 <style lang="sass">

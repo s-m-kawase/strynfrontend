@@ -10,17 +10,14 @@
           href="https://quasar.dev/quasar-plugins/dialog#introduction"
           target="_blank"
           >QDocs
-          <q-icon
-            class="!text-20"
-            name="sym_r_arrow_outward"
-          ></q-icon>
+          <q-icon class="!text-20" name="sym_r_arrow_outward"></q-icon>
         </o-button>
       </div>
-      <o-button primary type="a" @click="dialogRef.show()"
+      <o-button primary type="a" @click="modal.dialogRef.show()"
         >Open
       </o-button>
 
-    <q-dialog ref="dialogRef" @hide="onDialogHide">
+      <!-- <q-dialog ref="dialogRef" @hide="onDialogHide">
       <q-card class="q-dialog-plugin p-32">
         <p>Modalzin</p>
         <q-card-actions align="right">
@@ -32,7 +29,24 @@
           />
         </q-card-actions>
       </q-card>
-    </q-dialog>
+    </q-dialog> -->
+
+      <o-modal ref="modal" @hide="fechou">
+        <o-card class="modal-content q-dialog-plugin">
+          <div class="px-24">
+            <div class="header-modal">
+              <h1 class="text-title-3">Modal</h1>
+              <button
+                type="button"
+                class="cursor-pointer"
+                @click="modal.dialogRef.hide()"
+              >
+                <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
+              </button>
+            </div>
+          </div>
+        </o-card>
+      </o-modal>
 
       <syntax-highlight :code="code"></syntax-highlight>
     </section>
@@ -40,40 +54,50 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+
 import oButton from 'src/components/Button/OButton.vue'
 import SyntaxHighlight from 'src/components/DesignSystem/SyntaxHighlight.vue'
+import OCard from 'src/components/Card/OCard.vue'
+import OModal from 'src/components/Modal/OModal.vue'
 
-import { useDialogPluginComponent } from 'quasar'
+const props = defineProps(['title', 'code'])
 
-const props = defineProps({
-  // ...your custom props
-})
+const modal = ref(null)
 
-defineEmits([
-  // REQUIRED; need to specify some events that your
-  // component will emit through useDialogPluginComponent()
-  ...useDialogPluginComponent.emits,
-])
+defineExpose(modal)
 
-const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } =
-  useDialogPluginComponent()
-// dialogRef      - Vue ref to be applied to QDialog
-// onDialogHide   - Function to be used as handler for @hide on QDialog
-// onDialogOK     - Function to call to settle dialog with "ok" outcome
-//                    example: onDialogOK() - no payload
-//                    example: onDialogOK({ /*...*/ }) - with payload
-// onDialogCancel - Function to call to settle dialog with "cancel" outcome
+// const useConsole = (condicional) => {
+//   const isOpen = ref(false)
+//   isOpen.value = condicional
+//   return {
+//     isOpen,
+//   }
+// }
 
-// this is part of our example (so not required)
-function onOKClick() {
-  // on OK, it is REQUIRED to
-  // call onDialogOK (with optional payload)
-  onDialogOK()
-  // or with payload: onDialogOK({ ... })
-  // ...and it will also hide the dialog automatically
-}
-const code = ``
+// const { isOpen } = useConsole(true)
+
+// console.log(isOpen.value)
+
+const fechou = () => {}
+
+const code = `
+  <o-modal ref="modal" @hide="fechou">
+    <o-card class="modal-content q-dialog-plugin">
+      <div class="px-24">
+        <div class="header-modal">
+          <h1 class="text-title-3">Modal</h1>
+            <button
+              type="button"
+              class="cursor-pointer"
+              @click="modal.dialogRef.hide()"
+              >
+                <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
+            </button>
+        </div>
+      </div>
+      <!-- Restante do conteudo -->
+    </o-card>
+  </o-modal>
+`
 </script>
-
-<style lang="sass"></style>
