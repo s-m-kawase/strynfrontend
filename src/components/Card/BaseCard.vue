@@ -1,6 +1,6 @@
 <template>
   <q-card class="card p-24 w-full border border-neutral-30 rounded-md">
-    <slot>Valor</slot>
+    <slot></slot>
   </q-card>
 </template>
 

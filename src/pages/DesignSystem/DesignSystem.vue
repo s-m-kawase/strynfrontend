@@ -90,6 +90,7 @@
             <section-modal v-else-if="sectionActive == 'modal'" />
             <section-colors v-else-if="sectionActive == 'cores'" />
             <section-card v-else-if="sectionActive == 'card'" />
+            <section-foto-upload v-else-if="sectionActive == 'fotoUpload'" />
           </transition>
         </div>
       </q-scroll-area>
@@ -110,7 +111,7 @@
 import { onMounted, ref, watch } from 'vue'
 
 import oButton from 'src/components/Button/OButton.vue'
-
+import SectionFotoUpload from './SectionFotoUpload.vue'
 import SectionAccordion from './SectionAccordion.vue'
 import SectionBreadcrumb from './SectionBreadcrumb.vue'
 import SectionButton from './SectionButton.vue'
@@ -224,6 +225,11 @@ const list = [
   {
     name: 'Card',
     id: 'card',
+  },
+
+  {
+    name: 'Foto upload',
+    id: 'fotoUpload',
   },
 ].sort((a, b) => {
   if (a.name > b.name) return 1

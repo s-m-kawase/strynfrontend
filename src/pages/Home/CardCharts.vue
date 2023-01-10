@@ -6,7 +6,7 @@
 </template>
 <script setup>
 import { defineProps } from 'vue'
-import OCard from 'src/components/Card/OCard.vue'
+import OCard from 'src/components/Card/BaseCard.vue'
 const props = defineProps({
   title: String,
 })

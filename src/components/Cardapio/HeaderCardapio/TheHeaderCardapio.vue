@@ -23,22 +23,51 @@
         >
       </div>
     </div>
-    <div class="flex mt-32">
-      <div class="select-box w-full">
+    <div class="grid grid-cols-2 mt-32">
+      <div class="select-box w-full flex flex-nowrap">
         <o-select
-          v-model="model"
+          v-model="categoriaSelecionada"
           :options="options"
-          size="sm"
+          option-value="id"
+          option-label="nome"
+          size="lg"
           behavior="menu"
-          label="Select SM"
-          :clearable="true"
+          label="Categorias"
+          class="w-full mr-6 max-w-[320px]"
+          @update:model-value="
+            $emit('categoriaSelecionada', categoriaSelecionada)
+          "
         ></o-select>
+
+        <OButton
+          size="md"
+          primary
+          icon="svguse:/icons.svg#icon-Plus"
+          class="h-full w-48"
+        >
+        </OButton>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { storeToRefs } from 'pinia'
+
+const { getCategorias, isLoading } = useCardapioStore()
+
+const { categorias } = storeToRefs(useCardapioStore())
+
+const categoriaSelecionada = ref('')
+
+const options = ref([])
+
+onMounted(async () => {
+  await getCategorias()
+  options.value = categorias.value
+})
 </script>

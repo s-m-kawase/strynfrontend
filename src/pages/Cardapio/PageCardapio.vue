@@ -8,8 +8,18 @@
     >
       <div class="main-container">
         <div class="border border-neutral-30 rounded-md overflow-hidden">
-          <the-header-cardapio @openModal="openModal"></the-header-cardapio>
+          <the-header-cardapio
+            @openModal="openModal"
+            @categoriaSelecionada="handleCategoria"
+          ></the-header-cardapio>
           <div class="bg-neutral-10 p-24">
+            <div class="flex mb-20">
+              <div class="title">
+                <h3 class="text-title-4 font-light text-neutral-100">
+                  {{ categoriaSelecionada }}
+                </h3>
+              </div>
+            </div>
             <CardapioItensTabela />
           </div>
         </div>
@@ -31,19 +41,25 @@ import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
-import CardapioModal from 'src/components/Cardapio/CardapioModal.vue'
-import CardapioItensTabela from 'src/components/Cardapio/Detalhes/CardapioItensTabela.vue'
+import CardapioModal from 'src/components/Cardapio/ModalCardapio/ModalCardapio.vue'
+import CardapioItensTabela from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
 const dialog = ref(false)
 const position = ref('right')
 
 const situationModal = ref()
 
-function openModal(pos, situation) {
+const categoriaSelecionada = ref('')
+
+const openModal = (pos, situation) => {
   console.log(situation)
   position.value = pos
   dialog.value = true
   situationModal.value = situation
+}
+
+const handleCategoria = (value) => {
+  categoriaSelecionada.value = value.nome
 }
 </script>
 
