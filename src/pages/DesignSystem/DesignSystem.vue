@@ -75,6 +75,7 @@
           <transition name="list" tag="section">
             <section-tipographie v-if="sectionActive == 'typographie'" />
             <section-button v-else-if="sectionActive == 'button'" />
+            <section-button-table v-else-if="sectionActive == 'button-table'" />
             <section-radio v-else-if="sectionActive == 'checkbox'" />
             <section-chips v-else-if="sectionActive == 'chips'" />
             <section-intro v-else-if="sectionActive == 'intro'" />
@@ -113,6 +114,7 @@ import oButton from 'src/components/Button/OButton.vue'
 import SectionAccordion from './SectionAccordion.vue'
 import SectionBreadcrumb from './SectionBreadcrumb.vue'
 import SectionButton from './SectionButton.vue'
+import SectionButtonTable from './SectionButtonTable.vue'
 import SectionChips from './SectionChips.vue'
 import SectionColors from './SectionColors.vue'
 import SectionInput from './SectionInput.vue'
@@ -161,6 +163,10 @@ const list = [
   {
     name: 'Button',
     id: 'button',
+  },
+  {
+    name: 'Button Table',
+    id: 'button-table',
   },
   {
     name: 'Typographies',

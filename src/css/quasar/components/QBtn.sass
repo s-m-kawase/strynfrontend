@@ -49,10 +49,10 @@
   .q-icon, .q-spinner
     font-size: $button-line-height
 
-  &.disabled
+  &[disabled], &.disabled
     // opacity: .2 !important
     pointer-events: none
-    background: rgb(var(--neutral-30))
+    background: transparent
     color: rgb(var(--neutral-60))
 
   &:before
