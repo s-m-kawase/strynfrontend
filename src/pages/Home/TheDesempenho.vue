@@ -27,7 +27,7 @@
 <script setup>
 import { ref, defineAsyncComponent } from 'vue'
 import CardCharts from './CardCharts.vue'
-import OCard from 'src/components/Card/OCard.vue'
+import OCard from 'src/components/Card/BaseCard.vue'
 
 const PedidosPorHorario = defineAsyncComponent(() =>
   import('src/pages/Home/charts/bar/PedidosPorHorario.vue')

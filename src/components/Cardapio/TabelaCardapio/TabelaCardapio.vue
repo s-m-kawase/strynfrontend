@@ -9,10 +9,10 @@
             </div>
             <div class="text">
               <h3 class="text-paragraph-2 text-neutral-100">
-                {{ props.row.item.titulo }}
+                {{ props.row.nome }}
               </h3>
               <p class="text-paragraph-3 text-neutral-75 mt-4 two-lines white">
-                {{ props.row.item.descricao }}
+                {{ props.row.descricao }}
               </p>
             </div>
           </div>
@@ -43,7 +43,7 @@
             toggle-text-color="white"
             text-color="neutral-60"
             v-model="props.row.status_venda"
-            @update:model-value="setStatusVenda"
+            @update:model-value="setStatusVenda(props.row.id)"
           >
           </o-button-table>
         </q-td>
@@ -69,16 +69,25 @@ import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { storeToRefs } from 'pinia'
 
-const { getCardapio, itensCardapio, setCardapio, isLoading } =
-  useCardapioStore()
+const { getCardapio, setCardapio, isLoading } = useCardapioStore()
+
+const { itensCardapio, categorias } = storeToRefs(useCardapioStore())
 
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
+const rows = ref([])
+
+onMounted(async () => {
+  await getCardapio()
+  rows.value = itensCardapio.value
+})
+
 const columns = [
   {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['width: 50%', 'paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'item',
     required: true,
     label: 'Item',
@@ -89,7 +98,7 @@ const columns = [
   },
 
   {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['width: 25%', 'paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'preco',
     label: 'Preço',
     field: 'preco',
@@ -97,22 +106,22 @@ const columns = [
     sortable: true,
   },
   {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['width: 25%', 'paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'status_venda',
     label: 'Status de venda',
     field: 'status_venda',
     align: 'left',
   },
   {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    style: ['width: 10%', 'paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'acoes',
     label: 'Ações',
     field: 'acoes',
-    align: 'left',
+    align: 'center',
   },
 ]
 
-const rows = [
+const rows2 = [
   {
     item: {
       titulo: 'Estrogonoff de frango com arroz e batata a dorê!',
@@ -135,73 +144,61 @@ const rows = [
   },
 ]
 
-function wrapCsvValue(val, formatFn, row) {
-  let formatted = formatFn !== void 0 ? formatFn(val, row) : val
+// function wrapCsvValue(val, formatFn, row) {
+//   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
 
-  formatted =
-    formatted === void 0 || formatted === null ? '' : String(formatted)
+//   formatted =
+//     formatted === void 0 || formatted === null ? '' : String(formatted)
 
-  formatted = formatted.split('"').join('""')
-  /**
-   * Excel accepts \n and \r in strings, but some other CSV parsers do not
-   * Uncomment the next two lines to escape new lines
-   */
-  // .split('\n').join('\\n')
-  // .split('\r').join('\\r')
+//   formatted = formatted.split('"').join('""')
+//   /**
+//    * Excel accepts \n and \r in strings, but some other CSV parsers do not
+//    * Uncomment the next two lines to escape new lines
+//    */
+//   // .split('\n').join('\\n')
+//   // .split('\r').join('\\r')
 
-  return `"${formatted}"`
-}
-const exportTable = () => {
-  // naive encoding to csv format
-  const content = [columns.map((col) => wrapCsvValue(col.label))]
-    .concat(
-      rows.map((row) =>
-        columns
-          .map((col) =>
-            wrapCsvValue(
-              typeof col.field === 'function'
-                ? col.field(row)
-                : row[col.field === void 0 ? col.name : col.field],
-              col.format,
-              row
-            )
-          )
-          .join(',')
-      )
-    )
-    .join('\r\n')
+//   return `"${formatted}"`
+// }
+// const exportTable = () => {
+//   // naive encoding to csv format
+//   const content = [columns.map((col) => wrapCsvValue(col.label))]
+//     .concat(
+//       rows.value.map((row) =>
+//         columns
+//           .map((col) =>
+//             wrapCsvValue(
+//               typeof col.field === 'function'
+//                 ? col.field(row)
+//                 : row[col.field === void 0 ? col.name : col.field],
+//               col.format,
+//               row
+//             )
+//           )
+//           .join(',')
+//       )
+//     )
+//     .join('\r\n')
 
-  const status = exportFile('table-export.csv', content, 'text/csv')
+//   const status = exportFile('table-export.csv', content, 'text/csv')
 
-  if (status !== true) {
-    $q.notify({
-      message: 'Browser denied file download...',
-      color: 'negative',
-      icon: 'warning',
-    })
-  }
-}
+//   if (status !== true) {
+//     $q.notify({
+//       message: 'Browser denied file download...',
+//       color: 'negative',
+//       icon: 'warning',
+//     })
+//   }
+// }
 
-const statusVenda = ref('pausado')
-
-function setStatusVenda(status) {
+function setStatusVenda(id) {
+  console.log(id)
   if (status === 'ativar') {
     console.log('ativo')
   } else {
     console.log('inativo')
   }
 }
-
-onMounted(() => {
-  getCardapio()
-})
-
-const code = `
-
-//A table usa as mesma props que o Qtable, apenas usar o wrapper OTable
-// todos as variaçoes metodos e propriedades vc encontra na documentaçao
-// https://quasar.dev/vue-components/table
-`
 </script>
 
 <style lang="sass">
@@ -221,8 +218,9 @@ tr:nth-child(odd)
     left: 0
     right: 0
     bottom: 0
-    width: 5.25rem
-      height: 4rem
+    width: 100%
+    height: 100%
+
   & > img
       border-radius: 6px
 </style>

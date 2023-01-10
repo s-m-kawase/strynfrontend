@@ -27,7 +27,9 @@
                 <p class="text-paragraph-3 text-neutral-80 !font-light">
                   Aparece na listagem e no detalhe do prato.
                 </p>
-                <CardapioModalDetalhesFoto />
+                <base-card-dashed class="w-full h-[237px] mt-12">
+                  <o-foto-upload />
+                </base-card-dashed>
               </div>
             </div>
             <div class="p-24">
@@ -88,11 +90,13 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import OModal from 'src/components/Modal/OModal.vue'
-import OCard from 'src/components/Card/OCard.vue'
+import OCard from 'src/components/Card/BaseCard.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
-import CardapioModalDetalhesInputs from 'src/components/Cardapio/Detalhes/CardapioModalDetalhesInputs.vue'
+import CardapioModalDetalhesInputs from 'src/components/Cardapio/ModalCardapio/ModalCardapioInputs.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import CardapioModalDetalhesFoto from 'src/components/Cardapio/Detalhes/CardapioModalDetalhesFoto.vue'
+import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
+import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
+
 const tamanhoFome = ref([])
 const tab = ref('detalhes')
 
@@ -125,12 +129,4 @@ defineProps({
     padding: 2rem 1.5rem 1.5rem 1.5rem
     @media (max-width: 599px)
       grid-template-columns: 1fr
-
-  .input-image
-    top: 50%
-    left: 50%
-    transform: translate(-50%, -50%)
-
-    input[type="file"]
-      -webkit-appearance: none
 </style>

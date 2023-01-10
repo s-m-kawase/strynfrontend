@@ -7,8 +7,8 @@
     :style="{ minHeight: setHeight }"
     @update:model="() => alert('oi')"
     :options="[
-      { label: 'Pausado', value: 'pausado' },
-      { label: 'Ativar', value: 'ativar' },
+      { label: 'Pausado', value: false },
+      { label: 'Ativar', value: true },
     ]"
   >
     <template v-for="slot in Object.keys(slots)" v-slot:[slot]>
