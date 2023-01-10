@@ -24,7 +24,6 @@ const attrs = useAttrs()
 const componentRef = ref(null)
 
 defineExpose({ componentRef })
-
 </script>
 
 <style lang="sass"></style>

@@ -1,11 +1,5 @@
 <template>
-  <o-table
-    :rows="rows"
-    :columns="columns"
-    row-key="name"
-    primary
-    class="my-sticky-column-table"
-  >
+  <o-table :rows="rows" :columns="columns" row-key="name" primary>
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
@@ -26,8 +20,10 @@
 
         <q-td key="preco" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="line-through text-paragraph-3 text-neutral-100 mr-64">
-              {{ props.row.preco }}
+            <p
+              class="line-through text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
+            >
+              R$ {{ props.row.preco }}
             </p>
 
             <o-input
@@ -70,7 +66,6 @@ import { ref, onMounted } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
-import OBadge from 'src/components/Badge/OBadge.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -99,6 +94,7 @@ const columns = [
     label: 'Preço',
     field: 'preco',
     align: 'left',
+    sortable: true,
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
@@ -135,7 +131,7 @@ const rows = [
     },
     status_venda: 'pausado',
     acoes: 1212,
-    preco: (4.0).toFixed(2),
+    preco: (55.0).toFixed(2),
   },
 ]
 
@@ -209,6 +205,10 @@ const code = `
 </script>
 
 <style lang="sass">
+tr:nth-child(odd)
+  background-color: rgba(var(--neutral-10), 1)
+
+
 
 .img-prato
   position: relative
