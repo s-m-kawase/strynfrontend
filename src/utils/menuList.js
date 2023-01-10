@@ -24,6 +24,13 @@ const menuList = [
     icon: 'svguse:/icons.svg#icon-menu-restaurant',
     href: '/cardapio',
   },
+
+  {
+    title: 'Design System',
+    nivel: 0,
+    icon: 'svguse:/icons.svg#icon-menu-restaurant',
+    href: '/design-system',
+  },
   // {
   //   title: 'Financeiro',
   //   nivel: 0,

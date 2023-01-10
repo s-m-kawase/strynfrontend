@@ -15,7 +15,7 @@
           </button>
         </div>
       </div>
-      <q-form ref="form" class="flex flex-col h-full">
+      <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
             <div class="detalhes-grid border-b border-neutral-30">
