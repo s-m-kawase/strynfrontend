@@ -5,22 +5,27 @@ import { api } from 'src/boot/axios'
 const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
-  const itensCardapio = ref(null)
+  const produtos = ref(null)
   const categorias = ref([])
+  const item = ref([]);
   const isLoading = ref(false)
+  const pratos = ref([])
+  const pratosPorCategoria = ref([])
+  const categoriaSelecionada = ref('')
 
-  function setItensCardapio(value) {
-    itensCardapio.value = value
+  function setProdutos(value) {
+    produtos.value = value
   }
 
   function setCategorias(value) {
     categorias.value = value
   }
 
-  async function getItensCardapio(id) {
+  async function getProdutos(id) {
+    console.log('oi')
     try {
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setItensCardapio(data)
+      setProdutos(data)
       return data.value
     } catch (e) {
       return e
@@ -55,6 +60,19 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   }
 
+  function setCategoriaSelecionada(value) {
+    categoriaSelecionada.value = value
+  }
 
-  return { itensCardapio, isLoading, getItensCardapio, setItensCardapio, getCategorias, setCategorias, categorias, novaCategoria }
+  const handleCategoria = (value) => {
+    const id = value.id
+    pratosPorCategoria.value = pratos.value.filter(
+      (prato) => prato.categoria === id
+    )
+    setCategoriaSelecionada(value.nome)
+
+
+  }
+
+  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada }
 })
