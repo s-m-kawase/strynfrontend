@@ -16,11 +16,11 @@
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
-                  {{ categoriaSelecionada }}
+                  {{ categoriaSelecionada || 'Selecione uma categoria' }}
                 </h3>
               </div>
             </div>
-            <CardapioItensTabela />
+            <TabelaCardapio />
           </div>
         </div>
       </div>
@@ -28,11 +28,16 @@
     </q-page-container>
   </q-layout>
 
-  <CardapioModal
+  <ModalCardapio
     ref="modal"
     :position="position"
-    v-model="dialog"
-  ></CardapioModal>
+    v-model="modalCardapioIsOpen"
+  />
+  <ModalCategoria
+    ref="modal"
+    :position="position"
+    v-model="modalCategoriaIsOpen"
+  />
 </template>
 
 <script setup>
@@ -41,10 +46,12 @@ import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
-import CardapioModal from 'src/components/Cardapio/ModalCardapio/ModalCardapio.vue'
-import CardapioItensTabela from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
+import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.vue'
+import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
+import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
-const dialog = ref(false)
+const modalCardapioIsOpen = ref(false)
+const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
 
 const situationModal = ref()
@@ -54,7 +61,11 @@ const categoriaSelecionada = ref('')
 const openModal = (pos, situation) => {
   console.log(situation)
   position.value = pos
-  dialog.value = true
+  if (situation === 'novo-item') {
+    modalCardapioIsOpen.value = true
+  } else if (situation === 'nova-categoria') {
+    modalCategoriaIsOpen.value = true
+  }
   situationModal.value = situation
 }
 

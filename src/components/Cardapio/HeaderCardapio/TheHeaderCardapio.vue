@@ -44,6 +44,7 @@
           primary
           icon="svguse:/icons.svg#icon-Plus"
           class="h-full w-48"
+          @click="$emit('openModal', 'right', 'nova-categoria')"
         >
         </OButton>
       </div>
