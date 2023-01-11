@@ -21,6 +21,16 @@ const api = axios.create({
   },
 })
 
+api.interceptors.request.use(
+  function (config) {
+    window._url_method = config.method
+    return config
+  },
+  function (error) {
+    return Promise.reject(error)
+  }
+)
+
 // async function getToken(error) {
 //   const authStore = useAuthStore()
 
@@ -37,6 +47,9 @@ const api = axios.create({
 // api.interceptors.response.use(undefined, async function (error) {
 //   return await getToken(error)
 // })
+
+// Add a request interceptor
+
 
 export default boot(({ app }) => {
   app.config.globalProperties.$axios = api

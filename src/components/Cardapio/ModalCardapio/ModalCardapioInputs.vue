@@ -17,6 +17,8 @@
     type="text"
     required
     name="nome_prato"
+    counter
+    maxlength="90"
   >
   </o-input>
   <o-input
@@ -26,6 +28,8 @@
     type="textarea"
     name="descricao_prato"
     placeholder="Descreva seu item"
+    counter
+    maxlength="90"
   ></o-input>
   <o-input
     class="w-full mt-32"
@@ -35,6 +39,8 @@
     type="text"
     required
     name="preco_prato"
+    counter
+    maxlength="1000"
   >
   </o-input>
   <o-input
@@ -45,6 +51,8 @@
     type="text"
     required
     name="codigo_prato"
+    counter
+    maxlength="60"
   >
   </o-input>
 </template>

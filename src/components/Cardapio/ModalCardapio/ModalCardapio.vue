@@ -14,6 +14,17 @@
             <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
           </button>
         </div>
+        <div class="border-b border-neutral-30 mt-16">
+          <q-tabs
+            v-model="tab"
+            class="text-neutral-100 dark:text-white/90 h-40 text-paragraph-1 w-max"
+            dense
+            active-color="primary-pure"
+          >
+            <q-tab name="detalhes" label="Detalhes"></q-tab>
+            <q-tab name="complementos" label="Complementos"></q-tab>
+          </q-tabs>
+        </div>
       </div>
       <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <q-tab-panels v-model="tab" animated>
@@ -79,7 +90,9 @@
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
-          <OButton size="lg" secondary>Cancelar</OButton>
+          <OButton size="lg" secondary @click="modal.dialogRef.hide()"
+            >Cancelar</OButton
+          >
           <OButton size="lg" primary>Salvar alterações</OButton>
         </q-card-actions>
       </q-form>

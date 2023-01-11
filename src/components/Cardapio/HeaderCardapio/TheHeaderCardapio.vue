@@ -43,7 +43,7 @@
           size="md"
           primary
           icon="svguse:/icons.svg#icon-Plus"
-          class="h-full w-48"
+          class="h-full w-48 botao-"
           @click="$emit('openModal', 'right', 'nova-categoria')"
         >
         </OButton>
@@ -53,13 +53,24 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 
-defineProps({
+const { setProdutos, produtos } = useCardapioStore()
+
+const props = defineProps({
   options: Array,
 })
+
+watch(
+  () => props.options,
+  (options) => {
+    categoriaSelecionada.value = options[0]
+  }
+)
 
 const categoriaSelecionada = ref('')
 </script>

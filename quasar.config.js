@@ -28,7 +28,7 @@ module.exports = configure(function (ctx) {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli/boot-files
-    boot: ['i18n', 'axios', 'apexcharts'],
+    boot: ['i18n', 'axios', 'apexcharts', 'LoadingBar'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ['app.sass'],
@@ -129,7 +129,7 @@ module.exports = configure(function (ctx) {
       // directives: [],
       iconSet: 'svg-mdi-v6',
       // Quasar plugins
-      plugins: ['Notify', 'Dialog'],
+      plugins: ['Notify', 'Dialog', 'LoadingBar'],
     },
 
     // animations: 'all', // --- includes all animations

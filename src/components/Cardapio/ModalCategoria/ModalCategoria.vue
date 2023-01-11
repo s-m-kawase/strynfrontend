@@ -17,17 +17,21 @@
         <div class="px-24">
           <o-input
             class="w-full mt-32"
-            label="Nome da categoria*"
+            label="Nome da categoria"
             size="lg"
-            placeholder="Nome da categoria"
+            placeholder="Digite o nome da categoria"
             type="text"
             required
             name="nome_categoria"
             v-model="tituloCategoria"
+            counter
+            maxlength="40"
           />
         </div>
         <q-card-actions class="mt-auto px-24 justify-end">
-          <OButton size="lg" secondary>Cancelar</OButton>
+          <OButton size="lg" secondary @click="modal.dialogRef.hide()"
+            >Cancelar</OButton
+          >
           <OButton
             size="lg"
             primary
@@ -50,6 +54,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 
 const tituloCategoria = ref('')
+const modal = ref(null)
 
 const { novaCategoria, categorias, isLoading } = useCardapioStore()
 </script>

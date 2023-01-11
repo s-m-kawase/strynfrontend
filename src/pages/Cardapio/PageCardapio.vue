@@ -17,11 +17,11 @@
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
-                  {{ categoriaSelecionada || 'Selecione uma categoria' }}
+                  {{ nomeCategoria }}
                 </h3>
               </div>
             </div>
-            <TabelaCardapio :pratos_por_categoria="pratosPorCategoria" />
+            <TabelaCardapio />
           </div>
         </div>
       </div>
@@ -42,7 +42,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
@@ -53,20 +53,31 @@ import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.v
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
-const { getItensCardapio, getCategorias, setItensCardapio, isLoading } =
-  useCardapioStore()
+const {
+  getProdutos,
+  getCategorias,
+  handleCategoria,
+  setProdutos,
+  isLoading,
+  setCategoriaSelecionada,
+} = useCardapioStore()
 
-const { itensCardapio, categorias } = storeToRefs(useCardapioStore())
+const {
+  produtos,
+  pratos,
+  pratosPorCategoria,
+  categorias,
+  categoriaSelecionada,
+} = storeToRefs(useCardapioStore())
 
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
-const situationModal = ref()
+const situationModal = ref('')
 
-const pratos = ref([])
-const pratosPorCategoria = ref([])
 const options = ref([])
-const categoriaSelecionada = ref('')
+
+const nomeCategoria = ref('')
 
 const openModal = (pos, situation) => {
   position.value = pos
@@ -78,19 +89,23 @@ const openModal = (pos, situation) => {
   situationModal.value = situation
 }
 
-const handleCategoria = (value) => {
-  const id = value.id
-  pratosPorCategoria.value = pratos.value.filter(
-    (prato) => prato.categoria === id
-  )
-  categoriaSelecionada.value = value.nome
+const setInitialValues = () => {
+  options.value = categorias.value
+  pratos.value = produtos.value
 }
 
+watch(
+  () => options.value,
+  (options) => {
+    nomeCategoria.value = options[0].nome
+  }
+)
+
 onMounted(async () => {
-  await getItensCardapio()
+  await getProdutos()
   await getCategorias()
-  options.value = categorias.value
-  pratos.value = itensCardapio.value
+  setCategoriaSelecionada()
+  setInitialValues()
 })
 </script>
 
