@@ -23,11 +23,17 @@
             type="text"
             required
             name="nome_categoria"
+            v-model="tituloCategoria"
           />
         </div>
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary>Cancelar</OButton>
-          <OButton size="lg" primary>Adicionar nova categoria</OButton>
+          <OButton
+            size="lg"
+            primary
+            @click="() => novaCategoria(tituloCategoria)"
+            >Adicionar nova categoria</OButton
+          >
         </q-card-actions>
       </q-form>
     </o-card>
@@ -36,8 +42,14 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
+
+const tituloCategoria = ref('')
+
+const { novaCategoria, categorias, isLoading } = useCardapioStore()
 </script>

@@ -11,6 +11,7 @@
           <the-header-cardapio
             @openModal="openModal"
             @categoriaSelecionada="handleCategoria"
+            :options="options"
           ></the-header-cardapio>
           <div class="bg-neutral-10 p-24">
             <div class="flex mb-20">
@@ -20,7 +21,7 @@
                 </h3>
               </div>
             </div>
-            <TabelaCardapio />
+            <TabelaCardapio :pratos_por_categoria="pratosPorCategoria" />
           </div>
         </div>
       </div>
@@ -41,7 +42,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
@@ -50,16 +53,22 @@ import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.v
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
+const { getItensCardapio, getCategorias, setItensCardapio, isLoading } =
+  useCardapioStore()
+
+const { itensCardapio, categorias } = storeToRefs(useCardapioStore())
+
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
-
 const situationModal = ref()
 
+const pratos = ref([])
+const pratosPorCategoria = ref([])
+const options = ref([])
 const categoriaSelecionada = ref('')
 
 const openModal = (pos, situation) => {
-  console.log(situation)
   position.value = pos
   if (situation === 'novo-item') {
     modalCardapioIsOpen.value = true
@@ -70,8 +79,19 @@ const openModal = (pos, situation) => {
 }
 
 const handleCategoria = (value) => {
+  const id = value.id
+  pratosPorCategoria.value = pratos.value.filter(
+    (prato) => prato.categoria === id
+  )
   categoriaSelecionada.value = value.nome
 }
+
+onMounted(async () => {
+  await getItensCardapio()
+  await getCategorias()
+  options.value = categorias.value
+  pratos.value = itensCardapio.value
+})
 </script>
 
 <style lang="sass">
