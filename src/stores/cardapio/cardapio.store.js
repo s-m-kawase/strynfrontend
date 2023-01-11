@@ -6,10 +6,10 @@ const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
   const itensCardapio = ref(null)
-  const categorias = ref(null)
+  const categorias = ref([])
   const isLoading = ref(false)
 
-  function setCardapio(value) {
+  function setItensCardapio(value) {
     itensCardapio.value = value
   }
 
@@ -17,10 +17,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categorias.value = value
   }
 
-  async function getCardapio() {
+  async function getItensCardapio(id) {
     try {
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setCardapio(data)
+      setItensCardapio(data)
       return data.value
     } catch (e) {
       return e
@@ -38,6 +38,23 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  async function novaCategoria(valorInput) {
+    try {
+      const { data } = await api.post(URLS.categoria_cardapio, {
+        nome: valorInput,
+        status: false
+      })
+      categorias.value.push(data)
 
-  return { itensCardapio, isLoading, getCardapio, setCardapio, getCategorias, setCategorias, categorias }
+      return true
+    }
+    catch (e) {
+
+      return false
+    }
+
+  }
+
+
+  return { itensCardapio, isLoading, getItensCardapio, setItensCardapio, getCategorias, setCategorias, categorias, novaCategoria }
 })

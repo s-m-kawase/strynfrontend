@@ -1,5 +1,10 @@
 <template>
-  <o-table :rows="rows" :columns="columns" row-key="name" primary>
+  <o-table
+    :rows="pratos_por_categoria"
+    :columns="columns"
+    row-key="name"
+    primary
+  >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
@@ -68,21 +73,12 @@ import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import { storeToRefs } from 'pinia'
-
-const { getCardapio, setCardapio, isLoading } = useCardapioStore()
-
-const { itensCardapio, categorias } = storeToRefs(useCardapioStore())
 
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const rows = ref([])
-
-onMounted(async () => {
-  await getCardapio()
-  rows.value = itensCardapio.value
+defineProps({
+  pratos_por_categoria: Array,
 })
 
 const columns = [
@@ -118,29 +114,6 @@ const columns = [
     label: 'Ações',
     field: 'acoes',
     align: 'center',
-  },
-]
-
-const rows2 = [
-  {
-    item: {
-      titulo: 'Estrogonoff de frango com arroz e batata a dorê!',
-      descricao:
-        'Estrogonoff de peito de frango com arroz branco e batata a dorê!',
-    },
-    status_venda: 'pausado',
-    acoes: 123123123,
-    preco: (4.0).toFixed(2),
-  },
-  {
-    item: {
-      titulo: 'Fettucine ao molho a bolonesa!',
-      descricao:
-        'Nosso Fettucine ao nosso delicioso molho bolonhesa, super caprichado! Foto Ilustrativa - Prato Individual. ',
-    },
-    status_venda: 'pausado',
-    acoes: 1212,
-    preco: (55.0).toFixed(2),
   },
 ]
 
