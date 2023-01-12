@@ -4,8 +4,15 @@
       <q-tr :props="props">
         <q-td key="item" :props="props">
           <div class="flex flex-nowrap gap-8 items-center">
-            <div class="img-prato flex-shrink-0">
-              <img src="src/assets/img/strogoff-bonzao.jpg" alt="" />
+            <div class="img-prato flex-shrink-0 w-[5.25rem]">
+              <img
+                :src="
+                  props.row.foto
+                    ? props.row.foto
+                    : 'https://toppng.com/uploads/preview/clipart-free-seaweed-clipart-draw-food-placeholder-11562968708qhzooxrjly.png'
+                "
+                alt=""
+              />
             </div>
             <div class="text">
               <h3 class="text-paragraph-2 text-neutral-100">
@@ -164,14 +171,14 @@ const columns = [
 //   }
 // }
 
-function setStatusVenda(id) {
-  console.log(id)
-  if (status === 'ativar') {
-    console.log('ativo')
-  } else {
-    console.log('inativo')
-  }
-}
+// function setStatusVenda(id) {
+//   console.log(id)
+//   if (status === 'ativar') {
+//     console.log('ativo')
+//   } else {
+//     console.log('inativo')
+//   }
+// }
 </script>
 
 <style lang="sass">
@@ -195,5 +202,8 @@ tr:nth-child(odd)
     height: 100%
 
   & > img
-      border-radius: 6px
+    max-height: 4rem
+    border-radius: 6px
+    object-position: cover
+    width: 100%
 </style>

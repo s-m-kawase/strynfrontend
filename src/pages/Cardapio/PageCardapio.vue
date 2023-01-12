@@ -57,18 +57,11 @@ const {
   getProdutos,
   getCategorias,
   handleCategoria,
-  setProdutos,
   isLoading,
   setCategoriaSelecionada,
 } = useCardapioStore()
 
-const {
-  produtos,
-  pratos,
-  pratosPorCategoria,
-  categorias,
-  categoriaSelecionada,
-} = storeToRefs(useCardapioStore())
+const { pratos, categorias } = storeToRefs(useCardapioStore())
 
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
@@ -91,7 +84,6 @@ const openModal = (pos, situation) => {
 
 const setInitialValues = () => {
   options.value = categorias.value
-  pratos.value = produtos.value
 }
 
 watch(

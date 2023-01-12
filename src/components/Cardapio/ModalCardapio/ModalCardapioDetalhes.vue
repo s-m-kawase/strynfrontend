@@ -1,7 +1,71 @@
 <template>
   <div class="detalhes-grid border-b border-neutral-30">
     <div class="col-span-8 sm:col-span-full">
-      <ModalCardapioInputs />
+      <o-select
+        :model-value="categoria"
+        @update:model-value="(value) => emit('update:categoria', value)"
+        :options="categorias"
+        option-value="id"
+        option-label="nome"
+        size="lg"
+        behavior="menu"
+        label="Categorias"
+      ></o-select>
+
+      <o-input
+        class="w-full mt-32"
+        label="Nome do prato*"
+        size="lg"
+        placeholder="Novo item ao cardápio"
+        type="text"
+        required
+        name="nome_prato"
+        counter
+        maxlength="90"
+        :model-value="nome"
+        @update:model-value="(value) => emit('update:nome', value)"
+      >
+      </o-input>
+      <o-input
+        class="w-full mt-32"
+        label="Descrição"
+        size="lg"
+        type="textarea"
+        name="descricao_prato"
+        placeholder="Descreva seu item"
+        counter
+        maxlength="90"
+        :model-value="descricao"
+        @update:model-value="(value) => emit('update:descricao', value)"
+      ></o-input>
+      <o-input
+        class="w-full mt-32"
+        label="Preço*"
+        size="lg"
+        placeholder="R$"
+        type="text"
+        required
+        name="preco_prato"
+        counter
+        maxlength="1000"
+        :model-value="preco"
+        @update:model-value="(value) => emit('update:preco', value)"
+      >
+      </o-input>
+      <o-input
+        class="w-full mt-32"
+        label="Código "
+        size="lg"
+        placeholder="Digite o código do item"
+        type="text"
+        required
+        name="codigo_prato"
+        counter
+        maxlength="60"
+        :model-value="codigo_item"
+        @update:model-value="(value) => emit('update:codigo_item', value)"
+      >
+      </o-input>
     </div>
     <div class="col-span-4 sm:col-span-full">
       <h3 class="text-title-6 text-neutral-100">Imagem do item</h3>
@@ -9,7 +73,7 @@
         Aparece na listagem e no detalhe do prato.
       </p>
       <base-card-dashed class="w-full h-[237px] mt-12">
-        <o-foto-upload />
+        <o-foto-upload @imageUrl="getFoto" />
       </base-card-dashed>
     </div>
   </div>
@@ -53,13 +117,50 @@
       ></o-radio>
     </div>
   </div>
+
+  <!-- <q-card-actions class="mt-auto px-24 justify-end">
+    <OButton size="lg" secondary @click="modal.dialogRef.hide()"
+      >Cancelar</OButton
+    >
+    <OButton size="lg" primary @click="setItem">Salvar alterações</OButton>
+  </q-card-actions> -->
 </template>
 
 <script setup>
+import { ref } from 'vue'
+import { storeToRefs } from 'pinia'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
-import ModalCardapioInputs from 'src/components/Cardapio/ModalCardapio/ModalCardapioInputs.vue'
+import OInput from 'src/components/Input/OInput.vue'
+import OSelect from 'src/components/Select/OSelect.vue'
+import OButton from 'src/components/Button/OButton.vue'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+// import ModalCardapioInputs from 'src/components/Cardapio/ModalCardapio/ModalCardapioInputs.vue'
+const { categorias } = storeToRefs(useCardapioStore())
+
+const props = defineProps([
+  'nome',
+  'descricao',
+  'preco',
+  'codigo_item',
+  'categoria',
+])
+const emit = defineEmits([
+  'update:categoria',
+  'update:nome',
+  'update:descricao',
+  'update:preco',
+  'update:codigo_item',
+])
+
+const texto = ref('')
+
+const tamanhoFome = ref('')
+const foto = ref()
+const getFoto = (value) => {
+  foto.value = value.replace('blob:', '')
+}
 </script>
 
 <style lang="sass">

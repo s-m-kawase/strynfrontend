@@ -3,9 +3,7 @@
     <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">
-            Estrogonoff de frango com arroz e batata a dorê!
-          </h1>
+          <h1 class="text-title-3">Novo item ao cardápio</h1>
           <button
             type="button"
             class="cursor-pointer"
@@ -29,7 +27,13 @@
       <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
-            <ModalCardapioDetalhes />
+            <ModalCardapioDetalhes
+              v-model:categoria="itemCardapio.categoria"
+              v-model:nome="itemCardapio.nome"
+              v-model:descricao="itemCardapio.descricao"
+              v-model:preco="itemCardapio.preco"
+              v-model:codigo_item="itemCardapio.codigo_item"
+            />
           </q-tab-panel>
           <q-tab-panel name="complementos">
             <ModalCardapioComplementos />
@@ -39,7 +43,12 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton size="lg" primary>Salvar alterações</OButton>
+          <OButton
+            size="lg"
+            primary
+            @click="setItem(itemCardapio, itemCardapio.categoria.id)"
+            >Salvar alterações</OButton
+          >
         </q-card-actions>
       </q-form>
     </o-card>
@@ -48,12 +57,26 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import ModalCardapioDetalhes from './ModalCardapioDetalhes.vue'
 import ModalCardapioComplementos from 'src/components/Cardapio/ModalCardapio/ModalCardapioComplementos.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+const { setItem } = useCardapioStore()
 const tab = ref('detalhes')
+const nome = ref('')
+
+const itemCardapio = ref({
+  categoria: null,
+  nome: '',
+  descricao: '',
+  preco: null,
+  status_venda: false,
+  foto: null,
+  codigo_item: '',
+})
 
 const modal = ref(null)
 

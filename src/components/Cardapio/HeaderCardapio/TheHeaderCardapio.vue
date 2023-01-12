@@ -59,8 +59,6 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 
-const { setProdutos, produtos } = useCardapioStore()
-
 const props = defineProps({
   options: Array,
 })
