@@ -53,27 +53,18 @@ import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.v
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
-const {
-  getProdutos,
-  getCategorias,
-  handleCategoria,
-  setProdutos,
-  isLoading,
-  setCategoriaSelecionada,
-} = useCardapioStore()
+const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
+  useCardapioStore()
 
-const {
-  produtos,
-  pratos,
-  pratosPorCategoria,
-  categorias,
-  categoriaSelecionada,
-} = storeToRefs(useCardapioStore())
+const { pratos, isLoading, categorias, pratosPorCategoria } = storeToRefs(
+  useCardapioStore()
+)
 
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
 const situationModal = ref('')
+const visible = ref(true)
 
 const options = ref([])
 
@@ -91,7 +82,7 @@ const openModal = (pos, situation) => {
 
 const setInitialValues = () => {
   options.value = categorias.value
-  pratos.value = produtos.value
+  pratosPorCategoria.value = pratos.value
 }
 
 watch(

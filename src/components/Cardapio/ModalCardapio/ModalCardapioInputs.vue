@@ -1,6 +1,6 @@
-<template>
+<!-- <template>
   <o-select
-    v-model="selectCategoria"
+    v-model="categoria"
     :options="options"
     size="lg"
     behavior="menu"
@@ -19,6 +19,7 @@
     name="nome_prato"
     counter
     maxlength="90"
+    :value="itens_cardapio.nome"
   >
   </o-input>
   <o-input
@@ -61,4 +62,8 @@
 import { ref } from 'vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-</script>
+
+const props = defineProps(['itens_cardapio'])
+
+console.log(props.itens_cardapio)
+</script> -->

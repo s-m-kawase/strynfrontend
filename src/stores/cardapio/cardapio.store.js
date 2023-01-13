@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 
 const { URLS } = api.defaults
@@ -13,22 +13,38 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const pratosPorCategoria = ref([])
   const categoriaSelecionada = ref('')
 
-  function setProdutos(value) {
-    produtos.value = value
+
+
+  function setProdutos(value, id) {
+    pratos.value = value
+  }
+
+  function filterPratosFromCategory(dadoSelect, id) {
+    pratosPorCategoria.value = pratos.value.filter(
+      (prato) => prato.categoria === id
+    )
+
   }
 
   function setCategorias(value) {
+    const defaultOption =
+      { id: 0, nome: 'Todas as categorias', status: false }
     categorias.value = value
+    categorias.value.unshift(defaultOption)
+
   }
 
   async function getProdutos(id) {
-    console.log('oi')
+
     try {
+      isLoading.value = true
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setProdutos(data)
+      setProdutos(data, id)
       return data.value
     } catch (e) {
       return e
+    } finally {
+      isLoading.value = false
     }
   }
 
@@ -64,15 +80,36 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaSelecionada.value = value
   }
 
-  const handleCategoria = (value) => {
+  async function setItem(obj, id) {
+    const newObject = {
+      ...obj,
+      categoria: id
+    }
+    console.log(newObject)
+
+    try {
+      const { data } = await api.post(URLS.cardapio, newObject)
+      await getProdutos(id)
+      return true
+    }
+    catch (e) {
+
+      return false
+    }
+
+  }
+
+  function handleCategoria(value) {
+
     const id = value.id
-    pratosPorCategoria.value = pratos.value.filter(
-      (prato) => prato.categoria === id
-    )
-    setCategoriaSelecionada(value.nome)
+    if (id !== 0)
+      filterPratosFromCategory(value, id);
+    else
+      pratosPorCategoria.value = pratos.value
+
 
 
   }
 
-  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada }
+  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setItem }
 })
