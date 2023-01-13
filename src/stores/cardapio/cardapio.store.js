@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 
 const { URLS } = api.defaults
@@ -17,26 +17,34 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   function setProdutos(value, id) {
     pratos.value = value
-    if (id) {
-      pratosPorCategoria.value = pratos.value.filter(
-        (prato) => prato.categoria === id
-      )
-    }
+  }
+
+  function filterPratosFromCategory(dadoSelect, id) {
+    pratosPorCategoria.value = pratos.value.filter(
+      (prato) => prato.categoria === id
+    )
 
   }
 
   function setCategorias(value) {
+    const defaultOption =
+      { id: 0, nome: 'Todas as categorias', status: false }
     categorias.value = value
+    categorias.value.unshift(defaultOption)
+
   }
 
   async function getProdutos(id) {
-    console.log('oi')
+
     try {
+      isLoading.value = true
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setProdutos(data)
+      setProdutos(data, id)
       return data.value
     } catch (e) {
       return e
+    } finally {
+      isLoading.value = false
     }
   }
 
@@ -92,11 +100,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function handleCategoria(value) {
+
     const id = value.id
-    pratosPorCategoria.value = pratos.value.filter(
-      (prato) => prato.categoria === id
-    )
-    setCategoriaSelecionada(value.nome)
+    if (id !== 0)
+      filterPratosFromCategory(value, id);
+    else
+      pratosPorCategoria.value = pratos.value
+
 
 
   }

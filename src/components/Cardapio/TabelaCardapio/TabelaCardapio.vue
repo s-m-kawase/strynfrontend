@@ -1,18 +1,29 @@
 <template>
-  <o-table :rows="pratosPorCategoria" :columns="columns" row-key="name" primary>
+  <o-table
+    :rows="pratosPorCategoria"
+    :columns="columns"
+    row-key="name"
+    primary
+    v-if="pratosPorCategoria.length"
+  >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
-          <div class="flex flex-nowrap gap-8 items-center">
+          <div class="flex flex-nowrap gap-8 items-center min-h-[3.75rem]">
             <div class="img-prato flex-shrink-0 w-[5.25rem]">
-              <img
+              <q-img
                 :src="
                   props.row.foto
                     ? props.row.foto
                     : 'https://toppng.com/uploads/preview/clipart-free-seaweed-clipart-draw-food-placeholder-11562968708qhzooxrjly.png'
                 "
-                alt=""
-              />
+                spinner-color="primary"
+                style="height: 64px; max-width: 84px"
+              >
+                <template v-slot:loading>
+                  <div class="text-subtitle1 text-white">Loading...</div>
+                </template>
+              </q-img>
             </div>
             <div class="text">
               <h3 class="text-paragraph-2 text-neutral-100">
@@ -67,6 +78,14 @@
       </q-tr>
     </template>
   </o-table>
+
+  <q-inner-loading
+    v-else
+    :showing="isLoading"
+    label="Carregando"
+    label-class="text-teal"
+    color="#3377FF"
+  />
 </template>
 
 <script setup>
@@ -82,7 +101,7 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { pratosPorCategoria } = storeToRefs(useCardapioStore())
+const { pratosPorCategoria, isLoading } = storeToRefs(useCardapioStore())
 
 defineProps({
   pratos_por_categoria: Array,
@@ -201,9 +220,12 @@ tr:nth-child(odd)
     width: 100%
     height: 100%
 
-  & > img
-    max-height: 4rem
-    border-radius: 6px
-    object-position: cover
-    width: 100%
+
+
+.q-img__image
+  border-radius: 6px
+
+.q-table__bottom--nodata
+  max-height: 4rem
+  min-height: 400px
 </style>
