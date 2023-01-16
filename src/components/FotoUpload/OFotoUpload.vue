@@ -37,9 +37,10 @@ const inputFile = ref(null)
 
 const handleUpload = (val) => {
   image.value = val[0]
+
   if (image.value) {
     imageUrl.value = URL.createObjectURL(image.value)
-    emit('imageUrl', image.value.name)
+    emit('imageUrl', image.value)
   }
 }
 

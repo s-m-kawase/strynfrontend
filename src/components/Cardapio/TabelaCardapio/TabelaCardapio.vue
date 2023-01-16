@@ -71,7 +71,6 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="handleClickView"
           >
           </o-button>
         </q-td>

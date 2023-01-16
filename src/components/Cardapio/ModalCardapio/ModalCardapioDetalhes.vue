@@ -127,16 +127,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, nextTick, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-// import ModalCardapioInputs from 'src/components/Cardapio/ModalCardapio/ModalCardapioInputs.vue'
 const { categorias } = storeToRefs(useCardapioStore())
 
 const props = defineProps([
@@ -145,6 +143,7 @@ const props = defineProps([
   'preco',
   'codigo_item',
   'categoria',
+  'foto',
 ])
 const emit = defineEmits([
   'update:categoria',
@@ -152,15 +151,24 @@ const emit = defineEmits([
   'update:descricao',
   'update:preco',
   'update:codigo_item',
+  'update:foto',
 ])
-
-const texto = ref('')
-
 const tamanhoFome = ref('')
 const foto = ref()
-const getFoto = (value) => {
-  foto.value = value.replace('blob:', '')
+
+const getFoto = async (value) => {
+  console.log(value)
+  foto.value = value
+  await nextTick()
+  emit('update:foto', foto.value)
 }
+const categoriaSelecionada = ref('')
+watch(
+  () => categorias.value,
+  (categorias) => {
+    categoriaSelecionada.value = categorias[0]
+  }
+)
 </script>
 
 <style lang="sass">

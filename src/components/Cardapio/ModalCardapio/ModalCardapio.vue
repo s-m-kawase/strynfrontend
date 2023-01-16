@@ -24,7 +24,11 @@
           </q-tabs>
         </div>
       </div>
-      <q-form ref="form" class="flex flex-col h-full flex-nowrap">
+      <q-form
+        ref="form"
+        class="flex flex-col h-full flex-nowrap"
+        @submit.prevent="setItem(itemCardapio, itemCardapio.categoria.id)"
+      >
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
             <ModalCardapioDetalhes
@@ -33,6 +37,7 @@
               v-model:descricao="itemCardapio.descricao"
               v-model:preco="itemCardapio.preco"
               v-model:codigo_item="itemCardapio.codigo_item"
+              v-model:foto="itemCardapio.foto"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
@@ -43,12 +48,7 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton
-            size="lg"
-            primary
-            @click="setItem(itemCardapio, itemCardapio.categoria.id)"
-            >Salvar alterações</OButton
-          >
+          <OButton size="lg" primary type="submit">Salvar alterações</OButton>
         </q-card-actions>
       </q-form>
     </o-card>
@@ -56,7 +56,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -66,7 +66,6 @@ import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 const { setItem } = useCardapioStore()
 const tab = ref('detalhes')
-const nome = ref('')
 
 const itemCardapio = ref({
   categoria: null,

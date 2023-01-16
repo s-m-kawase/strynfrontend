@@ -53,13 +53,13 @@ export default {
 
     domElement.addEventListener('mousedown', onMouseDown)
   },
-  
+
   generateRange: (totalElementos, modelo) => {
     return Array.from({ length: totalElementos }, (_, i) => modelo(i, totalElementos))
   },
 
 
-  
+
   modelo1: (i, totalElementos) => ({
     id: totalElementos + i,
     nome: 'usuario' + i,
@@ -73,25 +73,39 @@ export default {
         cor: '--alert-error',
       },
     ],
-}),
+  }),
 
   // Atualiza o height de acordo com a quantidade de filhos + gap 
-setHeightInCol: () => {
-  document.querySelectorAll('.cards-wrapper').forEach((i) => {
-    const filhos = [...i.querySelectorAll('.kanban-card')]
-    const gap = filhos.length * 7
-    const height = filhos.reduce((acc, children) => {
-      acc += children.getBoundingClientRect().height
-      return acc
-    }, 0)
+  setHeightInCol: () => {
+    document.querySelectorAll('.cards-wrapper').forEach((i) => {
+      const filhos = [...i.querySelectorAll('.kanban-card')]
+      const gap = filhos.length * 7
+      const height = filhos.reduce((acc, children) => {
+        acc += children.getBoundingClientRect().height
+        return acc
+      }, 0)
 
-    const heightWithGap = (height + gap + 16).toFixed(0)
-    gsap.to(i, {
-      height: heightWithGap,
-      duration: 0.5,
-      ease: 'power1',
+      const heightWithGap = (height + gap + 16).toFixed(0)
+      gsap.to(i, {
+        height: heightWithGap,
+        duration: 0.5,
+        ease: 'power1',
+      })
     })
-  })
-}
+  },
+
+  toDataURL(url, callback) {
+    const xhr = new XMLHttpRequest();
+    xhr.onload = function () {
+      const reader = new FileReader();
+      reader.onloadend = function () {
+        callback(reader.result);
+      }
+      reader.readAsDataURL(xhr.response);
+    };
+    xhr.open('GET', url);
+    xhr.responseType = 'blob';
+    xhr.send();
+  }
 
 }
