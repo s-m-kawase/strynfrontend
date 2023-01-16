@@ -101,7 +101,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function handleCategoria(value) {
-
+    setCategoriaSelecionada(value.nome)
     const id = value.id
     if (id !== 0)
       filterPratosFromCategory(value, id);

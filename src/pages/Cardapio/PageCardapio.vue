@@ -18,7 +18,7 @@
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
                   {{
-                    nomeCategoria
+                    categoriaSelecionada
                       ? categoriaSelecionada
                       : 'Selecione uma categoria'
                   }}
@@ -60,10 +60,15 @@ import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapi
 const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
   useCardapioStore()
 
-const { pratos, isLoading, categorias, pratosPorCategoria } = storeToRefs(
-  useCardapioStore()
-)
+const {
+  pratos,
+  isLoading,
+  categorias,
+  pratosPorCategoria,
+  categoriaSelecionada,
+} = storeToRefs(useCardapioStore())
 
+console.log(categoriaSelecionada)
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
