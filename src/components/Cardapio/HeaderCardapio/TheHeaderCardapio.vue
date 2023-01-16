@@ -66,7 +66,7 @@ const props = defineProps({
 watch(
   () => props.options,
   (options) => {
-    categoriaSelecionada.value = options[0]
+    // categoriaSelecionada.value = options[0]
   }
 )
 

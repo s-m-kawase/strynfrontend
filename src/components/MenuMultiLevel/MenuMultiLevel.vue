@@ -76,6 +76,8 @@ onMounted(() => {
     Nv0: sidebar.value,
     body: document.body,
   }
+
+  state.value.open = false
   // animate = logoAnimation('.OSidebar')
   // animate.logoAnimationToNDT.play().progress(1)
 })
@@ -93,6 +95,7 @@ watch(showHeader, () => {
 watch(
   () => state.value.open,
   (open) => {
+    console.log(state.value.open)
     if (open) {
       $.body.classList.add('sidebar-open')
     } else {
@@ -122,6 +125,16 @@ watch(
     state.value.open = false
   }
 )
+
+// watch(
+//   () => route.name,
+//   (newValue, oldValue) => {
+//     console.log(newValue, oldValue)
+//     // Note: `newValue` will be equal to `oldValue` here
+//     // *unless* state.someObject has been replaced
+//   },
+//   { deep: true }
+// )
 
 function handleMouseEnter() {
   state.value.hover = true

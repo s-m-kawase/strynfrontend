@@ -17,7 +17,11 @@
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
-                  {{ nomeCategoria }}
+                  {{
+                    nomeCategoria
+                      ? categoriaSelecionada
+                      : 'Selecione uma categoria'
+                  }}
                 </h3>
               </div>
             </div>
@@ -65,7 +69,6 @@ const modalCategoriaIsOpen = ref(false)
 const position = ref('right')
 const situationModal = ref('')
 const visible = ref(true)
-
 const options = ref([])
 
 const nomeCategoria = ref('')
@@ -88,7 +91,7 @@ const setInitialValues = () => {
 watch(
   () => options.value,
   (options) => {
-    nomeCategoria.value = options[0].nome
+    // nomeCategoria.value = options[0].nome
   }
 )
 
