@@ -9,7 +9,9 @@
         option-label="nome"
         size="lg"
         behavior="menu"
-        label="Categorias"
+        label="Categorias*"
+        :rules="[ruleSelect]"
+        :reactive-rules="true"
       ></o-select>
 
       <o-input
@@ -28,18 +30,6 @@
       </o-input>
       <o-input
         class="w-full mt-32"
-        label="Descrição"
-        size="lg"
-        type="textarea"
-        name="descricao_prato"
-        placeholder="Descreva seu item"
-        counter
-        maxlength="90"
-        :model-value="descricao"
-        @update:model-value="(value) => emit('update:descricao', value)"
-      ></o-input>
-      <o-input
-        class="w-full mt-32"
         label="Preço*"
         size="lg"
         placeholder="R$"
@@ -52,6 +42,19 @@
         @update:model-value="(value) => emit('update:preco', value)"
       >
       </o-input>
+      <o-input
+        class="w-full mt-32"
+        label="Descrição"
+        size="lg"
+        type="textarea"
+        name="descricao_prato"
+        placeholder="Descreva seu item"
+        counter
+        maxlength="90"
+        :model-value="descricao"
+        @update:model-value="(value) => emit('update:descricao', value)"
+      ></o-input>
+
       <o-input
         class="w-full mt-32"
         label="Código "
@@ -163,6 +166,12 @@ const getFoto = async (value) => {
   emit('update:foto', foto.value)
 }
 const categoriaSelecionada = ref('')
+
+function ruleSelect(val) {
+  if (val === null) {
+    return 'Você deve escolher uma categoria!'
+  }
+}
 watch(
   () => categorias.value,
   (categorias) => {
@@ -172,6 +181,11 @@ watch(
 </script>
 
 <style lang="sass">
+
+textarea
+  resize: none
+
+
 .detalhes-grid
   display: grid
   grid-template-columns: repeat(12,1fr)

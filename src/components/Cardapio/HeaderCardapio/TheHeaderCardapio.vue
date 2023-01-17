@@ -43,7 +43,7 @@
           size="md"
           primary
           icon="svguse:/icons.svg#icon-Plus"
-          class="h-full w-48 botao-"
+          class="h-full w-48 botao-adicionar"
           @click="$emit('openModal', 'right', 'nova-categoria')"
         >
         </OButton>
@@ -72,3 +72,13 @@ watch(
 
 const categoriaSelecionada = ref('')
 </script>
+
+<style lang="sass">
+.q-table__bottom
+  justify-content: center
+  font-size: .75rem
+  font-weight: 300
+.botao-adicionar
+  .q-btn__content
+    font-size: 1.5rem
+</style>

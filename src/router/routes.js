@@ -3,6 +3,7 @@ import LayoutKanban from 'src/layouts/LayoutKanban.vue'
 import PageHome from 'src/pages/Home/PageHome.vue'
 import PageKanban from 'src/pages/Kanban/PageKanban.vue'
 import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
+import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 
 const routes = [
   {
@@ -20,6 +21,10 @@ const routes = [
     path: '/cardapio',
     component: PageCardapio,
 
+  },
+  {
+    path: '/pedidos',
+    component: PagePedidos,
   },
 
   {

@@ -1,15 +1,15 @@
 <template>
   <o-table
     :rows="pratosPorCategoria"
+    v-if="categoriaSelecionada"
     :columns="columns"
     row-key="name"
     primary
-    v-if="pratosPorCategoria.length"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
-          <div class="flex flex-nowrap gap-8 items-center min-h-[3.75rem]">
+          <div class="flex flex-nowrap gap-8 items-center">
             <div class="img-prato flex-shrink-0 w-[5.25rem]">
               <q-img
                 :src="
@@ -100,7 +100,9 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { pratosPorCategoria, isLoading } = storeToRefs(useCardapioStore())
+const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
+  useCardapioStore()
+)
 
 defineProps({
   pratos_por_categoria: Array,
@@ -226,5 +228,4 @@ tr:nth-child(odd)
 
 .q-table__bottom--nodata
   max-height: 4rem
-  min-height: 400px
 </style>

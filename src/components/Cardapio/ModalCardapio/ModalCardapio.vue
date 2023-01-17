@@ -15,7 +15,7 @@
         <div class="border-b border-neutral-30 mt-16">
           <q-tabs
             v-model="tab"
-            class="text-neutral-100 dark:text-white/90 h-40 text-paragraph-1 w-max"
+            class="text-neutral-75 dark:text-white/90 h-40 text-paragraph-1 w-max"
             dense
             active-color="primary-pure"
           >
@@ -27,7 +27,7 @@
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="setItem(itemCardapio, itemCardapio.categoria.id)"
+        @submit.prevent="submitNewItem"
       >
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
@@ -64,7 +64,7 @@ import ModalCardapioDetalhes from './ModalCardapioDetalhes.vue'
 import ModalCardapioComplementos from 'src/components/Cardapio/ModalCardapio/ModalCardapioComplementos.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-const { setItem } = useCardapioStore()
+const { setItem, handleCategoria } = useCardapioStore()
 const tab = ref('detalhes')
 
 const itemCardapio = ref({
@@ -82,6 +82,12 @@ const modal = ref(null)
 defineProps({
   position: String,
 })
+
+function submitNewItem() {
+  handleCategoria(itemCardapio.value.categoria)
+  modal.value.dialogRef.hide()
+  // setItem(itemCardapio.value, itemCardapio.value.categoria.id)
+}
 </script>
 
 <style lang="sass">
