@@ -13,15 +13,11 @@
             @categoriaSelecionada="handleCategoria"
             :options="options"
           ></the-header-cardapio>
-          <div class="bg-neutral-10 p-24">
+          <div class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
-                  {{
-                    categoriaSelecionada
-                      ? categoriaSelecionada
-                      : 'Selecione uma categoria'
-                  }}
+                  {{ categoriaSelecionada }}
                 </h3>
               </div>
             </div>
@@ -90,7 +86,6 @@ const openModal = (pos, situation) => {
 
 const setInitialValues = () => {
   options.value = categorias.value
-  pratosPorCategoria.value = pratos.value
 }
 
 watch(

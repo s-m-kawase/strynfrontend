@@ -39,11 +39,11 @@ const styleChip = () => ({
         }`
       : `rgba(var(${attrs.bg}), 1)`
   }`,
-  background: `rgba(var(${attrs.bg}), 0.1)`,
+  background: `rgba(var(${attrs.bg}), 1)`,
 })
 
 const styleBadge = {
-  background: `rgba(var(${attrs.bg}), 1)`,
+  background: `rgba(var(${attrs.bgc}), 1)`,
 }
 </script>
 

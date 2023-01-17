@@ -17,7 +17,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   function setProdutos(value, id) {
     pratos.value = value
-    pratosPorCategoria.value = pratos.value
+    // pratosPorCategoria.value = pratos.value
+    filterPratosFromCategory(value, id);
+    console.log(value, id)
   }
 
   function filterPratosFromCategory(dadoSelect, id) {
@@ -33,7 +35,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function getProdutos(id) {
-
     try {
       isLoading.value = true
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
@@ -78,8 +79,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaSelecionada.value = value
   }
 
-  async function setItem(obj, id) {
 
+
+  async function setItem(obj, id) {
     formData.append("categoria", id)
     formData.append("nome", obj.nome);
     formData.append("descricao", obj.descricao);
@@ -91,6 +93,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         headers: { "Content-type": "multipart/form-data" }
       })
       await getProdutos(id)
+
       return true
     }
     catch (e) {
@@ -103,10 +106,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   function handleCategoria(value) {
     setCategoriaSelecionada(value.nome)
     const id = value.id
-    if (id !== 0)
-      filterPratosFromCategory(value, id);
-    else
-      pratosPorCategoria.value = pratos.value
+    if (id) filterPratosFromCategory(value, id);
+    // if (id !== 0)
+    //   filterPratosFromCategory(value, id);
+    // else
+    //   pratosPorCategoria.value = pratos.value
 
 
 
