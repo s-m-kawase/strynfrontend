@@ -4,7 +4,7 @@
       class="w-full"
       size="lg"
       placeholder="Número do pedido"
-      type="number"
+      type="text"
       required
       name="numero_pedido"
       maxlength="50"
@@ -80,7 +80,9 @@
       Mais filtros</OButton
     >
 
-    <OButton size="lg" class="!text-14 !px-28 !py-14">Exportar pedidos</OButton>
+    <OButton size="lg" tertiary class="!text-14 !px-28 !py-14"
+      >Exportar pedidos</OButton
+    >
   </q-card-actions>
 </template>
 

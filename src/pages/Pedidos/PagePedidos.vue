@@ -9,7 +9,7 @@
       <div class="main-container">
         <div class="border border-neutral-30 rounded-md overflow-hidden">
           <the-header-pedidos @openModal="openModal"></the-header-pedidos>
-          <div class="bg-neutral-10 p-24">
+          <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
             <TabelaPedidos />
           </div>
         </div>

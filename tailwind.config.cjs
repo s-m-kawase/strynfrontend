@@ -18,7 +18,7 @@ module.exports = {
       'neutral-30': withOpacity('--neutral-30'),
       'neutral-20': withOpacity('--neutral-20'),
       'neutral-10': withOpacity('--neutral-10'),
-
+      'beige-100': withOpacity('--beige-100'),
       'primary-light': withOpacity('--primary-light'),
       'primary-pure': withOpacity('--primary-pure'),
       'primary-pure-10': withOpacity('--primary-pure-10'),
@@ -34,6 +34,7 @@ module.exports = {
 
       'alert-success-10': withOpacity('--alert-success-10'),
       'alert-success': withOpacity('--alert-success'),
+
 
 
       // DARK MODE -----------------------------------------------
@@ -56,6 +57,8 @@ module.exports = {
 
       'd-alert-success-10': withOpacity('--d-success-10'),
       'd-alert-success': withOpacity('--d-success'),
+
+
     },
 
     spacing: {
