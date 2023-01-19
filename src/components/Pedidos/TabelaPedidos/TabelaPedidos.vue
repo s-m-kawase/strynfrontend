@@ -1,4 +1,20 @@
 <template>
+  <div class="flex mb-18">
+    <div class="periodo flex items-center">
+      <div class="periodo-item">
+        <p class="block font-light text-neutral-80 text-sm">De</p>
+        <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
+          01 de Outubro
+        </p>
+      </div>
+      <div class="periodo-item ml-24">
+        <p class="block font-light text-neutral-80 text-sm">Até</p>
+        <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
+          31 de Outubro
+        </p>
+      </div>
+    </div>
+  </div>
   <o-table :rows="rows" :columns="columns" row-key="name" primary>
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -18,6 +34,36 @@
         </q-td>
         <q-td key="pagamento" :props="props">
           <div class="flex items-center flex-nowrap">
+            <div
+              class="flex border border-beige-100 p-8 rounded-md mr-10 bg-white"
+            >
+              <svg
+                width="30"
+                height="19"
+                viewBox="0 0 30 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M14.9053 16.4396C13.3266 17.7704 11.2787 18.5737 9.04092 18.5737C4.04776 18.5737 0 14.5741 0 9.64036C0 4.70662 4.04776 0.707031 9.04092 0.707031C11.2787 0.707031 13.3266 1.51036 14.9053 2.84109C16.484 1.51036 18.5319 0.707031 20.7697 0.707031C25.7628 0.707031 29.8106 4.70662 29.8106 9.64036C29.8106 14.5741 25.7628 18.5737 20.7697 18.5737C18.5319 18.5737 16.484 17.7704 14.9053 16.4396Z"
+                  fill="#ED0006"
+                />
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M14.9053 16.4396C16.8492 14.8011 18.0818 12.363 18.0818 9.64036C18.0818 6.91776 16.8492 4.47962 14.9053 2.84108C16.484 1.51036 18.5319 0.707031 20.7697 0.707031C25.7628 0.707031 29.8106 4.70662 29.8106 9.64036C29.8106 14.5741 25.7628 18.5737 20.7697 18.5737C18.5319 18.5737 16.484 17.7704 14.9053 16.4396Z"
+                  fill="#F9A000"
+                />
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M14.9053 16.4403C16.8492 14.8018 18.0818 12.3636 18.0818 9.64105C18.0818 6.91846 16.8492 4.48033 14.9053 2.8418C12.9614 4.48033 11.7288 6.91846 11.7288 9.64105C11.7288 12.3636 12.9614 14.8018 14.9053 16.4403Z"
+                  fill="#FF5E00"
+                />
+              </svg>
+            </div>
             <p
               class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
             >
@@ -31,9 +77,7 @@
               size="lg"
               square
               class="!p-8 text-14"
-              :class="
-                props.row.status == 'Concluido' ? 'concluido' : 'cancelado'
-              "
+              :class="props.row.status"
             >
               <template v-slot:content> {{ props.row.status }}</template>
             </o-badge>
@@ -53,7 +97,7 @@
             <p
               class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
             >
-              {{ props.row.incentivo_promocional }}
+              R$ {{ props.row.valor_itens.toFixed(2) }}
             </p>
           </div>
         </q-td>
@@ -62,7 +106,7 @@
             <p
               class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
             >
-              R$ {{ props.row.total_pedido }}
+              R$ {{ props.row.total_pedido.toFixed(2) }}
             </p>
           </div>
         </q-td>
@@ -188,7 +232,7 @@ const rows = [
     pagamento: 'Crédito',
     status: 'Cancelado',
     incentivo_promocional: '-R$ 4,99 pagos pela loja',
-    valor_itens: 10,
+    valor_itens: 25.0,
     total_pedido: 10.9,
   },
 ]
@@ -252,7 +296,7 @@ const rows = [
 
 <style lang="sass">
 tr
-  background-color: #fff
+  background-color: #fff !important
 .q-table__card
   border: 1px solid rgba(var(--neutral-30), 1)
 
@@ -262,11 +306,15 @@ tr
 .q-table__bottom--nodata
   max-height: 4rem
 
-.cancelado
-  background: rgba(var(--alert-red), 1)
-  color: rgba(var(--alert-red), 1)
+.Cancelado
+  border-color: rgba(var(--alert-error), 1)
+  background: transparent
+  color: rgba(var(--alert-error), 1)
 
-.concluido
+.Concluido
   background: rgba(var(--alert-success), 1)
   color: #fff
+
+.periodo-item
+  span
 </style>
