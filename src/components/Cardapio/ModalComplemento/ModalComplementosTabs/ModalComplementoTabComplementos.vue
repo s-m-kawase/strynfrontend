@@ -2,6 +2,8 @@
   <section class="px-24 pb-24">
     <div
       class="p-24 border border-neutral-30 rounded-md mt-32 item-complemento"
+      v-for="complemento in complementos"
+      :key="complemento.id"
     >
       <div class="grid-item gap-24">
         <div class="col-1 p-8">
@@ -17,8 +19,7 @@
             counter
             maxlength="40"
             name="codigo_complemento"
-            :model-value="nome"
-            @update:model-value="(value) => emit('update:nome', value)"
+            v-model="complemento.codigo_complemento"
           />
           <div>
             <h3 class="text-neutral-black text-title-9 mb-6">
@@ -29,8 +30,7 @@
               toggle-color="primary"
               toggle-text-color="white"
               text-color="neutral-60"
-              v-model="statusVenda"
-              @update:model-value="setStatusVenda(props.row.id)"
+              v-model="complemento.status_complemento"
             />
           </div>
         </div>
@@ -44,8 +44,7 @@
             name="nome_complemento"
             counter
             maxlength="40 "
-            :model-value="nome"
-            @update:model-value="(value) => emit('update:nome', value)"
+            v-model="complemento.nome_complemento"
           >
           </o-input>
           <o-input
@@ -56,8 +55,7 @@
             name="descricao_complemento"
             counter
             maxlength="1000"
-            :model-value="descricao"
-            @update:model-value="(value) => emit('update:descricao', value)"
+            v-model="complemento.descricao_complemento"
           ></o-input>
 
           <o-input
@@ -67,15 +65,14 @@
             type="text"
             required
             name="preco_complemento"
-            :model-value="nome"
-            @update:model-value="(value) => emit('update:nome', value)"
+            v-model="complemento.preco_complemento"
           >
           </o-input>
         </div>
       </div>
     </div>
     <div class="btn-container flex justify-end mt-16">
-      <o-button secondary size="lg">Novo complemento</o-button>
+      <o-button secondary size="lg" @click="newItem">Novo complemento</o-button>
     </div>
   </section>
 </template>
@@ -91,9 +88,36 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
 const props = defineProps(['nome'])
-const emit = defineEmits(['update:nome'])
+const emit = defineEmits([
+  'update:nome_complemento',
+  'update:codigo_complemento',
+  'update:descricao_complemento',
+])
 
-const statusVenda = ref(false)
+const complementos = ref([
+  {
+    id: Number(Math.floor(Math.random() * 100)),
+    nome_complemento: '',
+    codigo_complemento: '',
+    descricao_complemento: '',
+    preco_complemento: null,
+    foto_complemento: '',
+    status_complemento: false,
+  },
+])
+
+function newItem() {
+  const obj = {
+    id: Number(Math.floor(Math.random() * 100)),
+    nome_complemento: '',
+    codigo_complemento: '',
+    descricao_complemento: '',
+    preco_complemento: null,
+    foto_complemento: '',
+    status_complemento: false,
+  }
+  complementos.value = [...complementos.value, obj]
+}
 
 function ruleSelect(val) {
   if (val === null) {

@@ -24,11 +24,7 @@
           </q-tabs>
         </div>
       </div>
-      <q-form
-        ref="form"
-        class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="submitNewItem"
-      >
+      <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <q-tab-panels v-model="tab" animated class="h-full">
           <q-tab-panel name="detalhes">
             <ModalComplementoTabDetalhes />
