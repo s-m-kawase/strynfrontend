@@ -92,16 +92,17 @@ watch(showHeader, () => {
   }
 })
 
+console.log(state.value)
 watch(
   () => state.value.open,
   (open) => {
-    console.log(state.value.open)
     if (open) {
       $.body.classList.add('sidebar-open')
     } else {
       $.body.classList.remove('sidebar-open')
       state.value.hover = false
       toggleActiveOnLis()
+      console.log(state.value.open)
     }
   }
 )

@@ -10,6 +10,7 @@ module.exports = {
       // Light MODE ----------------------------------------------
       white: withOpacity('--white'),
       transparent: 'rgba(255, 255, 255, 0)',
+      'neutral-black': withOpacity('--neutral-black'),
       'neutral-100': withOpacity('--neutral-100'),
       'neutral-80': withOpacity('--neutral-80'),
       'neutral-75': withOpacity('--neutral-75'),

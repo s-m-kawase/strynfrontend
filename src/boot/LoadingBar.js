@@ -20,6 +20,7 @@ LoadingBar.setDefaults({
   // return a Boolean which has the meaning of
   // "should this URL trigger LoadingBar?"
   size: '4px',
+  color: 'primary',
   hijackFilter(url) {
     logURLS(url)
     const list = [/no_loading/].filter((i) => i.test(url))

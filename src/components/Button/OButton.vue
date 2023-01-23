@@ -24,10 +24,10 @@ const attrs = useAttrs()
 
 const padding = {
   sm: '.5rem .375rem',
-  md: '.5rem .5625rem',
-  lg: '.5rem  .75rem',
+  md: '.625rem 1rem',
+  lg: '.875rem  1.25rem',
 }
-const sizes = { sm: '.75rem ', md: '.875rem', lg: '1rem' }
+const sizes = { sm: '.75rem ', md: '.875rem', lg: '.875rem' }
 const height = { sm: '2rem ', md: '2.5rem', lg: '3rem' }
 const setPadding = padding[attrs.size]
 const setSize = sizes[attrs.size]
