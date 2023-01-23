@@ -6,7 +6,14 @@
         Seu item tem complementos pra ficar ainda mais gostoso? Indique aqui.
       </p>
     </div>
-    <o-button></o-button>
+    <div class="mt-12">
+      <o-button
+        secondary
+        size="lg"
+        @click="$emit('openModal', 'right', 'novo-complemento')"
+        >Novo grupo de complementos</o-button
+      >
+    </div>
   </div>
 </template>
 

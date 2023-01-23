@@ -39,6 +39,12 @@
     :position="position"
     v-model="modalCategoriaIsOpen"
   />
+
+  <ModalComplemento
+    ref="modal"
+    :position="position"
+    v-model="modalComplementoIsOpen"
+  />
 </template>
 
 <script setup>
@@ -51,6 +57,7 @@ import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
 import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
+import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 
 const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
@@ -64,9 +71,9 @@ const {
   categoriaSelecionada,
 } = storeToRefs(useCardapioStore())
 
-console.log(categoriaSelecionada)
 const modalCardapioIsOpen = ref(false)
 const modalCategoriaIsOpen = ref(false)
+const modalComplementoIsOpen = ref(true)
 const position = ref('right')
 const situationModal = ref('')
 const visible = ref(true)
@@ -80,6 +87,8 @@ const openModal = (pos, situation) => {
     modalCardapioIsOpen.value = true
   } else if (situation === 'nova-categoria') {
     modalCategoriaIsOpen.value = true
+  } else if (situation === 'novo-complemento') {
+    modalComplementoIsOpen.value = true
   }
   situationModal.value = situation
 }

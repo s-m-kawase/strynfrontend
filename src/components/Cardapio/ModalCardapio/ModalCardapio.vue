@@ -31,7 +31,7 @@
       >
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
-            <ModalCardapioDetalhes
+            <ModalCardapioTabDetalhes
               v-model:categoria="itemCardapio.categoria"
               v-model:nome="itemCardapio.nome"
               v-model:descricao="itemCardapio.descricao"
@@ -41,7 +41,7 @@
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalCardapioComplementos />
+            <ModalCardapioTabComplementos />
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
@@ -60,8 +60,8 @@ import { ref, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
-import ModalCardapioDetalhes from './ModalCardapioDetalhes.vue'
-import ModalCardapioComplementos from 'src/components/Cardapio/ModalCardapio/ModalCardapioComplementos.vue'
+import ModalCardapioTabDetalhes from './ModalCardapioTabs/ModalCardapioTabDetalhes.vue'
+import ModalCardapioTabComplementos from 'src/components/Cardapio/ModalCardapio/ModalCardapioTabs/ModalCardapioTabComplementos.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 const { setItem, handleCategoria } = useCardapioStore()
@@ -90,19 +90,4 @@ function submitNewItem() {
 }
 </script>
 
-<style lang="sass">
-.q-dialog__inner
-  padding: 0 !important
-
-.modal-content
-  max-width: 850px
-  width: 55vw
-  height: 100%
-  border-radius: none
-  max-height: 100vh !important
-  padding-left: 0
-  padding-right: 0
-  display: flex
-  flex-direction: column
-  flex-wrap: nowrap
-</style>
+<style lang="sass"></style>

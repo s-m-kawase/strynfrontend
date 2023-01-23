@@ -80,7 +80,7 @@
       </base-card-dashed>
     </div>
   </div>
-  <div class="p-24">
+  <section class="p-24">
     <h3 class="text-title-4 text-neutral-100 !font-light">
       Pra qual tamanho de fome é esse item
     </h3>
@@ -119,14 +119,7 @@
         label="4 pessoas"
       ></o-radio>
     </div>
-  </div>
-
-  <!-- <q-card-actions class="mt-auto px-24 justify-end">
-    <OButton size="lg" secondary @click="modal.dialogRef.hide()"
-      >Cancelar</OButton
-    >
-    <OButton size="lg" primary @click="setItem">Salvar alterações</OButton>
-  </q-card-actions> -->
+  </section>
 </template>
 
 <script setup>
