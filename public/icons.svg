@@ -220,6 +220,13 @@
 </symbol>
 
 
+<symbol id="icon-card" viewBox="0 0 32 32">
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M4 12h24"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M12.76 17.333h-3.427"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M24 25.333h-16c-2.209 0-4-1.791-4-4v-10.667c0-2.209 1.791-4 4-4h16c2.209 0 4 1.791 4 4v10.667c0 2.209-1.791 4-4 4z"></path>
+</symbol>
+
+
 
 
 

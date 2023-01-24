@@ -18,7 +18,7 @@
       <template v-slot:content>Badge sm text</template>
     </o-badge>
 
-    <o-badge size="md" :badge="true" bg="--primary-pure" color="--neutral-100">
+    <o-badge size="md" :badge="true" bg="--primary-pure" color="--primary">
       <template v-slot:content>Badge MD color</template>
     </o-badge>
 

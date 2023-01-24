@@ -7,19 +7,18 @@ const { URLS } = api.defaults
 export const useCardapioStore = defineStore('cardapioStore', () => {
   const produtos = ref(null)
   const categorias = ref([])
-  const item = ref([]);
   const isLoading = ref(false)
   const pratos = ref([])
   const pratosPorCategoria = ref([])
   const categoriaSelecionada = ref('')
+  const itemPrato = ref([]);
   const formData = new FormData()
 
 
-  function setProdutos(value, id) {
+  function setPratos(value, id) {
     pratos.value = value
-    // pratosPorCategoria.value = pratos.value
     filterPratosFromCategory(value, id);
-    console.log(value, id)
+
   }
 
   function filterPratosFromCategory(dadoSelect, id) {
@@ -34,11 +33,24 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   }
 
-  async function getProdutos(id) {
+  async function getPratos(id) {
     try {
       isLoading.value = true
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setProdutos(data, id)
+      setPratos(data, id)
+      return data.value
+    } catch (e) {
+      return e
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function getItemPrato(id) {
+    try {
+      isLoading.value = true
+      const { data } = await api.get(URLS.cardapio, { method: 'GET' })
+      setPratos(data, id)
       return data.value
     } catch (e) {
       return e
@@ -81,7 +93,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
 
 
-  async function setItem(obj, id) {
+  async function setNovoPrato(obj, id) {
     formData.append("categoria", id)
     formData.append("nome", obj.nome);
     formData.append("descricao", obj.descricao);
@@ -92,7 +104,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.post(URLS.cardapio, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
-      await getProdutos(id)
+      await getPratos(id)
 
       return true
     }
@@ -107,14 +119,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     setCategoriaSelecionada(value.nome)
     const id = value.id
     if (id) filterPratosFromCategory(value, id);
-    // if (id !== 0)
-    //   filterPratosFromCategory(value, id);
-    // else
-    //   pratosPorCategoria.value = pratos.value
-
-
-
   }
 
-  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setItem }
+  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getPratos, setPratos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setNovoPrato }
 })

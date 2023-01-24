@@ -21,7 +21,7 @@
                 </h3>
               </div>
             </div>
-            <TabelaCardapio />
+            <TabelaCardapio @openModal="openModal" />
           </div>
         </div>
       </div>
@@ -33,6 +33,7 @@
     ref="modal"
     :position="position"
     v-model="modalCardapioIsOpen"
+    @openModal="openModal"
   />
   <ModalCategoria
     ref="modal"
@@ -59,8 +60,18 @@ import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.v
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
+import useModal from 'src/composables/useModal'
 
-const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
+const {
+  situationModal,
+  openModal,
+  modalCardapioIsOpen,
+  modalCategoriaIsOpen,
+  modalComplementoIsOpen,
+  position,
+} = useModal()
+
+const { getPratos, getCategorias, handleCategoria, setCategoriaSelecionada } =
   useCardapioStore()
 
 const {
@@ -71,27 +82,10 @@ const {
   categoriaSelecionada,
 } = storeToRefs(useCardapioStore())
 
-const modalCardapioIsOpen = ref(false)
-const modalCategoriaIsOpen = ref(false)
-const modalComplementoIsOpen = ref(true)
-const position = ref('right')
-const situationModal = ref('')
 const visible = ref(true)
 const options = ref([])
 
 const nomeCategoria = ref('')
-
-const openModal = (pos, situation) => {
-  position.value = pos
-  if (situation === 'novo-item') {
-    modalCardapioIsOpen.value = true
-  } else if (situation === 'nova-categoria') {
-    modalCategoriaIsOpen.value = true
-  } else if (situation === 'novo-complemento') {
-    modalComplementoIsOpen.value = true
-  }
-  situationModal.value = situation
-}
 
 const setInitialValues = () => {
   options.value = categorias.value
@@ -105,7 +99,7 @@ watch(
 )
 
 onMounted(async () => {
-  await getProdutos()
+  await getPratos()
   await getCategorias()
   setCategoriaSelecionada()
   setInitialValues()

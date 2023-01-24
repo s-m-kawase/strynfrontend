@@ -27,7 +27,7 @@ defineExpose({ dialogRef, title })
 
 .modal-content
   max-width: 850px
-  width: 55vw
+  width: 45vw
   height: 100%
   border-radius: none
   max-height: 100vh !important

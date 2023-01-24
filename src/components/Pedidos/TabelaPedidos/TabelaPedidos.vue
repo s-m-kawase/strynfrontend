@@ -117,6 +117,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
+            @click="$emit('openModal', 'right', 'visualizar-pedido')"
           >
           </o-button>
         </q-td>
@@ -154,6 +155,8 @@ const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
 defineProps({
   pratos_por_categoria: Array,
 })
+
+const emits = defineEmits(['openModal'])
 
 const columns = [
   {

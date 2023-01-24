@@ -1,9 +1,5 @@
 <template>
-  <q-expansion-item
-    ref="componentRef"
-    v-bind="attrs"
-
-  >
+  <q-expansion-item ref="componentRef" v-bind="attrs">
     <template v-for="slot in Object.keys(slots)" v-slot:[slot]>
       <slot :name="slot"></slot>
     </template>
