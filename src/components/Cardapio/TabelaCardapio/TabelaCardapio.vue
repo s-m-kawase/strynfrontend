@@ -71,6 +71,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
+            @click="$emit('openModal', 'right', 'novo-item')"
           >
           </o-button>
         </q-td>
@@ -92,10 +93,13 @@ import { ref, onMounted } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import useModal from 'src/composables/useModal'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+
+const { openModal } = useModal()
 
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])

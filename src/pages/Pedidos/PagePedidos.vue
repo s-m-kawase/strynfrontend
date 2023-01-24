@@ -8,15 +8,20 @@
     >
       <div class="main-container">
         <div class="border border-neutral-30 rounded-md overflow-hidden">
-          <the-header-pedidos @openModal="openModal"></the-header-pedidos>
+          <the-header-pedidos />
           <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
-            <TabelaPedidos />
+            <TabelaPedidos @openModal="openModal" />
           </div>
         </div>
       </div>
       <router-view />
     </q-page-container>
   </q-layout>
+  <ModalPedido
+    ref="modal"
+    :position="position"
+    v-model="modalVisualizacaoPedidoIsOpen"
+  />
 </template>
 
 <script setup>
@@ -27,6 +32,10 @@ import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderPedidos from 'src/components/Pedidos/HeaderPedidos/TheHeaderPedidos.vue'
 import TabelaPedidos from 'src/components/Pedidos/TabelaPedidos/TabelaPedidos.vue'
+import ModalPedido from 'src/components/Pedidos/ModalPedido/ModalPedido.vue'
+import useModal from 'src/composables/useModal'
+
+const { openModal, modalVisualizacaoPedidoIsOpen, position } = useModal()
 </script>
 
 <style lang="sass">

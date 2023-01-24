@@ -41,7 +41,26 @@
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalCardapioTabComplementos />
+            <div class="complementos-container">
+              <div class="titulo-secao-modal">
+                <h3 class="text-title-4 leading-6 text-neutral-100">
+                  Complementos
+                </h3>
+                <p class="text-paragraph-2 text-neutral-75">
+                  Seu item tem complementos pra ficar ainda mais gostoso?
+                  Indique aqui.
+                </p>
+              </div>
+              <div class="mt-12">
+                <o-button
+                  secondary
+                  size="lg"
+                  @click="$emit('openModal', 'right', 'novo-complemento')"
+                  >Novo grupo de complementos</o-button
+                >
+              </div>
+            </div>
+            <!-- <ModalCardapioTabComplementos @openModal="openModal" /> -->
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
@@ -64,7 +83,8 @@ import ModalCardapioTabDetalhes from './ModalCardapioTabs/ModalCardapioTabDetalh
 import ModalCardapioTabComplementos from 'src/components/Cardapio/ModalCardapio/ModalCardapioTabs/ModalCardapioTabComplementos.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-const { setItem, handleCategoria } = useCardapioStore()
+import useModal from 'src/composables/useModal'
+const { setNovoPrato, handleCategoria } = useCardapioStore()
 const tab = ref('detalhes')
 
 const itemCardapio = ref({
@@ -86,7 +106,7 @@ defineProps({
 function submitNewItem() {
   handleCategoria(itemCardapio.value.categoria)
   modal.value.dialogRef.hide()
-  // setItem(itemCardapio.value, itemCardapio.value.categoria.id)
+  // setNovoPrato(itemCardapio.value, itemCardapio.value.categoria.id)
 }
 </script>
 
