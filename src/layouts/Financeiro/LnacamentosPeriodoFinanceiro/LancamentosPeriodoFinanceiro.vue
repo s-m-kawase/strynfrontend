@@ -1,0 +1,21 @@
+<template>
+  <h3 class="text-title-8 text-neutral-100">Lançamentos do período</h3>
+  <p class="text-neutral-75 text-paragraph-5">
+    Aqui você encontra o histórico de repasses e outras transações entre as
+    operadoras de cartão e a sua loja, decorrentes dos pedidos recebidos no
+    período.
+  </p>
+  <div class="mt-16">
+    <base-card>
+      <h3 class="text-title-7 text-neutral-80">Repasses em 4 semanas</h3>
+      <div class="info max-w-[7.8125rem]">
+        <p class="text-neutral-75 text-paragraph-5 mt-12">Último repasse</p>
+        <p><span class="text-paragraph-3">R$</span>1002,00 - Pago</p>
+      </div>
+    </base-card>
+  </div>
+</template>
+
+<script setup>
+import BaseCard from 'src/components/Card/BaseCard.vue'
+</script>

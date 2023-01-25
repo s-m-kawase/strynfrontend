@@ -13,7 +13,7 @@
             @categoriaSelecionada="handleCategoria"
             :options="options"
           ></the-header-cardapio>
-          <div class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
+          <section class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
@@ -22,7 +22,7 @@
               </div>
             </div>
             <TabelaCardapio @openModal="openModal" />
-          </div>
+          </section>
         </div>
       </div>
       <router-view />
@@ -55,11 +55,11 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
-import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
-import ModalCardapio from 'src/components/Cardapio/ModalCardapio/ModalCardapio.vue'
-import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
-import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
-import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
+import TheHeaderCardapio from 'src/layouts/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
+import ModalCardapio from 'src/layouts/Cardapio/ModalCardapio/ModalCardapio.vue'
+import ModalCategoria from 'src/layouts/Cardapio/ModalCategoria/ModalCategoria.vue'
+import ModalComplemento from 'src/layouts/Cardapio/ModalComplemento/ModalComplemento.vue'
+import TabelaCardapio from 'src/layouts/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import useModal from 'src/composables/useModal'
 
 const {

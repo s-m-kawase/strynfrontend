@@ -1,20 +1,4 @@
 <template>
-  <div class="flex mb-18">
-    <div class="periodo flex items-center">
-      <div class="periodo-item">
-        <p class="block font-light text-neutral-80 text-sm">De</p>
-        <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
-          01 de Outubro
-        </p>
-      </div>
-      <div class="periodo-item ml-24">
-        <p class="block font-light text-neutral-80 text-sm">Até</p>
-        <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
-          31 de Outubro
-        </p>
-      </div>
-    </div>
-  </div>
   <o-table :rows="rows" :columns="columns" row-key="name" primary>
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -64,11 +48,7 @@
                 />
               </svg>
             </div>
-            <p
-              class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
-            >
-              Crédito
-            </p>
+            <p class="mr-64">Crédito</p>
           </div>
         </q-td>
         <q-td key="status" :props="props">
@@ -85,29 +65,19 @@
         </q-td>
         <q-td key="incentivo_promocional" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p
-              class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
-            >
+            <p class="mr-64">
               {{ props.row.incentivo_promocional }}
             </p>
           </div>
         </q-td>
         <q-td key="valor_itens" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p
-              class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
-            >
-              R$ {{ props.row.valor_itens.toFixed(2) }}
-            </p>
+            <p class="mr-64">R$ {{ props.row.valor_itens.toFixed(2) }}</p>
           </div>
         </q-td>
         <q-td key="total_pedido" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p
-              class="text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
-            >
-              R$ {{ props.row.total_pedido.toFixed(2) }}
-            </p>
+            <p class="mr-64">R$ {{ props.row.total_pedido.toFixed(2) }}</p>
           </div>
         </q-td>
 
