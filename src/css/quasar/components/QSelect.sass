@@ -1,10 +1,16 @@
 .q-select
+
   &--without-input
     .q-field__control
       cursor: pointer
   &--with-input
     .q-field__control
       cursor: text
+  &.secondary
+    background: rgba(var(--primary-pure-10),1)
+    .q-field__native
+      color: rgba(var(--primary-pure),1)
+      font-weight: 400
 
   .q-field__input
     min-width: 50px !important

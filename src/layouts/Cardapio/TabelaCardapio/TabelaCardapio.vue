@@ -26,7 +26,7 @@
               </q-img>
             </div>
             <div class="text">
-              <h3 class="text-paragraph-2 text-neutral-100">
+              <h3 class="text-paragraph-2">
                 {{ props.row.nome }}
               </h3>
               <p class="text-paragraph-3 text-neutral-75 mt-4 two-lines white">
@@ -38,11 +38,7 @@
 
         <q-td key="preco" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p
-              class="line-through text-paragraph-2 !font-light leading-[-0.02em] text-neutral-100 mr-64"
-            >
-              R$ {{ props.row.preco }}
-            </p>
+            <p class="line-through mr-64">R$ {{ props.row.preco }}</p>
 
             <o-input
               class="w-full bg-white"

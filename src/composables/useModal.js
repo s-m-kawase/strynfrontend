@@ -5,6 +5,7 @@ export default function useModal() {
   const modalCategoriaIsOpen = ref(false)
   const modalComplementoIsOpen = ref(false)
   const modalVisualizacaoPedidoIsOpen = ref(false)
+  const modalVisualizacaoFinancaIsOpen = ref(false)
   const position = ref('right')
   const situationModal = ref('')
 
@@ -21,6 +22,10 @@ export default function useModal() {
       modalVisualizacaoPedidoIsOpen.value = true
 
     }
+    else if (situation === 'visualizar-financa') {
+      modalVisualizacaoFinancaIsOpen.value = true
+
+    }
     situationModal.value = situation
   }
 
@@ -30,6 +35,7 @@ export default function useModal() {
     modalCategoriaIsOpen,
     modalComplementoIsOpen,
     modalVisualizacaoPedidoIsOpen,
+    modalVisualizacaoFinancaIsOpen,
     situationModal,
     position
   }
