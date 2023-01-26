@@ -3,7 +3,7 @@
     <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">Novo item ao cardápio</h1>
+          <h1 class="text-title-3">{{ itemProduto.nome }}</h1>
           <button
             type="button"
             class="cursor-pointer"
@@ -31,13 +31,23 @@
       >
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
-            <ModalCardapioTabDetalhes
-              v-model:categoria="itemCardapio.categoria"
-              v-model:nome="itemCardapio.nome"
-              v-model:descricao="itemCardapio.descricao"
-              v-model:preco="itemCardapio.preco"
-              v-model:codigo_item="itemCardapio.codigo_item"
-              v-model:foto="itemCardapio.foto"
+            <ModalCardapioTabDetalhesCreate
+              v-if="situationModal == 'novo-item'"
+              v-model:categoria="inputModels.categoria"
+              v-model:nome="inputModels.nome"
+              v-model:descricao="inputModels.descricao"
+              v-model:preco="inputModels.preco"
+              v-model:codigo_item="inputModels.codigo_item"
+              v-model:foto="inputModels.foto"
+            />
+            <ModalCardapioTabDetalhesEdit
+              v-else-if="situationModal == 'visualizar-produto' && itemProduto"
+              v-model:categoria="itemProduto.categoria"
+              v-model:nome="itemProduto.nome"
+              v-model:descricao="itemProduto.descricao"
+              v-model:preco="itemProduto.preco"
+              v-model:codigo_item="itemProduto.codigo_item"
+              v-model:foto="itemProduto.foto"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
@@ -79,15 +89,21 @@ import { ref, onMounted, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
-import ModalCardapioTabDetalhes from './ModalCardapioTabs/ModalCardapioTabDetalhes.vue'
-import ModalCardapioTabComplementos from 'src/layouts/Cardapio/ModalCardapio/ModalCardapioTabs/ModalCardapioTabComplementos.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import useModal from 'src/composables/useModal'
+import ModalCardapioTabDetalhesCreate from './ModalCardapioTabs/ModalCardapioTabDetalhesCreate.vue'
+import ModalCardapioTabComplementosCreate from 'src/layouts/Cardapio/ModalCardapio/ModalCardapioTabs/ModalCardapioTabComplementosCreate.vue'
+import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
+import ModalCardapioTabComplementosEdit from 'src/layouts/Cardapio/ModalCardapio/ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
+const { situationModal } = useModal()
+const { itemProduto } = storeToRefs(useCardapioStore())
 const { setNovoPrato, handleCategoria } = useCardapioStore()
 const tab = ref('detalhes')
 
-const itemCardapio = ref({
+console.log(situationModal)
+
+const inputModels = ref({
   categoria: null,
   nome: '',
   descricao: '',
@@ -104,7 +120,7 @@ defineProps({
 })
 
 function submitNewItem() {
-  handleCategoria(itemCardapio.value.categoria)
+  handleCategoria(inputModels.value.categoria)
   modal.value.dialogRef.hide()
   // setNovoPrato(itemCardapio.value, itemCardapio.value.categoria.id)
 }

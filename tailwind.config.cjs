@@ -35,6 +35,7 @@ module.exports = {
 
       'alert-success-10': withOpacity('--alert-success-10'),
       'alert-success': withOpacity('--alert-success'),
+      'alert-green': withOpacity('--alert-green'),
 
 
 

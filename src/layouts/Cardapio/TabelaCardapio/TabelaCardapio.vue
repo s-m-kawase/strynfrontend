@@ -1,6 +1,6 @@
 <template>
   <o-table
-    :rows="pratosPorCategoria"
+    :rows="produtosPorCategoria"
     v-if="categoriaSelecionada"
     :columns="columns"
     row-key="name"
@@ -67,7 +67,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="$emit('openModal', 'right', 'novo-item')"
+            @click="handleClickViewButton(props.row.id)"
           >
           </o-button>
         </q-td>
@@ -85,7 +85,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, defineEmits } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -100,12 +100,14 @@ const { openModal } = useModal()
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
+const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
   useCardapioStore()
 )
 
+const { getItemProduto } = useCardapioStore()
+
 defineProps({
-  pratos_por_categoria: Array,
+  produtos_por_categoria: Array,
 })
 
 const columns = [
@@ -143,6 +145,13 @@ const columns = [
     align: 'center',
   },
 ]
+
+const emit = defineEmits(['openModal'])
+
+function handleClickViewButton(id) {
+  emit('openModal', 'right', 'visualizar-produto')
+  getItemProduto(id)
+}
 
 // function wrapCsvValue(val, formatFn, row) {
 //   let formatted = formatFn !== void 0 ? formatFn(val, row) : val

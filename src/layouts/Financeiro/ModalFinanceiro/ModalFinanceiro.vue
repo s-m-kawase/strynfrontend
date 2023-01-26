@@ -3,7 +3,13 @@
     <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">Detalhes do pedido</h1>
+          <div class="flex flex-col">
+            <h1 class="text-title-3">Detalhes do período</h1>
+            <p class="text-paragraph-5 text-neutral-75">
+              Vendas de 21/02 a 27/02.
+            </p>
+          </div>
+
           <button
             type="button"
             class="cursor-pointer"
@@ -13,69 +19,49 @@
           </button>
         </div>
       </div>
-      <section class="p-24">
-        <div class="flex items-center">
-          <h3 class="text-title-8 text-neutral-100">Pedido nº 6184</h3>
-          <o-badge size="lg" square class="!p-8 text-14 Concluido ml-12">
-            <template v-slot:content> Concluido</template>
-          </o-badge>
-        </div>
 
-        <div class="mt-12">
-          <p class="text-paragraph-5 text-neutral-75">12 de Setembro - 20:04</p>
-          <p class="text-paragraph-5 text-neutral-75">6 pedidos realizados</p>
-        </div>
-      </section>
-      <section class="forma-pagamento p-24 border-t border-b border-neutral-30">
-        <h3 class="text-title-8 text-neutral-100">Forma de pagamento</h3>
-        <div class="flex mt-24">
-          <q-icon size="1.5rem" name="svguse:/icons.svg#icon-card"></q-icon>
-          <div class="flex flex-col ml-12">
-            <p class="text-paragraph-3 text-neutral-75">Pagamento online</p>
-            <p class="text-paragraph-2 text-neutral-100 mt-4">CRÉDITO</p>
-          </div>
-        </div>
-      </section>
-      <section class="p-24 border-b border-neutral-30">
-        <h3 class="text-title-8 text-neutral-100">Detalhes</h3>
-        <div class="tabela mt-24">
-          <o-table
-            :rows="rows"
-            :columns="columns"
-            row-key="name"
-            secondary
-            hide-bottom
-          ></o-table>
-        </div>
-      </section>
-
-      <section class="pt-24 px-24">
-        <o-accordion class="overflow-hidden">
-          <template v-slot:header>
-            <q-item-section>
-              <h3 class="text-title-8 text-neutral-100">
-                Incentivo promocional
-              </h3>
-            </q-item-section>
+      <section class="pt-32 px-24">
+        <o-table :rows="rows" :columns="columns" row-key="name" primary>
+          <template v-slot:body="props">
+            <q-tr :props="props">
+              <q-td key="pedido" :props="props">
+                <div class="flex flex-col">
+                  <p
+                    class="text-paragraph-2 leading-[-0.02em] text-neutral-100 mr-64"
+                  >
+                    {{ props.row.pedido.numero }}
+                  </p>
+                  <p
+                    class="text-paragraph-3 leading-[-0.02em] !font-light text-neutral-75 mr-64"
+                  >
+                    {{ props.row.pedido.horario }}
+                  </p>
+                </div>
+              </q-td>
+              <q-td key="valor_itens" :props="props">
+                <p class="mr-64">R$ {{ props.row.valor_itens }}</p>
+              </q-td>
+              <q-td key="taxa_servico" :props="props">
+                <p class="mr-64">R$ {{ props.row.taxa_servico }}</p>
+              </q-td>
+              <q-td key="incentivo" :props="props">
+                <p class="mr-64">R$ {{ props.row.incentivo }}</p>
+              </q-td>
+              <q-td key="total" :props="props">
+                <p>R$ {{ props.row.total }}</p>
+              </q-td>
+            </q-tr>
           </template>
-
-          <q-card>
-            <q-card-section class="p-0 mt-24">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quidem,
-              eius reprehenderit eos corrupti commodi magni quaerat ex numquam,
-              dolorum officiis modi facere maiores architecto suscipit iste
-              eveniet doloribus ullam aliquid.
-            </q-card-section>
-          </q-card>
-        </o-accordion>
+        </o-table>
       </section>
+
       <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <div class="px-24"></div>
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
-            >Voltar</OButton
+            >Cancelar</OButton
           >
-          <OButton size="lg" primary>Cancelar pedido</OButton>
+          <OButton size="lg" primary>Salvar alterações</OButton>
         </q-card-actions>
       </q-form>
     </o-card>
@@ -107,26 +93,26 @@ const visibleColumns = ref([
 const filter = ref('')
 const columns = [
   {
-    name: 'item',
+    name: 'pedido',
     required: true,
-    label: 'Item',
+    label: 'Pedido',
     align: 'left',
     field: (row) => row.item,
     format: (val) => `${val}`,
     sortable: true,
   },
   {
-    name: 'qtde',
+    name: 'valor_itens',
     align: 'right',
-    label: 'Qtde',
-    field: 'qtde',
+    label: 'Valor dos itens',
+    field: 'valor_itens',
     sortable: true,
   },
   {
-    name: 'valor_unitario',
+    name: 'taxa_servico',
     align: 'right',
-    label: 'Valor Unit.',
-    field: 'valor_unitario',
+    label: 'Taxa de serviço',
+    field: 'taxa_servico',
     sortable: true,
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
@@ -139,10 +125,10 @@ const columns = [
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
   {
-    name: 'subtotal',
+    name: 'total',
     align: 'right',
-    label: 'Subtotal',
-    field: 'subtotal',
+    label: 'Total',
+    field: 'total',
     sortable: true,
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
@@ -150,23 +136,31 @@ const columns = [
 
 const rows = [
   {
-    item: 'Estrogonoff de frango com arroz e batata a dorê!',
-    qtde: 3,
-    valor_unitario: 39.9,
-    incentivo: 0.0,
-    subtotal: 119.7,
+    pedido: {
+      numero: 3445,
+      data: '01/10/2022',
+    },
+    valor_itens: 801,
+    taxa_servico: 151,
+    incentivo: 88,
+    total: 1002,
   },
   {
-    item: 'Coca-cola',
-    qtde: 3,
-    valor_unitario: 39.9,
-    incentivo: 0.0,
-    subtotal: 119.7,
+    pedido: {
+      numero: 3445,
+      data: '01/10/2022',
+    },
+    valor_itens: 801,
+    taxa_servico: 151,
+    incentivo: 88,
+    total: 1002,
   },
 ]
 </script>
 
 <style lang="sass">
+thead tr
+  background-color: rgba(var(--neutral-10),1) !important
 .q-expansion-item
  .q-item
   padding: 0

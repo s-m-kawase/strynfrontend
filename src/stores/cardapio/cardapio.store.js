@@ -5,24 +5,35 @@ import { api } from 'src/boot/axios'
 const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
-  const produtos = ref(null)
   const categorias = ref([])
   const isLoading = ref(false)
-  const pratos = ref([])
-  const pratosPorCategoria = ref([])
+  const produtos = ref([])
+  const produtosPorCategoria = ref([])
   const categoriaSelecionada = ref('')
-  const itemPrato = ref([]);
+  const itemProduto = ref({});
   const formData = new FormData()
 
 
-  function setPratos(value, id) {
-    pratos.value = value
-    filterPratosFromCategory(value, id);
+  function setPodutos(value, id) {
+    produtos.value = value
+    filterprodutosFromCategory(value, id);
 
   }
 
-  function filterPratosFromCategory(dadoSelect, id) {
-    pratosPorCategoria.value = pratos.value.filter(
+  async function setItemProduto(value) {
+    itemProduto.value = {
+      categoria: value.categoria,
+      nome: value.nome,
+      descricao: value.descricao,
+      preco: value.status_venda,
+      status_venda: false,
+      foto: value.foto,
+      codigo_item: value.codigo_item
+    }
+  }
+
+  function filterprodutosFromCategory(dadoSelect, id) {
+    produtosPorCategoria.value = produtos.value.filter(
       (prato) => prato.categoria === id
     )
 
@@ -33,11 +44,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   }
 
-  async function getPratos(id) {
+  async function getProdutos(id) {
     try {
       isLoading.value = true
       const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setPratos(data, id)
+      setPodutos(data, id)
       return data.value
     } catch (e) {
       return e
@@ -46,11 +57,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function getItemPrato(id) {
+  async function getItemProduto(id) {
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.cardapio, { method: 'GET' })
-      setPratos(data, id)
+      const { data } = await api.get(`${URLS.cardapio}${id}`, { method: 'GET' })
+      setItemProduto(data)
       return data.value
     } catch (e) {
       return e
@@ -104,7 +115,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.post(URLS.cardapio, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
-      await getPratos(id)
+      await getProdutos(id)
 
       return true
     }
@@ -118,8 +129,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   function handleCategoria(value) {
     setCategoriaSelecionada(value.nome)
     const id = value.id
-    if (id) filterPratosFromCategory(value, id);
+    if (id) filterprodutosFromCategory(value, id);
   }
 
-  return { categoriaSelecionada, pratosPorCategoria, pratos, handleCategoria, produtos, isLoading, getPratos, setPratos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setNovoPrato }
+  return { categoriaSelecionada, produtosPorCategoria, produtos, handleCategoria, isLoading, getProdutos, setPodutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setNovoPrato, getItemProduto, itemProduto }
 })

@@ -71,14 +71,14 @@ const {
   position,
 } = useModal()
 
-const { getPratos, getCategorias, handleCategoria, setCategoriaSelecionada } =
+const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
   useCardapioStore()
 
 const {
-  pratos,
+  produtos,
   isLoading,
   categorias,
-  pratosPorCategoria,
+  produtosPorCategoria,
   categoriaSelecionada,
 } = storeToRefs(useCardapioStore())
 
@@ -99,7 +99,7 @@ watch(
 )
 
 onMounted(async () => {
-  await getPratos()
+  await getProdutos()
   await getCategorias()
   setCategoriaSelecionada()
   setInitialValues()

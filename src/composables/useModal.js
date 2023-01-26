@@ -7,10 +7,9 @@ export default function useModal() {
   const modalVisualizacaoPedidoIsOpen = ref(false)
   const modalVisualizacaoFinancaIsOpen = ref(false)
   const position = ref('right')
-  const situationModal = ref('')
+  const situationModal = ref('novo-item')
 
-  const openModal = (pos, situation) => {
-
+  const openModal = async (pos, situation) => {
     position.value = pos
     if (situation === 'novo-item') {
       modalCardapioIsOpen.value = true
@@ -18,15 +17,19 @@ export default function useModal() {
       modalCategoriaIsOpen.value = true
     } else if (situation === 'novo-complemento') {
       modalComplementoIsOpen.value = true
-    } else if (situation === 'visualizar-pedido') {
+    }
+    else if (situation === 'visualizar-produto') {
+      modalCardapioIsOpen.value = true
+    }
+    else if (situation === 'visualizar-pedido') {
       modalVisualizacaoPedidoIsOpen.value = true
-
     }
     else if (situation === 'visualizar-financa') {
       modalVisualizacaoFinancaIsOpen.value = true
 
     }
-    situationModal.value = situation
+    situationModal.value = await situation
+
   }
 
   return {

@@ -132,15 +132,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
 const $q = useQuasar()
-const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
-
-const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
-  useCardapioStore()
-)
-
-defineProps({
-  pratos_por_categoria: Array,
-})
+// const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
 const emits = defineEmits(['openModal'])
 

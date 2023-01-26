@@ -7,24 +7,42 @@
   <div class="grid grid-cols-3 mt-16">
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Total de vendas</h3>
-      <div class="info max-w-[7.8125rem]">
-        <p class="text-neutral-75 text-paragraph-5 mt-12">
+      <div class="info">
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>20.572,50
+        </p>
+        <p
+          class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
+          v-else
+        >
           Não houve vendas nesse período
         </p>
       </div>
     </base-card>
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Repasses para hoje</h3>
-      <div class="info max-w-[7.8125rem]">
-        <p class="text-neutral-75 text-paragraph-5 mt-12">
+      <div class="info">
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>5.072,20
+        </p>
+        <p
+          class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
+          v-else
+        >
           Não houve repasses hoje
         </p>
       </div>
     </base-card>
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Repasses agendados</h3>
-      <div class="info max-w-[7.8125rem]">
-        <p class="text-neutral-75 text-paragraph-5 mt-12">
+      <div class="info">
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>15.500,30
+        </p>
+        <p
+          class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
+          v-else
+        >
           Não há repasses previstos
         </p>
       </div>
@@ -33,5 +51,10 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import BaseCard from 'src/components/Card/BaseCard.vue'
+import { storeToRefs } from 'pinia'
+import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
+
+const { temRepasse } = storeToRefs(useFinanceiroStore())
 </script>
