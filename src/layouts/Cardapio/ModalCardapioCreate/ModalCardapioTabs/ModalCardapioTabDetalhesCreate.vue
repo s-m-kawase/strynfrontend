@@ -150,13 +150,12 @@ const emit = defineEmits([
   'update:foto',
 ])
 const tamanhoFome = ref('')
-const foto = ref()
+const imgPrato = ref()
 
 const getFoto = async (value) => {
-  console.log(value)
-  foto.value = value
+  imgPrato.value = value
   await nextTick()
-  emit('update:foto', foto.value)
+  emit('update:foto', imgPrato.value)
 }
 const categoriaSelecionada = ref('')
 

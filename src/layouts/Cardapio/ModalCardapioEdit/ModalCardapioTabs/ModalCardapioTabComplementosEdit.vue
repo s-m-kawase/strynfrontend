@@ -1,5 +1,5 @@
 <template>
-  <q-scroll-area>
+  <q-scroll-area style="min-height: 200px; width: 100%">
     <div class="complementos-container">
       <div class="titulo-secao-modal">
         <h3 class="text-title-4 leading-6 text-neutral-100">Complementos</h3>
@@ -8,10 +8,7 @@
         </p>
       </div>
       <div class="mt-12">
-        <o-button
-          secondary
-          size="lg"
-          @click="$emit('openModal', 'right', 'novo-complemento')"
+        <o-button secondary size="lg" @click="openComplementoCreateModal"
           >Novo grupo de complementos</o-button
         >
       </div>
@@ -20,8 +17,10 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, watch } from 'vue'
+import { ref, defineEmits, inject } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
+
+const openComplementoCreateModal = inject('openComplementoCreateModal')
 </script>
 
 <style lang="sass">

@@ -26,7 +26,7 @@
   <ModalFinanceiro
     ref="modal"
     :position="position"
-    v-model="modalVisualizacaoFinancaIsOpen"
+    v-model="modalViewFinancaIsOpen"
   />
 </template>
 
@@ -41,9 +41,6 @@ import VisaoGeralFinanceiro from 'src/layouts/Financeiro/VisaoGeralFinanceiro/Vi
 import LancamentosPeriodoFinanceiro from 'src/layouts/Financeiro/LnacamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
 import TabelaFinanceiro from 'src/layouts/Financeiro/TabelaFinanceiro/TabelaFinanceiro.vue'
 import ModalFinanceiro from 'src/layouts/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
-import useModal from 'src/composables/useModal'
-
-const { openModal, modalVisualizacaoFinancaIsOpen, position } = useModal()
 </script>
 
 <style lang="sass">

@@ -9,7 +9,6 @@
       <div class="main-container">
         <div class="border border-neutral-30 rounded-md overflow-hidden">
           <the-header-cardapio
-            @openModal="openModal"
             @categoriaSelecionada="handleCategoria"
             :options="options"
           ></the-header-cardapio>
@@ -21,7 +20,7 @@
                 </h3>
               </div>
             </div>
-            <TabelaCardapio @openModal="openModal" />
+            <TabelaCardapio />
           </section>
         </div>
       </div>
@@ -29,50 +28,60 @@
     </q-page-container>
   </q-layout>
 
-  <ModalCardapio
+  <ModalCardapioCreate
     ref="modal"
     :position="position"
-    v-model="modalCardapioIsOpen"
-    @openModal="openModal"
+    v-model="modalProdutoCreateIsOpen"
   />
+
+  <ModalCardapioEdit
+    ref="modal"
+    :position="position"
+    v-model="modalProdutoEditIsOpen"
+  />
+
   <ModalCategoria
     ref="modal"
     :position="position"
-    v-model="modalCategoriaIsOpen"
+    v-model="modalCategoriaCreateIsOpen"
   />
 
   <ModalComplemento
     ref="modal"
     :position="position"
-    v-model="modalComplementoIsOpen"
+    v-model="modalComplementoCreateIsOpen"
   />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/layouts/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
-import ModalCardapio from 'src/layouts/Cardapio/ModalCardapio/ModalCardapio.vue'
+import ModalCardapioCreate from 'src/layouts/Cardapio/ModalCardapioCreate/ModalCardapioCreate.vue'
+import ModalCardapioEdit from 'src/layouts/Cardapio/ModalCardapioEdit/ModalCardapioEdit.vue'
 import ModalCategoria from 'src/layouts/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/layouts/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/layouts/Cardapio/TabelaCardapio/TabelaCardapio.vue'
-import useModal from 'src/composables/useModal'
+import { useModalStore } from 'src/stores/modal/useModal.store'
 
 const {
-  situationModal,
-  openModal,
-  modalCardapioIsOpen,
-  modalCategoriaIsOpen,
-  modalComplementoIsOpen,
-  position,
-} = useModal()
+  openProdutoCreateModal,
+  openProdutoEditModal,
+  openCategoriaCreateModal,
+  openComplementoCreateModal,
+} = useModalStore()
 
-const { getProdutos, getCategorias, handleCategoria, setCategoriaSelecionada } =
-  useCardapioStore()
+const {
+  getProdutos,
+  getCategorias,
+  handleCategoria,
+  setCategoriaSelecionada,
+  editarProduto,
+} = useCardapioStore()
 
 const {
   produtos,
@@ -81,6 +90,20 @@ const {
   produtosPorCategoria,
   categoriaSelecionada,
 } = storeToRefs(useCardapioStore())
+
+const {
+  position,
+  modalProdutoCreateIsOpen,
+  modalProdutoEditIsOpen,
+  modalCategoriaCreateIsOpen,
+  modalComplementoCreateIsOpen,
+} = storeToRefs(useModalStore())
+
+provide('openProdutoCreateModal', openProdutoCreateModal)
+provide('openProdutoEditModal', openProdutoEditModal)
+provide('openCategoriaCreateModal', openCategoriaCreateModal)
+provide('openComplementoCreateModal', openComplementoCreateModal)
+provide('editarProduto', editarProduto)
 
 const visible = ref(true)
 const options = ref([])
