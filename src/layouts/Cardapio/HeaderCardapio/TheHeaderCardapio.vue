@@ -55,6 +55,7 @@ import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
+const { categoriaSelecionada } = storeToRefs(useCardapioStore())
 
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
@@ -68,8 +69,6 @@ watch(
     // categoriaSelecionada.value = options[0]
   }
 )
-
-const categoriaSelecionada = ref('')
 </script>
 
 <style lang="sass">

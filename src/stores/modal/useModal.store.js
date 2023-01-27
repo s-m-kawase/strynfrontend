@@ -23,8 +23,10 @@ export const useModalStore = defineStore('modalStore', () => {
     modalProdutoCreateIsOpen.value = true
   }
   const openProdutoEditModal = async (id) => {
+
     await getItemProduto(id)
     modalProdutoEditIsOpen.value = true
+
   }
 
   const openCategoriaCreateModal = () => {

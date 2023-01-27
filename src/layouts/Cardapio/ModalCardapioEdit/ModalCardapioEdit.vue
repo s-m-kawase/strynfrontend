@@ -27,7 +27,7 @@
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="editarProduto(itemProduto.id, categoriaSelecionada)"
+        @submit.prevent="handleSubmitEdit(itemProduto.id, categoriaSelecionada)"
       >
         <q-tab-panels v-model="tab" animated>
           <q-tab-panel name="detalhes">
@@ -70,8 +70,12 @@ const { setNovoPrato, handleCategoria } = useCardapioStore()
 const editarProduto = inject('editarProduto')
 const tab = ref('detalhes')
 
-console.log(itemProduto.id)
 const modal = ref(null)
+
+function handleSubmitEdit(id, categoria) {
+  console.log(id, categoriaSelecionada)
+  editarProduto(id, categoria)
+}
 </script>
 
 <style lang="sass"></style>

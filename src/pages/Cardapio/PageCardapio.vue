@@ -16,7 +16,7 @@
             <div class="flex mb-20">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
-                  {{ categoriaSelecionada }}
+                  {{ categoriaSelecionada.nome }}
                 </h3>
               </div>
             </div>
