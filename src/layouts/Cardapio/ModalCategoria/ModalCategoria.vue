@@ -45,13 +45,14 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
+const openComplementoCreateModal = inject('openComplementoCreateModal')
 
 const tituloCategoria = ref('')
 const modal = ref(null)

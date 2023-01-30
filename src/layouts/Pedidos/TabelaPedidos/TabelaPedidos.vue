@@ -103,7 +103,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="$emit('openModal', 'right', 'visualizar-pedido')"
+            @click="openPedidoViewModal"
           >
           </o-button>
         </q-td>
@@ -121,7 +121,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -130,19 +130,9 @@ import OTable from 'src/components/Table/OTable.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-
 const $q = useQuasar()
-const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
-
-const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
-  useCardapioStore()
-)
-
-defineProps({
-  pratos_por_categoria: Array,
-})
-
-const emits = defineEmits(['openModal'])
+// const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
+const openPedidoViewModal = inject('openPedidoViewModal')
 
 const columns = [
   {

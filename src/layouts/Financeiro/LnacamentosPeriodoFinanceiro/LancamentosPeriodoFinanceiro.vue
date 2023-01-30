@@ -6,16 +6,31 @@
     período.
   </p>
   <div class="mt-16">
-    <base-card>
+    <base-card v-if="temRepasse">
       <h3 class="text-title-7 text-neutral-80">Repasses em 4 semanas</h3>
-      <div class="info max-w-[7.8125rem]">
+      <div class="info">
         <p class="text-neutral-75 text-paragraph-5 mt-12">Último repasse</p>
-        <p><span class="text-paragraph-3">R$</span>1002,00 - Pago</p>
+        <p class="text-paragraph-1 text-alert-green mt-6">
+          <span class="text-paragraph-3">R$ </span>1002,00 - Pago
+        </p>
+      </div>
+    </base-card>
+    <base-card v-else>
+      <h3 class="text-title-7 text-neutral-80">Repasses semanais</h3>
+      <div class="info">
+        <p class="text-neutral-75 text-paragraph-5 mt-12">
+          Sem repasses no período
+        </p>
       </div>
     </base-card>
   </div>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import BaseCard from 'src/components/Card/BaseCard.vue'
+import { storeToRefs } from 'pinia'
+import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
+
+const { temRepasse } = storeToRefs(useFinanceiroStore())
 </script>

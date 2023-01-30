@@ -3,7 +3,7 @@
     <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">Novo complemento</h1>
+          <h1 class="text-title-3">Novo grupo de complemento</h1>
           <button
             type="button"
             class="cursor-pointer"

@@ -76,7 +76,11 @@
         Aparece na listagem e no detalhe do prato.
       </p>
       <base-card-dashed class="w-full h-[237px] mt-12">
-        <o-foto-upload @imageUrl="getFoto" />
+        <q-img
+          :src="itemProduto.foto"
+          spinner-color="white"
+          class="w-full h-full rounded-md"
+        ></q-img>
       </base-card-dashed>
     </div>
   </div>
@@ -132,6 +136,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 const { categorias } = storeToRefs(useCardapioStore())
+const { itemProduto } = storeToRefs(useCardapioStore())
 
 const props = defineProps([
   'nome',
@@ -150,13 +155,13 @@ const emit = defineEmits([
   'update:foto',
 ])
 const tamanhoFome = ref('')
-const foto = ref()
+const imgPrato = ref(props.foto)
 
 const getFoto = async (value) => {
   console.log(value)
-  foto.value = value
+  imgPrato.value = value
   await nextTick()
-  emit('update:foto', foto.value)
+  emit('update:foto', imgPrato.value)
 }
 const categoriaSelecionada = ref('')
 

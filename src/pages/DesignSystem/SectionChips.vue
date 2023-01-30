@@ -73,13 +73,16 @@
     </div>
 
     <p class="mt-16 mb-8">Counter</p>
-    <div class="flex gap-8">
-      <o-counter bg="--primary-pure" color="--neutral-100" @click="count++">{{
-        count
-      }}</o-counter>
-      <o-counter bg="--neutral-100" color="--white" @click="count--">{{
-        count
-      }}</o-counter>
+    <div class="flex gap-8 counter-container">
+      <label class="text-paragraph-3">Label</label>
+      <o-counter color="--neutral-100" @click="count--">
+        <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+      </o-counter>
+
+      <p class="counter-value text-paragraph-1">{{ count }}</p>
+      <o-counter color="--neutral-100" @click="count++">
+        <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
+      </o-counter>
     </div>
     <syntax-highlight :code="code"></syntax-highlight>
   </q-card>
@@ -113,7 +116,17 @@ import OChip from "src/components/OChip.vue";
 <q-badge rounded class="bg-primary-pure w-8 h-8"></q-badge>
 
 //Counter
-<o-counter bg="--primary-pure" color="--neutral-100">1</o-counter>
+  <div class="flex gap-8 counter-container">
+    <label class="text-paragraph-3">Label</label>
+    <o-counter color="--neutral-100" @click="count--">
+      <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+    </o-counter>
+    <p class="counter-value">{{ count }}</p>
+
+    <o-counter color="--neutral-100" @click="count++">
+      <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
+  </o-counter>
+  </div>
 
 //Chip
 <o-chip size="md">Chip MD</o-chip>
@@ -134,6 +147,26 @@ const desert = ref({
 </script>
 
 <style lang="sass" scoped>
+
+.counter-container
+  width: max-content
+  border: 1px solid rgba(1, 7, 27, 0.1)
+  padding: .75rem
+  align-items: center
+  justify-content: space-between
+  min-width:10rem
+  border-radius:.1875rem
+  position: relative
+  height: 3rem
+  label
+    position: absolute
+    top: -8px
+    background: white
+    color: rgba(var(--neutral-100), 1) !important
+    font-weight: 400
+  .counter-value
+    font-weight: 300
+    color: rgba(var(--neutral-80), 1) !important
 .overlapping
   border: 2px solid white
   position: absolute

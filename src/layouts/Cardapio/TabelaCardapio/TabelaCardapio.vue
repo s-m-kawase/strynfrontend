@@ -1,6 +1,6 @@
 <template>
   <o-table
-    :rows="pratosPorCategoria"
+    :rows="produtosPorCategoria"
     v-if="categoriaSelecionada"
     :columns="columns"
     row-key="name"
@@ -67,7 +67,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="$emit('openModal', 'right', 'novo-item')"
+            @click="openProdutoEditModal(props.row.id)"
           >
           </o-button>
         </q-td>
@@ -85,27 +85,28 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, defineEmits, inject } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import useModal from 'src/composables/useModal'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
-const { openModal } = useModal()
+const openProdutoEditModal = inject('openProdutoEditModal')
 
 const $q = useQuasar()
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { pratosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
+const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
   useCardapioStore()
 )
 
+const { getItemProduto } = useCardapioStore()
+
 defineProps({
-  pratos_por_categoria: Array,
+  produtos_por_categoria: Array,
 })
 
 const columns = [
@@ -143,6 +144,8 @@ const columns = [
     align: 'center',
   },
 ]
+
+const emit = defineEmits(['openModal'])
 
 // function wrapCsvValue(val, formatFn, row) {
 //   let formatted = formatFn !== void 0 ? formatFn(val, row) : val

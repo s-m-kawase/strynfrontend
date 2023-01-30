@@ -59,6 +59,40 @@
       <p class="text-neutral-75 text-paragraph-2 !font-light mt-6">
         O cliente pode ou não selecionar os itens
       </p>
+      <div class="flex">
+        <div class="flex gap-8 counter-container mt-24 mr-24">
+          <label class="text-paragraph-3">Mínimo</label>
+          <o-counter
+            color="--neutral-100"
+            @click="
+              quantidadeMinima > 0 ? quantidadeMinima-- : quantidadeMinima
+            "
+          >
+            <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+          </o-counter>
+
+          <p class="counter-value text-paragraph-1">{{ quantidadeMinima }}</p>
+          <o-counter color="--neutral-100" @click="quantidadeMinima++">
+            <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
+          </o-counter>
+        </div>
+        <div class="flex gap-8 counter-container mt-24">
+          <label class="text-paragraph-3">Máximo</label>
+          <o-counter
+            color="--neutral-100"
+            @click="
+              quantidadeMaxima > 0 ? quantidadeMaxima-- : quantidadeMaxima
+            "
+          >
+            <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+          </o-counter>
+
+          <p class="counter-value text-paragraph-1">{{ quantidadeMaxima }}</p>
+          <o-counter color="--neutral-100" @click="quantidadeMaxima++">
+            <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
+          </o-counter>
+        </div>
+      </div>
     </section>
   </q-scroll-area>
 </template>
@@ -72,13 +106,15 @@ import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import OCounter from 'src/components/Counter/OCounter.vue'
 
 const props = defineProps(['nome'])
 const emit = defineEmits(['update:nome'])
 
 const obrigatoriedade = ref(false)
 
-const categoriaSelecionada = ref('')
+const quantidadeMinima = ref(0)
+const quantidadeMaxima = ref(0)
 
 function ruleSelect(val) {
   if (val === null) {
@@ -87,7 +123,27 @@ function ruleSelect(val) {
 }
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
+
+.counter-container
+  width: max-content
+  border: 1px solid rgba(1, 7, 27, 0.1)
+  padding: .75rem
+  align-items: center
+  justify-content: space-between
+  min-width:10rem
+  border-radius:.1875rem
+  position: relative
+  height: 3rem
+  label
+    position: absolute
+    top: -8px
+    background: white
+    color: rgba(var(--neutral-100), 1) !important
+    font-weight: 400
+  .counter-value
+    font-weight: 300
+    color: rgba(var(--neutral-80), 1) !important
 
 textarea
   resize: none
