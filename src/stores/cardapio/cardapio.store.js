@@ -168,5 +168,19 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     if (id) filterprodutosFromCategory(value, id);
   }
 
-  return { categoriaSelecionada, produtosPorCategoria, produtos, handleCategoria, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setNovoPrato, getItemProduto, itemProduto, editarProduto }
+  async function changeStatus(id) {
+    try {
+      const formData = new FormData()
+      formData.append("status_venda", itemProduto.value.status_venda);
+      const { data } = await api.patch(`${URLS.itens_cardapio}${id}/`, formData, {
+        headers: { "Content-type": "multipart/form-data" }
+      })
+      return data.value
+    }
+    catch (err) {
+      return err
+    }
+  }
+
+  return { categoriaSelecionada, produtosPorCategoria, produtos, handleCategoria, isLoading, getProdutos, setProdutos, getCategorias, setCategorias, categorias, novaCategoria, setCategoriaSelecionada, setNovoPrato, getItemProduto, itemProduto, editarProduto, changeStatus }
 })

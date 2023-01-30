@@ -124,12 +124,12 @@
 import { ref, onMounted, inject } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 const openPedidoViewModal = inject('openPedidoViewModal')

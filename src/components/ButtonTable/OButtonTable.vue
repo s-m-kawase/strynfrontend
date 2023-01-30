@@ -5,7 +5,6 @@
     :padding="setPadding"
     :size="setSize"
     :style="{ minHeight: setHeight }"
-    @update:model="() => alert('oi')"
     :options="[
       { label: 'Pausado', value: false },
       { label: 'Ativar', value: true },
