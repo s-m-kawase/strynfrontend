@@ -10,7 +10,6 @@
       <q-tr :props="props">
         <q-td key="item" :props="props">
           <div class="flex flex-nowrap gap-8 items-center">
-            asdasdasd
             <div class="img-prato flex-shrink-0 w-[5.25rem]">
               <q-img
                 :src="
