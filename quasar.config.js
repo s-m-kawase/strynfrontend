@@ -73,7 +73,7 @@ module.exports = configure(function (ctx) {
       // publicPath: 'dist/spa',
       // analyze: true,
       env: {
-        API_URL: ctx.dev ? 'https://stryn.dokku.outboxsistemas.com/api/' : ''
+        API_URL: ctx.dev ? 'https://stryn.dokku.outboxsistemas.com/api/' : 'https://stryn.dokku.outboxsistemas.com/api/'
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
