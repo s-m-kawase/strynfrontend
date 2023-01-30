@@ -1,7 +1,8 @@
-import { defineStore } from 'pinia'
+import { defineStore, storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
+import { useModalStore } from 'src/stores/modal/useModal.store'
 
 const { URLS } = api.defaults
 
@@ -13,6 +14,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const produtosPorCategoria = ref([])
   const categoriaSelecionada = ref('')
   const itemProduto = ref({});
+  const { modalCategoriaCreateIsOpen } = storeToRefs(useCardapioStore())
 
 
 
@@ -118,6 +120,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         status: false
       })
       categorias.value.push(data)
+      modalCategoriaCreateIsOpen.value = false
 
       return true
     }
@@ -136,7 +139,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoPrato(obj, id, categoriaAtual) {
     const formData = new FormData()
-    formData.append("categoria", obj.categoria.id)
+    formData.append("categoria", JSON.stringify(obj.categoria))
     formData.append("nome", obj.nome);
     formData.append("descricao", obj.descricao);
     formData.append("preco", obj.preco);
@@ -150,9 +153,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       produtosPorCategoria.value.unshift(data)
       await getProdutos(categoriaAtual.id)
       handleCategoria(obj.categoria)
-
-
-
       return data
     }
     catch (e) {

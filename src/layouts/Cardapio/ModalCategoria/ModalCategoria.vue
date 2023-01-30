@@ -13,7 +13,11 @@
           </button>
         </div>
       </div>
-      <q-form ref="form" class="flex flex-col h-full flex-nowrap">
+      <q-form
+        ref="form"
+        class="flex flex-col h-full flex-nowrap"
+        @submit.prevent="handleSubmit(tituloCategoria)"
+      >
         <div class="px-24">
           <o-input
             class="w-full mt-32"
@@ -32,10 +36,7 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton
-            size="lg"
-            primary
-            @click="() => novaCategoria(tituloCategoria)"
+          <OButton size="lg" type="submit" primary
             >Adicionar nova categoria</OButton
           >
         </q-card-actions>
@@ -58,4 +59,9 @@ const tituloCategoria = ref('')
 const modal = ref(null)
 
 const { novaCategoria, categorias, isLoading } = useCardapioStore()
+
+async function handleSubmit(titulo) {
+  if (!tituloCategoria.value) return
+  await novaCategoria(titulo)
+}
 </script>
