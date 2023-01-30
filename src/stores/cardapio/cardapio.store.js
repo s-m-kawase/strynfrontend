@@ -139,7 +139,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoPrato(obj, id, categoriaAtual) {
     const formData = new FormData()
-    formData.append("categoria", obj.categoria.id)
+    formData.append("categoria", JSON.stringify(obj.categoria))
     formData.append("nome", obj.nome);
     formData.append("descricao", obj.descricao);
     formData.append("preco", obj.preco);
