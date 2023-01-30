@@ -56,9 +56,10 @@
             toggle-color="primary"
             toggle-text-color="white"
             text-color="neutral-60"
-            v-model="props.row.status_venda"
+            :model-value="props.row.status_venda"
             @update:model-value="setStatusVenda(props.row.id)"
           >
+            {{ props.row.status_venda }}
           </o-button-table>
         </q-td>
         <q-td key="acoes" :props="props">
@@ -93,6 +94,8 @@ import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+
+const { changeStatus } = useCardapioStore()
 
 const openProdutoEditModal = inject('openProdutoEditModal')
 
@@ -144,8 +147,6 @@ const columns = [
     align: 'center',
   },
 ]
-
-const emit = defineEmits(['openModal'])
 
 // function wrapCsvValue(val, formatFn, row) {
 //   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
@@ -202,6 +203,10 @@ const emit = defineEmits(['openModal'])
 //     console.log('inativo')
 //   }
 // }
+
+function setStatusVenda(id) {
+  changeStatus(id)
+}
 </script>
 
 <style lang="sass">

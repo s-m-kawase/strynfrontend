@@ -47,6 +47,38 @@
             hide-bottom
           ></o-table>
         </div>
+        <ul class="mt-16">
+          <li
+            class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
+          >
+            <p class="text-paragraph-2 text-neutral-75">Subtotal</p>
+            <span class="block text-paragraph-5 text-neutral-75"
+              >R$ 106,70</span
+            >
+          </li>
+          <li
+            class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
+          >
+            <p class="text-paragraph-5 text-neutral-75">
+              10% - Taxa de atendimento
+            </p>
+            <span class="block text-paragraph-5 text-neutral-75">R$ 10,67</span>
+          </li>
+          <li
+            class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
+          >
+            <p class="text-paragraph-5 text-neutral-75">
+              3x - Couvert Artístico p/ pessoa
+            </p>
+            <span class="block text-paragraph-5 text-neutral-75">R$ 30,00</span>
+          </li>
+          <li
+            class="flex items-center justify-between border-b border-neutral-30 py-6"
+          >
+            <p class="text-paragraph-2 text-neutral-100">Total</p>
+            <span class="block text-paragraph-2 text-neutral-75">R$ 30,00</span>
+          </li>
+        </ul>
       </section>
 
       <section class="pt-24 px-24">
@@ -61,10 +93,24 @@
 
           <q-card>
             <q-card-section class="p-0 mt-24">
-              Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quidem,
-              eius reprehenderit eos corrupti commodi magni quaerat ex numquam,
-              dolorum officiis modi facere maiores architecto suscipit iste
-              eveniet doloribus ullam aliquid.
+              <ul class="mb-16">
+                <li class="flex items-center justify-between py-6">
+                  <p class="text-paragraph-2 text-neutral-100">
+                    Campanha instagram Juliete
+                  </p>
+                  <span class="block text-paragraph-2 text-neutral-100"
+                    >-R$ 6,00</span
+                  >
+                </li>
+                <li class="flex items-center justify-between py-6">
+                  <p class="text-paragraph-5 text-neutral-75">
+                    Pago pela Stryn
+                  </p>
+                  <span class="block text-paragraph-5 text-neutral-100"
+                    >-R$ 6,00</span
+                  >
+                </li>
+              </ul>
             </q-card-section>
           </q-card>
         </o-accordion>

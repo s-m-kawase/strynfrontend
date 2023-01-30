@@ -16,6 +16,7 @@ module.exports = {
       'neutral-75': withOpacity('--neutral-75'),
       'neutral-70': withOpacity('--neutral-70'),
       'neutral-60': withOpacity('--neutral-60'),
+      'neutral-50': withOpacity('--neutral-50'),
       'neutral-30': withOpacity('--neutral-30'),
       'neutral-20': withOpacity('--neutral-20'),
       'neutral-10': withOpacity('--neutral-10'),
