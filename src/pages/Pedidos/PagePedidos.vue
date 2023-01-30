@@ -11,7 +11,7 @@
           <the-header-pedidos />
 
           <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
-            <TabelaPedidos @openModal="openModal" />
+            <TabelaPedidos />
           </div>
         </div>
       </div>
@@ -21,12 +21,12 @@
   <ModalPedido
     ref="modal"
     :position="position"
-    v-model="modalViewPedidosIsOpen"
+    v-model="modalPedidoViewIsOpen"
   />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
@@ -34,6 +34,14 @@ import menuList from 'src/utils/menuList.js'
 import TheHeaderPedidos from 'src/layouts/Pedidos/HeaderPedidos/TheHeaderPedidos.vue'
 import TabelaPedidos from 'src/layouts/Pedidos/TabelaPedidos/TabelaPedidos.vue'
 import ModalPedido from 'src/layouts/Pedidos/ModalPedido/ModalPedido.vue'
+
+import { useModalStore } from 'src/stores/modal/useModal.store'
+
+const { openPedidoViewModal } = useModalStore()
+
+const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
+
+provide('openPedidoViewModal', openPedidoViewModal)
 </script>
 
 <style lang="sass">

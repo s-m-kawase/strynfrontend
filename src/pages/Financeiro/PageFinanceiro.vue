@@ -15,7 +15,7 @@
           <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
             <LancamentosPeriodoFinanceiro />
             <div class="mt-16">
-              <TabelaFinanceiro @openModal="openModal" />
+              <TabelaFinanceiro />
             </div>
           </div>
         </div>
@@ -26,12 +26,12 @@
   <ModalFinanceiro
     ref="modal"
     :position="position"
-    v-model="modalViewFinancaIsOpen"
+    v-model="modalFinancaViewIsOpen"
   />
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
@@ -41,6 +41,14 @@ import VisaoGeralFinanceiro from 'src/layouts/Financeiro/VisaoGeralFinanceiro/Vi
 import LancamentosPeriodoFinanceiro from 'src/layouts/Financeiro/LnacamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
 import TabelaFinanceiro from 'src/layouts/Financeiro/TabelaFinanceiro/TabelaFinanceiro.vue'
 import ModalFinanceiro from 'src/layouts/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
+
+import { useModalStore } from 'src/stores/modal/useModal.store'
+
+const { openFinancaViewModal } = useModalStore()
+
+const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
+
+provide('openFinancaViewModal', openFinancaViewModal)
 </script>
 
 <style lang="sass">

@@ -227,6 +227,16 @@
 </symbol>
 
 
+<symbol id="icon-plus" viewBox="0 0 32 32">
+<path fill="none" stroke="#494e57" style="stroke: var(--color1, #494e57)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3.2" d="M16 3.2v25.6"></path>
+<path fill="none" stroke="#494e57" style="stroke: var(--color1, #494e57)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3.2" d="M28.8 16h-25.6"></path>
+</symbol>
+
+<symbol id="icon-minus" viewBox="0 0 160 32">
+<path fill="none" stroke="#494e57" style="stroke: var(--color1, #494e57)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="16" d="M144 16h-128"></path>
+</symbol>
+
+
 
 
 

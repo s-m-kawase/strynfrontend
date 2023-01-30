@@ -29,7 +29,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="$emit('openModal', 'right', 'visualizar-financa')"
+            @click="openFinancaViewModal"
           >
           </o-button>
         </q-td>
@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -60,7 +60,7 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const emits = defineEmits(['openModal'])
+const openFinancaViewModal = inject('openFinancaViewModal')
 
 const columns = [
   {

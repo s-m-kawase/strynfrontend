@@ -37,7 +37,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   function filterprodutosFromCategory(dadoSelect, id) {
     produtosPorCategoria.value = produtos.value.filter(
-      (prato) => prato.categoria === id
+      (prato) => prato.categoria.id === id
     )
     return produtosPorCategoria.value
   }
@@ -51,7 +51,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     console.log(id)
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.cardapio, { method: 'GET' })
+      const { data } = await api.get(URLS.itens_cardapio, { method: 'GET' })
       await setProdutos(data, id)
       return data
     } catch (err) {
@@ -65,7 +65,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
     try {
       isLoading.value = true
-      const { data } = await api.get(`${URLS.cardapio}${id}`, { method: 'GET' })
+      const { data } = await api.get(`${URLS.itens_cardapio}${id}`, { method: 'GET' })
       setItemProduto(data)
       console.log(data)
       return data.value
@@ -99,7 +99,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       // formData.append("foto", itemProduto.value.foto);
       formData.append("codigo_item", itemProduto.value.codigo_item);
       formData.append("status_venda", itemProduto.value.status_venda);
-      const { data } = await api.patch(`${URLS.cardapio}${id}/`, formData, {
+      const { data } = await api.patch(`${URLS.itens_cardapio}${id}/`, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
       await getProdutos(itemProduto.value.categoria)
@@ -143,7 +143,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     formData.append("foto", obj.foto);
     formData.append("codigo_item", obj.codigo_item);
     try {
-      const { data } = await api.post(URLS.cardapio, formData, {
+      const { data } = await api.post(URLS.itens_cardapio, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
 

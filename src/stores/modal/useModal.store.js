@@ -10,8 +10,8 @@ export const useModalStore = defineStore('modalStore', () => {
   const modalProdutoEditIsOpen = ref(false)
   const modalCategoriaCreateIsOpen = ref(false)
   const modalComplementoCreateIsOpen = ref(false)
-  const modalViewPedidosIsOpen = ref(false)
-  const modalViewFinancaIsOpen = ref(false)
+  const modalPedidoViewIsOpen = ref(false)
+  const modalFinancaViewIsOpen = ref(false)
   const position = ref('right')
   const situationModal = ref('')
 
@@ -38,18 +38,29 @@ export const useModalStore = defineStore('modalStore', () => {
     modalComplementoCreateIsOpen.value = true
   }
 
+
+  const openPedidoViewModal = () => {
+    modalPedidoViewIsOpen.value = true
+  }
+
+  const openFinancaViewModal = () => {
+    modalFinancaViewIsOpen.value = true
+  }
+
   return {
     position,
     modalProdutoCreateIsOpen,
     modalProdutoEditIsOpen,
     modalCategoriaCreateIsOpen,
     modalComplementoCreateIsOpen,
-    modalViewPedidosIsOpen,
-    modalViewFinancaIsOpen,
+    modalPedidoViewIsOpen,
+    modalFinancaViewIsOpen,
     openProdutoCreateModal,
     openProdutoEditModal,
     openCategoriaCreateModal,
-    openComplementoCreateModal
+    openComplementoCreateModal,
+    openFinancaViewModal,
+    openPedidoViewModal
   }
 
 })

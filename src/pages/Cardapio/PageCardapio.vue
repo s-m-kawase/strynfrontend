@@ -57,6 +57,7 @@
 import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
@@ -66,7 +67,6 @@ import ModalCardapioEdit from 'src/layouts/Cardapio/ModalCardapioEdit/ModalCarda
 import ModalCategoria from 'src/layouts/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/layouts/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/layouts/Cardapio/TabelaCardapio/TabelaCardapio.vue'
-import { useModalStore } from 'src/stores/modal/useModal.store'
 
 const {
   openProdutoCreateModal,
