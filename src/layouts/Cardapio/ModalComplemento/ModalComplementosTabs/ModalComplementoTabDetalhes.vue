@@ -18,7 +18,7 @@
       <h3 class="text-title-7 text-neutral-100">Obrigatoriedade</h3>
       <div class="mt-24">
         <q-item tag="label" v-ripple class="flex-col px-0">
-          <q-item-section avatar>
+          <q-item-section>
             <o-radio
               size="md"
               :val="false"
@@ -35,7 +35,7 @@
           </q-item-section>
         </q-item>
         <q-item tag="label" v-ripple class="flex-col mt-16 px-0">
-          <q-item-section avatar>
+          <q-item-section>
             <o-radio
               size="md"
               :val="true"

@@ -13,11 +13,22 @@
             :options="options"
           ></the-header-cardapio>
           <section class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
-            <div class="flex mb-20">
+            <div class="flex mb-20 justify-between">
               <div class="title">
                 <h3 class="text-title-4 font-light text-neutral-100">
                   {{ categoriaSelecionada.nome }}
                 </h3>
+              </div>
+              <div class="filtro">
+                <o-button-table
+                  size="sm"
+                  toggle-color="primary"
+                  toggle-text-color="white"
+                  text-color="neutral-60"
+                  v-model="filtro"
+                  @update:model-value="filtrarPorStatus"
+                >
+                </o-button-table>
               </div>
             </div>
             <TabelaCardapio />
@@ -67,6 +78,7 @@ import ModalCardapioEdit from 'src/layouts/Cardapio/ModalCardapioEdit/ModalCarda
 import ModalCategoria from 'src/layouts/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/layouts/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/layouts/Cardapio/TabelaCardapio/TabelaCardapio.vue'
+import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
 const {
   openProdutoCreateModal,
@@ -108,10 +120,23 @@ provide('editarProduto', editarProduto)
 const visible = ref(true)
 const options = ref([])
 
+const filtro = ref(false)
 const nomeCategoria = ref('')
 
 const setInitialValues = () => {
   options.value = categorias.value
+}
+
+function filtrarPorStatus() {
+  if (filtro.value === true) {
+    produtosPorCategoria.value = produtosPorCategoria.value.sort(
+      (a, b) => Number(b.status_venda) - Number(a.status_venda)
+    )
+  } else {
+    produtosPorCategoria.value = produtosPorCategoria.value.sort(
+      (a, b) => Number(a.status_venda) - Number(b.status_venda)
+    )
+  }
 }
 
 watch(
