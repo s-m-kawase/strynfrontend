@@ -6,7 +6,7 @@ const { URLS } = api.defaults
 
 export const useFinanceiroStore = defineStore('financeiroStore', () => {
 
-  const temRepasse = ref(true)
+  const temRepasse = ref(false)
 
 
 

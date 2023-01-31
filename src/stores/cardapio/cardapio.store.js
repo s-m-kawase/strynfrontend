@@ -168,10 +168,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     if (id) filterprodutosFromCategory(value, id);
   }
 
-  async function changeStatus(id) {
+  async function changeStatus(id, valor) {
     try {
       const formData = new FormData()
-      formData.append("status_venda", itemProduto.value.status_venda);
+      formData.append("status_venda", valor);
       const { data } = await api.patch(`${URLS.itens_cardapio}${id}/`, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
