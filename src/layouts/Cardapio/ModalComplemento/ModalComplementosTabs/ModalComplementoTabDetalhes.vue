@@ -18,7 +18,7 @@
       <h3 class="text-title-7 text-neutral-100">Obrigatoriedade</h3>
       <div class="mt-24">
         <q-item tag="label" v-ripple class="flex-col px-0">
-          <q-item-section avatar>
+          <q-item-section>
             <o-radio
               size="md"
               :val="false"
@@ -35,7 +35,7 @@
           </q-item-section>
         </q-item>
         <q-item tag="label" v-ripple class="flex-col mt-16 px-0">
-          <q-item-section avatar>
+          <q-item-section>
             <o-radio
               size="md"
               :val="true"
@@ -108,13 +108,13 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OCounter from 'src/components/Counter/OCounter.vue'
 
-const props = defineProps(['nome'])
-const emit = defineEmits(['update:nome'])
-
 const obrigatoriedade = ref(false)
 
 const quantidadeMinima = ref(0)
 const quantidadeMaxima = ref(0)
+
+const props = defineProps(['nome_grupo', 'obrigatoriedade'])
+const emit = defineEmits(['update:nome_grupo', 'update:obrigatoriedade'])
 
 function ruleSelect(val) {
   if (val === null) {

@@ -14,7 +14,7 @@
           </div>
           <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
             <LancamentosPeriodoFinanceiro />
-            <div class="mt-16">
+            <div class="mt-16" v-if="temRepasse">
               <TabelaFinanceiro />
             </div>
           </div>
@@ -38,17 +38,19 @@ import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderFinanceiro from 'src/layouts/Financeiro/HeaderFinanceiro/TheHeaderFinanceiro.vue'
 import VisaoGeralFinanceiro from 'src/layouts/Financeiro/VisaoGeralFinanceiro/VisaoGeralFinanceiro.vue'
-import LancamentosPeriodoFinanceiro from 'src/layouts/Financeiro/LnacamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
+import LancamentosPeriodoFinanceiro from 'src/layouts/Financeiro/LancamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
 import TabelaFinanceiro from 'src/layouts/Financeiro/TabelaFinanceiro/TabelaFinanceiro.vue'
 import ModalFinanceiro from 'src/layouts/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
-
 import { useModalStore } from 'src/stores/modal/useModal.store'
+import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
 const { openFinancaViewModal } = useModalStore()
 
 const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
+const { temRepasse } = storeToRefs(useFinanceiroStore())
 
 provide('openFinancaViewModal', openFinancaViewModal)
+provide('temRepasse', temRepasse)
 </script>
 
 <style lang="sass">

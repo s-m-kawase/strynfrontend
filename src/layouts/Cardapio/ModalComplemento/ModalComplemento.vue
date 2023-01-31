@@ -27,7 +27,30 @@
       <q-form ref="form" class="flex flex-col h-full flex-nowrap">
         <q-tab-panels v-model="tab" animated class="h-full">
           <q-tab-panel name="detalhes">
-            <ModalComplementoTabDetalhes />
+            <ModalComplementoTabDetalhes
+              v-model:obrigatoriedade="
+                inputModels.grupo_complemento.obrigatoriedade
+              "
+              v-model:nome_grupo="inputModels.grupo_complemento.nome"
+              v-model:nome_complemento="
+                inputModels.grupo_complemento.complemento.nome
+              "
+              v-model:codigo_complemento="
+                inputModels.grupo_complemento.complemento.codigo_complemento
+              "
+              v-model:descricao_complemento="
+                inputModels.grupo_complemento.complemento.descricao
+              "
+              v-model:preco_complemento="
+                inputModels.grupo_complemento.complemento.preco
+              "
+              v-model:status_venda_complemento="
+                inputModels.grupo_complemento.complemento.status_venda
+              "
+              v-model:foto_complemento="
+                inputModels.grupo_complemento.complemento.foto
+              "
+            />
           </q-tab-panel>
           <q-tab-panel name="complementos">
             <ModalComplementoTabComplementos />
@@ -45,17 +68,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplementoTabDetalhes.vue'
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 
+const { inputModels } = storeToRefs(useCardapioStore())
 const tab = ref('detalhes')
 
 const modal = ref(null)
+
+provide('inputModels', inputModels.value)
 
 defineProps({
   position: String,

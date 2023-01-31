@@ -1,6 +1,6 @@
 <template>
-  <q-scroll-area style="min-height: 200px; width: 100%">
-    <div class="complementos-container">
+  <div class="complementos-container">
+    <section>
       <div class="titulo-secao-modal">
         <h3 class="text-title-4 leading-6 text-neutral-100">Complementos</h3>
         <p class="text-paragraph-2 text-neutral-75">
@@ -12,18 +12,48 @@
           >Novo grupo de complementos</o-button
         >
       </div>
-    </div>
-  </q-scroll-area>
+    </section>
+
+    <section class="border-b border-neutral-30 mt-24">
+      <h3 class="text-title-7 text-neutral-100">Selecione uma opção</h3>
+      <div class="mt-16">
+        <q-item tag="label" v-ripple class="flex-col px-0">
+          <o-radio
+            size="md"
+            :val="false"
+            v-model="temComplementos"
+            label="Não, este item não tem complementos"
+          ></o-radio>
+        </q-item>
+        <q-item tag="label" v-ripple class="flex-col px-0">
+          <o-radio
+            size="md"
+            :val="true"
+            v-model="temComplementos"
+            label="Sim, este item tem complementos"
+          ></o-radio>
+        </q-item>
+      </div>
+    </section>
+  </div>
 </template>
 
 <script setup>
 import { ref, defineEmits, inject } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
+import ORadio from 'src/components/Radio/ORadio.vue'
 
 const openComplementoCreateModal = inject('openComplementoCreateModal')
+
+const temComplementos = ref(false)
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
+
+body.desktop
+  .q-hoverable:hover
+    > .q-focus-helper
+        background: transparent !important
 .complementos-container
   padding: 2rem 1.5rem 1.5rem 1.5rem
   .titulo-secao-modal

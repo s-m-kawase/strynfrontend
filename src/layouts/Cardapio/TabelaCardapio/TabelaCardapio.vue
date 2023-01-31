@@ -40,13 +40,7 @@
           <div class="flex items-center flex-nowrap">
             <p class="line-through mr-64">R$ {{ props.row.preco }}</p>
 
-            <o-input
-              class="w-full bg-white"
-              size="lg"
-              v-model="preco"
-              type="text"
-              name="name"
-            >
+            <o-input class="w-full bg-white" size="lg" type="text" name="name">
             </o-input>
           </div>
         </q-td>
@@ -56,10 +50,11 @@
             toggle-color="primary"
             toggle-text-color="white"
             text-color="neutral-60"
-            :model-value="props.row.status_venda"
-            @update:model-value="setStatusVenda(props.row.id)"
+            v-model="props.row.status_venda"
+            @update:model-value="
+              setStatusVenda(props.row.id, props.row.status_venda)
+            "
           >
-            {{ props.row.status_venda }}
           </o-button-table>
         </q-td>
         <q-td key="acoes" :props="props">
@@ -107,10 +102,6 @@ const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
 )
 
 const { getItemProduto } = useCardapioStore()
-
-defineProps({
-  produtos_por_categoria: Array,
-})
 
 const columns = [
   {
@@ -204,8 +195,9 @@ const columns = [
 //   }
 // }
 
-function setStatusVenda(id) {
-  changeStatus(id)
+function setStatusVenda(id, valor) {
+  console.log(id.valor)
+  changeStatus(id, valor)
 }
 </script>
 
