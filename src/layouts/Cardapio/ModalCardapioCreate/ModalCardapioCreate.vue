@@ -38,6 +38,7 @@
               v-model:preco="inputModels.preco"
               v-model:codigo_item="inputModels.codigo_item"
               v-model:foto="inputModels.foto"
+              v-model:tamanho_fome="inputModels.tamanho_fome"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
@@ -56,7 +57,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -65,19 +66,9 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalCardapioTabDetalhesCreate from 'src/layouts/Cardapio/ModalCardapioCreate/ModalCardapioTabs/ModalCardapioTabDetalhesCreate.vue'
 import ModalCardapioTabComplementosCreate from './ModalCardapioTabs/ModalCardapioTabComplementosCreate.vue'
 
-const { itemProduto } = storeToRefs(useCardapioStore())
+const { inputModels } = storeToRefs(useCardapioStore())
 const { setNovoPrato, handleCategoria } = useCardapioStore()
 const tab = ref('detalhes')
-
-const inputModels = ref({
-  categoria: null,
-  nome: '',
-  descricao: '',
-  preco: null,
-  status_venda: false,
-  foto: null,
-  codigo_item: '',
-})
 
 const modal = ref(null)
 

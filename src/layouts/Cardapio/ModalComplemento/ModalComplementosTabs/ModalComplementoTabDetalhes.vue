@@ -108,13 +108,13 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OCounter from 'src/components/Counter/OCounter.vue'
 
-const props = defineProps(['nome'])
-const emit = defineEmits(['update:nome'])
-
 const obrigatoriedade = ref(false)
 
 const quantidadeMinima = ref(0)
 const quantidadeMaxima = ref(0)
+
+const props = defineProps(['nome_grupo', 'obrigatoriedade'])
+const emit = defineEmits(['update:nome_grupo', 'update:obrigatoriedade'])
 
 function ruleSelect(val) {
   if (val === null) {
