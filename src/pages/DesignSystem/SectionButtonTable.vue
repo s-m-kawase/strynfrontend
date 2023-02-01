@@ -31,7 +31,7 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import SyntaxHighlight from 'src/components/DesignSystem/SyntaxHighlight.vue'
 
-const model = ref('pausado')
+const model = ref(false)
 
 const code = `
 

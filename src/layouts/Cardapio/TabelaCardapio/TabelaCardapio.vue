@@ -108,10 +108,6 @@ const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
 
 const { getItemProduto } = useCardapioStore()
 
-defineProps({
-  produtos_por_categoria: Array,
-})
-
 const columns = [
   {
     style: ['width: 50%', 'paddingTop: 8px', 'paddingBottom: 8px'],
@@ -203,6 +199,8 @@ const columns = [
 //     console.log('inativo')
 //   }
 // }
+
+console.log(produtosPorCategoria.value)
 
 function setStatusVenda(id) {
   changeStatus(id)
