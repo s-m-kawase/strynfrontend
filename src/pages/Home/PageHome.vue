@@ -7,7 +7,7 @@
       class="home-page-container"
       style="padding-top: var(--top-size)"
     >
-      <StoreHeader @tree-points-click="openModalRight"></StoreHeader>
+      <StoreHeader></StoreHeader>
       <div class="main-container">
         <TabLink></TabLink>
         <TheAcompanhamento class="mt-16"></TheAcompanhamento>
