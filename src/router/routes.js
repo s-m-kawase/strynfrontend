@@ -5,6 +5,7 @@ import PageKanban from 'src/pages/Kanban/PageKanban.vue'
 import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
 import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 import PageFinanceiro from 'src/pages/Financeiro/PageFinanceiro.vue'
+import PageLogin from 'src/pages/Login/pageLogin.vue'
 
 const routes = [
   {
@@ -13,40 +14,57 @@ const routes = [
   },
 
   {
+    name: 'home',
     path: '/',
     component: PageHome,
+    meta: {
+      breadcrumbs: [{ label: 'Home', name: 'home' }],
+    },
+
 
   },
-
   {
+    name: 'cardapio',
     path: '/cardapio',
     component: PageCardapio,
+    meta: {
+
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Cardápio', name: 'cardapio' }],
+    },
 
   },
   {
+    name: 'pedidos',
     path: '/pedidos',
     component: PagePedidos,
+    meta: {
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Pedidos', name: 'pedidos' }
+      ],
+    },
   },
   {
+    name: 'financeiro',
     path: '/financeiro',
     component: PageFinanceiro,
+    meta: {
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Financeiro', name: 'financeiro' }
+      ],
+    },
   },
 
   {
-    path: '/kanban',
-    redirect: '/kanban/1/board'
+    path: '/login',
+    name: 'login',
+    component: PageLogin,
+    // meta: { transition: 'slide-right' },
   },
-  {
-    path: '/kanban/:id',
-    component: LayoutKanban,
 
-    children: [
-      {
-        path: 'board',
-        component: PageKanban,
-      },
-    ],
-  },
 ]
 
 

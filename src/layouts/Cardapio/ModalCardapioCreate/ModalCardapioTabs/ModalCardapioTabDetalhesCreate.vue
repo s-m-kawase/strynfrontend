@@ -91,31 +91,36 @@
       <o-radio
         size="md"
         val="Não se aplica"
-        v-model="tamanhoFome"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="Não se aplica"
       ></o-radio>
       <o-radio
         size="md"
         val="1 pessoa"
-        v-model="tamanhoFome"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="1 pessoa"
       ></o-radio>
       <o-radio
         size="md"
         val="2 pessoas"
-        v-model="tamanhoFome"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="2 pessoas"
       ></o-radio>
       <o-radio
         size="md"
         val="3 pessoa"
-        v-model="tamanhoFome"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="3 pessoa"
       ></o-radio>
       <o-radio
         size="md"
         val="4 pessoas"
-        v-model="tamanhoFome"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="4 pessoas"
       ></o-radio>
     </div>
@@ -140,6 +145,7 @@ const props = defineProps([
   'codigo_item',
   'categoria',
   'foto',
+  'tamanho_fome',
 ])
 const emit = defineEmits([
   'update:categoria',
@@ -148,6 +154,7 @@ const emit = defineEmits([
   'update:preco',
   'update:codigo_item',
   'update:foto',
+  'update:tamanho_fome',
 ])
 const tamanhoFome = ref('')
 const imgPrato = ref()

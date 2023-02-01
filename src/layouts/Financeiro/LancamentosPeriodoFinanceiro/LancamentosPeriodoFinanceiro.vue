@@ -27,10 +27,8 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
 import BaseCard from 'src/components/Card/BaseCard.vue'
-import { storeToRefs } from 'pinia'
-import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
-const { temRepasse } = storeToRefs(useFinanceiroStore())
+const temRepasse = inject('temRepasse')
 </script>

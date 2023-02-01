@@ -48,7 +48,7 @@
 
 <script setup>
 import { onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
 import MenuLogo from './MenuLogo.vue'
 import MenuLi from './MenuLi.vue'
 
@@ -64,7 +64,9 @@ const props = defineProps({
 const state = ref({
   open: false,
   hover: false,
+  passive: true,
 })
+
 const showHeader = ref(true)
 
 const sidebar = ref(null)
@@ -136,6 +138,21 @@ watch(
 //   },
 //   { deep: true }
 // )
+
+onBeforeRouteLeave(() => {
+  state.value = {
+    hover: false,
+    open: false,
+    passive: true,
+  }
+})
+
+onBeforeRouteUpdate(() => {
+  state.value = {
+    hover: false,
+    open: false,
+  }
+})
 
 function handleMouseEnter() {
   state.value.hover = true
