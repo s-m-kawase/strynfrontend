@@ -1,32 +1,20 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-home">
-    <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
-    <BaseHeader></BaseHeader>
-
-    <q-page-container
-      class="home-page-container"
-      style="padding-top: var(--top-size)"
-    >
-      <StoreHeader></StoreHeader>
-      <div class="main-container">
-        <TabLink></TabLink>
-        <TheAcompanhamento class="mt-16"></TheAcompanhamento>
-        <TheDesempenho class="mt-16"></TheDesempenho>
-      </div>
-      <router-view />
-    </q-page-container>
-  </q-layout>
+  <div>
+    <StoreHeader></StoreHeader>
+    <div class="main-container">
+      <TabLink></TabLink>
+      <TheAcompanhamento class="mt-16"></TheAcompanhamento>
+      <TheDesempenho class="mt-16"></TheDesempenho>
+    </div>
+  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import BaseHeader from 'src/components/Header/BaseHeader.vue'
-import StoreHeader from 'src/pages/Home/StoreHeader.vue'
-import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
-import TabLink from 'src/pages/Home/TabLinks.vue'
-import TheAcompanhamento from 'src/pages/Home/TheAcompanhamento.vue'
-import TheDesempenho from 'src/pages/Home/TheDesempenho.vue'
+import StoreHeader from 'src/components/Home/StoreHeader.vue'
+import TabLink from 'src/components/Home/TabLinks.vue'
+import TheAcompanhamento from 'src/components/Home/TheAcompanhamento.vue'
+import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
 </script>
 
 <style lang="sass">
