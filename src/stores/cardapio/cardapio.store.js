@@ -65,7 +65,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
     produtosPorCategoria.value = produtos.value.filter(
       (prato) => {
-        return prato.categoria === id
+        return prato.categoria.id === id
       }
     )
     return produtosPorCategoria.value
