@@ -5,6 +5,7 @@ import PageKanban from 'src/pages/Kanban/PageKanban.vue'
 import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
 import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 import PageFinanceiro from 'src/pages/Financeiro/PageFinanceiro.vue'
+import PageLogin from 'src/pages/Login/pageLogin.vue'
 
 const routes = [
   {
@@ -57,6 +58,12 @@ const routes = [
     },
   },
 
+  {
+    path: '/login',
+    name: 'login',
+    component: PageLogin,
+    // meta: { transition: 'slide-right' },
+  },
 
 ]
 
