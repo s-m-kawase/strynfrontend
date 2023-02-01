@@ -122,7 +122,17 @@ module.exports = {
 
     extend: {
       screens: {
+        md2: { 'max': '1180px' },
+        // => @media (max-width: 767px) { ... }
+
+        md: { 'max': '912px' },
+        // => @media (max-width: 912px) { ... }
+
         sm: { max: '48rem' },
+        // => @media (max-width: 768px) { ... }
+
+        xs: { max: '599px' },
+        // => @media (max-width: 599px) { ... }
       },
 
       backgroundImage: {
