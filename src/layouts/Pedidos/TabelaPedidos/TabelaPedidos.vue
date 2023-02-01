@@ -7,7 +7,12 @@
           01 de Outubro
         </p>
       </div>
-      <div class="periodo-item ml-24">
+      <q-icon
+        name="svguse:/icons.svg#icon-arrow"
+        size=".875rem"
+        class="mx-24"
+      ></q-icon>
+      <div class="periodo-item">
         <p class="block font-light text-neutral-80 text-sm">Até</p>
         <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
           31 de Outubro
@@ -15,7 +20,15 @@
       </div>
     </div>
   </div>
-  <o-table :rows="rows" :columns="columns" row-key="name" primary>
+  <o-table
+    :rows="rows"
+    :columns="columns"
+    row-key="name"
+    primary
+    v-model:pagination="pagination"
+    hide-pagination
+    :loading="loading"
+  >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="pedido" :props="props">
@@ -110,6 +123,14 @@
       </q-tr>
     </template>
   </o-table>
+  <div class="mt-16 flex justify-end">
+    <o-pagination
+      v-model="pagination.page"
+      :max="pagesNumber"
+      direction-links
+      gutter="6px"
+    />
+  </div>
 
   <!-- <q-inner-loading
     v-else
@@ -121,7 +142,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, inject } from 'vue'
+import { ref, onMounted, inject, computed } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import oButton from 'src/components/Button/OButton.vue'
@@ -129,6 +150,7 @@ import OTable from 'src/components/Table/OTable.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import OPagination from 'src/components/OPagination/OPagination.vue'
 
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
@@ -214,7 +236,43 @@ const rows = [
     valor_itens: 25.0,
     total_pedido: 10.9,
   },
+  {
+    pedido: {
+      numero: '103',
+      horario: '16:21',
+    },
+    pagamento: 'Crédito',
+    status: 'Cancelado',
+    incentivo_promocional: '-R$ 4,99 pagos pela loja',
+    valor_itens: 25.0,
+    total_pedido: 10.9,
+  },
+  {
+    pedido: {
+      numero: '103',
+      horario: '16:21',
+    },
+    pagamento: 'Crédito',
+    status: 'Cancelado',
+    incentivo_promocional: '-R$ 4,99 pagos pela loja',
+    valor_itens: 25.0,
+    total_pedido: 10.9,
+  },
 ]
+
+const loading = ref(false)
+
+const pagination = ref({
+  sortBy: 'desc',
+  descending: false,
+  page: 1,
+  rowsPerPage: 3,
+  // rowsNumber: xx if getting data from a server
+})
+
+const pagesNumber = computed(() =>
+  Math.ceil(rows.length / pagination.value.rowsPerPage)
+)
 
 // function wrapCsvValue(val, formatFn, row) {
 //   let formatted = formatFn !== void 0 ? formatFn(val, row) : val

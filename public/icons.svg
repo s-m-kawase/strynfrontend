@@ -236,7 +236,9 @@
 <path fill="none" stroke="#494e57" style="stroke: var(--color1, #494e57)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="16" d="M144 16h-128"></path>
 </symbol>
 
-
+<symbol id="icon-arrow" viewBox="0 0 37 32">
+<path fill="#868b96" style="fill: var(--color1, #868b96)" d="M20.75 32l-2.107-2.089 12.429-12.411h-31.071v-3h31.071l-12.429-12.411 2.107-2.089 16 16-16 16z"></path>
+</symbol>
 
 
 
