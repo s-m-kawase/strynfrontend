@@ -242,7 +242,7 @@
 
        -->
 
-      <q-form ref="form" @submit="onSubmit" class="mx-auto my-auto form-login">
+      <q-form ref="form" class="mx-auto my-auto form-login">
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
           <h3 class="text-title-2 text-primary-pure !font-medium">
             Fazer login
@@ -254,16 +254,10 @@
             Seja bem-vindo(a)!<br />
             Insira seu e-mail e senha para entrar em sua conta.
           </p>
-          <OInput
-            v-model="data.login"
-            :rules="[(val) => !!val || 'Campo Obrigatorio']"
-            size="lg"
-            label="Login"
-            ref="login"
-          ></OInput>
+          <OInput v-model="clara" size="lg" label="Login" ref="login"></OInput>
 
           <OInput
-            v-model="data.senha"
+            v-model="clara"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
@@ -319,13 +313,13 @@ import OCheck from 'src/components/Checkbox/OCheck.vue'
 // import gsap from 'gsap/dist/gsap'
 // import imageLogin from 'src/assets/image/bg-login.jpg'
 
-// const form = ref(null)
-// const type = ref('password')
-// const login = ref(null)
-// const router = useRouter()
-// const load = ref(false)
-// const permanecerConectado = ref(true)
-// const dev = process.env.development
+const form = ref(null)
+const type = ref('password')
+const login = ref(null)
+const router = useRouter()
+const load = ref(false)
+const permanecerConectado = ref(true)
+const dev = process.env.development
 
 // const data = ref({
 //   login: dev ? 'emanuel2' : '',
