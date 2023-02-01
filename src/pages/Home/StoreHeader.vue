@@ -28,7 +28,6 @@ const tab = ref('quadro')
 :root
   --store-header-bg: linear-gradient(90.4deg, rgba(77, 29, 215, 0.1) -0.7%, rgba(51, 119, 255, 0.1) 100%)
   --header-color: rgb(var(--neutral-60))
-  --breadcrumb-color: rgb(var(--primary-pure))
   --header-kanban-height: 8.75rem
 
 .store-header

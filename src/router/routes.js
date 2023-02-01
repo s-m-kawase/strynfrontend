@@ -13,40 +13,51 @@ const routes = [
   },
 
   {
+    name: 'home',
     path: '/',
     component: PageHome,
+    meta: {
+      breadcrumbs: [{ label: 'Home', name: 'home' }],
+    },
+
 
   },
-
   {
+    name: 'cardapio',
     path: '/cardapio',
     component: PageCardapio,
+    meta: {
+
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Cardápio', name: 'cardapio' }],
+    },
 
   },
   {
+    name: 'pedidos',
     path: '/pedidos',
     component: PagePedidos,
+    meta: {
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Pedidos', name: 'pedidos' }
+      ],
+    },
   },
   {
+    name: 'financeiro',
     path: '/financeiro',
     component: PageFinanceiro,
+    meta: {
+      breadcrumbs: [
+        { label: 'Home', name: 'home' },
+        { label: 'Financeiro', name: 'financeiro' }
+      ],
+    },
   },
 
-  {
-    path: '/kanban',
-    redirect: '/kanban/1/board'
-  },
-  {
-    path: '/kanban/:id',
-    component: LayoutKanban,
 
-    children: [
-      {
-        path: 'board',
-        component: PageKanban,
-      },
-    ],
-  },
 ]
 
 

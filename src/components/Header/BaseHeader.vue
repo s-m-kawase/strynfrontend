@@ -1,11 +1,15 @@
 <template>
   <q-header class="base-header">
     <div class="flex items-center justify-between w-full">
-      <!-- breadcrumbs -->
-      <q-breadcrumbs separator=">">
-        <q-breadcrumbs-el label="Home" to="/" />
+      <q-breadcrumbs separator=">" class="bread">
+        <q-breadcrumbs-el
+          v-for="item in $route.meta.breadcrumbs"
+          :label="item.label"
+          :to="{ name: item.name }"
+          :key="item.name"
+          :exact="false"
+        />
       </q-breadcrumbs>
-
       <div class="flex gap-8 items-center" style="--neutral-100: var(--white)">
         <OButton
           class="text-neutral-10 w-32 h-32 !p-0"
@@ -34,14 +38,19 @@
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import BaseHeaderMenu from './BaseHeaderMenu.vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 </script>
 
 <style lang="sass">
 :root
   --header-bg-base: rgb(var(--white))
   --header-color: rgb(var(--neutral-60))
-  --breadcrumb-color: red
+  --breadcrumb-color: rgba(var(--neutral-75))
   --header-base-height: 2.5rem
+
+
 
 .base-header
   height: var(--header-base-height)

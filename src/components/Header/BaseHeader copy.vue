@@ -70,7 +70,6 @@ import BaseHeaderMenu from './BaseHeaderMenu.vue'
 :root
   --header-bg: rgb(var(--white))
   --header-color: rgb(var(--neutral-60))
-  --breadcrumb-color: rgb(var(--primary-pure))
   --header-base-height: 2.5rem
 
 .base-header
