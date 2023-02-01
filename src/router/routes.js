@@ -5,13 +5,9 @@ import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 import PageFinanceiro from 'src/pages/Financeiro/PageFinanceiro.vue'
 import PageLogin from 'src/pages/Login/pageLogin.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
+import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 
 const routes = [
-  {
-    path: '/design-system',
-    component: DesignSystem,
-  },
-
   {
     path: '/',
     component: LayoutAdministrativoVue,
@@ -62,6 +58,11 @@ const routes = [
       },
     ]
   },
+  {
+    path: '/cliente',
+    component: LayoutCliente,
+    children: []
+  },
 
 
   {
@@ -69,6 +70,11 @@ const routes = [
     name: 'login',
     component: PageLogin,
     // meta: { transition: 'slide-right' },
+  },
+
+  {
+    path: '/design-system',
+    component: DesignSystem,
   },
 
 ]
