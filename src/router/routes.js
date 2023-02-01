@@ -3,11 +3,10 @@ import PageHome from 'src/pages/Home/PageHome.vue'
 import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
 import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 import PageFinanceiro from 'src/pages/Financeiro/PageFinanceiro.vue'
-import PageLogin from 'src/pages/Login/pageLogin.vue'
+import PageLogin from 'src/pages/Login/PageLogin.vue'
 import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
-import Produto from 'src/components/VisaoCliente/CardProduto/CardProduto.vue'
 
 const routes = [
   {
@@ -68,16 +67,6 @@ const routes = [
         name: 'visao-geral',
         path: '/cliente/visao-geral',
         component: PageHomeCliente,
-        meta: {
-
-          breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
-        },
-
-      },
-      {
-        name: 'produto',
-        path: '/cliente/produto',
-        component: Produto,
         meta: {
 
           breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],

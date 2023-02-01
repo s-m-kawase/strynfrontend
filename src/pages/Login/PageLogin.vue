@@ -156,6 +156,4 @@ const handleTypeLogin = (type) => {
 </script>
 
 <style lang="sass">
-.img-wrapper
-  background: blue
 </style>
