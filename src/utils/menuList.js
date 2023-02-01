@@ -3,7 +3,7 @@ const menuList = [
     title: 'Home',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-home-house-price-chart-analytics',
-    href: '/',
+    href: '/home',
   },
   {
     title: 'Pedidos',

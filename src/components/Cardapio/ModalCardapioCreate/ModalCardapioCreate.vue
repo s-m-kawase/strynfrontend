@@ -63,7 +63,7 @@ import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import ModalCardapioTabDetalhesCreate from 'src/layouts/Cardapio/ModalCardapioCreate/ModalCardapioTabs/ModalCardapioTabDetalhesCreate.vue'
+import ModalCardapioTabDetalhesCreate from 'src/components/Cardapio/ModalCardapioCreate/ModalCardapioTabs/ModalCardapioTabDetalhesCreate.vue'
 import ModalCardapioTabComplementosCreate from './ModalCardapioTabs/ModalCardapioTabComplementosCreate.vue'
 
 const { inputModels } = storeToRefs(useCardapioStore())
