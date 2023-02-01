@@ -7,7 +7,7 @@
         Foto Ilustrativa - Prato Individual.
       </p>
       <div class="price flex gap-12 mt-32 items-end">
-        <p class="inline">R$ <span>32,90</span></p>
+        <p class="inline text-primary-pure">R$ <span>32,90</span></p>
         <p class="inline text-paragraph-3 line-through">
           R$ <span>32,90</span>
         </p>
@@ -15,7 +15,7 @@
     </div>
 
     <div class="img-wrapper">
-      <q-img :src="produtoImg" />
+      <q-img :src="produtoImg" width="96px" />
     </div>
   </div>
 </template>
@@ -25,12 +25,9 @@ import produtoImg from 'src/assets/img/fetuccine.png'
 </script>
 
 <style lang="sass">
-img
-    border-radius: 8px
-
 .product-wrapper
     display: grid
-    grid-template-columns: 1fr 6rem
+    grid-template-columns: 1fr 96px
     padding: 1.25rem
     gap: .75rem
 </style>

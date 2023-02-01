@@ -1,5 +1,5 @@
 <template>
-  <div class="introducao-loja">
+  <div class="px-20 bg-neutral-20 introducao-loja">
     <div class="flex items-end">
       <q-img :src="Logo" width="96px" />
       <h2 class="ml-12 text-title-5 text-neutral-100">Mega Matte</h2>
