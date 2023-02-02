@@ -75,12 +75,23 @@
     <p class="mt-16 mb-8">Counter</p>
     <div class="flex gap-8 counter-container">
       <label class="text-paragraph-3">Label</label>
-      <o-counter color="--neutral-100" @click="count--">
+      <o-counter color="--neutral-75" @click="count--" primary>
         <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
       </o-counter>
 
       <p class="counter-value text-paragraph-1">{{ count }}</p>
-      <o-counter color="--neutral-100" @click="count++">
+      <o-counter color="--neutral-75" @click="count++" primary>
+        <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
+      </o-counter>
+    </div>
+
+    <div class="flex gap-8 counter-container mt-16">
+      <o-counter color="--primary" @click="count--">
+        <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+      </o-counter>
+
+      <p class="counter-value text-paragraph-1">{{ count }}</p>
+      <o-counter color="--primary" @click="count++">
         <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
       </o-counter>
     </div>
