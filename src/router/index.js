@@ -1,6 +1,9 @@
 import { route } from 'quasar/wrappers'
 import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from 'vue-router'
 import routes from './routes'
+import { useAuthStore } from 'src/stores/auth.store'
+import emitter from 'src/boot/emitter'
+import { nextTick } from 'vue'
 
 /*
  * If not building with SSR mode, you can
@@ -27,6 +30,25 @@ export default route(function (/* { store, ssrContext } */) {
 
     history: createHistory(process.env.VUE_ROUTER_BASE),
 
+  })
+
+  Router.beforeEach(async (to, from, next) => {
+    // console.log(to)
+    emitter.emit('loader', 'stop')
+    // redirect to login page if not logged in and trying to access a restricted page
+    const auth = useAuthStore()
+    const publicPages = ['/login']
+    const paginasObrigatorias = !publicPages.includes(to.path)
+    const haveRefresh = auth.user.refresh
+    const haveToken = auth.user.access
+
+    if (paginasObrigatorias && !haveRefresh && !haveToken) {
+      next({ path: '/login' })
+    } else if (to.fullPath === '/login' && haveRefresh) {
+      next({ path: '/' })
+    } else {
+      next()
+    }
   })
 
 
