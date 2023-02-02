@@ -1,28 +1,23 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-cardapio">
-    <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
-    <BaseHeader></BaseHeader>
-    <q-page-container
-      class="financeiro-page-container"
-      style="padding-top: var(--top-size-cardapio)"
-    >
-      <div class="main-container">
-        <div class="border border-neutral-30 rounded-md overflow-hidden">
-          <the-header-financeiro />
-          <div class="bg-white border-t border-neutral-30 p-24">
-            <VisaoGeralFinanceiro />
-          </div>
-          <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
-            <LancamentosPeriodoFinanceiro />
-            <div class="mt-16" v-if="temRepasse">
-              <TabelaFinanceiro />
-            </div>
+  <div
+    class="financeiro-page-container"
+    style="padding-top: var(--top-size-financeiro)"
+  >
+    <div class="main-container">
+      <div class="border border-neutral-30 rounded-md overflow-hidden">
+        <the-header-financeiro />
+        <div class="bg-white border-t border-neutral-30 p-24">
+          <VisaoGeralFinanceiro />
+        </div>
+        <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
+          <LancamentosPeriodoFinanceiro />
+          <div class="mt-16" v-if="temRepasse">
+            <TabelaFinanceiro />
           </div>
         </div>
       </div>
-      <router-view />
-    </q-page-container>
-  </q-layout>
+    </div>
+  </div>
   <ModalFinanceiro
     ref="modal"
     :position="position"
@@ -33,14 +28,11 @@
 <script setup>
 import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
-import BaseHeader from 'src/components/Header/BaseHeader.vue'
-import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
-import TheHeaderFinanceiro from 'src/layouts/Financeiro/HeaderFinanceiro/TheHeaderFinanceiro.vue'
-import VisaoGeralFinanceiro from 'src/layouts/Financeiro/VisaoGeralFinanceiro/VisaoGeralFinanceiro.vue'
-import LancamentosPeriodoFinanceiro from 'src/layouts/Financeiro/LancamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
-import TabelaFinanceiro from 'src/layouts/Financeiro/TabelaFinanceiro/TabelaFinanceiro.vue'
-import ModalFinanceiro from 'src/layouts/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
+import TheHeaderFinanceiro from 'src/components/Financeiro/HeaderFinanceiro/TheHeaderFinanceiro.vue'
+import VisaoGeralFinanceiro from 'src/components/Financeiro/VisaoGeralFinanceiro/VisaoGeralFinanceiro.vue'
+import LancamentosPeriodoFinanceiro from 'src/components/Financeiro/LancamentosPeriodoFinanceiro/LancamentosPeriodoFinanceiro.vue'
+import TabelaFinanceiro from 'src/components/Financeiro/TabelaFinanceiro/TabelaFinanceiro.vue'
+import ModalFinanceiro from 'src/components/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
@@ -56,7 +48,7 @@ provide('temRepasse', temRepasse)
 <style lang="sass">
 
 body
-  --top-size-cardapio: calc(var(--header-base-height) + 3rem)
+  --top-size-financeiro: calc(var(--header-base-height) + 3rem)
   --bottom-size: 3rem
 
 .financeiro-page-container

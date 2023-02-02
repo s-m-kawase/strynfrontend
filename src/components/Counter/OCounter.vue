@@ -18,6 +18,8 @@ const styleObj = {
 }
 
 const attrs = useAttrs()
+
+console.log(attrs)
 </script>
 
 <style lang="sass" scoped>
@@ -25,13 +27,15 @@ const attrs = useAttrs()
   display: grid
   place-items: center
   text-align: center
-  width: 1.125rem
-  height: 1.125rem
   border-radius: 50%
   line-height: 1
-  border:  1px solid rgba(var(--neutral-80), 1) !important
   font-size: 10px
   font-weight: 600
   user-select: none
   cursor: pointer
+  &[primary]
+    width: 1.125rem
+    height: 1.125rem
+    border:  1px solid rgba(var(--neutral-80), 1) !important
+  &[secondary]
 </style>

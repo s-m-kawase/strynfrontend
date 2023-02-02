@@ -1,62 +1,107 @@
 import DesignSystem from 'src/pages/DesignSystem/DesignSystem.vue'
-import LayoutKanban from 'src/layouts/LayoutKanban.vue'
 import PageHome from 'src/pages/Home/PageHome.vue'
-import PageKanban from 'src/pages/Kanban/PageKanban.vue'
 import PageCardapio from 'src/pages/Cardapio/PageCardapio.vue'
 import PagePedidos from 'src/pages/Pedidos/PagePedidos.vue'
 import PageFinanceiro from 'src/pages/Financeiro/PageFinanceiro.vue'
+import PageLogin from 'src/pages/Login/PageLogin.vue'
+import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
+import PageSingleProduto from 'src/pages/SingleProduto/PageSingleProduto.vue'
+import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
+import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 
 const routes = [
+  {
+    path: '/',
+    component: LayoutAdministrativoVue,
+    children: [
+      {
+        name: 'home',
+        path: '/home',
+        component: PageHome,
+        meta: {
+
+          breadcrumbs: [{ label: 'Home', name: 'home' }],
+        },
+
+      },
+      {
+        name: 'cardapio',
+        path: '/cardapio',
+        component: PageCardapio,
+        meta: {
+
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Cardápio', name: 'cardapio' }],
+        },
+
+      },
+      {
+        name: 'pedidos',
+        path: '/pedidos',
+        component: PagePedidos,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Pedidos', name: 'pedidos' }
+          ],
+        },
+      },
+      {
+        name: 'financeiro',
+        path: '/financeiro',
+        component: PageFinanceiro,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Financeiro', name: 'financeiro' }
+          ],
+        },
+      },
+    ]
+  },
+  {
+    path: '/cliente',
+    component: LayoutCliente,
+    children: [
+      {
+        name: 'visao-geral',
+        path: '/cliente/visao-geral',
+        component: PageHomeCliente,
+        meta: {
+
+          breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
+        },
+
+      },
+      {
+        path: '/produto/:id',
+        name: 'produto',
+        component: PageSingleProduto,
+        meta: {
+          breadcrumbs: [
+            { label: 'Visão Geral', name: 'visao-geral' },
+            { label: 'produto', name: 'produto' },
+          ],
+
+          title: 'Produto',
+        },
+      },
+    ]
+  },
+
+
+  {
+    path: '/login',
+    name: 'login',
+    component: PageLogin,
+    // meta: { transition: 'slide-right' },
+  },
+
   {
     path: '/design-system',
     component: DesignSystem,
   },
-
-  {
-    name: 'home',
-    path: '/',
-    component: PageHome,
-    meta: {
-      breadcrumbs: [{ label: 'Home', name: 'home' }],
-    },
-
-
-  },
-  {
-    name: 'cardapio',
-    path: '/cardapio',
-    component: PageCardapio,
-    meta: {
-
-      breadcrumbs: [
-        { label: 'Home', name: 'home' },
-        { label: 'Cardápio', name: 'cardapio' }],
-    },
-
-  },
-  {
-    name: 'pedidos',
-    path: '/pedidos',
-    component: PagePedidos,
-    meta: {
-      breadcrumbs: [
-        { label: 'Home', name: 'home' },
-        { label: 'Pedidos', name: 'pedidos' }
-      ],
-    },
-  },
-  {
-    name: 'financeiro',
-    path: '/financeiro',
-    component: PageFinanceiro,
-    meta: {
-      breadcrumbs: [
-        { label: 'Home', name: 'home' },
-        { label: 'Financeiro', name: 'financeiro' }
-      ],
-    },
-  },
-
 
 ]
 
