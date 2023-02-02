@@ -1,5 +1,5 @@
 <template>
-  <div class="product-wrapper">
+  <div class="product-wrapper border-b border-neutral-30">
     <div class="flex flex-col">
       <h4 class="text-paragraph-2">{{ produto.nome_produto }}</h4>
       <p class="text-paragraph-3 mt-[6px]">
