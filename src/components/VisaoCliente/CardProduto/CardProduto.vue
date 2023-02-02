@@ -1,15 +1,16 @@
 <template>
   <div class="product-wrapper">
-    <div>
-      <h4 class="text-paragraph-2">Fettucine ao molho a bolonesa!</h4>
+    <div class="flex flex-col">
+      <h4 class="text-paragraph-2">{{ produto.nome_produto }}</h4>
       <p class="text-paragraph-3 mt-[6px]">
-        Nosso Fettucine ao nosso delicioso molho bolonhesa, super caprichado!
-        Foto Ilustrativa - Prato Individual.
+        {{ produto.descricao_produto }}
       </p>
-      <div class="price flex gap-12 mt-32 items-end">
-        <p class="inline text-primary-pure">R$ <span>32,90</span></p>
+      <div class="price flex gap-12 mt-auto pt-32 items-end">
+        <p class="inline text-primary-pure">
+          R$ <span>{{ produto.preco.preco_novo }}</span>
+        </p>
         <p class="inline text-paragraph-3 line-through">
-          R$ <span>32,90</span>
+          R$ <span>{{ produto.preco.preco_antigo }}</span>
         </p>
       </div>
     </div>
@@ -21,7 +22,10 @@
 </template>
 
 <script setup>
+import { ref, defineProps } from 'vue'
 import produtoImg from 'src/assets/img/fetuccine.png'
+
+const props = defineProps(['produto'])
 </script>
 
 <style lang="sass">
