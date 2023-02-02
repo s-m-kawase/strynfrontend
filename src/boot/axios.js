@@ -1,6 +1,6 @@
 import { boot } from 'quasar/wrappers'
 import axios from 'axios'
-// import { useAuthStore } from 'src/stores/auth.store'
+import { useAuthStore } from 'src/stores/auth.store'
 import { Cookies } from 'quasar'
 
 const API_URL = process.env.API_URL
@@ -9,10 +9,10 @@ const axiosController = new AbortController()
 
 const api = axios.create({
   baseURL: API_URL,
-  // signal: axiosController.signal,
-  // headers: {
-  //   Authorization: `Bearer ${TOKEN}`,
-  // },
+  signal: axiosController.signal,
+  headers: {
+    Authorization: `Bearer ${TOKEN}`,
+  },
 
   URLS: {
     itens_cardapio: 'item/',

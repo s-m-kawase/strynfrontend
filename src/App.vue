@@ -3,7 +3,10 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue'
+import { defineComponent, provide } from 'vue'
+import { useUserStore } from './stores/usuarios/user.store'
+import { useAuthStore } from './stores/auth.store'
+import { storeToRefs } from 'pinia'
 import 'src/css/cores.sass'
 import 'src/css/quasar/@index.sass'
 import 'src/css/body.sass'

@@ -1,11 +1,18 @@
 <template>
   <q-layout class="grid place-items-center">
-    <div class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1">
+    <div
+      class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
+    >
       <div class="img-wrapper relative overflow-hidden md:hidden">
         <img class="w-full h-full object-cover" :src="imageLogin" />
       </div>
 
-      <q-form ref="form" v-if="typeLogin === 'login'" method="post" action="" class="mx-auto my-auto form-login">
+      <q-form
+        ref="form"
+        v-if="typeLogin === 'login'"
+        @submit="onSubmit"
+        class="mx-auto my-auto form-login"
+      >
         <q-card class="!p-32 w-[27.75rem] flex flex-col xs:m-8">
           <h3 class="text-title-2 text-primary-pure !font-medium">
             Fazer login
@@ -17,10 +24,15 @@
             Seja bem-vindo(a)!<br />
             Insira seu e-mail e senha para entrar em sua conta.
           </p>
-          <OInput v-model="email" size="lg" label="E-mail" ref="login"></OInput>
+          <OInput
+            v-model="data.login"
+            size="lg"
+            label="E-mail"
+            ref="login"
+          ></OInput>
 
           <OInput
-            v-model="senha"
+            v-model="data.senha"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
@@ -65,7 +77,11 @@
         </q-card>
       </q-form>
 
-      <q-form ref="form" v-if="typeLogin === 'resetPassword'" class="mx-auto my-auto form-login">
+      <q-form
+        ref="form"
+        v-if="typeLogin === 'resetPassword'"
+        class="mx-auto my-auto form-login"
+      >
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
           <h3 class="text-title-2 text-primary-pure !font-medium">
             Esqueci minha senha
@@ -74,7 +90,8 @@
           <p
             class="mt-8 text-paragraph-1 text-neutral-80 mb-32 dark:text-white/60"
           >
-            Preencha o campo abaixo que enviaremos uma nova senha para o seu e-mail.
+            Preencha o campo abaixo que enviaremos uma nova senha para o seu
+            e-mail.
           </p>
           <OInput v-model="email" size="lg" label="E-mail" ref="login"></OInput>
 
@@ -99,7 +116,11 @@
         </q-card>
       </q-form>
 
-      <q-form ref="form" v-if="typeLogin === 'emailSent'" class="mx-auto my-auto form-login">
+      <q-form
+        ref="form"
+        v-if="typeLogin === 'emailSent'"
+        class="mx-auto my-auto form-login"
+      >
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
           <h3 class="text-title-2 text-primary-pure !font-medium">
             E-mail enviado!
@@ -108,7 +129,8 @@
           <p
             class="mt-8 text-paragraph-1 text-neutral-80 mb-40 dark:text-white/60"
           >
-          Sua senha foi redefinida com sucesso! Verifique seu e-mail e faça seu login. 
+            Sua senha foi redefinida com sucesso! Verifique seu e-mail e faça
+            seu login.
           </p>
 
           <OButton
@@ -127,33 +149,87 @@
 </template>
 
 <script setup>
+import axios from 'axios'
+import { onMounted, ref, watch, nextTick } from 'vue'
+import { useRouter } from 'vue-router'
+import { api } from 'src/boot/axios'
+import { useAuthStore } from 'src/stores/auth.store'
+import { useUserStore } from 'src/stores/usuarios/user.store'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
-// import gsap from 'gsap/dist/gsap'
 import imageLogin from 'src/assets/img/bg-login.png'
+import gsap from 'gsap/dist/gsap'
+const { getUser } = useUserStore()
 
 const form = ref(null)
 const type = ref('password')
 const login = ref(null)
 const router = useRouter()
+const email = ref(null)
+const senha = ref(null)
+const formType = ref('login')
 const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
 
+console.log(dev)
+
 const typeLogin = ref('login')
 
 const handleTypeLogin = (type) => {
-  typeLogin.value = type 
+  typeLogin.value = type
 }
 
-// const data = ref({
-//   login: dev ? 'emanuel2' : '',
-//   senha: dev ? 'papa1539' : '',
-// })
+const animationForm = () => {
+  gsap.set('.form-login', {
+    opacity: 0,
+    y: 90,
+  })
+  gsap.to('.form-login', {
+    opacity: 1,
+    y: 0,
+    ease: 'power1.out',
+  })
+  gsap.to('.letras', {
+    rotate: 360,
+    repeat: -1,
+    ease: 'none',
+    duration: 20,
+  })
+}
+const data = ref({
+  login: dev ? 'emanuel_novadata' : '',
+  senha: dev ? 'papa1539' : '',
+})
+
+watch(formType, async () => {
+  await nextTick()
+  data.value = {
+    login: '',
+    senha: '',
+  }
+  email.value = ''
+  animationForm()
+})
+
+onMounted(() => {
+  form.value.focus()
+  animationForm()
+})
+
+async function onSubmit() {
+  load.value = true
+  const authStore = useAuthStore()
+  const logged = await authStore.login(data.value.login, data.value.senha)
+  if (logged) {
+    router.push({ path: '/' })
+    getUser()
+  }
+
+  // else form.value.isInvalid()
+  load.value = false
+}
 </script>
 
-<style lang="sass">
-</style>
+<style lang="sass"></style>
