@@ -80,6 +80,14 @@ import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComp
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
+onMounted(async () => {
+  await getProdutos()
+  await getCategorias()
+  await getGrupoComplementos()
+  setCategoriaSelecionada()
+  setInitialValues()
+})
+
 const {
   openProdutoCreateModal,
   openProdutoEditModal,
@@ -92,6 +100,7 @@ const {
   getCategorias,
   handleCategoria,
   setCategoriaSelecionada,
+  getGrupoComplementos,
   editarProduto,
 } = useCardapioStore()
 
@@ -101,6 +110,7 @@ const {
   categorias,
   produtosPorCategoria,
   categoriaSelecionada,
+  gruposComplementos,
 } = storeToRefs(useCardapioStore())
 
 const {
@@ -145,13 +155,6 @@ watch(
     // nomeCategoria.value = options[0].nome
   }
 )
-
-onMounted(async () => {
-  await getProdutos()
-  await getCategorias()
-  setCategoriaSelecionada()
-  setInitialValues()
-})
 </script>
 
 <style lang="sass">

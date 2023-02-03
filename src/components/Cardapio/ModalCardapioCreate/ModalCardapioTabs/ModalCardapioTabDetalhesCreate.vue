@@ -14,8 +14,22 @@
         :reactive-rules="true"
       ></o-select>
 
+      <o-select
+        :model-value="grupo_complemento"
+        @update:model-value="(value) => emit('update:grupo_complemento', value)"
+        :options="gruposComplementos"
+        multiple
+        option-value="id"
+        option-label="nome"
+        size="lg"
+        behavior="menu"
+        label="Geupo de complemento*"
+        :rules="[ruleSelect]"
+        :reactive-rules="true"
+      ></o-select>
+
       <o-input
-        class="w-full mt-32"
+        class="w-full"
         label="Nome do prato*"
         size="lg"
         placeholder="Novo item ao cardápio"
@@ -29,7 +43,7 @@
       >
       </o-input>
       <o-input
-        class="w-full mt-32"
+        class="w-full mt-16"
         label="Preço*"
         size="lg"
         placeholder="R$"
@@ -43,7 +57,7 @@
       >
       </o-input>
       <o-input
-        class="w-full mt-32"
+        class="w-full mt-16"
         label="Descrição"
         size="lg"
         type="textarea"
@@ -54,21 +68,6 @@
         :model-value="descricao"
         @update:model-value="(value) => emit('update:descricao', value)"
       ></o-input>
-
-      <o-input
-        class="w-full mt-32"
-        label="Código "
-        size="lg"
-        placeholder="Digite o código do item"
-        type="text"
-        required
-        name="codigo_prato"
-        counter
-        maxlength="60"
-        :model-value="codigo_item"
-        @update:model-value="(value) => emit('update:codigo_item', value)"
-      >
-      </o-input>
     </div>
     <div class="col-span-4 sm:col-span-full">
       <h3 class="text-title-6 text-neutral-100">Imagem do item</h3>
@@ -90,7 +89,7 @@
     <div class="flex items-center mt-24 gap-24">
       <o-radio
         size="md"
-        val="Não se aplica"
+        val="Nao se aplica"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="Não se aplica"
@@ -111,10 +110,10 @@
       ></o-radio>
       <o-radio
         size="md"
-        val="3 pessoa"
+        val="3 pessoas"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
-        label="3 pessoa"
+        label="3 pessoas"
       ></o-radio>
       <o-radio
         size="md"
@@ -128,7 +127,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, watch } from 'vue'
+import { ref, nextTick, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
@@ -136,30 +135,30 @@ import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-const { categorias } = storeToRefs(useCardapioStore())
+const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
 
 const props = defineProps([
   'nome',
   'descricao',
   'preco',
-  'codigo_item',
   'categoria',
   'foto',
   'tamanho_fome',
+  'grupo_complemento',
 ])
 const emit = defineEmits([
   'update:categoria',
   'update:nome',
   'update:descricao',
   'update:preco',
-  'update:codigo_item',
   'update:foto',
   'update:tamanho_fome',
+  'update:grupo_complemento',
 ])
-const tamanhoFome = ref('')
 const imgPrato = ref()
 
 const getFoto = async (value) => {
+  console.log(value)
   imgPrato.value = value
   await nextTick()
   emit('update:foto', imgPrato.value)
@@ -188,8 +187,8 @@ textarea
 .detalhes-grid
   display: grid
   grid-template-columns: repeat(12,1fr)
-  gap: 1rem
   padding: 2rem 1.5rem 1.5rem 1.5rem
+  gap: 1rem
   @media (max-width: 599px)
     grid-template-columns: 1fr
 </style>

@@ -13,9 +13,21 @@
         :rules="[ruleSelect]"
         :reactive-rules="true"
       ></o-select>
-
+      <o-select
+        :model-value="grupo_complemento"
+        @update:model-value="(value) => emit('update:grupo_complemento', value)"
+        :options="gruposComplementos"
+        multiple
+        option-value="id"
+        option-label="nome"
+        size="lg"
+        behavior="menu"
+        label="Geupo de complemento*"
+        :rules="[ruleSelect]"
+        :reactive-rules="true"
+      ></o-select>
       <o-input
-        class="w-full mt-32"
+        class="w-full"
         label="Nome do prato*"
         size="lg"
         placeholder="Novo item ao cardápio"
@@ -29,7 +41,7 @@
       >
       </o-input>
       <o-input
-        class="w-full mt-32"
+        class="w-full"
         label="Preço*"
         size="lg"
         placeholder="R$"
@@ -43,7 +55,7 @@
       >
       </o-input>
       <o-input
-        class="w-full mt-32"
+        class="w-full"
         label="Descrição"
         size="lg"
         type="textarea"
@@ -54,21 +66,6 @@
         :model-value="descricao"
         @update:model-value="(value) => emit('update:descricao', value)"
       ></o-input>
-
-      <o-input
-        class="w-full mt-32"
-        label="Código "
-        size="lg"
-        placeholder="Digite o código do item"
-        type="text"
-        required
-        name="codigo_prato"
-        counter
-        maxlength="60"
-        :model-value="codigo_item"
-        @update:model-value="(value) => emit('update:codigo_item', value)"
-      >
-      </o-input>
     </div>
     <div class="col-span-4 sm:col-span-full">
       <h3 class="text-title-6 text-neutral-100">Imagem do item</h3>
@@ -76,11 +73,32 @@
         Aparece na listagem e no detalhe do prato.
       </p>
       <base-card-dashed class="w-full h-[237px] mt-12">
-        <q-img
-          :src="itemProduto.foto"
-          spinner-color="white"
-          class="w-full h-full rounded-md"
-        ></q-img>
+        <div class="h-full">
+          <q-img
+            :src="imageInicial"
+            spinner-color="white"
+            class="w-full h-full rounded-md"
+          ></q-img>
+          <label
+            class="bg-primary-pure-10 input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
+            for="input_file_1 "
+            @click="handleClickInLabel"
+          >
+            <span class="text-paragraph-2 text-primary-pure"
+              >Trocar imagem</span
+            >
+          </label>
+
+          <q-input
+            @update:model-value="handleUpload"
+            filled
+            type="file"
+            hint="Native file"
+            ref="inputFile"
+            class="invisible"
+            accept="image/png, image/jpeg"
+          />
+        </div>
       </base-card-dashed>
     </div>
   </div>
@@ -94,33 +112,38 @@
     <div class="flex items-center mt-24 gap-24">
       <o-radio
         size="md"
-        val="Não se aplica"
-        v-model="tamanhoFome"
+        val="Nao se aplica"
         label="Não se aplica"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
       <o-radio
         size="md"
         val="1 pessoa"
-        v-model="tamanhoFome"
         label="1 pessoa"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
       <o-radio
         size="md"
         val="2 pessoas"
-        v-model="tamanhoFome"
         label="2 pessoas"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
       <o-radio
         size="md"
-        val="3 pessoa"
-        v-model="tamanhoFome"
-        label="3 pessoa"
+        val="3 pessoas"
+        label="3 pessoas"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
       <o-radio
         size="md"
         val="4 pessoas"
-        v-model="tamanhoFome"
         label="4 pessoas"
+        :model-value="tamanho_fome"
+        @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
     </div>
   </section>
@@ -135,34 +158,32 @@ import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-const { categorias } = storeToRefs(useCardapioStore())
+
+const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
 
 const props = defineProps([
   'nome',
   'descricao',
   'preco',
-  'codigo_item',
   'categoria',
   'foto',
+  'tamanho_fome',
+  'grupo_complemento',
 ])
 const emit = defineEmits([
   'update:categoria',
   'update:nome',
   'update:descricao',
   'update:preco',
-  'update:codigo_item',
   'update:foto',
+  'update:tamanho_fome',
+  'update:grupo_complemento',
 ])
-const tamanhoFome = ref('')
-const imgPrato = ref(props.foto)
+const imageInicial = ref(itemProduto.value.foto)
+const image = ref(null)
+const inputFile = ref(null)
 
-const getFoto = async (value) => {
-  console.log(value)
-  imgPrato.value = value
-  await nextTick()
-  emit('update:foto', imgPrato.value)
-}
 const categoriaSelecionada = ref('')
 
 function ruleSelect(val) {
@@ -176,6 +197,19 @@ watch(
     categoriaSelecionada.value = categorias[0]
   }
 )
+
+const handleUpload = (val) => {
+  image.value = val[0]
+  if (image.value) {
+    imageInicial.value = URL.createObjectURL(image.value)
+    console.log(image.value)
+    itemProduto.value.foto = image.value
+  }
+}
+
+const handleClickInLabel = () => {
+  inputFile.value.getNativeElement().click()
+}
 </script>
 
 <style lang="sass">
@@ -187,8 +221,8 @@ textarea
 .detalhes-grid
   display: grid
   grid-template-columns: repeat(12,1fr)
-  gap: 1rem
   padding: 2rem 1.5rem 1.5rem 1.5rem
+  gap: 1rem
   @media (max-width: 599px)
     grid-template-columns: 1fr
 </style>

@@ -36,9 +36,9 @@
               v-model:nome="inputModels.nome"
               v-model:descricao="inputModels.descricao"
               v-model:preco="inputModels.preco"
-              v-model:codigo_item="inputModels.codigo_item"
               v-model:foto="inputModels.foto"
               v-model:tamanho_fome="inputModels.tamanho_fome"
+              v-model:grupo_complemento="inputModels.grupo_complemento"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
@@ -66,8 +66,8 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalCardapioTabDetalhesCreate from 'src/components/Cardapio/ModalCardapioCreate/ModalCardapioTabs/ModalCardapioTabDetalhesCreate.vue'
 import ModalCardapioTabComplementosCreate from './ModalCardapioTabs/ModalCardapioTabComplementosCreate.vue'
 
-const { inputModels } = storeToRefs(useCardapioStore())
-const { setNovoPrato, handleCategoria } = useCardapioStore()
+const { inputModels, gruposComplementos } = storeToRefs(useCardapioStore())
+const { setNovoProduto, handleCategoria } = useCardapioStore()
 const tab = ref('detalhes')
 
 const modal = ref(null)
@@ -79,7 +79,7 @@ defineProps({
 function submitNewItem() {
   handleCategoria(inputModels.value.categoria)
   modal.value.dialogRef.hide()
-  setNovoPrato(inputModels.value, inputModels.value.categoria.id)
+  setNovoProduto(inputModels.value, inputModels.value.categoria.id)
 }
 </script>
 

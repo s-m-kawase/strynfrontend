@@ -24,36 +24,37 @@
           </q-tabs>
         </div>
       </div>
-      <q-form ref="form" class="flex flex-col h-full flex-nowrap">
+      <q-form
+        ref="form"
+        class="flex flex-col h-full flex-nowrap"
+        @submit.prevent=""
+      >
         <q-tab-panels v-model="tab" animated class="h-full">
           <q-tab-panel name="detalhes">
-            <ModalComplementoTabDetalhes
-              v-model:obrigatoriedade="
-                inputModels.grupo_complemento.obrigatoriedade
-              "
-              v-model:nome_grupo="inputModels.grupo_complemento.nome"
-              v-model:nome_complemento="
-                inputModels.grupo_complemento.complemento.nome
-              "
-              v-model:codigo_complemento="
-                inputModels.grupo_complemento.complemento.codigo_complemento
-              "
-              v-model:descricao_complemento="
-                inputModels.grupo_complemento.complemento.descricao
-              "
-              v-model:preco_complemento="
-                inputModels.grupo_complemento.complemento.preco
-              "
-              v-model:status_venda_complemento="
-                inputModels.grupo_complemento.complemento.status_venda
-              "
-              v-model:foto_complemento="
-                inputModels.grupo_complemento.complemento.foto
-              "
-            />
+            <ModalComplementoTabDetalhes />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalComplementoTabComplementos />
+            <ModalComplementoTabComplementos
+              v-model:nome_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento.nome
+              "
+              v-model:codigo_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento
+                  .codigo_complemento
+              "
+              v-model:descricao_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento.descricao
+              "
+              v-model:preco_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento.preco
+              "
+              v-model:status_venda_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento.status_venda
+              "
+              v-model:foto_complemento="
+                inputGrupoComplemento.grupo_complemento.complemento.foto
+              "
+            />
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
@@ -77,12 +78,14 @@ import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplement
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 
-const { inputModels } = storeToRefs(useCardapioStore())
+const { setNovoGrupoComplemento } = useCardapioStore()
+
+const { inputGrupoComplemento } = storeToRefs(useCardapioStore())
 const tab = ref('detalhes')
 
 const modal = ref(null)
 
-provide('inputModels', inputModels.value)
+provide('inputGrupoComplemento', inputGrupoComplemento.value.grupo_complemento)
 
 defineProps({
   position: String,
