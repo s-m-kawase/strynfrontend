@@ -12,6 +12,7 @@
         label="Categorias*"
         :rules="[ruleSelect]"
         :reactive-rules="true"
+        disable
       ></o-select>
       <o-select
         :model-value="grupo_complemento"

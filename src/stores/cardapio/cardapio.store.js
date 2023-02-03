@@ -166,11 +166,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         headers: { "Content-type": "multipart/form-data" }
       })
 
-      console.log(itemProduto.value)
-
       await getProdutos(itemProduto.value.categoriaId)
-      handleCategoria(itemProduto.value.categoria_read)
-
       return data.value
     }
     catch (err) {

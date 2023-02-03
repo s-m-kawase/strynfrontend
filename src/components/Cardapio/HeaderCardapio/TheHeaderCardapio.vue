@@ -22,7 +22,6 @@
     </div>
     <div class="grid grid-cols-2 mt-32">
       <div class="select-box w-full flex flex-nowrap">
-        <pre>{{ categoriaSelecionada }}</pre>
         <o-select
           v-model="categoriaSelecionada"
           :options="options"
