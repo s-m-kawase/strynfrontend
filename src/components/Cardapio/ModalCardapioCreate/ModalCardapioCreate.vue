@@ -79,7 +79,7 @@ defineProps({
 function submitNewItem() {
   handleCategoria(inputModels.value.categoria)
   modal.value.dialogRef.hide()
-  setNovoProduto(inputModels.value, inputModels.value.categoria.id)
+  setNovoProduto(inputModels.value, inputModels.value.categoria)
 }
 </script>
 

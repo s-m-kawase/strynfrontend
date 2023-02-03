@@ -101,7 +101,7 @@ const {
   handleCategoria,
   setCategoriaSelecionada,
   getGrupoComplementos,
-  editarProduto,
+  setProdutoEditado,
 } = useCardapioStore()
 
 const {
@@ -125,7 +125,7 @@ provide('openProdutoCreateModal', openProdutoCreateModal)
 provide('openProdutoEditModal', openProdutoEditModal)
 provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
-provide('editarProduto', editarProduto)
+provide('setProdutoEditado', setProdutoEditado)
 
 const visible = ref(true)
 const options = ref([])

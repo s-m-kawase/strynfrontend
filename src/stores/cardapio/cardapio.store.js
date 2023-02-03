@@ -5,6 +5,7 @@ import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 
 
+
 const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
@@ -51,6 +52,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   /* Funções de get */
 
   async function getProdutos(id) {
+    console.log(id)
     try {
       isLoading.value = true
       const { data } = await api.get(URLS.itens_cardapio, { method: 'GET' })
@@ -119,7 +121,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
 
-  function filterprodutosFromCategory(dadoSelect, id) {
+
+  function filterprodutosFromCategory(dadoSelect = null, id) {
+    console.log(id, 'asbjhdgashjdgjh')
     produtosPorCategoria.value = produtos.value.filter(
       (prato) => {
         return prato.categoria[0] === id
@@ -129,13 +133,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function setItemProduto(obj) {
-    console.log(obj)
     // const { id, categoria_read, grupo_complemento, nome, descricao, preco, foto, tamanho_fome } = obj;
     itemProduto.value = {
       id: obj.id,
       categoriaId: obj.categoria.map(item => item),
       categoria: obj.categoria_read.map(item => item.nome),
-      grupo_complemento: obj.grupo_complemento.map(item => item.nome),
+      grupo_complementoId: obj.grupo_complemento.map(item => item),
+      grupo_complemento: obj.grupo_complemento_read.map(item => item.nome),
       nome: obj.nome,
       descricao: obj.descricao,
       preco: obj.preco,
@@ -143,7 +147,36 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       status_venda: obj.status_venda,
       tamanho_fome: obj.tamanho_fome
     }
-    console.log(itemProduto.value)
+
+  }
+
+  async function setProdutoEditado(id) {
+    try {
+      const formData = new FormData()
+      formData.append("categoria", itemProduto.value.categoriaId)
+      formData.append("grupo_complemento", itemProduto.value.grupo_complementoId)
+      formData.append("nome", itemProduto.value.nome);
+      formData.append("descricao", itemProduto.value.descricao);
+      formData.append("preco", itemProduto.value.preco);
+      formData.append("foto", itemProduto.value.foto);
+      formData.append("codigo_item", itemProduto.value.codigo_item);
+      formData.append("status_venda", itemProduto.value.status_venda);
+      formData.append("tamanho_fome", itemProduto.value.tamanho_fome);
+      const { data } = await api.patch(`${URLS.itens_cardapio}${id}/`, formData, {
+        headers: { "Content-type": "multipart/form-data" }
+      })
+
+      console.log(itemProduto.value)
+
+      await getProdutos(itemProduto.value.categoriaId)
+      handleCategoria(itemProduto.value.categoria_read)
+
+      return data.value
+    }
+    catch (err) {
+      return err
+    }
+
   }
   function setCategorias(value) {
     categorias.value = value
@@ -151,9 +184,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function setNovoProduto(obj, id, categoriaAtual) {
-
     const formData = new FormData()
-    formData.append("categoria", obj.categoria.id)
+    formData.append("categoria", obj.categoria.map(item => item.id))
     formData.append("grupo_complemento", obj.grupo_complemento.map(item => item.id))
     formData.append("nome", obj.nome);
     formData.append("descricao", obj.descricao);
@@ -164,10 +196,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.post(URLS.itens_cardapio, formData, {
         headers: { "Content-type": "multipart/form-data" }
       })
-
-      produtosPorCategoria.value.unshift(data)
-      await getProdutos(categoriaAtual.id)
-      handleCategoria(obj.categoria)
+      produtos.value.unshift(data)
+      handleCategoria(id)
       return data
     }
     catch (e) {
@@ -218,30 +248,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
 
 
-  async function editarProduto(id) {
-    console.log(itemProduto.value)
-    try {
-      const formData = new FormData()
-      formData.append("categoria", itemProduto.value.categoriaId)
-      formData.append("nome", itemProduto.value.nome);
-      formData.append("descricao", itemProduto.value.descricao);
-      formData.append("preco", itemProduto.value.preco);
-      formData.append("foto", itemProduto.value.foto);
-      formData.append("codigo_item", itemProduto.value.codigo_item);
-      formData.append("status_venda", itemProduto.value.status_venda);
-      formData.append("tamanho_fome", itemProduto.value.tamanho_fome);
-      const { data } = await api.patch(`${URLS.itens_cardapio}${id}/`, formData, {
-        headers: { "Content-type": "multipart/form-data" }
-      })
-      await getProdutos(itemProduto.value.categoria)
-      return data.value
-    }
-    catch (err) {
-      return err
-    }
-
-  }
-
   async function novaCategoria(valorInput) {
     try {
       const { data } = await api.post(URLS.categoria_cardapio, {
@@ -261,14 +267,29 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function setCategoriaSelecionada(value) {
-    categoriaSelecionada.value = value
+    if (Array.isArray(value)) {
+      categoriaSelecionada.value = value[0]
+    } else {
+      categoriaSelecionada.value = value
+    }
+
+
   }
 
 
 
   function handleCategoria(value) {
+    console.log(value)
     setCategoriaSelecionada(value)
-    const id = value.id
+    let id;
+    if (Array.isArray(value)) {
+      id = value[0].id;
+
+    } else {
+      id = value.id
+    }
+
+
     if (id) filterprodutosFromCategory(value, id);
   }
 
@@ -289,7 +310,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     setNovoProduto,
     getItemProduto,
     itemProduto,
-    editarProduto,
+    setProdutoEditado,
     changeStatus,
     inputModels,
     gruposComplementos,

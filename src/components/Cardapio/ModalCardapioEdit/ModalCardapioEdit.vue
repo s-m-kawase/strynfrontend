@@ -68,14 +68,14 @@ import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioT
 const { itemProduto, modalProdutoCreateIsOpen, categoriaSelecionada } =
   storeToRefs(useCardapioStore())
 const { setNovoProduto, handleCategoria } = useCardapioStore()
-const editarProduto = inject('editarProduto')
+const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
   console.log(id, categoriaSelecionada)
-  editarProduto(id, categoria)
+  setProdutoEditado(id, categoria)
 }
 </script>
 

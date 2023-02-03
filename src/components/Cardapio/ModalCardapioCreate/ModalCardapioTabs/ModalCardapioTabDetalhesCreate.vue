@@ -8,6 +8,7 @@
         option-value="id"
         option-label="nome"
         size="lg"
+        multiple
         behavior="menu"
         label="Categorias*"
         :rules="[ruleSelect]"
