@@ -17,6 +17,7 @@ const api = axios.create({
   URLS: {
     itens_cardapio: 'item/',
     categoria_cardapio: 'categoria_cardapio/',
+    grupo_complemento: 'grupo_complemento/',
 
   },
 })

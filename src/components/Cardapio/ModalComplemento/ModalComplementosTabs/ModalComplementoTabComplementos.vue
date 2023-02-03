@@ -1,84 +1,80 @@
 <template>
-  <q-scroll-area>
-    <section class="px-24 pb-24">
-      <div
-        class="p-24 border border-neutral-30 rounded-md mt-32 item-complemento"
-        v-for="complemento in complementos"
-        :key="complemento.id"
-      >
-        <div class="grid-item gap-24">
-          <div class="col-1 p-8">
-            <base-card-dashed class="w-full h-[123px]">
-              <o-foto-upload @imageUrl="getFoto" />
-            </base-card-dashed>
-            <o-input
-              class="w-full mt-16"
-              label="Código*"
-              size="lg"
-              type="text"
-              required
-              counter
-              maxlength="40"
-              name="codigo_complemento"
-              v-model="complemento.codigo_complemento"
+  <section class="px-24 pb-24">
+    <div
+      class="p-24 border border-neutral-30 rounded-md mt-32 item-complemento"
+      v-for="complemento in complementos"
+      :key="complemento.id"
+    >
+      <div class="grid-item gap-24">
+        <div class="col-1 p-8">
+          <base-card-dashed class="w-full h-[123px]">
+            <o-foto-upload @imageUrl="getFoto" />
+          </base-card-dashed>
+          <o-input
+            class="w-full mt-16"
+            label="Código*"
+            size="lg"
+            type="text"
+            required
+            counter
+            maxlength="40"
+            name="codigo_complemento"
+            v-model="complemento.codigo_complemento"
+          />
+          <div>
+            <h3 class="text-neutral-black text-title-9 mb-6">
+              Status de venda
+            </h3>
+            <o-button-table
+              size="sm"
+              toggle-color="primary"
+              toggle-text-color="white"
+              text-color="neutral-60"
+              v-model="complemento.status_complemento"
             />
-            <div>
-              <h3 class="text-neutral-black text-title-9 mb-6">
-                Status de venda
-              </h3>
-              <o-button-table
-                size="sm"
-                toggle-color="primary"
-                toggle-text-color="white"
-                text-color="neutral-60"
-                v-model="complemento.status_complemento"
-              />
-            </div>
-          </div>
-          <div class="col-2">
-            <o-input
-              class="w-full"
-              label="Nome do complemento*"
-              size="lg"
-              type="text"
-              required
-              name="nome_complemento"
-              counter
-              maxlength="40 "
-              v-model="complemento.nome_complemento"
-            >
-            </o-input>
-            <o-input
-              class="w-full mt-16"
-              label="Descrição"
-              size="lg"
-              type="textarea"
-              name="descricao_complemento"
-              counter
-              maxlength="1000"
-              v-model="complemento.descricao_complemento"
-            ></o-input>
-
-            <o-input
-              class="w-full"
-              label="Preço*"
-              size="lg"
-              type="text"
-              required
-              name="preco_complemento"
-              v-model="complemento.preco_complemento"
-            >
-            </o-input>
           </div>
         </div>
+        <div class="col-2">
+          <o-input
+            class="w-full"
+            label="Nome do complemento*"
+            size="lg"
+            type="text"
+            required
+            name="nome_complemento"
+            counter
+            maxlength="40 "
+            v-model="complemento.nome_complemento"
+          >
+          </o-input>
+          <o-input
+            class="w-full mt-16"
+            label="Descrição"
+            size="lg"
+            type="textarea"
+            name="descricao_complemento"
+            counter
+            maxlength="1000"
+            v-model="complemento.descricao_complemento"
+          ></o-input>
+
+          <o-input
+            class="w-full"
+            label="Preço*"
+            size="lg"
+            type="text"
+            required
+            name="preco_complemento"
+            v-model="complemento.preco_complemento"
+          >
+          </o-input>
+        </div>
       </div>
-      <div class="btn-container flex justify-end mt-16">
-        <o-button secondary size="lg" @click="newItem"
-          >Novo complemento</o-button
-        >
-      </div>
-    </section>
-  </q-scroll-area>
+    </div>
+    <div class="btn-container flex justify-end mt-16">
+      <o-button secondary size="lg" @click="newItem">Novo complemento</o-button>
+    </div>
+  </section>
 </template>
 
 <script setup>

@@ -63,12 +63,12 @@ const props = defineProps({
   options: Array,
 })
 
-watch(
-  () => props.options,
-  (options) => {
-    // categoriaSelecionada.value = options[0]
-  }
-)
+// watch(
+//   () => props.options,
+//   (options) => {
+//     // categoriaSelecionada.value = options[0]
+//   }
+// )
 </script>
 
 <style lang="sass">

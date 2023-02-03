@@ -1,21 +1,18 @@
 <template>
   <div>
-    <q-scroll-area style="min-height: 200px; width: 100%">
-      <div class="complementos-container">
-        <div class="titulo-secao-modal">
-          <h3 class="text-title-4 leading-6 text-neutral-100">Complementos</h3>
-          <p class="text-paragraph-2 text-neutral-75">
-            Seu item tem complementos pra ficar ainda mais gostoso? Indique
-            aqui.
-          </p>
-        </div>
-        <div class="mt-12">
-          <o-button secondary size="lg" @click="openComplementoCreateModal"
-            >Novo grupo de complementos</o-button
-          >
-        </div>
+    <div class="complementos-container">
+      <div class="titulo-secao-modal">
+        <h3 class="text-title-4 leading-6 text-neutral-100">Complementos</h3>
+        <p class="text-paragraph-2 text-neutral-75">
+          Seu item tem complementos pra ficar ainda mais gostoso? Indique aqui.
+        </p>
       </div>
-    </q-scroll-area>
+      <div class="mt-12">
+        <o-button secondary size="lg" @click="openComplementoCreateModal"
+          >Novo grupo de complementos</o-button
+        >
+      </div>
+    </div>
   </div>
 </template>
 

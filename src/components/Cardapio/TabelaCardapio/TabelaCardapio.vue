@@ -5,6 +5,9 @@
     :columns="columns"
     row-key="name"
     primary
+    v-model:pagination="pagination"
+    hide-pagination
+    :loading="loading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -81,7 +84,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, defineEmits, inject } from 'vue'
+import { ref, onMounted, defineEmits, inject, computed } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -89,6 +92,7 @@ import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import OPagination from 'src/components/OPagination/OPagination.vue'
 
 const { changeStatus } = useCardapioStore()
 
@@ -102,7 +106,17 @@ const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
 )
 
 const { getItemProduto } = useCardapioStore()
+const pagination = ref({
+  sortBy: 'desc',
+  descending: false,
+  page: 1,
+  rowsPerPage: 3,
+  // rowsNumber: xx if getting data from a server
+})
 
+const pagesNumber = computed(() =>
+  Math.ceil(produtosPorCategoria.length / pagination.value.rowsPerPage)
+)
 const columns = [
   {
     style: ['width: 50%', 'paddingTop: 8px', 'paddingBottom: 8px'],
