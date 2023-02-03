@@ -36,8 +36,9 @@
               v-model:nome="itemProduto.nome"
               v-model:descricao="itemProduto.descricao"
               v-model:preco="itemProduto.preco"
-              v-model:codigo_item="itemProduto.codigo_item"
               v-model:foto="itemProduto.foto"
+              v-model:tamanho_fome="itemProduto.tamanho_fome"
+              v-model:grupo_complemento="itemProduto.grupo_complemento"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
@@ -66,15 +67,15 @@ import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDe
 import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
 const { itemProduto, modalProdutoCreateIsOpen, categoriaSelecionada } =
   storeToRefs(useCardapioStore())
-const { setNovoPrato, handleCategoria } = useCardapioStore()
-const editarProduto = inject('editarProduto')
+const { setNovoProduto, handleCategoria } = useCardapioStore()
+const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
   console.log(id, categoriaSelecionada)
-  editarProduto(id, categoria)
+  setProdutoEditado(id, categoria)
 }
 </script>
 
