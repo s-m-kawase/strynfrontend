@@ -466,14 +466,61 @@
       stroke-linejoin="round" />
   </symbol>
 
-  <symbol id="icon-user" width="16" height="18" viewBox="0 0 16 18" fill="none"
+  <symbol id="icon-user" width="25" height="24" viewBox="0 0 25 24" fill="none"
     xmlns="http://www.w3.org/2000/svg">
-    <path style="stroke: var(--color1, #686C74)"
-      d="M1.125 16.9996C1.125 14.4996 3.125 12.5996 5.525 12.5996H10.625C13.125 12.5996 15.025 14.5996 15.025 16.9996"
-      stroke="#686C74" stroke-linecap="round" stroke-linejoin="round" />
-    <path style="stroke: var(--color1, #686C74)"
-      d="M11.1255 2.2C12.8255 3.9 12.8255 6.6 11.1255 8.2C9.42548 9.8 6.72548 9.9 5.12548 8.2C3.52548 6.5 3.42548 3.8 5.12548 2.2C6.82548 0.6 9.42548 0.6 11.1255 2.2"
-      stroke="#686C74" stroke-linecap="round" stroke-linejoin="round" />
+    <path
+      d="M5.125 19.9996C5.125 17.4996 7.125 15.5996 9.525 15.5996H14.625C17.125 15.5996 19.025 17.5996 19.025 19.9996"
+      stroke="#686C74" style="stroke: var(--color1, #686C74)" stroke-linecap="round"
+      stroke-linejoin="round" />
+    <path
+      d="M15.1255 5.2C16.8255 6.9 16.8255 9.6 15.1255 11.2C13.4255 12.8 10.7255 12.9 9.12548 11.2C7.52548 9.5 7.42548 6.8 9.12548 5.2C10.8255 3.6 13.4255 3.6 15.1255 5.2"
+      stroke="#686C74" style="stroke: var(--color1, #686C74)" stroke-linecap="round"
+      stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="icon-arrow-left" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.5 3L7.5 12.002L16.495 21" stroke="#3377FF" style="stroke: var(--color1, #3377FF)"
+      stroke-width="1.5"
+      stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="icon-clock" width="22" height="22" viewBox="0 0 22 22" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <path style="stroke: var(--color1, #868B96)"
+      d="M5.68848 16.2983C8.08742 18.7036 11.8032 19.197 14.7467 17.501C17.6902 15.805 19.1269 12.3429 18.249 9.06118C17.3712 5.77943 14.3978 3.49707 11.0007 3.49707"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)"
+      d="M4.14895 13.8554C4.14893 13.8784 4.13026 13.897 4.10725 13.897C4.08424 13.897 4.0656 13.8783 4.06559 13.8553C4.06558 13.8323 4.08421 13.8137 4.10722 13.8136C4.11829 13.8136 4.12892 13.818 4.13675 13.8258C4.14457 13.8337 4.14897 13.8443 4.14895 13.8554"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)"
+      d="M3.58059 10.9999C3.58057 11.0229 3.5619 11.0415 3.53889 11.0415C3.51589 11.0415 3.49724 11.0229 3.49723 10.9999C3.49722 10.9769 3.51585 10.9582 3.53886 10.9582C3.54993 10.9582 3.56056 10.9625 3.56839 10.9704C3.57622 10.9782 3.58061 10.9888 3.58059 10.9999"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)"
+      d="M4.14895 8.14536C4.14895 8.16837 4.1303 8.18703 4.10729 8.18704C4.08427 8.18705 4.0656 8.1684 4.06559 8.14539C4.06557 8.12237 4.08421 8.1037 4.10722 8.10367C4.11829 8.10366 4.12892 8.10805 4.13675 8.11588C4.14458 8.12372 4.14897 8.13434 4.14895 8.14541"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)"
+      d="M5.76614 5.72452C5.76611 5.74752 5.74744 5.76615 5.72444 5.76614C5.70143 5.76613 5.68278 5.74748 5.68277 5.72448C5.68276 5.70147 5.70139 5.68281 5.7244 5.68277C5.73547 5.68276 5.7461 5.68715 5.75393 5.69498C5.76176 5.70281 5.76616 5.71344 5.76614 5.72452"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)"
+      d="M8.18703 4.10732C8.187 4.13033 8.16834 4.14896 8.14533 4.14895C8.12232 4.14894 8.10367 4.13029 8.10366 4.10728C8.10366 4.08427 8.1223 4.06561 8.14531 4.06559C8.15638 4.06557 8.16701 4.06996 8.17484 4.07779C8.18267 4.08562 8.18706 4.09625 8.18705 4.10732"
+      stroke="#868B96" stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)" d="M14.3747 11.5028H10.498" stroke="#868B96"
+      stroke-linecap="round" stroke-linejoin="round" />
+    <path style="stroke: var(--color1, #868B96)" d="M10.4979 11.5025V6.83203" stroke="#868B96"
+      stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="icon-check" width="20" height="20" viewBox="0 0 20 20" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.6663 5.41699L7.49967 14.5837L3.33301 10.417" style="stroke: var(--color1, #1CC066)"
+      stroke="#1CC066" stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
+
+  <symbol id="icon-adicionar" width="20" height="20" viewBox="0 0 20 20" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M9.83366 15.6667L9.83366 4M15.667 9.83333L4.00033 9.83333" stroke="#3377FF"
+      style="stroke: var(--color1, #3377FF)" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
 
 
