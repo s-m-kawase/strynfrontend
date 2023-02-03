@@ -523,5 +523,10 @@
       style="stroke: var(--color1, #3377FF)" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
 
+  <symbol id="icon-remover" width="20" height="20" viewBox="0 0 20 20" fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <path d="M15.833 10L4.16634 10" stroke="#3377FF" style="stroke: var(--color1, #3377FF)"
+      stroke-linecap="round" stroke-linejoin="round" />
+  </symbol>
 
 </svg>
