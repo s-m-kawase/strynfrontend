@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white">
-    <HeaderMobile />
+    <HeaderMobile :limpar="true" />
     <div class="img">
       <q-img class="rounded-0" :src="produtoImg" />
     </div>
@@ -34,25 +34,12 @@
       </div>
   </div>
 
-  <!-- <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
-    <div>
-      <p class="text-paragraph-3 text-neutral-80">{{ header }} carne</p>
-      <span class="text-paragraph-4 text-neutral-75">Escolha até 10 opções</span>
-    </div>
-
-    <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">Obrigatório</span>
-    <q-icon
-      size="1.5rem"
-      name="svguse:/icons.svg#icon-check"
-    ></q-icon>
-  </div> -->
-
   <q-form
     ref="form"
     class="flex flex-col h-full flex-nowrap"
     @submit.prevent="handleAddToCart()"
   >
-    <MobileListHeader />
+    <ItemSingleProduto :dadosHeader="dadosHeader[0]" />
 
     <!-- LISTA COM RADIO BUTTONS-->
     <div >
@@ -100,20 +87,7 @@
       </q-list>
     </div>
 
-    <!-- MobileListHeader | Acompanhamentos -->
-    <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
-      <div
-      >
-        <p class="text-paragraph-3 text-neutral-80">Adicione acompanhamentos</p>
-        <span class="text-paragraph-4 text-neutral-75">Escolha até 10 opções</span>
-      </div>
-
-      <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">Opcional</span>
-      <q-icon
-        size="1.5rem"
-        name="svguse:/icons.svg#icon-check"
-      ></q-icon>
-    </div>
+    <ItemSingleProduto :dadosHeader="dadosHeader[1]" />
 
     <q-list bordered>
       <q-item clickable v-ripple class="item-wrapper">
@@ -128,7 +102,7 @@
           </q-avatar>
 
           <div class="absBtn absolute right-20 z-10 top-1/2">
-            <ButtonCounter />
+            <ButtonCounter :shadow="true" />
           </div>
         </q-item-section>
       </q-item>
@@ -147,26 +121,13 @@
           </q-avatar>
 
           <div class="absBtn absolute right-20 z-10 top-1/2">
-            <ButtonCounter />
+            <ButtonCounter :shadow="true"  />
           </div>
         </q-item-section>
       </q-item>
     </q-list>
 
-    <!-- MobileListHeader | Sobremesa -->
-    <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
-      <div
-      >
-        <p class="text-paragraph-3 text-neutral-80">Adicione Sobremesas ao pedido</p>
-        <span class="text-paragraph-4 text-neutral-75">Escolha até 10 opções</span>
-      </div>
-
-      <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">Opcional</span>
-      <q-icon
-        size="1.5rem"
-        name="svguse:/icons.svg#icon-check"
-      ></q-icon>
-    </div>
+    <ItemSingleProduto :dadosHeader="dadosHeader[2]" />
 
     <q-list bordered>
       <q-item clickable v-ripple class="item-wrapper">
@@ -189,20 +150,7 @@
         </q-item>
     </q-list>
 
-    <!-- MobileListHeader | Bebidas -->
-    <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
-      <div
-      >
-        <p class="text-paragraph-3 text-neutral-80">Adicione bebidas ao pedido</p>
-        <span class="text-paragraph-4 text-neutral-75">Escolha até 10 opções</span>
-      </div>
-
-      <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">Opcional</span>
-      <q-icon
-        size="1.5rem"
-        name="svguse:/icons.svg#icon-check"
-      ></q-icon>
-    </div>
+    <ItemSingleProduto :dadosHeader="dadosHeader[3]" />
 
     <q-list bordered>
       <q-item clickable v-ripple class="item-wrapper">
@@ -259,7 +207,7 @@ import HeaderMobile from 'src/components/HeaderMobile/HeaderMobile.vue';
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import produtoImg from 'src/assets/img/strogonofff.png'
 import ProductMobileInfo from 'src/components/ProductMobileInfo/ProductMobileInfo.vue'
-import MobileListHeader from 'src/components/MobileListHeader/MobileListHeader.vue'
+import ItemSingleProduto from 'src/components/ItemSingleProduto/ItemSingleProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 
@@ -271,28 +219,28 @@ import coca from 'src/assets/img/coca.png'
 const observacao = ref('')
 const dense = ref(false)
 
-const listHeader = [
-{
-    id: 1,
-    header_title: 'Escolha o ponto da carne',
-    option: 'Obrigatório'
+const dadosHeader = ref([
+  {
+    titulo: 'Escolha o ponto da carne',
+    quantidade: 10,
+    obrigatoriedade: 'Obrigatório'
   },
   {
-    id: 2,
-    header_title: 'Adicione acompanhamentos',
-    option: 'Opcional'
+    titulo: 'Adicione acompanhamentos',
+    quantidade: 10,
+    obrigatoriedade: 'Opcional'
   },
   {
-    id: 3,
-    header_title: 'Adicione Sobremesas ao pedido',
-    option: 'Opcional'
+    titulo: 'Adicione Sobremesas ao pedido',
+    quantidade: 10,
+    obrigatoriedade: 'Opcional'
   },
   {
-    id: 4,
-    header_title: 'Adicione bebidas ao pedido',
-    option: 'Opcional'
+    titulo: 'Adicione bebidas ao pedido',
+    quantidade: 10,
+    obrigatoriedade: 'Opcional'
   },
-]
+])
 
 const pontoDaCarne = ref('aoPonto')
 

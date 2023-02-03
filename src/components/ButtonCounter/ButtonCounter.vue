@@ -1,5 +1,8 @@
 <template>
-  <div class="flex items-center border border-neutral-30 rounded-md px-4 w-fit bg-white shadow-lg">
+  <div 
+    class="flex items-center border border-neutral-30 rounded-md px-4 w-fit bg-white" 
+    :class="{'shadow-lg': shadow}"
+    >
         <q-btn flat style="max-width: 20px" @click="decrementItem">
           <q-icon
             name="svguse:/icons.svg#icon-remover"
@@ -19,7 +22,14 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, defineProps } from 'vue'
+
+const props = defineProps({ 
+  shadow: {
+    type: Boolean,
+    default: false,
+  },
+ })
 
 const qtdeItems = ref(1)
 const incrementItem = () => {
