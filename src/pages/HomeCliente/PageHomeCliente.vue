@@ -43,6 +43,7 @@ import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMob
 import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto/CardProduto.vue'
 import FooterMobile from 'src/components/FooterMobile/FooterMobile.vue'
+import SacolaLabel from 'src/components/SacolaLabel/SacolaLabel.vue'
 
 const tab = ref('mais_vendidos')
 const menuTab = ref('home')
@@ -91,11 +92,14 @@ const produtos = [
 </script>
 
 <style lang="sass">
-.menu-item:hover,
+
+.menu-item:hover
   q-icon
   --color1: #376bfb
 
 .menu-item:active
   q-icon
   --color1: #376bfb
+
+
 </style>

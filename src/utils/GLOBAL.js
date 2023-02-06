@@ -106,6 +106,16 @@ export default {
     xhr.open('GET', url);
     xhr.responseType = 'blob';
     xhr.send();
+  },
+
+  FMoney(value, opt) {
+    if (!value) return '-'
+    return new Intl.NumberFormat('pt-br', {
+      style: 'decimal',
+      minimumFractionDigits: 2,
+      ...opt,
+    }).format(value).replace(',00', '')
   }
+
 
 }

@@ -8,6 +8,7 @@ import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import PageSingleProduto from 'src/pages/SingleProduto/PageSingleProduto.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
+import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
 
 const routes = [
   {
@@ -87,6 +88,19 @@ const routes = [
           title: 'Produto',
         },
       },
+      {
+        path: '/resumo',
+        name: 'resumo',
+        component: PageResumoDeItens,
+        meta: {
+          breadcrumbs: [
+            { label: 'Resumo de itens', name: 'resumo' },
+          ],
+
+          title: 'Produto',
+        },
+      },
+
     ]
   },
 
