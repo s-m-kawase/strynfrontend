@@ -20,14 +20,10 @@
 import { ref, defineProps } from 'vue'
 
 const props = defineProps({ 
-  limpar: {
-    type: Boolean,
-    default: false,
-  },
   title: {
     type: String,
     default: 'Estrogonoff de frango com arroz e batata a dorê!',
-  }
+  },
  })
 
 </script>
