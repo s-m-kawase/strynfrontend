@@ -3,7 +3,7 @@
     <div class="w-full">
       <BgHeaderMobile />
     </div>
-    <div class="-mt-32 bg-neutral-20">
+    <div class="-mt-48 bg-neutral-20">
       <TheIntroducao />
       <div class="border-b border-neutral-30 pt-12">
         <q-tabs

@@ -1,6 +1,6 @@
 <template>
   <q-header class="mobile-header static">
-    <q-img :src="BackgroundHeader" />
+    <q-img :src="BackgroundHeader" class="w-full h-full object-cover" />
   </q-header>
 </template>
 

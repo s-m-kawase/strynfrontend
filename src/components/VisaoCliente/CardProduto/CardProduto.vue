@@ -2,7 +2,7 @@
   <div class="product-wrapper border-b border-neutral-30">
     <div class="flex flex-col">
       <h4 class="text-paragraph-2">{{ title }}</h4>
-      <p class="text-paragraph-3 mt-[6px]">
+      <p class="text-paragraph-3 text-neutral-75 two-lines mt-[6px]">
         {{ description }}
       </p>
       <div class="price flex gap-12 mt-auto pt-32 items-end">

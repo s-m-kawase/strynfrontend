@@ -335,10 +335,6 @@ q-item
 .buyBtn
   padding: .75rem
 
-.qtde input
-  text-align: center
-  height: 40px
-
 .absBtn
   transform: translate(0, -50%)
 
