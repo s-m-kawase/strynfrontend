@@ -13,7 +13,7 @@
         size="sm"
         tertiary
         class="!w-32 !h-32 !p-0 bg-white z-2 border border-neutral-30 rounded-sm shadow-2 right-2 bottom-2 absolute"
-        @click="() => emit('click:add', id)"
+        @click="handleClick(id)"
       >
         <q-icon size="20px" name="add"> </q-icon>
       </OButton>
@@ -45,6 +45,7 @@
 </template>
 
 <script setup>
+import { NotifySucess } from 'src/boot/Notify'
 import OButton from 'src/components/Button/OButton.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 
@@ -57,9 +58,16 @@ const props = defineProps({
   amount: String,
   price: [Number, String],
   discount: [Number, String],
+  notification: String,
 })
 
 const emit = defineEmits(['click:add'])
+
+function handleClick(id) {
+  emit('click:add', id)
+
+  NotifySucess(props.notification)
+}
 </script>
 
 <style lang="scss" scoped></style>

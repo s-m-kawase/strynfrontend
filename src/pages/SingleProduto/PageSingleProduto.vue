@@ -1,6 +1,6 @@
 <template>
   <div class="bg-white">
-    <HeaderMobile :limpar="true" />
+    <HeaderMobile />
     <div class="img">
       <q-img class="rounded-0" :src="produtoImg" />
     </div>
@@ -9,13 +9,13 @@
         Estrogonoff de frango com arroz e batata a dorê!
       </h4>
       <p class="text-paragraph-3 text-neutral-75 font-thin">
-        Estrogonoff de peito de frango com arroz branco e batata a dorê! 
+        Estrogonoff de peito de frango com arroz branco e batata a dorê!
       </p>
-      <span class="text-paragraph-3 text-neutral-100 font-medium">Serve 1 pessoa (500g)</span>
+      <span class="text-paragraph-3 text-neutral-100 font-medium"
+        >Serve 1 pessoa (500g)</span
+      >
       <div class="price flex gap-12 items-end">
-        <p class="inline text-primary-pure">
-          R$ <span>39,90</span>
-        </p>
+        <p class="inline text-primary-pure">R$ <span>39,90</span></p>
         <p class="inline text-paragraph-3 line-through">
           R$ <span>58,90</span>
         </p>
@@ -27,114 +27,136 @@
           <p class="text-neutral-80 text-paragraph-3">15 a 20 minutos</p>
         </div>
 
-        <q-icon
-            size="1.5rem"
-            name="svguse:/icons.svg#icon-clock"
-          ></q-icon>
+        <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
       </div>
-  </div>
-
-  <q-form
-    ref="form"
-    class="flex flex-col h-full flex-nowrap"
-    @submit.prevent="handleAddToCart()"
-  >
-    <ItemSingleProduto :dadosHeader="dadosHeader[0]" />
-
-    <!-- LISTA COM RADIO BUTTONS-->
-    <div >
-      <q-list padding>
-        <q-item clickable v-ripple>
-          <q-item-section class="py-14 px-6">
-            <q-item-label 
-              class="text-neutral-100 text-paragraph-3 font-light" 
-            >1° Ao ponto</q-item-label>
-          </q-item-section>
-
-          <q-item-section>
-            <q-radio dense v-model="pontoDaCarne" left-label size="sm" val="aoPonto" />
-          </q-item-section>
-        </q-item>
-
-        <q-separator spaced />
-
-        <q-item clickable v-ripple>
-          <q-item-section class="py-14 px-6 w-fit">
-            <q-item-label 
-              class="text-neutral-100 text-paragraph-3 font-light" 
-            >1° Bem passada</q-item-label>
-          </q-item-section>
-
-          <q-item-section>
-            <q-radio dense v-model="pontoDaCarne" left-label size="sm" val="bemPassada" />
-          </q-item-section>
-        </q-item>
-
-        <q-separator spaced />
-
-        <q-item clickable v-ripple>
-          <q-item-section class="py-14 px-6">
-            <q-item-label 
-              class="text-neutral-100 text-paragraph-3 font-light" 
-            >1° Mal passada</q-item-label>
-          </q-item-section>
-
-          <q-item-section>
-            <q-radio dense v-model="pontoDaCarne" left-label size="sm" val="malPassada" />
-          </q-item-section>
-        </q-item>
-
-      </q-list>
     </div>
 
-    <ItemSingleProduto :dadosHeader="dadosHeader[1]" />
+    <q-form
+      ref="form"
+      class="flex flex-col h-full flex-nowrap"
+      @submit.prevent="handleAddToCart()"
+    >
+      <ItemSingleProduto :dadosHeader="dadosHeader[0]" />
 
-    <q-list bordered>
-      <q-item clickable v-ripple class="item-wrapper">
-        <q-item-section>
-          <p class="text-paragraph-2 text-neutral-100 font-light">Alface</p>
-          <span class="text-paragraph-3 text-neutral-75 font-light">+ 3,00</span>
-        </q-item-section>
+      <!-- LISTA COM RADIO BUTTONS-->
+      <div>
+        <q-list padding>
+          <q-item clickable v-ripple>
+            <q-item-section class="py-14 px-6">
+              <q-item-label class="text-neutral-100 text-paragraph-3 font-light"
+                >1° Ao ponto</q-item-label
+              >
+            </q-item-section>
 
-        <q-item-section class="relative" avatar>
-          <q-avatar rounded class="w-[56px] h-[56px] mr-64">
-            <img :src="alface" class="w-full object-cover" width="76px" />
-          </q-avatar>
+            <q-item-section>
+              <q-radio
+                dense
+                v-model="pontoDaCarne"
+                left-label
+                size="sm"
+                val="aoPonto"
+              />
+            </q-item-section>
+          </q-item>
 
-          <div class="absBtn absolute right-20 z-10 top-1/2">
-            <ButtonCounter :shadow="true" />
-          </div>
-        </q-item-section>
-      </q-item>
+          <q-separator spaced />
 
-      <q-separator />
+          <q-item clickable v-ripple>
+            <q-item-section class="py-14 px-6 w-fit">
+              <q-item-label class="text-neutral-100 text-paragraph-3 font-light"
+                >1° Bem passada</q-item-label
+              >
+            </q-item-section>
 
-      <q-item clickable v-ripple class="item-wrapper">
-        <q-item-section>
-          <p class="text-paragraph-2 text-neutral-100 font-light">Bacon</p>
-          <span class="text-paragraph-3 text-neutral-75 font-light">+ 3,00</span>
-        </q-item-section>
+            <q-item-section>
+              <q-radio
+                dense
+                v-model="pontoDaCarne"
+                left-label
+                size="sm"
+                val="bemPassada"
+              />
+            </q-item-section>
+          </q-item>
 
-        <q-item-section class="relative" avatar>
-          <q-avatar rounded class="mr-64 w-[56px] h-[56px] relative">
-            <img :src="bacon" class="w-full object-cover" width="76px" />
-          </q-avatar>
+          <q-separator spaced />
 
-          <div class="absBtn absolute right-20 z-10 top-1/2">
-            <ButtonCounter :shadow="true"  />
-          </div>
-        </q-item-section>
-      </q-item>
-    </q-list>
+          <q-item clickable v-ripple>
+            <q-item-section class="py-14 px-6">
+              <q-item-label class="text-neutral-100 text-paragraph-3 font-light"
+                >1° Mal passada</q-item-label
+              >
+            </q-item-section>
 
-    <ItemSingleProduto :dadosHeader="dadosHeader[2]" />
+            <q-item-section>
+              <q-radio
+                dense
+                v-model="pontoDaCarne"
+                left-label
+                size="sm"
+                val="malPassada"
+              />
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </div>
 
-    <q-list bordered>
-      <q-item clickable v-ripple class="item-wrapper">
+      <ItemSingleProduto :dadosHeader="dadosHeader[1]" />
+
+      <q-list bordered>
+        <q-item clickable v-ripple class="item-wrapper">
           <q-item-section>
-            <p class="text-paragraph-2 text-neutral-100 font-light">Brownie de avelã</p>
+            <p class="text-paragraph-2 text-neutral-100 font-light">Alface</p>
+            <span class="text-paragraph-3 text-neutral-75 font-light"
+              >+ 3,00</span
+            >
+          </q-item-section>
+
+          <q-item-section class="relative" avatar>
+            <q-avatar rounded class="w-[56px] h-[56px] mr-64">
+              <img :src="alface" class="w-full object-cover" width="76px" />
+            </q-avatar>
+
+            <div class="absBtn absolute right-20 z-10 top-1/2">
+              <ButtonCounter :shadow="true" />
+            </div>
+          </q-item-section>
+        </q-item>
+
+        <q-separator />
+
+        <q-item clickable v-ripple class="item-wrapper">
+          <q-item-section>
+            <p class="text-paragraph-2 text-neutral-100 font-light">Bacon</p>
+            <span class="text-paragraph-3 text-neutral-75 font-light"
+              >+ 3,00</span
+            >
+          </q-item-section>
+
+          <q-item-section class="relative" avatar>
+            <q-avatar rounded class="mr-64 w-[56px] h-[56px] relative">
+              <img :src="bacon" class="w-full object-cover" width="76px" />
+            </q-avatar>
+
+            <div class="absBtn absolute right-20 z-10 top-1/2">
+              <ButtonCounter :shadow="true" />
+            </div>
+          </q-item-section>
+        </q-item>
+      </q-list>
+
+      <ItemSingleProduto :dadosHeader="dadosHeader[2]" />
+
+      <q-list bordered>
+        <q-item clickable v-ripple class="item-wrapper">
+          <q-item-section>
+            <p class="text-paragraph-2 text-neutral-100 font-light">
+              Brownie de avelã
+            </p>
             <p class="text-paragraph-4 text-neutral-75 font-light">70g</p>
-            <span class="text-paragraph-3 text-neutral-75 font-light">+ 9,00</span>
+            <span class="text-paragraph-3 text-neutral-75 font-light"
+              >+ 9,00</span
+            >
           </q-item-section>
 
           <q-item-section avatar>
@@ -148,15 +170,19 @@
             name="svguse:/icons.svg#icon-adicionar"
           ></q-icon>
         </q-item>
-    </q-list>
+      </q-list>
 
-    <ItemSingleProduto :dadosHeader="dadosHeader[3]" />
+      <ItemSingleProduto :dadosHeader="dadosHeader[3]" />
 
-    <q-list bordered>
-      <q-item clickable v-ripple class="item-wrapper">
+      <q-list bordered>
+        <q-item clickable v-ripple class="item-wrapper">
           <q-item-section>
-            <p class="text-paragraph-2 text-neutral-100 font-light">Coca Cola Lata</p>
-            <span class="text-paragraph-3 text-neutral-75 font-light">+ 8,00</span>
+            <p class="text-paragraph-2 text-neutral-100 font-light">
+              Coca Cola Lata
+            </p>
+            <span class="text-paragraph-3 text-neutral-75 font-light"
+              >+ 8,00</span
+            >
           </q-item-section>
 
           <q-item-section avatar>
@@ -170,40 +196,42 @@
             name="svguse:/icons.svg#icon-adicionar"
           ></q-icon>
         </q-item>
-    </q-list>
+      </q-list>
 
-    <div class="mx-20 my-24">
-      <o-input
-        label="Alguma observação?"
-        size="lg"
-        type="textarea"
-        name="descricao_prato"
-        placeholder="Ex: tirar cebola, maionese à parte etc"
-        counter
-        maxlength="140"
-        :model-value="observacao"
-      ></o-input>
-    </div>
+      <div class="mx-20 my-24">
+        <o-input
+          label="Alguma observação?"
+          size="lg"
+          type="textarea"
+          name="descricao_prato"
+          placeholder="Ex: tirar cebola, maionese à parte etc"
+          counter
+          maxlength="140"
+          :model-value="observacao"
+        ></o-input>
+      </div>
 
-    <q-separator />
+      <q-separator />
 
-    <footer class="mx-20 pt-8 flex gap-8 items-center">
-      <ButtonCounter />
+      <footer class="mx-20 pt-8 flex gap-8 items-center">
+        <ButtonCounter />
 
-      <OButton size="lg" primary type="submit" align="between" class="flex-1">
-        <p class="text-paragraph-3">Adicionar</p>
-        <p class="text-paragraph-3"><span class="text-paragraph-4 mr-8 text-neutral-30">R$</span> 45,90</p>
-      </OButton>
-    </footer>
+        <OButton size="lg" primary type="submit" align="between" class="flex-1">
+          <p class="text-paragraph-3">Adicionar</p>
+          <p class="text-paragraph-3">
+            <span class="text-paragraph-4 mr-8 text-neutral-30">R$</span> 45,90
+          </p>
+        </OButton>
+      </footer>
 
-    <br />
-  </q-form>
+      <br />
+    </q-form>
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/HeaderMobile/HeaderMobile.vue';
+import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/HeaderMobile.vue'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import produtoImg from 'src/assets/img/strogonofff.png'
 import ProductMobileInfo from 'src/components/ProductMobileInfo/ProductMobileInfo.vue'
@@ -223,22 +251,22 @@ const dadosHeader = ref([
   {
     titulo: 'Escolha o ponto da carne',
     quantidade: 10,
-    obrigatoriedade: 'Obrigatório'
+    obrigatoriedade: 'Obrigatório',
   },
   {
     titulo: 'Adicione acompanhamentos',
     quantidade: 10,
-    obrigatoriedade: 'Opcional'
+    obrigatoriedade: 'Opcional',
   },
   {
     titulo: 'Adicione Sobremesas ao pedido',
     quantidade: 10,
-    obrigatoriedade: 'Opcional'
+    obrigatoriedade: 'Opcional',
   },
   {
     titulo: 'Adicione bebidas ao pedido',
     quantidade: 10,
-    obrigatoriedade: 'Opcional'
+    obrigatoriedade: 'Opcional',
   },
 ])
 
@@ -258,7 +286,7 @@ const produto = [
       preco_antigo: '32,90',
       preco_novo: '49,90',
     },
-    tempo: '15 - 20'
+    tempo: '15 - 20',
   },
 ]
 
@@ -268,52 +296,52 @@ const handleAddToCart = () => {
 </script>
 
 <style lang="sass">
-  .produtoInfo
-    display: flex
-    flex-direction: column
-    gap: .75rem
-    padding: 1.25rem 
+.produtoInfo
+  display: flex
+  flex-direction: column
+  gap: .75rem
+  padding: 1.25rem
 
-  .time
-    display: flex
-    justify-content: space-between
-    align-items: center
-    padding: .75rem
-  
-  .list-header
-    padding: .75rem 1.25rem
-    display: flex
-    gap: .75rem
-    justify-content: space-between
-    align-items: center
+.time
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: .75rem
 
-  .tag
-    padding: .25rem .5rem
+.list-header
+  padding: .75rem 1.25rem
+  display: flex
+  gap: .75rem
+  justify-content: space-between
+  align-items: center
 
-  .q-radio__label
-    margin-left: 0
+.tag
+  padding: .25rem .5rem
 
-  q-item
-    padding: 7px
+.q-radio__label
+  margin-left: 0
 
-  .q-img__image
-    border-radius: 0
+q-item
+  padding: 7px
 
-  .item-wrapper
-    display: flex
-    align-items: center
-    padding: .625rem 1.25rem
+.q-img__image
+  border-radius: 0
 
-  .buyBtn
-    padding: .75rem
+.item-wrapper
+  display: flex
+  align-items: center
+  padding: .625rem 1.25rem
 
-  .qtde input
-    text-align: center
-    height: 40px
+.buyBtn
+  padding: .75rem
 
-  .absBtn
-    transform: translate(0, -50%)
+.qtde input
+  text-align: center
+  height: 40px
 
-  textarea
-    resize: none
+.absBtn
+  transform: translate(0, -50%)
+
+textarea
+  resize: none
 </style>
