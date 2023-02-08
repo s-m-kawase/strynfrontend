@@ -17,7 +17,7 @@
     :position="position"
     v-model="modalPedidoViewIsOpen"
   />
-  <router-link to="/teste">TESTE</router-link>
+  <!-- <router-link to="/"></router-link> -->
 </template>
 
 <script setup>

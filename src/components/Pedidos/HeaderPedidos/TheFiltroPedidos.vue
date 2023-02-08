@@ -1,7 +1,7 @@
 <template>
   <div class="grid grid-cols-4 mt-32 gap-16">
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       size="lg"
       placeholder="Número do pedido"
       type="text"
@@ -10,6 +10,7 @@
       maxlength="50"
     />
     <o-select
+      class="md:col-span-4"
       v-model="modelSingle"
       :options="options"
       size="lg"
@@ -18,7 +19,7 @@
     >
     </o-select>
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       label="De"
       size="lg"
       v-model="dateValue"
@@ -45,7 +46,7 @@
       </template>
     </o-input>
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       label="Até"
       size="lg"
       v-model="dateValue"
@@ -72,18 +73,23 @@
       </template>
     </o-input>
   </div>
-  <q-card-actions class="px-0 mt-16">
-    <OButton size="lg" primary type="submit" class="!text-14 !px-28 !py-14"
+
+  <div class="flex md:flex-col gap-8 mt-16">
+    <OButton
+      size="lg"
+      primary
+      type="submit"
+      class="md:w-full !text-14 !px-28 !py-14"
       >Consultar</OButton
     >
-    <OButton size="lg" secondary class="!text-14 !px-28 !py-14">
+    <OButton size="lg" secondary class="md:w-full !text-14 !px-28 !py-14">
       Mais filtros</OButton
     >
 
-    <OButton size="lg" tertiary class="!text-14 !px-28 !py-14"
+    <OButton size="lg" tertiary class="md:w-full !text-14 !px-28 !py-14"
       >Exportar pedidos</OButton
     >
-  </q-card-actions>
+  </div>
 </template>
 
 <script setup>
