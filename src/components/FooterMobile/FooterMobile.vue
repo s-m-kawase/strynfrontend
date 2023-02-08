@@ -4,43 +4,37 @@
       no-caps
       active-color="primary-pure"
       indicator-color="transparent"
-      class="text-neutral-100"
       v-model="menuTab"
       narrow-indicator
+      dense
     >
-      <q-tab name="home" class="menu-item font-thin p-8">
-        <q-icon size="1.5rem" name="svguse:/icons.svg#icon-home"></q-icon>
-        <p class="text-paragraph-4">Início</p>
-      </q-tab>
-      <q-tab name="search" class="menu-item font-thin">
-        <q-icon
-          size="1.5rem"
-          color="red"
-          name="svguse:/icons.svg#icon-search"
-        ></q-icon>
-        <p class="text-paragraph-4">Buscar</p>
-      </q-tab>
-      <q-tab name="order" class="menu-item font-thin">
-        <q-icon
-          size="1.5rem"
-          color="red"
-          name="svguse:/icons.svg#icon-order"
-        ></q-icon>
-        <p class="text-paragraph-4">Pedidos</p>
-      </q-tab>
-      <q-tab name="profile" class="menu-item font-thin">
-        <q-icon
-          size="1.5rem"
-          color="red"
-          name="svguse:/icons.svg#icon-user"
-        ></q-icon>
-        <p class="text-paragraph-4">Perfil</p>
-      </q-tab>
+      <ItemMenu
+        title="Início"
+        name="inicio"
+        icon="svguse:/icons.svg#icon-home"
+      />
+      <ItemMenu
+        title="Buscar"
+        name="buscar"
+        icon="svguse:/icons.svg#icon-search"
+      />
+      <ItemMenu
+        title="Pedidos"
+        name="pedidos"
+        icon="svguse:/icons.svg#icon-order"
+      />
+      <ItemMenu
+        title="Perfil"
+        name="perfil"
+        icon="svguse:/icons.svg#icon-user"
+      />
     </q-tabs>
   </q-footer>
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import ItemMenu from 'src/components/VisaoCliente/ItemMenu/ItemMenu.vue'
+
 const menuTab = ref('inicio')
 </script>

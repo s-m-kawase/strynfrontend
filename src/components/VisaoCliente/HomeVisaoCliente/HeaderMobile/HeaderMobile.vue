@@ -1,41 +1,42 @@
 <template>
-  <q-header class="mobile-header static">
-    <q-img :src="BackgroundHeader" />
-  </q-header>
+  <div class="mb-[64px]">
+    <q-header class="header-wrapper fixed top-0 bg-white">
+      <OButton tertiary flat round dense class="q-mr-sm">
+        <q-icon
+          size="1.20rem"
+          name="svguse:/icons.svg#icon-arrow-left"
+        ></q-icon>
+      </OButton>
+      <h2 class="header-title two-lines text-title-9 text-neutral-80">
+        {{ title }}
+      </h2>
+      <!-- <a href="#">Limpar</a> -->
+    </q-header>
+  </div>
 </template>
 
 <script setup>
-import { ref } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
-import BackgroundHeader from 'src/assets/img/background-mobile.png'
+import { ref, defineProps } from 'vue'
 
-const emit = defineEmits(['tree-points-click'])
-const tab = ref('quadro')
+const props = defineProps({
+  title: String,
+})
 </script>
 
 <style lang="sass">
-:root
-  --store-header-bg: linear-gradient(90.4deg, rgba(77, 29, 215, 0.1) -0.7%, rgba(51, 119, 255, 0.1) 100%)
-  --header-color: rgb(var(--neutral-60))
-  --header-kanban-height: 10rem
-
-.mobile-header
-  height: var(--header-kanban-height)
-  // top: 2.5rem
+.header-wrapper
   display: flex
   align-items: center
-  // padding: 0 1.25rem
-  background: var(--store-header-bg)
-  // width: calc(100% - var(--Nv0-sidebar-width))
-  // margin-left: auto
-  color: var(--header-color)
-  border-bottom: 1px solid rgba(var(--white),0.1) !important
+  gap: .75rem
+  padding: .9375rem 1.25rem
+  background: white
+  box-shadow: 0px 1px 6px rgba(51, 119, 255, 0.08)
 
-
-
-  .q-breadcrumbs
-    .q-breadcrumbs__separator
-      color: var(--breadcrumb-color)
-    .q-breadcrumbs__el
-      color: var(--breadcrumb-color)
+.header-title
+  font-weight: lighter
+  text-transform: uppercase
+  letter-spacing: 1px
+  width: 263px
+  text-align: center
 </style>

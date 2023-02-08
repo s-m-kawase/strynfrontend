@@ -9,6 +9,7 @@ import PageSingleProduto from 'src/pages/SingleProduto/PageSingleProduto.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
+import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
 
 const routes = [
   {
@@ -100,7 +101,18 @@ const routes = [
           title: 'Produto',
         },
       },
+      {
+        path: '/formapagamento',
+        name: 'formapagamento',
+        component: SelecionarFormaPagamento,
+        meta: {
+          breadcrumbs: [
+            { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
+          ],
 
+          title: 'Produto',
+        },
+      },
     ]
   },
 

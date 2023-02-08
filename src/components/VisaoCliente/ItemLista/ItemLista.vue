@@ -1,0 +1,65 @@
+<template>
+  <q-item clickable v-ripple class="item-container border-b border-neutral-30">
+    <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
+      <img :src="image" class="w-full h-full object-cover" />
+    </q-avatar>
+
+    <q-item-section>
+      <div class="item-header">
+        <h4 class="text-title-9 text-neutral-100">
+          {{ title }}
+        </h4>
+        <IconSquare />
+      </div>
+      <p class="text-paragraph-3 text-neutral-75">{{ ingredients }}</p>
+
+      <div class="flex justify-between items-end mt-12">
+        <p class="text-paragraph-2 text-neutral-100 flex flex-nowrap items-end">
+          <span class="text-paragraph-4 text-neutral-70 inline-block mr-2"
+            >R$</span
+          >{{ FMoney(price) }}
+        </p>
+        <ButtonCounter />
+      </div>
+    </q-item-section>
+  </q-item>
+</template>
+
+<script setup>
+import OButton from 'src/components/Button/OButton.vue'
+
+import strogonoff from 'src/assets/img/strogonofff.png'
+import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
+import GLOBAL from 'src/utils/GLOBAL'
+
+const { FMoney } = GLOBAL
+
+const props = defineProps({
+  id: [Number, String],
+  image: String,
+  title: String,
+  ingredients: String,
+  price: [Number, String],
+})
+</script>
+
+<style lang="sass" scoped>
+.item-container
+  display: flex
+  align-items: flex-start
+  margin-inline: .375rem
+  margin-top: 0
+  gap: 12px
+  padding: 24px 20px
+
+.item-header
+  display: flex
+  gap: .75rem
+  justify-content: space-between
+  align-items: flex-start
+
+.addItems
+  padding: .75rem
+  text-align: center
+  margin-block: 4px 12px
+</style>
