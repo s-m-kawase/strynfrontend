@@ -1,8 +1,8 @@
 <template>
   <div class="bg-white">
-    <HeaderMobile />
-    <div class="img">
-      <q-img class="rounded-0" :src="produtoImg" />
+    <HeaderMobile title="Estrogonoff de frango com arroz e batata a dorê!" />
+    <div>
+      <q-img class="rounded-0 w-full h-full object-cover" :src="produtoImg" />
     </div>
     <div class="produtoInfo">
       <h4 class="pdt-title text-title-6 text-neutral-100">
@@ -36,7 +36,11 @@
       class="flex flex-col h-full flex-nowrap"
       @submit.prevent="handleAddToCart()"
     >
-      <ItemSingleProduto :dadosHeader="dadosHeader[0]" />
+      <ItemSingleProduto 
+        :title="dadosListHeader[0].title"
+        :number="dadosListHeader[0].number"
+        :options="dadosListHeader[0].options"
+      />
 
       <!-- LISTA COM RADIO BUTTONS-->
       <div>
@@ -101,7 +105,11 @@
         </q-list>
       </div>
 
-      <ItemSingleProduto :dadosHeader="dadosHeader[1]" />
+      <ItemSingleProduto 
+        :title="dadosListHeader[1].title"
+        :number="dadosListHeader[1].number"
+        :options="dadosListHeader[1].options"
+      />
 
       <q-list bordered>
         <q-item clickable v-ripple class="item-wrapper">
@@ -145,7 +153,11 @@
         </q-item>
       </q-list>
 
-      <ItemSingleProduto :dadosHeader="dadosHeader[2]" />
+      <ItemSingleProduto 
+        :title="dadosListHeader[2].title"
+        :number="dadosListHeader[2].number"
+        :options="dadosListHeader[2].options"
+      />
 
       <q-list bordered>
         <q-item clickable v-ripple class="item-wrapper">
@@ -172,7 +184,11 @@
         </q-item>
       </q-list>
 
-      <ItemSingleProduto :dadosHeader="dadosHeader[3]" />
+      <ItemSingleProduto 
+        :title="dadosListHeader[3].title"
+        :number="dadosListHeader[3].number"
+        :options="dadosListHeader[3].options"
+      />
 
       <q-list bordered>
         <q-item clickable v-ripple class="item-wrapper">
@@ -235,7 +251,7 @@ import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMob
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import produtoImg from 'src/assets/img/strogonofff.png'
 import ProductMobileInfo from 'src/components/ProductMobileInfo/ProductMobileInfo.vue'
-import ItemSingleProduto from 'src/components/ItemSingleProduto/ItemSingleProduto.vue'
+import ItemSingleProduto from 'src/components/VisaoCliente/ItemSingleProduto/ItemSingleProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 
@@ -247,26 +263,26 @@ import coca from 'src/assets/img/coca.png'
 const observacao = ref('')
 const dense = ref(false)
 
-const dadosHeader = ref([
+const dadosListHeader = ref([
   {
-    titulo: 'Escolha o ponto da carne',
-    quantidade: 10,
-    obrigatoriedade: 'Obrigatório',
+    title: 'Escolha o ponto da carne',
+    number: 10,
+    options: 'Obrigatório',
   },
   {
-    titulo: 'Adicione acompanhamentos',
-    quantidade: 10,
-    obrigatoriedade: 'Opcional',
+    title: 'Adicione acompanhamentos',
+    number: 10,
+    options: 'Opcional',
   },
   {
-    titulo: 'Adicione Sobremesas ao pedido',
-    quantidade: 10,
-    obrigatoriedade: 'Opcional',
+    title: 'Adicione Sobremesas ao pedido',
+    number: 10,
+    options: 'Opcional',
   },
   {
-    titulo: 'Adicione bebidas ao pedido',
-    quantidade: 10,
-    obrigatoriedade: 'Opcional',
+    title: 'Adicione bebidas ao pedido',
+    number: 10,
+    options: 'Opcional',
   },
 ])
 
