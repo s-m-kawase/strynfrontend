@@ -47,29 +47,40 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch, onUnmounted } from 'vue'
 import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
+
 import MenuLogo from './MenuLogo.vue'
 import MenuLi from './MenuLi.vue'
 
 import GLOBAL from 'src/utils/GLOBAL'
 import logoAnimation from 'src/utils/animation/logo'
 
-const route = useRoute()
+import { useMenuStore } from 'src/stores/menu/menu.store'
+import { storeToRefs } from 'pinia'
+
+const { handleUpdateState } = useMenuStore()
+const { state } = storeToRefs(useMenuStore())
+
+const router = useRoute()
+
+const liProps = (obj) => {
+  if (obj.external) {
+    obj.href = obj.external
+    obj.tag = 'a'
+    obj.target = '_blank'
+  }
+  return obj
+}
 
 const props = defineProps({
   menu: Array,
 })
 
-const state = ref({
-  open: false,
-  hover: false,
-  passive: true,
-})
-
 const showHeader = ref(true)
 
 const sidebar = ref(null)
+
 let $ = {}
 let animate
 
@@ -79,22 +90,21 @@ onMounted(() => {
     body: document.body,
   }
 
-  state.value.open = false
-  // animate = logoAnimation('.OSidebar')
-  // animate.logoAnimationToNDT.play().progress(1)
+  setTimeout(() => {
+    handleUpdateState({ passive: false })
+  }, 300)
+
+  window.animaa = animate
 })
 
 watch(showHeader, () => {
   if (!showHeader.value) {
     $.body.classList.add('showHeader')
-    // animate = logoAnimation('.header-top')
-    // animate.logoAnimationToNDT.play().progress(1)
   } else {
     $.body.classList.remove('showHeader')
   }
 })
 
-console.log(state.value)
 watch(
   () => state.value.open,
   (open) => {
@@ -102,9 +112,8 @@ watch(
       $.body.classList.add('sidebar-open')
     } else {
       $.body.classList.remove('sidebar-open')
-      state.value.hover = false
+      handleUpdateState({ hover: false })
       toggleActiveOnLis()
-      console.log(state.value.open)
     }
   }
 )
@@ -114,57 +123,72 @@ watch(
   (hover) => {
     if (hover) {
       $.body.classList.add('sidebar-active')
-      // animate.logoAnimationToNovadata.play().timeScale(1.1)
     } else {
       $.body.classList.remove('sidebar-active')
-      // animate.logoAnimationToNovadata.reverse()
     }
   }
 )
-// Fecha menu ao mudar a rota
+
 watch(
-  () => route.path,
-  () => {
-    state.value.open = false
-  }
+  () => state,
+  (v) => {
+    console.log('passive', v.value.passive)
+  },
+  { deep: true }
 )
 
-// watch(
-//   () => route.name,
-//   (newValue, oldValue) => {
-//     console.log(newValue, oldValue)
-//     // Note: `newValue` will be equal to `oldValue` here
-//     // *unless* state.someObject has been replaced
-//   },
-//   { deep: true }
-// )
-
 onBeforeRouteLeave(() => {
-  state.value = {
+  // state.value = {
+  //   hover: false,
+  //   open: false,
+  //   passive: true,
+  // }
+  handleUpdateState({
     hover: false,
     open: false,
     passive: true,
-  }
+  })
 })
 
-onBeforeRouteUpdate(() => {
-  state.value = {
+onUnmounted(() => {
+  // state.value = {
+  //   hover: false,
+  //   open: false,
+  //   passive: true,
+  // }
+  handleUpdateState({
     hover: false,
     open: false,
-  }
+    passive: true,
+  })
+  console.log('desmontou')
+  // animate.logoAnimationToNDT.seek()
+  // animate.logoAnimationToNovadata.seek(0)
 })
 
 function handleMouseEnter() {
-  state.value.hover = true
+  if (state.value.passive) return
+  // state.value.hover = true
+  handleUpdateState({
+    hover: true,
+  })
 }
 
 function handleMouseLeave() {
-  if (state.value.open) return
-  state.value.hover = false
+  if (state.value.open || state.value.passive) return
+  handleUpdateState({
+    hover: false,
+  })
 }
 
 function handleClick(val) {
-  state.value.open = val
+  console.log(state.value)
+  if (state.value.passive) return
+  // state.value.open = val
+
+  handleUpdateState({
+    open: val,
+  })
 }
 
 function Nv0HandleClick({ currentTarget }, Nv0) {
@@ -196,6 +220,8 @@ function toggleActiveOnLis(current) {
   --z-index-deep: 9000
   --sidebar-top:0
   --sidebar-header-height: 5.4375rem
+  @media (max-width:1180px)
+    --Nv0-sidebar-width: 0px
 
 .body--light
   --logo-color: #000
@@ -224,8 +250,6 @@ function toggleActiveOnLis(current) {
   overflow: var(--Nv0-sidebar-overflow)
   display: flex
   flex-direction: column
-  @media (max-width: 599px)
-    display: none
 
   .showHeader &
     --sidebar-top:51px
@@ -252,9 +276,11 @@ function toggleActiveOnLis(current) {
   opacity: 0
   transition: opacity .2s ease
 
-.sidebar-active .OSidebar
-  .Nv0-text
-    opacity: 1
+.sidebar-active,
+.sidebar-open
+  .OSidebar
+    .Nv0-text
+      opacity: 1
 
 // Fundo
 .OSidebar-deep

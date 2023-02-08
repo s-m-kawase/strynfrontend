@@ -21,7 +21,7 @@
     </div>
   </div>
   <o-table
-    :rows="rows"
+    :rows="pedidos"
     :columns="columns"
     row-key="name"
     primary
@@ -36,16 +36,16 @@
             <p
               class="text-paragraph-2 leading-[-0.02em] text-neutral-100 mr-64"
             >
-              {{ props.row.pedido.numero }}
+              {{ props.row.id }}
             </p>
-            <p
+            <!-- <p
               class="text-paragraph-3 leading-[-0.02em] !font-light text-neutral-75 mr-64"
             >
               {{ props.row.pedido.horario }}
-            </p>
+            </p> -->
           </div>
         </q-td>
-        <q-td key="pagamento" :props="props">
+        <!-- <q-td key="pagamento" :props="props">
           <div class="flex items-center flex-nowrap">
             <div
               class="flex border border-beige-100 p-8 rounded-md mr-10 bg-white"
@@ -79,34 +79,34 @@
             </div>
             <p class="mr-64">Crédito</p>
           </div>
-        </q-td>
+        </q-td> -->
         <q-td key="status" :props="props">
           <div class="flex items-center flex-nowrap">
             <o-badge
               size="lg"
               square
               class="!p-8 text-14"
-              :class="props.row.status"
+              :class="props.row.status_pedido"
             >
-              <template v-slot:content> {{ props.row.status }}</template>
+              <template v-slot:content> {{ props.row.status_pedido }}</template>
             </o-badge>
           </div>
         </q-td>
         <q-td key="incentivo_promocional" :props="props">
           <div class="flex items-center flex-nowrap">
             <p class="mr-64">
-              {{ props.row.incentivo_promocional }}
+              {{ props.row.desconto }}
             </p>
           </div>
         </q-td>
         <q-td key="valor_itens" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="mr-64">R$ {{ props.row.valor_itens.toFixed(2) }}</p>
+            <p class="mr-64">R$ {{ props.row.subtotal.toFixed(2) }}</p>
           </div>
         </q-td>
         <q-td key="total_pedido" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="mr-64">R$ {{ props.row.total_pedido.toFixed(2) }}</p>
+            <p class="mr-64">R$ {{ props.row.total.toFixed(2) }}</p>
           </div>
         </q-td>
 
@@ -131,26 +131,29 @@
       gutter="6px"
     />
   </div>
-
-  <!-- <q-inner-loading
-    v-else
-    :showing="isLoading"
-    label="Carregando"
-    label-class="text-teal"
-    color="#3377FF"
-  /> -->
 </template>
 
 <script setup>
-import { ref, onMounted, inject, computed } from 'vue'
-import { exportFile, useQuasar } from 'quasar'
-import { storeToRefs } from 'pinia'
-import oButton from 'src/components/Button/OButton.vue'
-import OTable from 'src/components/Table/OTable.vue'
+import { ref, inject, computed, defineProps, watch } from 'vue'
+import { useQuasar } from 'quasar'
+import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
-import OInput from 'src/components/Input/OInput.vue'
-import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import OTable from 'src/components/Table/OTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
+
+const props = defineProps({
+  rows: [],
+})
+
+const pedidos = ref(props.rows)
+
+watch(
+  () => props.rows,
+  () => {
+    console.log('PROPS', props.rows)
+    pedidos.value = props.rows
+  }
+)
 
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
@@ -168,14 +171,14 @@ const columns = [
     sortable: true,
   },
 
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'pagamento',
-    label: 'Pagamento',
-    field: 'pagamento',
-    align: 'left',
-    sortable: true,
-  },
+  // {
+  //   style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+  //   name: 'pagamento',
+  //   label: 'Pagamento',
+  //   field: 'pagamento',
+  //   align: 'left',
+  //   sortable: true,
+  // },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'status',
@@ -213,52 +216,52 @@ const columns = [
   },
 ]
 
-const rows = [
-  {
-    pedido: {
-      numero: '103',
-      horario: '16:21',
-    },
-    pagamento: 'Crédito',
-    status: 'Concluido',
-    incentivo_promocional: '-R$ 4,99 pagos pela loja',
-    valor_itens: 10,
-    total_pedido: 10.9,
-  },
-  {
-    pedido: {
-      numero: '103',
-      horario: '16:21',
-    },
-    pagamento: 'Crédito',
-    status: 'Cancelado',
-    incentivo_promocional: '-R$ 4,99 pagos pela loja',
-    valor_itens: 25.0,
-    total_pedido: 10.9,
-  },
-  {
-    pedido: {
-      numero: '103',
-      horario: '16:21',
-    },
-    pagamento: 'Crédito',
-    status: 'Cancelado',
-    incentivo_promocional: '-R$ 4,99 pagos pela loja',
-    valor_itens: 25.0,
-    total_pedido: 10.9,
-  },
-  {
-    pedido: {
-      numero: '103',
-      horario: '16:21',
-    },
-    pagamento: 'Crédito',
-    status: 'Cancelado',
-    incentivo_promocional: '-R$ 4,99 pagos pela loja',
-    valor_itens: 25.0,
-    total_pedido: 10.9,
-  },
-]
+// const rows = [
+//   {
+//     pedido: {
+//       numero: '103',
+//       horario: '16:21',
+//     },
+//     pagamento: 'Crédito',
+//     status: 'Concluido',
+//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
+//     valor_itens: 10,
+//     total_pedido: 10.9,
+//   },
+//   {
+//     pedido: {
+//       numero: '103',
+//       horario: '16:21',
+//     },
+//     pagamento: 'Crédito',
+//     status: 'Cancelado',
+//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
+//     valor_itens: 25.0,
+//     total_pedido: 10.9,
+//   },
+//   {
+//     pedido: {
+//       numero: '103',
+//       horario: '16:21',
+//     },
+//     pagamento: 'Crédito',
+//     status: 'Cancelado',
+//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
+//     valor_itens: 25.0,
+//     total_pedido: 10.9,
+//   },
+//   {
+//     pedido: {
+//       numero: '103',
+//       horario: '16:21',
+//     },
+//     pagamento: 'Crédito',
+//     status: 'Cancelado',
+//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
+//     valor_itens: 25.0,
+//     total_pedido: 10.9,
+//   },
+// ]
 
 const loading = ref(false)
 
@@ -271,7 +274,7 @@ const pagination = ref({
 })
 
 const pagesNumber = computed(() =>
-  Math.ceil(rows.length / pagination.value.rowsPerPage)
+  Math.ceil(props.rows.length / pagination.value.rowsPerPage)
 )
 
 // function wrapCsvValue(val, formatFn, row) {

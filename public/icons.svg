@@ -10,6 +10,12 @@
       stroke-linejoin="round" />
   </symbol>
 
+    <symbol id="icon_list_header" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6.49756 13.0002H19.5026" stroke="rgb(6,55,102)" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.49756 17.0017H19.5026" stroke="rgb(6,55,102)"  stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M6.49756 8.99826H19.5026" stroke="rgb(6,55,102)"  stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+
   <symbol id="logo" viewBox="0 0 204 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="">
     <path class="letra-1"
       d="M21.82 13.2788C26.2661 13.2788 26.6171 17.9588 26.6171 19.3629V31.4726H31.2971V18.1343C31.2971 15.0923 30.6536 12.8692 29.4836 11.5822C28.0796 10.0612 25.9735 9.24219 23.2825 9.24219C21.001 9.24219 18.8949 10.1197 17.0814 11.8162C17.0229 11.8747 16.8474 11.9332 16.7889 11.8747C16.6719 11.8162 16.6134 11.6992 16.6134 11.5822V9.8272H11.7578V31.4141H16.6134V21.0594C16.6719 17.2568 16.9644 16.4378 17.7834 15.2678C18.6609 13.9223 20.0649 13.2788 21.82 13.2788Z"

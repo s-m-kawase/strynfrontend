@@ -7,7 +7,7 @@
       <div class="border border-neutral-30 rounded-md overflow-hidden">
         <the-header-pedidos />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
-          <TabelaPedidos />
+          <TabelaPedidos :rows="pedidos" />
         </div>
       </div>
     </div>
@@ -17,6 +17,7 @@
     :position="position"
     v-model="modalPedidoViewIsOpen"
   />
+  <router-link to="/teste">TESTE</router-link>
 </template>
 
 <script setup>
@@ -27,12 +28,21 @@ import TabelaPedidos from 'src/components/Pedidos/TabelaPedidos/TabelaPedidos.vu
 import ModalPedido from 'src/components/Pedidos/ModalPedido/ModalPedido.vue'
 
 import { useModalStore } from 'src/stores/modal/useModal.store'
+import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 
 const { openPedidoViewModal } = useModalStore()
-
 const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
+const { getPedidos } = usePedidosStore()
+const { isLoading, pedidos } = storeToRefs(usePedidosStore())
+
+getPedidos()
 provide('openPedidoViewModal', openPedidoViewModal)
+
+onMounted(async () => {
+  await getPedidos()
+  console.log('ORDERRR', pedidos)
+})
 </script>
 
 <style lang="sass">

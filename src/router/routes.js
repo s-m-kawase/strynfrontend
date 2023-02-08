@@ -15,6 +15,7 @@ const routes = [
   {
     path: '/',
     component: LayoutAdministrativoVue,
+    redirect: '/home',
     children: [
       {
         name: 'home',
