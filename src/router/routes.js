@@ -8,8 +8,10 @@ import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import PageSingleProduto from 'src/pages/SingleProduto/PageSingleProduto.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
-import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
 import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
+
+import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
+import PageSelecioneMesa from 'src/pages/Sacola/PageSelecioneMesa.vue'
 
 const routes = [
   {
@@ -108,6 +110,18 @@ const routes = [
         meta: {
           breadcrumbs: [
             { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
+          ],
+
+          title: 'Produto',
+        },
+      },
+      {
+        path: '/selecioneamesa',
+        name: 'mesa',
+        component: PageSelecioneMesa,
+        meta: {
+          breadcrumbs: [
+            { label: 'Selecione a mesa', name: 'mesa' },
           ],
 
           title: 'Produto',
