@@ -29,10 +29,4 @@ const props = defineProps(['produto'])
     display: flex
     gap: .75rem
     padding: .9375rem 1.25rem 
-
-  .header-title
-    font-weight: lighter
-    text-transform: uppercase
-    width: 263px
-    text-align: center
 </style>
