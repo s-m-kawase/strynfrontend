@@ -37,5 +37,4 @@ console.log(attrs)
     width: 1.125rem
     height: 1.125rem
     border:  1px solid rgba(var(--neutral-80), 1) !important
-  &[secondary]
 </style>

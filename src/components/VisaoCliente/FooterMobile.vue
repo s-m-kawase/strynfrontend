@@ -34,7 +34,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import ItemMenu from 'src/components/VisaoCliente/ItemMenu/ItemMenu.vue'
+import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
 
 const menuTab = ref('inicio')
 </script>

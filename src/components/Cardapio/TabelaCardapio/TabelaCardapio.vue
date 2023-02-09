@@ -84,7 +84,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, defineEmits, inject, computed } from 'vue'
+import { ref, onMounted, inject, computed } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'

@@ -134,7 +134,7 @@
 </template>
 
 <script setup>
-import { ref, inject, computed, defineProps, watch } from 'vue'
+import { ref, inject, computed, watch } from 'vue'
 import { useQuasar } from 'quasar'
 import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
@@ -354,7 +354,4 @@ tr
 .Concluido
   background: rgba(var(--alert-success), 1)
   color: #fff
-
-.periodo-item
-  span
 </style>

@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, inject } from 'vue'
+import { ref, inject } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 
 const openComplementoCreateModal = inject('openComplementoCreateModal')
