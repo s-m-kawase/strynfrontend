@@ -53,6 +53,7 @@ import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import { Notify } from 'quasar'
 const openComplementoCreateModal = inject('openComplementoCreateModal')
 
 const tituloCategoria = ref('')
@@ -62,6 +63,6 @@ const { novaCategoria, categorias, isLoading } = useCardapioStore()
 
 async function handleSubmit(titulo) {
   if (!tituloCategoria.value) return
-  await novaCategoria(titulo)
+  await novaCategoria(titulo, modal)
 }
 </script>

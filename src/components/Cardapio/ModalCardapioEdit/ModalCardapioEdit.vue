@@ -42,7 +42,9 @@
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalCardapioTabComplementosEdit />
+            <ModalCardapioTabComplementosEdit
+              v-model:opcao="itemProduto.opcao"
+            />
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
@@ -74,8 +76,8 @@ const tab = ref('detalhes')
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  console.log(id, categoriaSelecionada)
-  setProdutoEditado(id, categoria)
+  console.log(id, categoriaSelecionada, modal)
+  setProdutoEditado(id, categoria.id, modal)
 }
 </script>
 

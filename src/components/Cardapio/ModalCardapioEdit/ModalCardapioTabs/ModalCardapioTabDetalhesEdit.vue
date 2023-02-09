@@ -23,7 +23,7 @@
         option-label="nome"
         size="lg"
         behavior="menu"
-        label="Geupo de complemento*"
+        label="Grupo de complemento*"
         :rules="[ruleSelect]"
         :reactive-rules="true"
       ></o-select>
@@ -48,7 +48,10 @@
         placeholder="R$"
         type="text"
         required
+        reverse-fill-mask
+        mask="###.###.###.###.###,##"
         name="preco_prato"
+        prefix="R$"
         counter
         maxlength="1000"
         :model-value="preco"

@@ -67,7 +67,7 @@ import ModalCardapioTabDetalhesCreate from 'src/components/Cardapio/ModalCardapi
 import ModalCardapioTabComplementosCreate from './ModalCardapioTabs/ModalCardapioTabComplementosCreate.vue'
 
 const { inputModels, gruposComplementos } = storeToRefs(useCardapioStore())
-const { setNovoProduto, handleCategoria } = useCardapioStore()
+const { setNovoProduto, handleCategoria, clearInputModels } = useCardapioStore()
 const tab = ref('detalhes')
 
 const modal = ref(null)
@@ -78,8 +78,8 @@ defineProps({
 
 function submitNewItem() {
   handleCategoria(inputModels.value.categoria)
-  modal.value.dialogRef.hide()
-  setNovoProduto(inputModels.value, inputModels.value.categoria)
+
+  setNovoProduto(inputModels.value, inputModels.value.categoria, modal)
 }
 </script>
 

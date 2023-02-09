@@ -21,15 +21,17 @@
           <o-radio
             size="md"
             :val="false"
-            v-model="temComplementos"
             label="Não, este item não tem complementos"
+            :model-value="props.opcao"
+            @update:model-value="(value) => emit('update:opcao', value)"
           ></o-radio>
         </q-item>
         <q-item tag="label" v-ripple class="flex-col px-0">
           <o-radio
             size="md"
             :val="true"
-            v-model="temComplementos"
+            :model-value="props.opcao"
+            @update:model-value="(value) => emit('update:opcao', value)"
             label="Sim, este item tem complementos"
           ></o-radio>
         </q-item>
@@ -39,13 +41,20 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, inject } from 'vue'
+import { ref, defineEmits, inject, defineProps } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
 const openComplementoCreateModal = inject('openComplementoCreateModal')
 
-const temComplementos = ref(false)
+const props = defineProps({
+  opcao: {
+    type: Boolean,
+    default: false,
+  },
+})
+console.log('OPÇÃO', props.opcao)
+const emit = defineEmits(['update:opcao'])
 </script>
 
 <style lang="sass" scoped>

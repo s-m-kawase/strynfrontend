@@ -26,10 +26,15 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, warn } from 'vue'
+import { ref, defineEmits, warn, defineProps, onMounted, watch } from 'vue'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 
 const emit = defineEmits(['imageUrl'])
+const props = defineProps({
+  url: {
+    type: Object,
+  },
+})
 
 const image = ref(null)
 const imageUrl = ref('')
@@ -42,6 +47,12 @@ const handleUpload = (val) => {
     emit('imageUrl', image.value)
   }
 }
+
+onMounted(() => {
+  if (props.url) {
+    imageUrl.value = URL.createObjectURL(props.url)
+  }
+})
 
 const handleClickInLabel = () => {
   inputFile.value.getNativeElement().click()
