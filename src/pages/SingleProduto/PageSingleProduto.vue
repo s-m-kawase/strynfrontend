@@ -247,11 +247,11 @@
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/HeaderMobile.vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import produtoImg from 'src/assets/img/strogonofff.png'
-import ProductMobileInfo from 'src/components/ProductMobileInfo/ProductMobileInfo.vue'
-import ItemSingleProduto from 'src/components/VisaoCliente/ItemSingleProduto/ItemSingleProduto.vue'
+import ProductMobileInfo from 'src/components/VisaoCliente/ProductMobileInfo.vue'
+import ItemSingleProduto from 'src/components/VisaoCliente/ItemSingleProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 

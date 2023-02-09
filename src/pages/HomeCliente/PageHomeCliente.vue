@@ -48,21 +48,15 @@
 
 <script setup>
 import { ref } from 'vue'
-import BgHeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/BgHeaderMobile.vue'
-import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao/TheIntroducao.vue'
-import CardProduto from 'src/components/VisaoCliente/CardProduto/CardProduto.vue'
-import FooterMobile from 'src/components/FooterMobile/FooterMobile.vue'
+import BgHeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/BgHeaderMobile.vue'
+import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao.vue'
+import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
+import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 
 const tab = ref('mais_vendidos')
 const menuTab = ref('home')
 </script>
 
 <style lang="sass">
-.menu-item:hover
-  q-icon
-  --color1: #376bfb
 
-.menu-item:active
-  q-icon
-  --color1: #376bfb
 </style>
