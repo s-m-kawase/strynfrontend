@@ -41,11 +41,7 @@
 </template>
 
 <script setup>
-<<<<<<< HEAD
 import { ref, defineEmits, inject, defineProps } from 'vue'
-=======
-import { ref, inject } from 'vue'
->>>>>>> f29e4274ac34f6d68f57a4840226c48aed940073
 import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
