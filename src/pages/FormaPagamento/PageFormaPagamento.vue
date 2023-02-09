@@ -29,8 +29,8 @@
 </template>
 
 <script setup>
-import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/HeaderMobile.vue'
-import ItemPagamento from 'src/components/VisaoCliente/ItemPagamento/ItemPagamento.vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
+import ItemPagamento from 'src/components/VisaoCliente/ItemPagamento.vue'
 
 const itens = [
   {

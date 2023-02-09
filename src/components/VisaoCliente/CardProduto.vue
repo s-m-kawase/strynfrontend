@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue'
+import { ref } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
 
 const { FMoney } = GLOBAL

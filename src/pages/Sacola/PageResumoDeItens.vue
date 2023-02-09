@@ -61,7 +61,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/HeaderMobile.vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import IconSquare from 'src/components/IconSquare/IconSquare.vue'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OButton from 'src/components/Button/OButton.vue'
@@ -69,7 +69,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import coca from 'src/assets/img/coca.png'
 
 import ProductItemLandscape from 'src/components/Product/ProductItemLandscape.vue'
-import ItemLista from 'src/components/VisaoCliente/ItemLista/ItemLista.vue'
+import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 
 function handleClick(id) {
   console.log(id)
