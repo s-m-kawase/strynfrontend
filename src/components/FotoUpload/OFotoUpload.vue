@@ -49,8 +49,14 @@ const handleUpload = (val) => {
 }
 
 onMounted(() => {
-  if (props.url) {
+  console.log('ONMOUNTED', props.url)
+  if (props.url && typeof props.url !== 'string') {
     imageUrl.value = URL.createObjectURL(props.url)
+  } else {
+    console.log(process.env)
+    imageUrl.value = process.env.DEV
+      ? `http://localhost:8000${props.url}`
+      : props.url
   }
 })
 

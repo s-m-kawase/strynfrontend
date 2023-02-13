@@ -75,6 +75,9 @@
             size="lg"
             type="text"
             required
+            reverse-fill-mask
+            mask="###.###.###.###.###,##"
+            prefix="R$"
             name="preco_complemento"
             v-model="complemento.preco"
           >

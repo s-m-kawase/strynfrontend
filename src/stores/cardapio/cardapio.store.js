@@ -53,7 +53,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     console.log(id)
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.itens_cardapio, { method: 'GET' })
+      const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
+        method: 'GET',
+      })
       await setProdutos(data.results, id)
       return data
     } catch (err) {
@@ -82,6 +84,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.get(`${URLS.itens_cardapio}${id}`, {
         method: 'GET',
       })
+
       setItemProduto(data)
 
       return data.value
@@ -128,8 +131,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       id: obj.id,
       categoriaId: obj.categoria.map((item) => item),
       categoria: obj.categoria_read.map((item) => item.nome),
-      grupo_complementoId: obj.grupo_complemento.map((item) => item),
-      grupo_complemento: obj.grupo_complemento_read.map((item) => item.nome),
+      grupo_read: obj.grupo_complemento_read,
+      grupo_complemento: obj.grupo_complemento.map((item) => item),
       nome: obj.nome,
       descricao: obj.descricao,
       preco: obj.preco,
@@ -141,13 +144,16 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function setProdutoEditado(id, categoriaID, modal) {
+    console.log('ITEM', itemProduto.value.grupo_complemento)
+
     try {
       const formData = new FormData()
+      itemProduto.value.grupo_complemento.map((gpID, i) => {
+        formData.append(`grupo_complemento`, gpID)
+        return gpID
+      })
       formData.append('categoria', itemProduto.value.categoriaId)
-      formData.append(
-        'grupo_complemento',
-        itemProduto.value.grupo_complementoId
-      )
+
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))
@@ -334,7 +340,97 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     if (id) filterprodutosFromCategory(value, id)
   }
 
-  function novoGrupoComplemento() {
+  async function novoGrupoComplemento(modal) {
+    try {
+      const idComplementos = []
+      for (const obj of complementos.value) {
+        const formData = new FormData()
+        formData.append('codigo_complemento', obj.codigo_complemento)
+        formData.append('descricao', obj.descricao)
+        if (obj.foto) formData.append('foto', obj.foto)
+        formData.append('nome', obj.nome)
+        formData.append('preco', String(obj.preco).replace(',', '.'))
+        formData.append('status_venda', obj.status_venda)
+        const { data } = await api.post(URLS.complemento, formData, {
+          headers: { 'Content-type': 'multipart/form-data' },
+        })
+        idComplementos.push(data.id)
+      }
+      const data = {
+        ...inputGrupoComplemento.value,
+        complemento: idComplementos,
+      }
+      await api.post(URLS.grupo_complemento, data)
+
+      Notify.create({
+        type: 'success',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Grupo de complemento criado com sucesso.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      modal.dialogRef.hide()
+    } catch (err) {
+      console.log(err)
+      Notify.create({
+        type: 'error',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Erro ao criar grupo de complemento, tente novamente.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+    }
+    console.log(inputGrupoComplemento, complementos)
+  }
+
+  async function editarGrupoComplemento(modal) {
+    try {
+      const idComplementos = []
+      for (const obj of complementos.value) {
+        const formData = new FormData()
+        formData.append('codigo_complemento', obj.codigo_complemento)
+        formData.append('descricao', obj.descricao)
+        if (obj.foto) formData.append('foto', obj.foto)
+        formData.append('nome', obj.nome)
+        formData.append('preco', String(obj.preco).replace(',', '.'))
+        formData.append('status_venda', obj.status_venda)
+        const { data } = await api.put(URLS.complemento, formData, {
+          headers: { 'Content-type': 'multipart/form-data' },
+        })
+        idComplementos.push(obj.id)
+      }
+      const data = {
+        ...inputGrupoComplemento.value,
+        complemento: idComplementos,
+      }
+      await api.put(URLS.grupo_complemento, data)
+
+      Notify.create({
+        type: 'success',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Grupo de complemento editado com sucesso.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      modal.dialogRef.hide()
+    } catch (err) {
+      console.log(err)
+      Notify.create({
+        type: 'error',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Erro ao editar grupo de complemento, tente novamente.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+    }
     console.log(inputGrupoComplemento, complementos)
   }
 
@@ -381,5 +477,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     clearInputModels,
     complementos,
     novoGrupoComplemento,
+    editarGrupoComplemento,
   }
 })

@@ -37,6 +37,7 @@
             <ModalComplementoTabComplementos />
           </q-tab-panel>
         </q-tab-panels>
+
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
@@ -45,7 +46,7 @@
             size="lg"
             primary
             type="submit"
-            @click="novoGrupoComplemento"
+            @click="handleRequest"
             :disabled="!formIsValid"
             >Salvar alterações</OButton
           >
@@ -65,7 +66,11 @@ import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplement
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 
-const { setNovoGrupoComplemento, novoGrupoComplemento } = useCardapioStore()
+const {
+  setNovoGrupoComplemento,
+  novoGrupoComplemento,
+  editarGrupoComplemento,
+} = useCardapioStore()
 
 const { inputGrupoComplemento, complementos } = storeToRefs(useCardapioStore())
 const tab = ref('detalhes')
@@ -84,7 +89,8 @@ watch(
     const complementosIsValid = complementos.value.every((complemento) => {
       return Object.entries(complemento).every(([col, val]) => {
         if (col === 'foto') {
-          if (val) return true
+          // if (val)
+          return true
         }
         if (String(val).length) return true
         return false
@@ -103,6 +109,14 @@ watch(
 )
 
 provide('inputGrupoComplemento', inputGrupoComplemento.value)
+
+const handleRequest = () => {
+  if (!inputGrupoComplemento.value.id) {
+    novoGrupoComplemento(modal.value)
+  } else {
+    editarGrupoComplemento(modal.value)
+  }
+}
 
 defineProps({
   position: String,

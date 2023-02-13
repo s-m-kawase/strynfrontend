@@ -8,12 +8,15 @@
       required
       name="numero_pedido"
       maxlength="50"
+      v-model="pedidosFilter.search"
     />
     <o-select
       class="md:col-span-4"
-      v-model="modelSingle"
-      :options="options"
+      v-model="pedidosFilter.status_pedido"
+      :options="optionsStatusPedido"
       size="lg"
+      emit-value
+      map-options
       behavior="menu"
       label="Status do pedido"
     >
@@ -22,7 +25,7 @@
       class="w-full md:col-span-4"
       label="De"
       size="lg"
-      v-model="dateValue"
+      v-model="pedidosFilter.data_inicial"
       type="date"
       mask="DD-MM-YYYY"
       append-size="32px"
@@ -35,7 +38,7 @@
               transition-show="scale"
               transition-hide="scale"
             >
-              <q-date v-model="dateValue" mask="YYYY-MM-DD">
+              <q-date v-model="pedidosFilter.data_inicial" mask="YYYY-MM-DD">
                 <div class="row items-center justify-end">
                   <o-button v-close-popup label="Close" color="primary" flat />
                 </div>
@@ -49,7 +52,7 @@
       class="w-full md:col-span-4"
       label="Até"
       size="lg"
-      v-model="dateValue"
+      v-model="pedidosFilter.data_final"
       type="date"
       mask="DD-MM-YYYY"
       append-size="32px"
@@ -62,7 +65,7 @@
               transition-show="scale"
               transition-hide="scale"
             >
-              <q-date v-model="dateValue" mask="YYYY-MM-DD">
+              <q-date v-model="pedidosFilter.data_final" mask="YYYY-MM-DD">
                 <div class="row items-center justify-end">
                   <o-button v-close-popup label="Close" color="primary" flat />
                 </div>
@@ -79,6 +82,7 @@
       size="lg"
       primary
       type="submit"
+      @click="getPedidos"
       class="md:w-full !text-14 !px-28 !py-14"
       >Consultar</OButton
     >
@@ -89,6 +93,18 @@
     <OButton size="lg" tertiary class="md:w-full !text-14 !px-28 !py-14"
       >Exportar pedidos</OButton
     >
+    <OButton
+      @click="
+        () => {
+          clearFilterPedidos()
+          getPedidos()
+        }
+      "
+      size="lg"
+      tertiary
+      class="md:w-full !text-14 !px-28 !py-14"
+      >Limpar filtros</OButton
+    >
   </div>
 </template>
 
@@ -98,8 +114,9 @@ import { storeToRefs } from 'pinia'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
+import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 
-const options = ['Todos', 'Concluído', 'Cancelado']
-
+const { optionsStatusPedido, pedidosFilter } = storeToRefs(usePedidosStore())
+const { clearFilterPedidos, getPedidos } = usePedidosStore()
 const modelSingle = ref('Todos')
 </script>
