@@ -120,11 +120,11 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OCounter from 'src/components/Counter/OCounter.vue'
 
+const { inputGrupoComplemento } = storeToRefs(useCardapioStore())
+
 // const props = defineProps(['nome_grupo', 'obrigatoriedade'])
 // const emit = defineEmits(['update:nome_grupo', 'update:obrigatoriedade'])
-
-const inputGrupoComplemento = inject('inputGrupoComplemento')
-
+console.log('DETALHES', inputGrupoComplemento.value)
 function ruleSelect(val) {
   if (val === null) {
     return 'Você deve escolher uma categoria!'

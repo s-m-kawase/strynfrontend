@@ -24,7 +24,7 @@
         option-label="nome"
         size="lg"
         behavior="menu"
-        label="Geupo de complemento*"
+        label="Grupo de complemento*"
         :rules="[ruleSelect]"
         :reactive-rules="true"
       ></o-select>
@@ -52,6 +52,8 @@
         required
         name="preco_prato"
         counter
+        reverse-fill-mask
+        mask="###.###.###.###.###,##"
         maxlength="1000"
         :model-value="preco"
         @update:model-value="(value) => emit('update:preco', value)"

@@ -34,34 +34,22 @@
             <ModalComplementoTabDetalhes />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalComplementoTabComplementos
-              v-model:nome_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento.nome
-              "
-              v-model:codigo_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento
-                  .codigo_complemento
-              "
-              v-model:descricao_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento.descricao
-              "
-              v-model:preco_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento.preco
-              "
-              v-model:status_venda_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento.status_venda
-              "
-              v-model:foto_complemento="
-                inputGrupoComplemento.grupo_complemento.complemento.foto
-              "
-            />
+            <ModalComplementoTabComplementos />
           </q-tab-panel>
         </q-tab-panels>
+
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton size="lg" primary type="submit">Salvar alterações</OButton>
+          <OButton
+            size="lg"
+            primary
+            type="submit"
+            @click="handleRequest"
+            :disabled="!formIsValid"
+            >Salvar alterações</OButton
+          >
         </q-card-actions>
       </q-form>
     </o-card>
@@ -78,14 +66,57 @@ import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplement
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 
-const { setNovoGrupoComplemento } = useCardapioStore()
+const {
+  setNovoGrupoComplemento,
+  novoGrupoComplemento,
+  editarGrupoComplemento,
+} = useCardapioStore()
 
-const { inputGrupoComplemento } = storeToRefs(useCardapioStore())
+const { inputGrupoComplemento, complementos } = storeToRefs(useCardapioStore())
 const tab = ref('detalhes')
 
 const modal = ref(null)
+const formIsValid = ref(false)
 
-provide('inputGrupoComplemento', inputGrupoComplemento.value.grupo_complemento)
+watch(
+  () => [inputGrupoComplemento.value, complementos.value],
+  () => {
+    const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
+      ([col, val]) => val
+    )
+    console.log('details', detailsIsValid)
+
+    const complementosIsValid = complementos.value.every((complemento) => {
+      return Object.entries(complemento).every(([col, val]) => {
+        if (col === 'foto') {
+          // if (val)
+          return true
+        }
+        if (String(val).length) return true
+        return false
+      })
+    })
+    console.log(complementos.value)
+    if (detailsIsValid && complementosIsValid) {
+      formIsValid.value = true
+    } else {
+      formIsValid.value = false
+    }
+  },
+  {
+    deep: true,
+  }
+)
+
+provide('inputGrupoComplemento', inputGrupoComplemento.value)
+
+const handleRequest = () => {
+  if (!inputGrupoComplemento.value.id) {
+    novoGrupoComplemento(modal.value)
+  } else {
+    editarGrupoComplemento(modal.value)
+  }
+}
 
 defineProps({
   position: String,

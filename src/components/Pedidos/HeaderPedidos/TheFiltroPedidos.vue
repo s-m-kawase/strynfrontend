@@ -1,27 +1,31 @@
 <template>
   <div class="grid grid-cols-4 mt-32 gap-16">
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       size="lg"
       placeholder="Número do pedido"
       type="text"
       required
       name="numero_pedido"
       maxlength="50"
+      v-model="pedidosFilter.search"
     />
     <o-select
-      v-model="modelSingle"
-      :options="options"
+      class="md:col-span-4"
+      v-model="pedidosFilter.status_pedido"
+      :options="optionsStatusPedido"
       size="lg"
+      emit-value
+      map-options
       behavior="menu"
       label="Status do pedido"
     >
     </o-select>
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       label="De"
       size="lg"
-      v-model="dateValue"
+      v-model="pedidosFilter.data_inicial"
       type="date"
       mask="DD-MM-YYYY"
       append-size="32px"
@@ -34,7 +38,7 @@
               transition-show="scale"
               transition-hide="scale"
             >
-              <q-date v-model="dateValue" mask="YYYY-MM-DD">
+              <q-date v-model="pedidosFilter.data_inicial" mask="YYYY-MM-DD">
                 <div class="row items-center justify-end">
                   <o-button v-close-popup label="Close" color="primary" flat />
                 </div>
@@ -45,10 +49,10 @@
       </template>
     </o-input>
     <o-input
-      class="w-full"
+      class="w-full md:col-span-4"
       label="Até"
       size="lg"
-      v-model="dateValue"
+      v-model="pedidosFilter.data_final"
       type="date"
       mask="DD-MM-YYYY"
       append-size="32px"
@@ -61,7 +65,7 @@
               transition-show="scale"
               transition-hide="scale"
             >
-              <q-date v-model="dateValue" mask="YYYY-MM-DD">
+              <q-date v-model="pedidosFilter.data_final" mask="YYYY-MM-DD">
                 <div class="row items-center justify-end">
                   <o-button v-close-popup label="Close" color="primary" flat />
                 </div>
@@ -72,18 +76,36 @@
       </template>
     </o-input>
   </div>
-  <q-card-actions class="px-0 mt-16">
-    <OButton size="lg" primary type="submit" class="!text-14 !px-28 !py-14"
+
+  <div class="flex md:flex-col gap-8 mt-16">
+    <OButton
+      size="lg"
+      primary
+      type="submit"
+      @click="getPedidos"
+      class="md:w-full !text-14 !px-28 !py-14"
       >Consultar</OButton
     >
-    <OButton size="lg" secondary class="!text-14 !px-28 !py-14">
+    <OButton size="lg" secondary class="md:w-full !text-14 !px-28 !py-14">
       Mais filtros</OButton
     >
 
-    <OButton size="lg" tertiary class="!text-14 !px-28 !py-14"
+    <OButton size="lg" tertiary class="md:w-full !text-14 !px-28 !py-14"
       >Exportar pedidos</OButton
     >
-  </q-card-actions>
+    <OButton
+      @click="
+        () => {
+          clearFilterPedidos()
+          getPedidos()
+        }
+      "
+      size="lg"
+      tertiary
+      class="md:w-full !text-14 !px-28 !py-14"
+      >Limpar filtros</OButton
+    >
+  </div>
 </template>
 
 <script setup>
@@ -92,8 +114,9 @@ import { storeToRefs } from 'pinia'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
+import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 
-const options = ['Todos', 'Concluído', 'Cancelado']
-
+const { optionsStatusPedido, pedidosFilter } = storeToRefs(usePedidosStore())
+const { clearFilterPedidos, getPedidos } = usePedidosStore()
 const modelSingle = ref('Todos')
 </script>

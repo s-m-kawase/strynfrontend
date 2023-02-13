@@ -17,13 +17,15 @@
       <o-select
         :model-value="grupo_complemento"
         @update:model-value="(value) => emit('update:grupo_complemento', value)"
-        :options="gruposComplementos"
+        :options="
+          gruposComplementos.map((gp) => ({ value: gp.id, label: gp.nome }))
+        "
         multiple
-        option-value="id"
-        option-label="nome"
+        map-options
+        emit-value
         size="lg"
         behavior="menu"
-        label="Geupo de complemento*"
+        label="Grupo de complemento*"
         :rules="[ruleSelect]"
         :reactive-rules="true"
       ></o-select>
@@ -48,7 +50,10 @@
         placeholder="R$"
         type="text"
         required
+        reverse-fill-mask
+        mask="###.###.###.###.###,##"
         name="preco_prato"
+        prefix="R$"
         counter
         maxlength="1000"
         :model-value="preco"

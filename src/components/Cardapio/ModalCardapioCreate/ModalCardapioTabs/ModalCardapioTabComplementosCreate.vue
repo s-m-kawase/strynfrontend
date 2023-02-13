@@ -17,10 +17,17 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, inject } from 'vue'
+import { ref, defineEmits, inject, defineProps } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 
 const openComplementoCreateModal = inject('openComplementoCreateModal')
+
+// const props = defineProps({
+//   opcao: {
+//     type: String,
+//   },
+// })
+// const emit = defineEmits(['update:opcao'])
 </script>
 
 <style lang="sass">

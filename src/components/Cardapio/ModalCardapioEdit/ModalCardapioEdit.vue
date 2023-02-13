@@ -42,9 +42,12 @@
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
-            <ModalCardapioTabComplementosEdit />
+            <ModalCardapioTabComplementosEdit
+              v-model:opcao="itemProduto.opcao"
+            />
           </q-tab-panel>
         </q-tab-panels>
+        <CurrentGroupComplements :grupos="itemProduto?.grupo_read" />
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
@@ -59,9 +62,11 @@
 <script setup>
 import { ref, onMounted, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
+
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import CurrentGroupComplements from './ModalCardapioTabs/CurrentGroupComplements.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
 import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
@@ -71,11 +76,18 @@ const { setNovoProduto, handleCategoria } = useCardapioStore()
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 
+watch(
+  () => itemProduto.value,
+  () => {
+    console.log('EDITAR', itemProduto.value)
+  }
+)
+
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  console.log(id, categoriaSelecionada)
-  setProdutoEditado(id, categoria)
+  console.log(id, categoriaSelecionada, modal)
+  setProdutoEditado(id, categoria.id, modal)
 }
 </script>
 

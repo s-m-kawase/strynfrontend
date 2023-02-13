@@ -1,9 +1,9 @@
 <template>
-  <div>
-    <div class="fixed top-0 w-full">
-      <HeaderMobile />
+  <div class="pt-[-160px]">
+    <div class="w-full">
+      <BgHeaderMobile />
     </div>
-    <div class="-mt-32 bg-neutral-20">
+    <div class="-mt-48 bg-neutral-20">
       <TheIntroducao />
       <div class="border-b border-neutral-30 pt-12">
         <q-tabs
@@ -25,13 +25,22 @@
       </div>
     </div>
     <div class="flex flex-col">
-      <router-link
+      <!-- <router-link
         v-for="produto in produtos"
         :key="produto.id"
         :to="`/produto/${produto.id}`"
-      >
-        <CardProduto :produto="produto" />
-      </router-link>
+      > -->
+      <CardProduto
+        v-for="n in 2"
+        :key="n"
+        :id="n"
+        title="Fettucine ao molho a bolonesa!"
+        description="Nosso Fettucine ao nosso delicioso molho bolonhesa, super caprichado! Foto Ilustrativa - Prato Individual."
+        :price="2300.9"
+        :discount="3000.0"
+        image="https://images.unsplash.com/photo-1607546965882-e025ff0edc61?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8M3x8bWFjYXJyJUMzJUEzb3xlbnwwfHwwfHw%3D&auto=format&fit=crop&w=500&q=60"
+      />
+      <!-- </router-link> -->
     </div>
   </div>
   <FooterMobile />
@@ -39,67 +48,15 @@
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/HeaderMobile/HeaderMobile.vue'
-import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao/TheIntroducao.vue'
-import CardProduto from 'src/components/VisaoCliente/CardProduto/CardProduto.vue'
-import FooterMobile from 'src/components/FooterMobile/FooterMobile.vue'
-import SacolaLabel from 'src/components/SacolaLabel/SacolaLabel.vue'
+import BgHeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/BgHeaderMobile.vue'
+import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao.vue'
+import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
+import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 
 const tab = ref('mais_vendidos')
 const menuTab = ref('home')
-const produtos = [
-  {
-    id: 0,
-    nome_produto: 'Fettucine ao molho a bolonesa!',
-    descricao_produto:
-      'Nosso Fettucine ao nosso delicioso molho bolonhesa, super caprichado! Foto Ilustrativa - Prato Individual.',
-    preco: {
-      preco_antigo: '32,90',
-      preco_novo: '49,90',
-    },
-  },
-  {
-    id: 1,
-    nome_produto: 'Estrogonoff de frango com arroz e batata a dorê!',
-    descricao_produto:
-      'Estrogonoff de peito de frango com arroz branco e batata a dorê! Foto Ilustrativa - Prato Individual.',
-    preco: {
-      preco_antigo: '39,90',
-      preco_novo: '58,90',
-    },
-  },
-  {
-    id: 2,
-    nome_produto: 'Pernil desfiado com purê e arroz!',
-    descricao_produto:
-      'Pernil lentamente assado e desfiado com purê de batata inglesa e arroz branco fresquinho!',
-    preco: {
-      preco_antigo: '39,90',
-      preco_novo: '58,90',
-    },
-  },
-  {
-    id: 3,
-    nome_produto: 'Pernil desfiado com purê e arroz!',
-    descricao_produto:
-      'Pernil lentamente assado e desfiado com purê de batata inglesa e arroz branco fresquinho!',
-    preco: {
-      preco_antigo: '39,90',
-      preco_novo: '58,90',
-    },
-  },
-]
 </script>
 
 <style lang="sass">
-
-.menu-item:hover
-  q-icon
-  --color1: #376bfb
-
-.menu-item:active
-  q-icon
-  --color1: #376bfb
-
 
 </style>

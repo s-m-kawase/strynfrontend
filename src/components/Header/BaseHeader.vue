@@ -1,6 +1,14 @@
 <template>
   <q-header class="base-header">
     <div class="flex items-center justify-between w-full">
+      <q-icon
+        size="2.5rem"
+        class="-ml-[7px] mr-8 hidden md2:!block"
+        @click="handleClick"
+        name="svguse:/icons.svg#icon_list_header"
+      ></q-icon>
+
+      <!-- Breadcrumbs -->
       <q-breadcrumbs separator=">" class="bread">
         <q-breadcrumbs-el
           v-for="item in $route.meta.breadcrumbs"
@@ -10,6 +18,7 @@
           :exact="false"
         />
       </q-breadcrumbs>
+      <q-space></q-space>
       <div class="flex gap-8 items-center" style="--neutral-100: var(--white)">
         <OButton
           class="text-neutral-10 w-32 h-32 !p-0"
@@ -39,8 +48,16 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import BaseHeaderMenu from './BaseHeaderMenu.vue'
 import { useRouter } from 'vue-router'
+import { useMenuStore } from 'src/stores/menu/menu.store'
+import { storeToRefs } from 'pinia'
+const { handleUpdateState } = useMenuStore()
+const { state } = storeToRefs(useMenuStore())
 
 const router = useRouter()
+const handleClick = () => {
+  handleUpdateState({ open: true })
+  // document.querySelector('.logo').classList.add('logo-open')
+}
 </script>
 
 <style lang="sass">

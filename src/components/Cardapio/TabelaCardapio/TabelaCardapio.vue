@@ -6,7 +6,6 @@
     row-key="name"
     primary
     v-model:pagination="pagination"
-    hide-pagination
     :loading="loading"
   >
     <template v-slot:body="props">
@@ -72,6 +71,17 @@
         </q-td>
       </q-tr>
     </template>
+    <template v-slot:bottom>
+      <div class="w-full flex justify-end">
+        <o-pagination
+          v-model="pagination.page"
+          :max="pagesNumber"
+          :max-pages="4"
+          direction-links
+          gutter="6px"
+        />
+      </div>
+    </template>
   </o-table>
 
   <q-inner-loading
@@ -84,7 +94,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, defineEmits, inject, computed } from 'vue'
+import { ref, inject, computed } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -95,7 +105,6 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
 
 const { changeStatus } = useCardapioStore()
-
 const openProdutoEditModal = inject('openProdutoEditModal')
 
 const $q = useQuasar()
@@ -115,8 +124,9 @@ const pagination = ref({
 })
 
 const pagesNumber = computed(() =>
-  Math.ceil(produtosPorCategoria.length / pagination.value.rowsPerPage)
+  Math.ceil(produtosPorCategoria.value.length / pagination.value.rowsPerPage)
 )
+
 const columns = [
   {
     style: ['width: 50%', 'paddingTop: 8px', 'paddingBottom: 8px'],
@@ -153,64 +163,7 @@ const columns = [
   },
 ]
 
-// function wrapCsvValue(val, formatFn, row) {
-//   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
-
-//   formatted =
-//     formatted === void 0 || formatted === null ? '' : String(formatted)
-
-//   formatted = formatted.split('"').join('""')
-//   /**
-//    * Excel accepts \n and \r in strings, but some other CSV parsers do not
-//    * Uncomment the next two lines to escape new lines
-//    */
-//   // .split('\n').join('\\n')
-//   // .split('\r').join('\\r')
-
-//   return `"${formatted}"`
-// }
-// const exportTable = () => {
-//   // naive encoding to csv format
-//   const content = [columns.map((col) => wrapCsvValue(col.label))]
-//     .concat(
-//       rows.value.map((row) =>
-//         columns
-//           .map((col) =>
-//             wrapCsvValue(
-//               typeof col.field === 'function'
-//                 ? col.field(row)
-//                 : row[col.field === void 0 ? col.name : col.field],
-//               col.format,
-//               row
-//             )
-//           )
-//           .join(',')
-//       )
-//     )
-//     .join('\r\n')
-
-//   const status = exportFile('table-export.csv', content, 'text/csv')
-
-//   if (status !== true) {
-//     $q.notify({
-//       message: 'Browser denied file download...',
-//       color: 'negative',
-//       icon: 'warning',
-//     })
-//   }
-// }
-
-// function setStatusVenda(id) {
-//   console.log(id)
-//   if (status === 'ativar') {
-//     console.log('ativo')
-//   } else {
-//     console.log('inativo')
-//   }
-// }
-
 function setStatusVenda(id, valor) {
-  console.log(id.valor)
   changeStatus(id, valor)
 }
 </script>

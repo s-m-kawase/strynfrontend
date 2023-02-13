@@ -1,55 +1,15 @@
 <template>
-  <HeaderMobile />
-  <q-list bordered class="bg-white">
-    <q-item clickable v-ripple class="item-container">
-      <q-item-section avatar>
-        <q-avatar rounded class="w-[64px] h-[64px]">
-          <img :src="strogonoff" class="w-full object-cover" />
-        </q-avatar>
-      </q-item-section>
-
-      <q-item-section>
-        <div class="item-header">
-          <h4 class="text-title-9 text-neutral-100">
-            Estrogonoff de frango com arroz e batata a dorê!
-          </h4>
-          <IconSquare />
-        </div>
-        <p class="text-paragraph-3 text-neutral-75">1 Alface</p>
-        <p class="text-paragraph-3 text-neutral-75">1 Bacon</p>
-
-        <div class="flex justify-between items-end mt-12">
-          <p><span>R$</span>128,50</p>
-          <ButtonCounter />
-        </div>
-      </q-item-section>
-    </q-item>
-
-    <q-separator spaced />
-
-    <q-item clickable v-ripple class="item-container">
-      <q-item-section avatar>
-        <q-avatar rounded class="w-[64px] h-[64px]">
-          <img :src="coca" class="w-full object-cover" />
-        </q-avatar>
-      </q-item-section>
-
-      <q-item-section>
-        <div class="item-header">
-          <h4 class="text-title-9 text-neutral-100">Coca-cola, 350ml</h4>
-          <IconSquare />
-        </div>
-        <p class="text-paragraph-3 text-neutral-75"></p>
-        <p class="text-paragraph-3 text-neutral-75"></p>
-
-        <div class="flex justify-between items-end mt-12">
-          <p><span>R$</span>8,00</p>
-          <ButtonCounter />
-        </div>
-      </q-item-section>
-    </q-item>
-
-    <q-separator spaced />
+  <HeaderMobile title="Sacola" />
+  <q-list class="bg-white border-b border-b-neutral-30">
+    <ItemLista
+      v-for="item in itemsProducts"
+      :key="item.key"
+      :id="item.id"
+      :title="item.title"
+      :ingredients="item.ingredients"
+      :price="item.price"
+      :image="item.image"
+    />
 
     <q-item clickable v-ripple href="https://google.com" class="addItems">
       <q-item-section>Adicionar mais itens</q-item-section>
@@ -73,8 +33,10 @@
         :discount="3000.0"
         amount="1L"
         image="src/assets/img/coquinha.png"
-        @click:add="handleClick"
         :class="slide"
+        notification="Teste"
+        @click:add="handleClick"
+        @click="$NotifySucess('Item adicionado com sucesso!')"
       />
     </div>
   </q-list>
@@ -99,39 +61,40 @@
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/HeaderMobile/HeaderMobile.vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import IconSquare from 'src/components/IconSquare/IconSquare.vue'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OButton from 'src/components/Button/OButton.vue'
 
-import strogonoff from 'src/assets/img/strogonofff.png'
 import coca from 'src/assets/img/coca.png'
 
 import ProductItemLandscape from 'src/components/Product/ProductItemLandscape.vue'
+import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 
-const handleClick = (id) => {
-  alert(id)
+function handleClick(id) {
+  console.log(id)
 }
 
-const slide = 'snap-start'
-
-const drinks = [
+const itemsProducts = [
   {
-    titulo: 'Guaraná Antartica Lata',
-    newPrice: 7,
-    oldPrice: 8,
+    id: 1,
+    key: 1,
+    title: 'Estrogonoff de frango com arroz e batata a dorê!',
+    ingredients: 'Arroz, batata dorê e frango',
+    price: 34.5,
+    image: 'src/assets/img/strogonofff.png',
   },
   {
-    titulo: 'Coca-cola ',
-    newPrice: '8,00',
-    oldPrice: 0,
-  },
-  {
-    titulo: 'Fanta Laranja Lata',
-    newPrice: '6,00',
-    oldPrice: 0,
+    id: 2,
+    key: 2,
+    title: 'Coca-cola, 350ml',
+    ingredients: '',
+    price: 8.5,
+    image: 'src/assets/img/coca.png',
   },
 ]
+
+const slide = 'snap-start'
 </script>
 
 <style lang="sass">
@@ -148,7 +111,6 @@ const drinks = [
   align-items: flex-start
 
 .addItems
-  padding: .75rem
+  padding: 1.5rem
   text-align: center
-  margin-block: 4px 12px
 </style>

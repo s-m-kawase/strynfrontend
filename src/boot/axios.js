@@ -15,10 +15,11 @@ const api = axios.create({
   },
 
   URLS: {
-    itens_cardapio: 'item/',
+    itens_cardapio: 'item_cardapio/',
     categoria_cardapio: 'categoria_cardapio/',
     grupo_complemento: 'grupo_complemento/',
-
+    complemento: 'complemento/',
+    pedidos: 'pedido/',
   },
 })
 
@@ -50,7 +51,6 @@ api.interceptors.request.use(
 // })
 
 // Add a request interceptor
-
 
 export default boot(({ app }) => {
   app.config.globalProperties.$axios = api

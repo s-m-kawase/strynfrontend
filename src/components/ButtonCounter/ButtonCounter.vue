@@ -1,42 +1,57 @@
 <template>
-  <div 
-    class="flex items-center border border-neutral-30 rounded-md px-4 w-fit bg-white" 
-    :class="{'shadow-lg': shadow}"
-    >
-        <q-btn flat style="max-width: 20px" @click="decrementItem">
-          <q-icon
-            name="svguse:/icons.svg#icon-remover"
-          ></q-icon>
-        </q-btn>
-        <q-input 
-          style="max-width: 36px; height: 40px"
-          v-model.number="qtdeItems"
-          class="qtde h-40"
-        />
-        <q-btn flat style="max-width: 20px" @click="incrementItem">
-          <q-icon
-            name="svguse:/icons.svg#icon-adicionar"
-          ></q-icon>
-        </q-btn>
-      </div>
+  <div
+    class="counter-wrapper border border-neutral-30"
+    :class="{ 'shadow-lg': shadow }"
+  >
+    <OButton size="sm" tertiary class="!p-0" @click.stop="decrementItem">
+      <q-icon size="20px" name="remove"> </q-icon>
+    </OButton>
+    <input
+      @click.stop=""
+      v-model.number="quantidadeItems"
+      class="input-quantidade text-neutral-100"
+    />
+    <OButton size="sm" tertiary class="!p-0" @click.stop="incrementItem">
+      <q-icon size="20px" name="add"> </q-icon>
+    </OButton>
+  </div>
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue'
+import { ref } from 'vue'
 
-const props = defineProps({ 
+const props = defineProps({
   shadow: {
     type: Boolean,
     default: false,
   },
- })
+})
 
-const qtdeItems = ref(1)
+const quantidadeItems = ref(1)
 const incrementItem = () => {
-  if(qtdeItems.value < 100) qtdeItems.value++
+  if (quantidadeItems.value < 100) quantidadeItems.value++
 }
 
 const decrementItem = () => {
-  if(qtdeItems.value > 1) qtdeItems.value--
+  if (quantidadeItems.value > 1) quantidadeItems.value--
 }
 </script>
+
+<style lang="sass" scoped>
+.counter-wrapper
+  display: flex
+  align-items: center
+  border-radius: 6px
+  padding: 6px 4px
+  background: white
+  width: 92px
+  height: 32px
+  gap: 6px
+
+  input.input-quantidade
+    width: 32px
+    height: 17px
+    text-align: center
+    font-weight: lighter
+    outline: 0
+</style>

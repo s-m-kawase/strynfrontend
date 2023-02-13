@@ -15,7 +15,15 @@
         </p>
       </div>
       <div class="col-2">
-        <OButton size="md" primary @click="openProdutoCreateModal"
+        <OButton
+          size="md"
+          primary
+          @click="
+            () => {
+              openProdutoCreateModal()
+              clearInputModels()
+            }
+          "
           >Novo item ao cardápio</OButton
         >
       </div>
@@ -35,7 +43,6 @@
             $emit('categoriaSelecionada', categoriaSelecionada)
           "
         ></o-select>
-
         <OButton
           size="md"
           primary
@@ -56,7 +63,7 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 const { categoriaSelecionada } = storeToRefs(useCardapioStore())
-
+const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
 const props = defineProps({

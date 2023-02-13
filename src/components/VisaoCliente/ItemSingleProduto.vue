@@ -2,11 +2,11 @@
   <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
     <div
     >
-      <p class="text-paragraph-3 text-neutral-80">{{ dadosHeader.titulo }}</p>
-      <span class="text-paragraph-4 text-neutral-75">Escolha até {{ dadosHeader.quantidade }} opções</span>
+      <p class="text-paragraph-3 text-neutral-80">{{ title }}</p>
+      <span class="text-paragraph-4 text-neutral-75">Escolha até {{ number }} opções</span>
     </div>
 
-    <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">{{ dadosHeader.obrigatoriedade }}</span>
+    <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">{{ options }}</span>
     <q-icon
       size="1.5rem"
       name="svguse:/icons.svg#icon-check"
@@ -15,9 +15,13 @@
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue'
+import { ref } from 'vue'
 
-const props = defineProps(['dadosHeader'])
+const props = defineProps({
+  title: String,
+  number: Number,
+  options: String,
+})
 
 </script>
 

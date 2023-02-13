@@ -216,7 +216,4 @@ tr
 .Concluido
   background: rgba(var(--alert-success), 1)
   color: #fff
-
-.periodo-item
-  span
 </style>
