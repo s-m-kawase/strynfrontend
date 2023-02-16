@@ -1,5 +1,5 @@
 <template>
-  <div class="mb-[64px] relative">
+  <div class="mb-[46px] relative">
     <q-header class="header-wrapper">
       <q-icon
         size="1.20rem"
@@ -10,7 +10,12 @@
       <h2 class="header-title two-lines w-full text-title-9 text-neutral-80">
         {{ title }}
       </h2>
-      <p class="text-[#EC3539] text-paragraph-3 absolute right-20" v-show="showButton">Limpar</p>
+      <p
+        class="text-[#EC3539] text-paragraph-3 absolute right-20"
+        v-show="showButton"
+      >
+        Limpar
+      </p>
     </q-header>
   </div>
 </template>
@@ -21,7 +26,7 @@ import { ref } from 'vue'
 
 const props = defineProps({
   title: String,
-  showButton: Boolean, 
+  showButton: Boolean,
 })
 
 const emit = defineEmits(['click:clear'])
@@ -33,7 +38,7 @@ function handleClick(id) {
 }
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .header-wrapper
   display: flex
   align-items: center

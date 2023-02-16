@@ -1,16 +1,17 @@
 <template>
   <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
-    <div
-    >
+    <div>
       <p class="text-paragraph-3 text-neutral-80">{{ title }}</p>
-      <span class="text-paragraph-4 text-neutral-75">Escolha até {{ number }} opções</span>
+      <span class="text-paragraph-4 text-neutral-75"
+        >Escolha até {{ number }} opções</span
+      >
     </div>
 
-    <span class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto">{{ options }}</span>
-    <q-icon
-      size="1.5rem"
-      name="svguse:/icons.svg#icon-check"
-    ></q-icon>
+    <span
+      class="tag text-paragraph-4 text-neutral-100 rounded-md bg-neutral-30 ml-auto"
+      >{{ options }}</span
+    >
+    <q-icon size="1.5rem" name="svguse:/icons.svg#icon-check"></q-icon>
   </div>
 </template>
 
@@ -22,7 +23,6 @@ const props = defineProps({
   number: Number,
   options: String,
 })
-
 </script>
 
 <style lang="sass">
@@ -36,6 +36,3 @@ const props = defineProps({
 .tag
   padding: .25rem .5rem
 </style>
-
-
-

@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import { ref, defineEmits, warn, defineProps, onMounted, watch } from 'vue'
+import { ref, warn, onMounted, watch } from 'vue'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 
 const emit = defineEmits(['imageUrl'])

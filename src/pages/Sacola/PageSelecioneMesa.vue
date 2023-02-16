@@ -89,12 +89,19 @@
       </div>
     </div>
   </q-list>
+
+  <div class="mt-64 flex justify-center bg-white border-t border-t-neutral-30 py-8 px-20">
+    <q-btn color="primary" class="h-40 w-full px-20">
+      <p class="text-title-9">Selecione a forma de pagamento</p> 
+    </q-btn>
+  </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue';
+import OButton from 'src/components/Button/OButton.vue';
 
 function handleClick(id) {
   console.log(id)
