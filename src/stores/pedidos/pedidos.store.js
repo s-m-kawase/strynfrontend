@@ -13,6 +13,7 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     data_inicial: '',
     data_final: '',
   })
+
   const optionsStatusPedido = ref([
     { value: 'Solicitado', label: 'Solicitado' },
     { value: 'Entregue', label: 'Entregue' },

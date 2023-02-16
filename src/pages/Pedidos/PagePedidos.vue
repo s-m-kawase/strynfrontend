@@ -7,7 +7,10 @@
       <div class="border border-neutral-30 rounded-md overflow-hidden">
         <the-header-pedidos />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
-          <TabelaPedidos :rows="pedidos" />
+          <TabelaPedidos
+            :rows="pedidos"
+            @modalPedido="(id) => handleOpenModal(id)"
+          />
         </div>
       </div>
     </div>
@@ -16,6 +19,7 @@
     ref="modal"
     :position="position"
     v-model="modalPedidoViewIsOpen"
+    :id="idAtivo"
   />
   <!-- <router-link to="/"></router-link> -->
 </template>
@@ -35,6 +39,7 @@ const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
 const { getPedidos } = usePedidosStore()
 const { isLoading, pedidos } = storeToRefs(usePedidosStore())
+const idAtivo = ref(null)
 
 getPedidos()
 provide('openPedidoViewModal', openPedidoViewModal)
@@ -43,6 +48,12 @@ onMounted(async () => {
   await getPedidos()
   console.log('ORDERRR', pedidos)
 })
+
+const handleOpenModal = (id) => {
+  console.log('HANDLE MODAL', id)
+  idAtivo.value = id
+  openPedidoViewModal()
+}
 </script>
 
 <style lang="sass">

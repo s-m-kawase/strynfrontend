@@ -15,9 +15,13 @@
       </div>
       <section class="p-24">
         <div class="flex items-center">
-          <h3 class="text-title-8 text-neutral-100">Pedido nº 6184</h3>
+          <h3 class="text-title-8 text-neutral-100">
+            Pedido nº {{ currentOrder.id }}
+          </h3>
           <o-badge size="lg" square class="!p-8 text-14 Concluido ml-12">
-            <template v-slot:content> Concluido</template>
+            <template v-slot:content>
+              {{ currentOrder.status_pedido }}</template
+            >
           </o-badge>
         </div>
 
@@ -40,7 +44,7 @@
         <h3 class="text-title-8 text-neutral-100">Detalhes</h3>
         <div class="tabela mt-24">
           <o-table
-            :rows="rows"
+            :rows="currentOrder.itens_read"
             :columns="columns"
             row-key="name"
             secondary
@@ -52,9 +56,9 @@
             class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
           >
             <p class="text-paragraph-2 text-neutral-75">Subtotal</p>
-            <span class="block text-paragraph-5 text-neutral-75"
-              >R$ 106,70</span
-            >
+            <span class="block text-paragraph-5 text-neutral-75">{{
+              GLOBAL.FMoney(currentOrder.subtotal)
+            }}</span>
           </li>
           <li
             class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
@@ -76,7 +80,9 @@
             class="flex items-center justify-between border-b border-neutral-30 py-6"
           >
             <p class="text-paragraph-2 text-neutral-100">Total</p>
-            <span class="block text-paragraph-2 text-neutral-75">R$ 30,00</span>
+            <span class="block text-paragraph-2 text-neutral-75">{{
+              GLOBAL.FMoney(currentOrder.total)
+            }}</span>
           </li>
         </ul>
       </section>
@@ -129,9 +135,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, defineProps, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 import { exportFile, useQuasar } from 'quasar'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -139,8 +146,22 @@ import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
-
+import GLOBAL from 'src/utils/GLOBAL'
+const { pedidos } = storeToRefs(usePedidosStore())
 const modal = ref(null)
+
+const props = defineProps({
+  id: [Number, String],
+})
+const currentOrder = ref()
+
+watch(
+  () => props.id,
+  () => {
+    currentOrder.value = pedidos.value.find((pedido) => pedido.id === props.id)
+    console.log(currentOrder.value)
+  }
+)
 
 const $q = useQuasar()
 const visibleColumns = ref([
@@ -157,38 +178,38 @@ const columns = [
     required: true,
     label: 'Item',
     align: 'left',
-    field: (row) => row.item,
+    field: 'item',
     format: (val) => `${val}`,
     sortable: true,
   },
   {
-    name: 'qtde',
+    name: 'quantidade',
     align: 'right',
     label: 'Qtde',
-    field: 'qtde',
+    field: 'quantidade',
     sortable: true,
   },
   {
-    name: 'valor_unitario',
+    name: 'preco',
     align: 'right',
     label: 'Valor Unit.',
-    field: 'valor_unitario',
+    field: 'preco',
     sortable: true,
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
   {
-    name: 'incentivo',
+    name: 'preco_promocao',
     align: 'right',
-    label: 'Incentivo',
-    field: 'incentivo',
+    label: 'Preço promoção',
+    field: 'preco_promocao',
     sortable: true,
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
   {
-    name: 'subtotal',
+    name: 'total',
     align: 'right',
-    label: 'Subtotal',
-    field: 'subtotal',
+    label: 'Total',
+    field: 'total',
     sortable: true,
     format: (val) => `R$ ${val.toFixed(2)}`,
   },
