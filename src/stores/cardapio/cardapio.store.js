@@ -51,17 +51,17 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     return categorias.value.map(item => {
       const produtosDaCategoria = produtos.value.filter(produto => {
         const categorias = produto.categoria_read.filter(categoria => categoria.id === item.id)
-        if(categorias.length) return produto
+        if (categorias.length) return produto
         else return null
-  
+
       })
-  
+
       return {
-        categoria:item,
+        categoria: item,
         produtos: produtosDaCategoria
       }
     })
-  }) 
+  })
 
   function clearGpComplemento() {
     inputGrupoComplemento.value = {
@@ -575,6 +575,5 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     novoGrupoComplemento,
     editarGrupoComplemento,
     categoriaComProdutos
-    changePrecoPromocional,
   }
 })

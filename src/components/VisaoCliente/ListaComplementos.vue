@@ -24,8 +24,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import HeaderComplemento from '../Header/HeaderComplemento.vue'
-import ItemListaCompĺemento from './ItemListaCompĺemento.vue'
+import HeaderComplemento from 'src/components/Header/HeaderComplemento.vue'
+import ItemListaCompĺemento from 'src/components/VisaoCliente/ItemListaCompĺemento.vue'
 
 const model = ref(0)
 
