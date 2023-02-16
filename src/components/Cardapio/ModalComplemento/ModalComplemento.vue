@@ -82,7 +82,16 @@ watch(
   () => [inputGrupoComplemento.value, complementos.value],
   () => {
     const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
-      ([col, val]) => val
+      ([col, val]) => {
+        if(col === 'obrigatoriedade'){
+          return true;
+        }
+
+        if(val){
+          return true
+        }
+        return false
+      }
     )
     console.log('details', detailsIsValid)
 

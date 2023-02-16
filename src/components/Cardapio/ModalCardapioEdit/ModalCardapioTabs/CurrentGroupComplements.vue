@@ -5,7 +5,7 @@
         Grupos de complementos que compõem esse item
       </p>
       <o-accordion
-        v-for="gp in props.grupos"
+        v-for="gp in currentGroups"
         :key="gp.id"
         class="bg-neutral-10 border border-neutral-100/10 rounded-[3px] dark:border-white/10 overflow-hidden"
       >
@@ -69,7 +69,7 @@
 <script setup>
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import { ref, inject } from 'vue'
+import { ref, inject, watch, onMounted } from 'vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { storeToRefs } from 'pinia'
@@ -78,6 +78,38 @@ const { openComplementoCreateModal } = useModalStore()
 
 const random = ref([0, 1, 2])
 const props = defineProps(['grupos'])
+console.log('props', props.grupos)
+const currentGroups = ref(props.grupos)
+
+const updateCurrentGroup = () => {
+  currentGroups.value = props.grupos.map((grupo) => {
+    return {
+      ...grupo,
+      complemento_read: grupo.complemento_read.map((complemento) => {
+        return {
+          ...complemento,
+          foto: process.env.DEV
+            ? `http://localhost:8000${complemento.foto}`
+            : complemento.foto,
+        }
+      }),
+    }
+  })
+}
+
+watch(
+  () => props.grupos,
+  () => {
+    updateCurrentGroup()
+  },
+  {
+    deep: true,
+  }
+)
+
+onMounted(() => {
+  updateCurrentGroup()
+})
 
 const handleOpenComplementoEditar = (id) => {
   inputGrupoComplemento.value = props.grupos.find((gp) => gp.id === id)

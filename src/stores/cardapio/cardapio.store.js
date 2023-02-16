@@ -63,6 +63,28 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     })
   }) 
 
+  function clearGpComplemento() {
+    inputGrupoComplemento.value = {
+      nome: '',
+      obrigatoriedade: true,
+      quantidade_minima: 1,
+      quantidade_maxima: 10,
+    }
+  }
+
+  function clearComplementos() {
+    complementos.value = [
+      {
+        id: new Date().getTime(),
+        nome: '',
+        codigo_complemento: '',
+        descricao: '',
+        preco: '',
+        foto: '',
+        status_venda: true,
+      },
+    ]
+  }
 
   /* Funções de get */
 
@@ -389,6 +411,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
       modal.dialogRef.hide()
+      clearComplementos()
+      clearGpComplemento()
     } catch (err) {
       console.log(err)
       Notify.create({
@@ -401,7 +425,41 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
     }
-    console.log(inputGrupoComplemento, complementos)
+  }
+
+  async function changePrecoPromocional(id, preco) {
+    try {
+      const formData = new FormData()
+      formData.append('preco_promocao', String(preco).replace(',', '.'))
+      const { data } = await api.patch(
+        `${URLS.itens_cardapio}${id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
+      Notify.create({
+        type: 'success',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Preço promocional atualizado com sucesso.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      return data.value
+    } catch (err) {
+      Notify.create({
+        type: 'error',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Erro ao tentar atualizar, tente novamente.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      return err
+    }
   }
 
   async function editarGrupoComplemento(modal) {
@@ -411,21 +469,40 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         const formData = new FormData()
         formData.append('codigo_complemento', obj.codigo_complemento)
         formData.append('descricao', obj.descricao)
-        if (obj.foto) formData.append('foto', obj.foto)
+        if (obj.foto && typeof obj.foto !== 'string')
+          formData.append('foto', obj.foto)
         formData.append('nome', obj.nome)
         formData.append('preco', String(obj.preco).replace(',', '.'))
         formData.append('status_venda', obj.status_venda)
-        const { data } = await api.put(URLS.complemento, formData, {
-          headers: { 'Content-type': 'multipart/form-data' },
-        })
+        const { data } = await api.put(
+          `${URLS.complemento}${obj.id}/`,
+          formData,
+          {
+            headers: { 'Content-type': 'multipart/form-data' },
+          }
+        )
         idComplementos.push(obj.id)
       }
       const data = {
         ...inputGrupoComplemento.value,
         complemento: idComplementos,
       }
-      await api.put(URLS.grupo_complemento, data)
 
+      const { data: response } = await api.put(
+        `${URLS.grupo_complemento}${data.id}/`,
+        data
+      )
+
+      itemProduto.value = {
+        ...itemProduto.value,
+        grupo_read: itemProduto.value.grupo_read.map((gp) => {
+          if (gp.id === response.id) {
+            return response
+          }
+          return gp
+        }),
+      }
+      console.log(itemProduto.value)
       Notify.create({
         type: 'success',
         icon: '',
@@ -435,6 +512,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         timeout: 2000,
         html: true,
       })
+
       modal.dialogRef.hide()
     } catch (err) {
       console.log(err)
@@ -448,7 +526,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
     }
-    console.log(inputGrupoComplemento, complementos)
+    clearComplementos()
+    clearGpComplemento()
   }
 
   // Cleaning STATES
@@ -496,5 +575,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     novoGrupoComplemento,
     editarGrupoComplemento,
     categoriaComProdutos
+    changePrecoPromocional,
   }
 })
