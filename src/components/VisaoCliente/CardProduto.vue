@@ -1,17 +1,20 @@
 <template>
-  <div class="product-wrapper border-b border-neutral-30">
+  <div
+    class="product-wrapper border-b border-neutral-30"
+    @click="handleClick(id)"
+  >
     <div class="flex flex-col">
-      <h4 class="text-paragraph-2">{{ title }}</h4>
-      <p class="text-paragraph-3 text-neutral-75 two-lines mt-[6px]">
+      <h4 class="text-paragraph-2 capitalize">{{ title }}</h4>
+      <p class="text-paragraph-3 text-neutral-75 two-lines mt-[6px] capitalize">
         {{ description }}
       </p>
       <div class="price flex gap-12 mt-auto pt-32 items-end">
         <p class="inline text-primary-pure">
           R$ <span>{{ FMoney(price) }}</span>
         </p>
-        <p class="inline text-paragraph-3 line-through">
-          R$ <span>{{ FMoney(discount) }}</span>
-        </p>
+        <!-- <p class="inline text-paragraph-3 line-through" v-if="discount">
+          R$ <span>{{ FMoney() }}</span>
+        </p> -->
       </div>
     </div>
 
@@ -35,6 +38,12 @@ const props = defineProps({
   discount: [Number, String],
   image: String,
 })
+
+const emit = defineEmits(['click:open'])
+
+function handleClick(id) {
+  emit('click:open', id)
+}
 </script>
 
 <style lang="sass">

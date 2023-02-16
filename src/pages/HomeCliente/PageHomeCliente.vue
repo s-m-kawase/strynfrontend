@@ -14,22 +14,6 @@
             :label="categoria.nome"
             class="capitalize"
           ></q-tab>
-
-          <q-tab
-            v-for="(categoria, index) in categorias"
-            :key="categoria.id"
-            :name="'categoria' + index"
-            :label="categoria.nome"
-            class="capitalize snap-start"
-          ></q-tab>
-
-          <q-tab
-            v-for="(categoria, index) in categorias"
-            :key="categoria.id"
-            :name="'categoria' + index"
-            :label="categoria.nome"
-            class="capitalize snap-start"
-          ></q-tab>
         </OTabs>
       </div>
     </div>
@@ -49,6 +33,7 @@
                 :description="produto.descricao"
                 :price="produto.preco"
                 :image="produto.foto"
+                @click:open="handleClick"
               />
             </template>
           </div>
@@ -69,6 +54,7 @@
                   :description="produto.descricao"
                   :price="produto.preco"
                   :image="produto.foto"
+                  @click:open="handleClick"
                 />
               </template>
             </div>
@@ -80,17 +66,19 @@
     </div>
   </div>
 
-  <ModalProduto />
-
-  <!-- <pre>{{ categoriaComProdutos }}</pre> -->
+  <ModalProduto
+    :idAtivo="idAtivo"
+    ref="modalProduto"
+    @submit:close="handleSubmitForm"
+  />
 
   <FooterMobile />
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import BgHeaderMobile from 'src/components/VisaoCliente/HomeVisaoCliente/BgHeaderMobile.vue'
-import TheIntroducao from 'src/components/VisaoCliente/HomeVisaoCliente/TheIntroducao.vue'
+import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
+import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
@@ -100,6 +88,29 @@ import { storeToRefs } from 'pinia'
 import GLOBAL from 'src/utils/GLOBAL'
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 
+const idAtivo = ref()
+
+function handleClick(id) {
+  idAtivo.value = id
+  console.log(modalProduto.value)
+  modalProduto.value.dialogRef.show()
+}
+
+function handleSubmitForm() {
+  modalProduto.value.dialogRef.hide()
+}
+
+const pontoDaCarne = ref('aoPonto')
+
+const modalProduto = ref(Element)
+
+const { FMoney } = GLOBAL
+
+function handleOpenModal() {
+  console.log('handleOpenModal')
+  modalProduto.value.dialogRef.show()
+}
+
 const tab = ref('categoria0')
 const menuTab = ref('home')
 
@@ -108,75 +119,27 @@ const isModalOpen = ref(false)
 const { categorias, produtos, categoriaComProdutos } = storeToRefs(
   useCardapioStore()
 )
-const { getProdutos, getCategorias } = useCardapioStore()
+const { getProdutos, getCategorias, getItemProduto } = useCardapioStore()
 
 onMounted(async () => {
   await getProdutos()
   await getCategorias()
+  await getItemProduto()
 })
 
 const removeEventsWrapper = ref(false)
 
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
 
-//   [
-//     {
-//         "id": 6,
-//         "nome": "massas",
-//         "status": false
-//     },
-//     {
-//         "id": 7,
-//         "nome": "Pizza",
-//         "status": false
-//     }
-// ]
-
 // const p = [
 //     {
 //         "id": 3,
-//         "categoria_read": [
-//             {
-//                 "id": 7,
-//                 "nome": "Pizza",
-//                 "status": false
-//             }
-//         ],
-//         "grupo_complemento_read": [
-//             {
-//                 "id": 2,
-//                 "complemento_read": [
-//                     {
-//                         "id": 6,
-//                         "nome": "Cebola",
-//                         "codigo_complemento": "2",
-//                         "descricao": "cebola",
-//                         "preco": "3.00",
-//                         "foto": "/media/mukymushi_P0mDSyX.jpg",
-//                         "status_venda": false
-//                     }
-//                 ],
-//                 "nome": "saladas",
-//                 "obrigatoriedade": false,
-//                 "quantidade_minima": 1,
-//                 "quantidade_maxima": 10,
-//                 "complemento": [
-//                     6
-//                 ]
-//             }
-//         ],
 //         "nome": "Pizza Strogonoff de Frango",
 //         "descricao": "Pizza Strogonoff de Frango",
 //         "preco": "28.00",
 //         "status_venda": false,
 //         "tamanho_fome": "3 pessoas",
 //         "foto": null,
-//         "categoria": [
-//             7
-//         ],
-//         "grupo_complemento": [
-//             2
-//         ]
 //     },
 // ]
 </script>
