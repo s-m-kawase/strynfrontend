@@ -140,6 +140,8 @@ module.exports = configure(function (ctx) {
     animations: [
       'fadeIn',
       'fadeOut',
+      'fadeInRight',
+      'fadeOutRight'
     ],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#property-sourcefiles

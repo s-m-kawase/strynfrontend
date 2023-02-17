@@ -2,8 +2,8 @@
   <q-item
     v-if="type === 'single'"
     tag="label"
-    clickable
-    v-ripple="false"
+    :clickable="true"
+    v-ripple="true"
     class="px-20 py-0 flex items-center h-80"
   >
     <q-item-section>
@@ -31,18 +31,10 @@
     v-else-if="type === 'multiple'"
     clickable
     tag="label"
-    v-ripple="false"
+    v-ripple.stop
     class="px-20 py-0 flex items-center h-80 gap-4"
+    @click.prevent.stop="handleClick"
   >
-    <q-item-label class="flex-1">
-      <p class="text-paragraph-2 text-neutral-100 font-light one-line">
-        {{ title }}
-      </p>
-      <span class="text-paragraph-3 text-neutral-75 font-light">
-        {{ subtitle }}
-      </span>
-    </q-item-label>
-
     <div class="w-56 h-56 overflow-hidden rounded-md relative">
       <img
         class="absolute w-full object-cover h-full inset-0 m-0"
@@ -50,6 +42,15 @@
         alt=""
       />
     </div>
+
+    <q-item-label class="flex-1 ml-8">
+      <p class="text-paragraph-2 text-neutral-100 font-light two-lines">
+        {{ title }}
+      </p>
+      <span class="text-paragraph-3 text-neutral-75 font-light">
+        {{ subtitle }}
+      </span>
+    </q-item-label>
 
     <InputNumberCliente
       class="ml-20"
@@ -65,9 +66,9 @@ export default { inheritAttrs: false }
 
 <script setup>
 import { ref } from 'vue'
-import InputNumberCliente from '../Input/InputNumberCliente.vue'
-import OInput from '../Input/OInput.vue'
-import ORadio from '../Radio/ORadio.vue'
+import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+import OInput from 'src/components/Input/OInput.vue'
+import ORadio from 'src/components/Radio/ORadio.vue'
 
 const props = defineProps({
   id: [Number, String],
@@ -79,6 +80,10 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:model-value'])
+
+function handleClick() {
+  if (props.modelValue === 0) emit('update:model-value', 1)
+}
 </script>
 
 <style lang="sass" scoped>

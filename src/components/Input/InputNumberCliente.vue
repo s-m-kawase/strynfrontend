@@ -1,42 +1,49 @@
 <template>
   <div class="w-32 h-32 relative">
-    <div
-      v-if="modelValue > 0"
-      class="counter-wrapper border border-neutral-30 absolute top-0 right-0 bg-white"
-    >
-      <button
-        type="button"
-        class="w-32 h-32 p-0 grid place-items-center"
-        @click="() => $emit('update:model-value', modelValue - 1)"
+    <Transition name="fade">
+      <div
+        v-if="modelValue > 0"
+        class="counter-wrapper border border-neutral-30 absolute top-0 right-0 bg-white"
       >
-        <q-icon
-          size="20px"
-          name="remove"
-          :class="{ 'text-alert-error': modelValue === 1 }"
-        ></q-icon>
-      </button>
+        <button
+          type="button"
+          class="w-32 h-32 p-0 grid place-items-center"
+          @click.prevent.stop="
+            () =>
+              modelValue !== 0 && $emit('update:model-value', modelValue - 1)
+          "
+        >
+          <q-icon
+            size="20px"
+            name="remove"
+            :class="{ 'text-alert-error': modelValue === 1 }"
+          ></q-icon>
+        </button>
 
-      <q-input
-        @update:model-value="handleInputChange"
-        :model-value="modelValue"
-        class="text-neutral-100 w-32"
-      ></q-input>
-      <button
-        type="button"
-        class="w-32 h-32 p-0 grid place-items-center"
-        @click="() => $emit('update:model-value', modelValue + 1)"
+        <q-input
+          :model-value="modelValue"
+          @update:model-value="handleInputChange"
+          class="text-neutral-100 w-32"
+        ></q-input>
+        <button
+          type="button"
+          class="w-32 h-32 p-0 grid place-items-center"
+          @click.prevent.stop="
+            () => $emit('update:model-value', modelValue + 1)
+          "
+        >
+          <q-icon size="20px" name="add"></q-icon>
+        </button>
+      </div>
+
+      <div
+        v-else
+        @click.prevent.stop="(e) => handleClick(e)"
+        class="w-32 h-32 p-0 grid place-items-center ml-auto"
       >
         <q-icon size="20px" name="add"></q-icon>
-      </button>
-    </div>
-
-    <div
-      v-else
-      @click.stop="(e) => handleClick(e)"
-      class="w-32 h-32 p-0 grid place-items-center ml-auto"
-    >
-      <q-icon size="20px" name="add"></q-icon>
-    </div>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -51,8 +58,8 @@ const props = defineProps({
 const emit = defineEmits(['update:model-value'])
 
 function handleClick(e) {
-  console.log('click', props.modelValue + 1)
-  emit('update:model-value', props.modelValue + 1)
+  console.log('click', 1)
+  handleInputChange(1)
 }
 
 function handleInputChange(value) {

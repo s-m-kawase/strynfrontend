@@ -1,9 +1,20 @@
 <template>
-  <q-dialog ref="dialogRef" :seamless="true" class="bg-white">
+  <q-dialog
+    transition-show="slide-left"
+    transition-hide="slide-right"
+    transition-duration="250"
+    ref="dialogRef"
+    :seamless="true"
+  >
     <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen">
-      <HeaderMobile :title="currentProduct.nome" />
-      <div class="border">
+      <HeaderMobile
+        :title="currentProduct.nome"
+        @click:close="dialogRef.hide()"
+      />
+      <div class="h-[240px] relative bg-foto">
         <q-img
+          v-if="currentProduct.foto"
+          :no-spinner="true"
           class="rounded-0 w-full h-full object-cover"
           :src="currentProduct.foto"
         />
@@ -38,8 +49,12 @@
       </div>
 
       <ListaComplementos />
+      <ListaComplementos />
+      <ListaComplementos />
+      <ListaComplementos />
+      <ListaComplementos />
 
-      <q-form
+      <!-- <q-form
         ref="form"
         class="flex flex-col flex-nowrap"
         @submit="handleSubmitForm"
@@ -105,23 +120,23 @@
             </p>
           </OButton>
         </div>
-      </q-form>
+      </q-form> -->
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue'
-import HeaderMobile from '../VisaoCliente/HeaderMobile.vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { storeToRefs } from 'pinia'
-import ItemSingleProduto from '../Header/HeaderComplemento.vue'
-import ItemListaComplemento from '../VisaoCliente/ItemListaCompĺemento.vue'
-import ButtonCounter from '../ButtonCounter/ButtonCounter.vue'
+import ItemSingleProduto from 'src/components/Header/HeaderComplemento.vue'
+import ItemListaComplemento from 'src/components/VisaoCliente/ItemListaComplemento.vue'
+import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import ListaComplementos from '../VisaoCliente/ListaComplementos.vue'
+import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 
 const props = defineProps({
   idAtivo: [Number, String],
@@ -271,6 +286,9 @@ q-item
 
 .absBtn
   transform: translate(0, -50%)
+
+.bg-foto
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
 </style>
 
 <!-- {
