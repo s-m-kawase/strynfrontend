@@ -18,19 +18,21 @@
         class="flex flex-col h-full flex-nowrap"
         @submit.prevent="handleSubmit(tituloCategoria)"
       >
-        <div class="px-24">
-          <o-input
-            class="w-full mt-32"
-            label="Nome da categoria"
-            size="lg"
-            placeholder="Digite o nome da categoria"
-            type="text"
-            required
-            name="nome_categoria"
-            v-model="tituloCategoria"
-            counter
-            maxlength="40"
-          />
+        <div class="px-24 flex flex-col h-full">
+          <q-scroll-area style="height: 100%">
+            <o-input
+              class="w-full mt-32"
+              label="Nome da categoria"
+              size="lg"
+              placeholder="Digite o nome da categoria"
+              type="text"
+              required
+              name="nome_categoria"
+              v-model="tituloCategoria"
+              counter
+              maxlength="40"
+            />
+          </q-scroll-area>
         </div>
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"

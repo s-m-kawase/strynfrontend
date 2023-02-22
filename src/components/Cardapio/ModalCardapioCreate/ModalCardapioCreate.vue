@@ -29,7 +29,7 @@
         class="flex flex-col h-full flex-nowrap"
         @submit.prevent="submitNewItem"
       >
-        <q-tab-panels v-model="tab" animated>
+        <q-tab-panels v-model="tab" animated style="height: 100%">
           <q-tab-panel name="detalhes">
             <ModalCardapioTabDetalhesCreate
               v-model:categoria="inputModels.categoria"

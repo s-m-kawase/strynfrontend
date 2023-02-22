@@ -1,6 +1,6 @@
 <template>
   <o-modal ref="modal" @hide="null">
-    <o-card class="modal-content q-dialog-plugin">
+    <o-card class="modal-content q-dialog-plugin overflow-hidden">
       <div class="px-24">
         <div class="header-modal">
           <h1 class="text-title-3">Novo grupo de complemento</h1>
@@ -83,11 +83,11 @@ watch(
   () => {
     const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
       ([col, val]) => {
-        if(col === 'obrigatoriedade'){
-          return true;
+        if (col === 'obrigatoriedade') {
+          return true
         }
 
-        if(val){
+        if (val) {
           return true
         }
         return false
