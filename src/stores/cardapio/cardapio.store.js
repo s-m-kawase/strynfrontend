@@ -1,5 +1,5 @@
 import { defineStore, storeToRefs } from 'pinia'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
@@ -47,6 +47,22 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
+  const categoriaComProdutos = computed(() => {
+    return categorias.value.map(item => {
+      const produtosDaCategoria = produtos.value.filter(produto => {
+        const categorias = produto.categoria_read.filter(categoria => categoria.id === item.id)
+        if (categorias.length) return produto
+        else return null
+
+      })
+
+      return {
+        categoria: item,
+        produtos: produtosDaCategoria
+      }
+    })
+  })
+
   function clearGpComplemento() {
     inputGrupoComplemento.value = {
       nome: '',
@@ -79,7 +95,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
         method: 'GET',
       })
-      await setProdutos(data.results, id)
+      setProdutos(data.results, id)
       return data
     } catch (err) {
       return err
@@ -131,7 +147,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   /* Funções de setter */
 
   async function setProdutos(value, id) {
-    produtos.value = await value
+    produtos.value = value
     filterprodutosFromCategory(value, id)
   }
 
@@ -562,6 +578,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     complementos,
     novoGrupoComplemento,
     editarGrupoComplemento,
-    changePrecoPromocional,
+    categoriaComProdutos
   }
 })
