@@ -142,7 +142,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   function filterprodutosFromCategory(dadoSelect = null, id) {
     console.log(id, 'asbjhdgashjdgjh', dadoSelect, produtos)
     produtosPorCategoria.value = produtos.value.filter((prato) => {
-      return prato.categoria[0] === id
+      return prato.categoria.includes(id)
     })
     console.log(produtosPorCategoria.value)
     return produtosPorCategoria.value
@@ -180,7 +180,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))
-      if (itemProduto.value.foto)
+      if (itemProduto.value.foto && typeof itemProduto.value.foto !== 'string')
         formData.append('foto', itemProduto.value.foto)
       formData.append('codigo_item', itemProduto.value.codigo_item)
       formData.append('status_venda', itemProduto.value.status_venda)
@@ -227,10 +227,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
-    formData.append(
-      'categoria',
-      obj.categoria.map((item) => item.id)
-    )
+
+    obj.categoria.map((item) => {
+      formData.append('categoria', item.id)
+      return item.id
+    })
+
     formData.append(
       'grupo_complemento',
       obj.grupo_complemento.map((item) => item.id)
@@ -351,9 +353,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function handleCategoria(value) {
-    console.log(value)
     setCategoriaSelecionada(value)
     let id
+    console.log('VALOR ARRAY', value)
     if (Array.isArray(value)) {
       id = value[0].id
     } else {
@@ -486,7 +488,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
           return gp
         }),
       }
-      console.log(itemProduto.value)
+
+      await getGrupoComplementos()
+
       Notify.create({
         type: 'success',
         icon: '',

@@ -22,6 +22,7 @@
             size="md"
             :val="false"
             label="Opcional"
+            class="flex gap-4"
             v-model="inputGrupoComplemento.obrigatoriedade"
           ></o-radio>
         </q-item-section>
@@ -39,6 +40,7 @@
             size="md"
             :val="true"
             label="Obrigatório"
+            class="flex gap-4"
             v-model="inputGrupoComplemento.obrigatoriedade"
           ></o-radio>
         </q-item-section>
@@ -60,9 +62,10 @@
     </p>
     <div class="flex">
       <div class="flex gap-8 counter-container mt-24 mr-24">
-        <label class="text-paragraph-3">Mínimo</label>
-        <o-counter
+        <label class="text-paragraph-3 ml-10 select-none">Mínimo</label>
+        <o-button
           color="--neutral-100"
+          class="h-full w-48"
           @click="
             inputGrupoComplemento.quantidade_minima > 0
               ? inputGrupoComplemento.quantidade_minima--
@@ -70,22 +73,24 @@
           "
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
-        </o-counter>
+        </o-button>
 
-        <p class="counter-value text-paragraph-1">
+        <p class="counter-value text-paragraph-1 select-none">
           {{ inputGrupoComplemento.quantidade_minima }}
         </p>
-        <o-counter
+        <o-button
+          class="h-full w-48"
           color="--neutral-100"
           @click="inputGrupoComplemento.quantidade_minima++"
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
-        </o-counter>
+        </o-button>
       </div>
       <div class="flex gap-8 counter-container mt-24">
-        <label class="text-paragraph-3">Máximo</label>
-        <o-counter
+        <label class="text-paragraph-3 ml-10 select-none">Máximo</label>
+        <o-button
           color="--neutral-100"
+          class="h-full w-48"
           @click="
             inputGrupoComplemento.quantidade_maxima > 0
               ? inputGrupoComplemento.quantidade_maxima--
@@ -93,17 +98,18 @@
           "
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
-        </o-counter>
+        </o-button>
 
-        <p class="counter-value text-paragraph-1">
+        <p class="counter-value text-paragraph-1 select-none">
           {{ inputGrupoComplemento.quantidade_maxima }}
         </p>
-        <o-counter
+        <o-button
           color="--neutral-100"
+          class="h-full w-48"
           @click="inputGrupoComplemento.quantidade_maxima++"
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
-        </o-counter>
+        </o-button>
       </div>
     </div>
   </section>
@@ -116,6 +122,7 @@ import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
+import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OCounter from 'src/components/Counter/OCounter.vue'
@@ -137,7 +144,7 @@ function ruleSelect(val) {
 .counter-container
   width: max-content
   border: 1px solid rgba(1, 7, 27, 0.1)
-  padding: .75rem
+
   align-items: center
   justify-content: space-between
   min-width:10rem

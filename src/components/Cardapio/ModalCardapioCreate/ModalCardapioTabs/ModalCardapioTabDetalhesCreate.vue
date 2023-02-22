@@ -92,6 +92,7 @@
     <div class="flex items-center mt-24 gap-24">
       <o-radio
         size="md"
+        class="flex gap-4"
         val="Nao se aplica"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
@@ -100,6 +101,7 @@
       <o-radio
         size="md"
         val="1 pessoa"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="1 pessoa"
@@ -107,6 +109,7 @@
       <o-radio
         size="md"
         val="2 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="2 pessoas"
@@ -114,6 +117,7 @@
       <o-radio
         size="md"
         val="3 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="3 pessoas"
@@ -121,6 +125,7 @@
       <o-radio
         size="md"
         val="4 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
         label="4 pessoas"

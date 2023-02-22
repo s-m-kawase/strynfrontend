@@ -6,13 +6,14 @@
     row-key="name"
     primary
     v-model:pagination="pagination"
+    hide-bottom
     :loading="loading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
           <div class="flex flex-nowrap gap-8 items-center">
-            <div class="img-prato flex-shrink-0 w-[5.25rem]">
+            <div class="img-prato flex-shrink-0 w-[5.25rem] !rounded-md">
               <q-img
                 :src="
                   props.row.foto
@@ -92,18 +93,10 @@
         </q-td>
       </q-tr>
     </template>
-    <template v-slot:bottom>
-      <div class="w-full flex justify-end">
-        <o-pagination
-          v-model="pagination.page"
-          :max="pagesNumber"
-          :max-pages="4"
-          direction-links
-          gutter="6px"
-        />
-      </div>
-    </template>
   </o-table>
+  <!-- <template v-slot:bottom> -->
+
+  <!-- </template> -->
   <q-inner-loading
     v-else
     :showing="isLoading"
@@ -111,6 +104,15 @@
     label-class="text-teal"
     color="#3377FF"
   />
+  <div class="w-full flex justify-end mt-8">
+    <o-pagination
+      v-model="pagination.page"
+      :max="pagesNumber"
+      :max-pages="4"
+      direction-links
+      gutter="6px"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -222,7 +224,7 @@ tr:nth-child(odd)
     bottom: 0
     width: 100%
     height: 100%
-
+    border-radius: 6px
 
 
 .q-img__image

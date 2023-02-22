@@ -2,7 +2,7 @@
   <q-dialog ref="dialogRef">
     <q-card class="q-dialog-plugin dark:bg-d-neutral-10">
       <header
-        class="flex items-center bg-primary-pure py-16 px-24 text-title-4 text-neutral-100"
+        class="flex items-center bg-primary-pure py-16 px-24 text-title-4 text-white"
       >
         {{ title }}
       </header>

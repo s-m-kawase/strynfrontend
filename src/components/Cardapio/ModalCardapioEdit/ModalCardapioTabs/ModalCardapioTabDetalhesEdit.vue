@@ -14,6 +14,7 @@
         :reactive-rules="true"
         disable
       ></o-select>
+
       <o-select
         :model-value="grupo_complemento"
         @update:model-value="(value) => emit('update:grupo_complemento', value)"
@@ -24,7 +25,6 @@
         map-options
         emit-value
         size="lg"
-        behavior="menu"
         label="Grupo de complemento*"
         :rules="[ruleSelect]"
         :reactive-rules="true"
@@ -120,6 +120,7 @@
         size="md"
         val="Nao se aplica"
         label="Não se aplica"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
@@ -127,6 +128,7 @@
         size="md"
         val="1 pessoa"
         label="1 pessoa"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
@@ -134,6 +136,7 @@
         size="md"
         val="2 pessoas"
         label="2 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
@@ -141,6 +144,7 @@
         size="md"
         val="3 pessoas"
         label="3 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
@@ -148,6 +152,7 @@
         size="md"
         val="4 pessoas"
         label="4 pessoas"
+        class="flex gap-4"
         :model-value="tamanho_fome"
         @update:model-value="(value) => emit('update:tamanho_fome', value)"
       ></o-radio>
@@ -156,7 +161,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, watch } from 'vue'
+import { ref, nextTick, watch, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
 import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
@@ -167,7 +172,7 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
 const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
-
+const groups = ref([])
 const props = defineProps([
   'nome',
   'descricao',
@@ -197,6 +202,7 @@ function ruleSelect(val) {
     return 'Você deve escolher uma categoria!'
   }
 }
+
 watch(
   () => categorias.value,
   (categorias) => {
@@ -209,6 +215,7 @@ const handleUpload = (val) => {
   if (image.value) {
     imageInicial.value = URL.createObjectURL(image.value)
     console.log(image.value)
+    console.log('imageFN', imageInicial.value)
     itemProduto.value.foto = image.value
   }
 }
@@ -216,6 +223,11 @@ const handleUpload = (val) => {
 const handleClickInLabel = () => {
   inputFile.value.getNativeElement().click()
 }
+
+onMounted(() => {
+  if (typeof itemProduto.value.foto !== 'string')
+    handleUpload([itemProduto.value.foto])
+})
 </script>
 
 <style lang="sass">
