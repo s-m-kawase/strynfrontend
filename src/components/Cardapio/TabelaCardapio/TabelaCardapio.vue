@@ -6,13 +6,14 @@
     row-key="name"
     primary
     v-model:pagination="pagination"
+    hide-bottom
     :loading="loading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="item" :props="props">
           <div class="flex flex-nowrap gap-8 items-center">
-            <div class="img-prato flex-shrink-0 w-[5.25rem]">
+            <div class="img-prato flex-shrink-0 w-[5.25rem] !rounded-md">
               <q-img
                 :src="
                   props.row.foto
@@ -40,10 +41,31 @@
 
         <q-td key="preco" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="line-through mr-64">R$ {{ props.row.preco }}</p>
+            <p class="line-through mr-16">R$ {{ props.row.preco }}</p>
 
-            <o-input class="w-full bg-white" size="lg" type="text" name="name">
+            <o-input
+              reverse-fill-mask
+              mask="###.###.###.###.###,##"
+              prefix="R$"
+              class="w-full bg-white !min-w-[150px]"
+              size="lg"
+              type="text"
+              name="name"
+              v-model="props.row.preco_promocao"
+            >
             </o-input>
+            <o-button
+              size="sm"
+              secondary
+              @click="openModal(props.row.id, props.row.preco_promocao)"
+              class="shadow-sm !p-0 !max-w-[40px] !min-w-[40px] ml-8 h-32 !text-24"
+            >
+              <q-icon
+                class="-mt-3"
+                size="24px"
+                name="svguse:/icons.svg#icon_save"
+              ></q-icon>
+            </o-button>
           </div>
         </q-td>
         <q-td key="status_venda" :props="props" :auto-width="true">
@@ -71,19 +93,10 @@
         </q-td>
       </q-tr>
     </template>
-    <template v-slot:bottom>
-      <div class="w-full flex justify-end">
-        <o-pagination
-          v-model="pagination.page"
-          :max="pagesNumber"
-          :max-pages="4"
-          direction-links
-          gutter="6px"
-        />
-      </div>
-    </template>
   </o-table>
+  <!-- <template v-slot:bottom> -->
 
+  <!-- </template> -->
   <q-inner-loading
     v-else
     :showing="isLoading"
@@ -91,6 +104,15 @@
     label-class="text-teal"
     color="#3377FF"
   />
+  <div class="w-full flex justify-end mt-8">
+    <o-pagination
+      v-model="pagination.page"
+      :max="pagesNumber"
+      :max-pages="4"
+      direction-links
+      gutter="6px"
+    />
+  </div>
 </template>
 
 <script setup>
@@ -103,25 +125,40 @@ import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
-
-const { changeStatus } = useCardapioStore()
-const openProdutoEditModal = inject('openProdutoEditModal')
-
-const $q = useQuasar()
+import ModalConfirm from 'src/components/Modal/ModalConfirm.vue'
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
 const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
   useCardapioStore()
 )
+const { changeStatus, changePrecoPromocional } = useCardapioStore()
+const openProdutoEditModal = inject('openProdutoEditModal')
+
+const $q = useQuasar()
 
 const { getItemProduto } = useCardapioStore()
 const pagination = ref({
   sortBy: 'desc',
   descending: false,
   page: 1,
-  rowsPerPage: 3,
+  rowsPerPage: 5,
   // rowsNumber: xx if getting data from a server
 })
+
+const openModal = (id, preco) => {
+  $q.dialog({
+    component: ModalConfirm,
+    componentProps: {
+      title: 'Confirmar',
+      text: 'Deseja alterar o preço promocional?',
+      persistent: true,
+    },
+  })
+    .onOk(async () => {
+      changePrecoPromocional(id, preco)
+    })
+    .onCancel(async () => {})
+}
 
 const pagesNumber = computed(() =>
   Math.ceil(produtosPorCategoria.value.length / pagination.value.rowsPerPage)
@@ -187,7 +224,7 @@ tr:nth-child(odd)
     bottom: 0
     width: 100%
     height: 100%
-
+    border-radius: 6px
 
 
 .q-img__image

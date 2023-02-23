@@ -1,5 +1,5 @@
 import { defineStore, storeToRefs } from 'pinia'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
@@ -47,6 +47,45 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
+  const categoriaComProdutos = computed(() => {
+    return categorias.value.map(item => {
+      const produtosDaCategoria = produtos.value.filter(produto => {
+        const categorias = produto.categoria_read.filter(categoria => categoria.id === item.id)
+        if (categorias.length) return produto
+        else return null
+
+      })
+
+      return {
+        categoria: item,
+        produtos: produtosDaCategoria
+      }
+    })
+  })
+
+  function clearGpComplemento() {
+    inputGrupoComplemento.value = {
+      nome: '',
+      obrigatoriedade: true,
+      quantidade_minima: 1,
+      quantidade_maxima: 10,
+    }
+  }
+
+  function clearComplementos() {
+    complementos.value = [
+      {
+        id: new Date().getTime(),
+        nome: '',
+        codigo_complemento: '',
+        descricao: '',
+        preco: '',
+        foto: '',
+        status_venda: true,
+      },
+    ]
+  }
+
   /* Funções de get */
 
   async function getProdutos(id) {
@@ -56,7 +95,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
         method: 'GET',
       })
-      await setProdutos(data.results, id)
+      setProdutos(data.results, id)
       return data
     } catch (err) {
       return err
@@ -108,7 +147,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   /* Funções de setter */
 
   async function setProdutos(value, id) {
-    produtos.value = await value
+    produtos.value = value
     filterprodutosFromCategory(value, id)
   }
 
@@ -119,7 +158,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   function filterprodutosFromCategory(dadoSelect = null, id) {
     console.log(id, 'asbjhdgashjdgjh', dadoSelect, produtos)
     produtosPorCategoria.value = produtos.value.filter((prato) => {
-      return prato.categoria[0] === id
+      return prato.categoria.includes(id)
     })
     console.log(produtosPorCategoria.value)
     return produtosPorCategoria.value
@@ -157,7 +196,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))
-      if (itemProduto.value.foto)
+      if (itemProduto.value.foto && typeof itemProduto.value.foto !== 'string')
         formData.append('foto', itemProduto.value.foto)
       formData.append('codigo_item', itemProduto.value.codigo_item)
       formData.append('status_venda', itemProduto.value.status_venda)
@@ -204,10 +243,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
-    formData.append(
-      'categoria',
-      obj.categoria.map((item) => item.id)
-    )
+
+    obj.categoria.map((item) => {
+      formData.append('categoria', item.id)
+      return item.id
+    })
+
     formData.append(
       'grupo_complemento',
       obj.grupo_complemento.map((item) => item.id)
@@ -328,9 +369,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function handleCategoria(value) {
-    console.log(value)
     setCategoriaSelecionada(value)
     let id
+    console.log('VALOR ARRAY', value)
     if (Array.isArray(value)) {
       id = value[0].id
     } else {
@@ -372,6 +413,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
       modal.dialogRef.hide()
+      clearComplementos()
+      clearGpComplemento()
     } catch (err) {
       console.log(err)
       Notify.create({
@@ -384,7 +427,41 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
     }
-    console.log(inputGrupoComplemento, complementos)
+  }
+
+  async function changePrecoPromocional(id, preco) {
+    try {
+      const formData = new FormData()
+      formData.append('preco_promocao', String(preco).replace(',', '.'))
+      const { data } = await api.patch(
+        `${URLS.itens_cardapio}${id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
+      Notify.create({
+        type: 'success',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Preço promocional atualizado com sucesso.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      return data.value
+    } catch (err) {
+      Notify.create({
+        type: 'error',
+        icon: '',
+        iconColor: '#fff',
+        message: 'Erro ao tentar atualizar, tente novamente.',
+        position: 'top-right',
+        timeout: 2000,
+        html: true,
+      })
+      return err
+    }
   }
 
   async function editarGrupoComplemento(modal) {
@@ -394,20 +471,41 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         const formData = new FormData()
         formData.append('codigo_complemento', obj.codigo_complemento)
         formData.append('descricao', obj.descricao)
-        if (obj.foto) formData.append('foto', obj.foto)
+        if (obj.foto && typeof obj.foto !== 'string')
+          formData.append('foto', obj.foto)
         formData.append('nome', obj.nome)
         formData.append('preco', String(obj.preco).replace(',', '.'))
         formData.append('status_venda', obj.status_venda)
-        const { data } = await api.put(URLS.complemento, formData, {
-          headers: { 'Content-type': 'multipart/form-data' },
-        })
+        const { data } = await api.put(
+          `${URLS.complemento}${obj.id}/`,
+          formData,
+          {
+            headers: { 'Content-type': 'multipart/form-data' },
+          }
+        )
         idComplementos.push(obj.id)
       }
       const data = {
         ...inputGrupoComplemento.value,
         complemento: idComplementos,
       }
-      await api.put(URLS.grupo_complemento, data)
+
+      const { data: response } = await api.put(
+        `${URLS.grupo_complemento}${data.id}/`,
+        data
+      )
+
+      itemProduto.value = {
+        ...itemProduto.value,
+        grupo_read: itemProduto.value.grupo_read.map((gp) => {
+          if (gp.id === response.id) {
+            return response
+          }
+          return gp
+        }),
+      }
+
+      await getGrupoComplementos()
 
       Notify.create({
         type: 'success',
@@ -418,6 +516,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         timeout: 2000,
         html: true,
       })
+
       modal.dialogRef.hide()
     } catch (err) {
       console.log(err)
@@ -431,7 +530,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         html: true,
       })
     }
-    console.log(inputGrupoComplemento, complementos)
+    clearComplementos()
+    clearGpComplemento()
   }
 
   // Cleaning STATES
@@ -478,5 +578,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     complementos,
     novoGrupoComplemento,
     editarGrupoComplemento,
+    categoriaComProdutos
   }
 })

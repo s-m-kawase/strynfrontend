@@ -1,7 +1,7 @@
 <template>
   <div class="bg-white p-24">
     <div class="flex items-center justify-between">
-      <div class="col-1">
+      <div class="">
         <div class="flex items-center">
           <q-icon
             size="1.5rem"
@@ -9,14 +9,15 @@
           ></q-icon>
           <h1 class="text-title-2 titulo">Cardápio</h1>
         </div>
-        <p class="subtitulo text-title-6 mt-6">
+        <p class="subtitulo text-title-6 mt-6 md:mb-16">
           Este é o seu cardápio. Aqui você define quais itens os clientes vão
           poder pedir pelo Stryn.
         </p>
       </div>
-      <div class="col-2">
+      <div class="md:flex-1">
         <OButton
           size="md"
+          class="md:!w-full"
           primary
           @click="
             () => {
@@ -28,54 +29,117 @@
         >
       </div>
     </div>
-    <div class="grid grid-cols-2 mt-32">
-      <div class="select-box w-full flex flex-nowrap">
-        <o-select
-          v-model="categoriaSelecionada"
-          :options="options"
-          option-value="id"
-          option-label="nome"
+    <div class="mt-32">
+      <div class="flex gap-24 items-center">
+        <div class="select-box min-w-[320px] max-w-[320px] flex flex-nowrap">
+          <o-select
+            v-model="categoriaSelecionada"
+            :options="options"
+            option-value="id"
+            option-label="nome"
+            size="lg"
+            behavior="menu"
+            use-input
+            label="Categorias"
+            class="w-full mr-6 max-w-[320px]"
+            @update:model-value="
+              $emit('categoriaSelecionada', categoriaSelecionada)
+            "
+          ></o-select>
+          <OButton
+            size="lg"
+            primary
+            icon="svguse:/icons.svg#icon-Plus"
+            class="h-full w-48 botao-adicionar"
+            @click="openCategoriaCreateModal"
+          >
+          </OButton>
+        </div>
+
+        <o-input
+          class="flex-1"
           size="lg"
-          behavior="menu"
-          label="Categorias"
-          class="w-full mr-6 max-w-[320px]"
-          @update:model-value="
-            $emit('categoriaSelecionada', categoriaSelecionada)
-          "
-        ></o-select>
-        <OButton
-          size="md"
-          primary
-          icon="svguse:/icons.svg#icon-Plus"
-          class="h-full w-48 botao-adicionar"
-          @click="openCategoriaCreateModal"
+          debounce="300"
+          v-model="search"
+          placeholder="Search"
+          clearable
         >
-        </OButton>
+          <template v-slot:prepend>
+            <q-icon
+              class="h-full"
+              size="1.2rem"
+              name="svguse:/icons.svg#icon-search"
+            ></q-icon>
+          </template>
+        </o-input>
       </div>
+      <p
+        class="mt-8 text-neutral-60"
+        :class="categoriaSelecionada?.id ? 'opacity-0' : ''"
+      >
+        Selecione uma categoria para visualizar os itens.
+      </p>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch, inject } from 'vue'
+import { ref, onMounted, watch, inject, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-const { categoriaSelecionada } = storeToRefs(useCardapioStore())
+import OInput from 'src/components/Input/OInput.vue'
+const { categoriaSelecionada, produtosPorCategoria } = storeToRefs(
+  useCardapioStore()
+)
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
 const props = defineProps({
   options: Array,
 })
+const search = ref('')
+const initialResult = ref(produtosPorCategoria.value)
 
-// watch(
-//   () => props.options,
-//   (options) => {
-//     // categoriaSelecionada.value = options[0]
-//   }
-// )
+watch(
+  () => categoriaSelecionada.value,
+  () => {
+    initialResult.value = produtosPorCategoria.value
+  }
+)
+
+watch(
+  () => [search.value],
+  () => {
+    const newResult = initialResult.value.filter((produto) => {
+      if (
+        produto.nome
+          .toLocaleLowerCase()
+          .includes(String(search.value).toLocaleLowerCase())
+      ) {
+        return produto
+      }
+      const categories = produto.categoria_read.filter((categoria) => {
+        if (
+          categoria.nome
+            .toLocaleLowerCase()
+            .includes(String(search.value).toLocaleLowerCase())
+        ) {
+          return produto
+        }
+        return false
+      })
+      return categories[0]
+    })
+    produtosPorCategoria.value = newResult
+
+    if (!search.value) {
+      produtosPorCategoria.value = initialResult.value
+    }
+    console.log('CATEGORIAS', produtosPorCategoria.value)
+  }
+)
 </script>
 
 <style lang="sass">

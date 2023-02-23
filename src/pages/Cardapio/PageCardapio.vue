@@ -13,9 +13,9 @@
             :options="options"
           ></the-header-cardapio>
           <section class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
-            <div class="flex mb-20 justify-between">
+            <div class="flex mb-20 items-center justify-between">
               <div class="title">
-                <h3 class="text-title-4 font-light text-neutral-100">
+                <h3 class="text-title-4 font-light text-neutral-100 capitalize">
                   {{ categoriaSelecionada.nome }}
                 </h3>
               </div>
@@ -65,9 +65,10 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, provide } from 'vue'
+import { ref, onMounted, watch, provide, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
