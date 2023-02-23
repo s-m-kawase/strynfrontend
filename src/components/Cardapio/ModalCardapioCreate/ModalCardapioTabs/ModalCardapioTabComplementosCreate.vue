@@ -8,7 +8,16 @@
         </p>
       </div>
       <div class="mt-12">
-        <o-button secondary size="lg" @click="openComplementoCreateModal"
+        <o-button
+          secondary
+          size="lg"
+          @click="
+            () => {
+              clearComplementos()
+              clearGpComplemento()
+              openComplementoCreateModal()
+            }
+          "
           >Novo grupo de complementos</o-button
         >
       </div>
@@ -19,8 +28,9 @@
 <script setup>
 import { ref, inject } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
-
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 const openComplementoCreateModal = inject('openComplementoCreateModal')
+const { clearComplementos, clearGpComplemento } = useCardapioStore()
 
 // const props = defineProps({
 //   opcao: {

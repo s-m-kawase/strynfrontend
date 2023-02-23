@@ -1,4 +1,5 @@
-import gsap from "gsap/dist/gsap"
+import gsap from 'gsap/dist/gsap'
+import { Notify } from 'quasar'
 export default {
   debounce: (time, fn, name) => {
     return (...args) => {
@@ -55,10 +56,10 @@ export default {
   },
 
   generateRange: (totalElementos, modelo) => {
-    return Array.from({ length: totalElementos }, (_, i) => modelo(i, totalElementos))
+    return Array.from({ length: totalElementos }, (_, i) =>
+      modelo(i, totalElementos)
+    )
   },
-
-
 
   modelo1: (i, totalElementos) => ({
     id: totalElementos + i,
@@ -75,7 +76,7 @@ export default {
     ],
   }),
 
-  // Atualiza o height de acordo com a quantidade de filhos + gap 
+  // Atualiza o height de acordo com a quantidade de filhos + gap
   setHeightInCol: () => {
     document.querySelectorAll('.cards-wrapper').forEach((i) => {
       const filhos = [...i.querySelectorAll('.kanban-card')]
@@ -95,17 +96,17 @@ export default {
   },
 
   toDataURL(url, callback) {
-    const xhr = new XMLHttpRequest();
+    const xhr = new XMLHttpRequest()
     xhr.onload = function () {
-      const reader = new FileReader();
+      const reader = new FileReader()
       reader.onloadend = function () {
-        callback(reader.result);
+        callback(reader.result)
       }
-      reader.readAsDataURL(xhr.response);
-    };
-    xhr.open('GET', url);
-    xhr.responseType = 'blob';
-    xhr.send();
+      reader.readAsDataURL(xhr.response)
+    }
+    xhr.open('GET', url)
+    xhr.responseType = 'blob'
+    xhr.send()
   },
 
   FMoney(value, opt) {
@@ -114,8 +115,26 @@ export default {
       style: 'decimal',
       minimumFractionDigits: 2,
       ...opt,
-    }).format(value).replace(',00', '')
-  }
+    })
+      .format(value)
+      .replace(',00', '')
+  },
 
-
+  printErrors(errors) {
+    Object.entries(errors).map(([col, valueArr]) => {
+      console.log('COL', col, 'value', valueArr)
+      valueArr.forEach((value) => {
+        Notify.create({
+          type: 'error',
+          icon: '',
+          iconColor: '#fff',
+          message: `${String(col).toUpperCase()}: ${value}`,
+          position: 'top-right',
+          timeout: 2000,
+          html: true,
+        })
+      })
+      return { [col]: valueArr }
+    })
+  },
 }

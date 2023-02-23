@@ -30,6 +30,8 @@
             counter
             maxlength="40"
             name="codigo_complemento"
+            :hide-bottom-space="true"
+            :rules="[(val) => !!val]"
             v-model="complemento.codigo_complemento"
           />
           <div>
@@ -54,7 +56,9 @@
             required
             name="nome_complemento"
             counter
-            maxlength="40 "
+            maxlength="40"
+            :hide-bottom-space="true"
+            :rules="[(val) => !!val]"
             v-model="complemento.nome"
           >
           </o-input>
@@ -72,6 +76,8 @@
           <o-input
             class="w-full"
             label="Preço*"
+            :hide-bottom-space="true"
+            :rules="[(val) => !!val]"
             size="lg"
             type="text"
             required

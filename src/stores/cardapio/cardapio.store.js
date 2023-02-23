@@ -4,6 +4,7 @@ import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { Notify } from 'quasar'
+import GLOBAL from 'src/utils/GLOBAL'
 
 const { URLS } = api.defaults
 
@@ -48,17 +49,18 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   })
 
   const categoriaComProdutos = computed(() => {
-    return categorias.value.map(item => {
-      const produtosDaCategoria = produtos.value.filter(produto => {
-        const categorias = produto.categoria_read.filter(categoria => categoria.id === item.id)
+    return categorias.value.map((item) => {
+      const produtosDaCategoria = produtos.value.filter((produto) => {
+        const categorias = produto.categoria_read.filter(
+          (categoria) => categoria.id === item.id
+        )
         if (categorias.length) return produto
         else return null
-
       })
 
       return {
         categoria: item,
-        produtos: produtosDaCategoria
+        produtos: produtosDaCategoria,
       }
     })
   })
@@ -107,7 +109,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function getGrupoComplementos(id) {
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.grupo_complemento, { method: 'GET' })
+      const { data } = await api.get(URLS.grupo_complemento, {
+        method: 'GET',
+        params: {
+          page_size: 999,
+        },
+      })
       await setGruposComplementos(data.results)
       return data
     } catch (err) {
@@ -294,7 +301,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function setNovoGrupoComplemento(obj, id, categoriaAtual) {
     const formData = new FormData()
     formData.append('nome', obj.nome)
-    formData.append('orbigatoriedade', obj.obrigatoriedade)
+    formData.append('obrigatoriedade', obj.obrigatoriedade)
     formData.append('quantidade_minima', obj.quantidade_minima)
     formData.append('quantidade_maxima', obj.quantidade_minima)
     try {
@@ -415,17 +422,21 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       modal.dialogRef.hide()
       clearComplementos()
       clearGpComplemento()
+      await getGrupoComplementos()
     } catch (err) {
-      console.log(err)
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao criar grupo de complemento, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      if (err.response.data) {
+        GLOBAL.printErrors(err.response.data)
+      } else {
+        Notify.create({
+          type: 'error',
+          icon: '',
+          iconColor: '#fff',
+          message: 'Erro ao criar grupo de complemento, tente novamente.',
+          position: 'top-right',
+          timeout: 2000,
+          html: true,
+        })
+      }
     }
   }
 
@@ -516,22 +527,24 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         timeout: 2000,
         html: true,
       })
-
+      // clearComplementos()
+      // clearGpComplemento()
       modal.dialogRef.hide()
     } catch (err) {
-      console.log(err)
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao editar grupo de complemento, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      if (err.response.data) {
+        GLOBAL.printErrors(err.response.data)
+      } else {
+        Notify.create({
+          type: 'error',
+          icon: '',
+          iconColor: '#fff',
+          message: 'Erro ao editar grupo de complemento, tente novamente.',
+          position: 'top-right',
+          timeout: 2000,
+          html: true,
+        })
+      }
     }
-    clearComplementos()
-    clearGpComplemento()
   }
 
   // Cleaning STATES
@@ -578,6 +591,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     complementos,
     novoGrupoComplemento,
     editarGrupoComplemento,
-    categoriaComProdutos
+    categoriaComProdutos,
+    clearComplementos,
+    clearGpComplemento,
   }
 })

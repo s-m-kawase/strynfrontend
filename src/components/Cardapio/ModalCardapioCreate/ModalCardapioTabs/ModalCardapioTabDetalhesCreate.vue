@@ -78,7 +78,7 @@
         Aparece na listagem e no detalhe do prato.
       </p>
       <base-card-dashed class="w-full h-[237px] mt-12">
-        <o-foto-upload @imageUrl="getFoto" />
+        <o-foto-upload :url="props.foto" @imageUrl="getFoto" />
       </base-card-dashed>
     </div>
   </div>

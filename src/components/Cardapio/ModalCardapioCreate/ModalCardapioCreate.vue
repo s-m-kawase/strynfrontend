@@ -4,11 +4,7 @@
       <div class="px-24">
         <div class="header-modal">
           <h1 class="text-title-3">Novo item ao cardápio</h1>
-          <button
-            type="button"
-            class="cursor-pointer"
-            @click="modal.dialogRef.hide()"
-          >
+          <button type="button" class="cursor-pointer" @click="closeModal">
             <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
           </button>
         </div>
@@ -46,9 +42,7 @@
           </q-tab-panel>
         </q-tab-panels>
         <q-card-actions class="mt-auto px-24 justify-end">
-          <OButton size="lg" secondary @click="modal.dialogRef.hide()"
-            >Cancelar</OButton
-          >
+          <OButton size="lg" secondary @click="closeModal">Cancelar</OButton>
           <OButton size="lg" primary type="submit">Salvar alterações</OButton>
         </q-card-actions>
       </q-form>
@@ -57,7 +51,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, provide } from 'vue'
+import { ref, onMounted, watch, provide, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -80,6 +74,10 @@ function submitNewItem() {
   handleCategoria(inputModels.value.categoria)
 
   setNovoProduto(inputModels.value, inputModels.value.categoria, modal)
+}
+const closeModal = () => {
+  tab.value = 'detalhes'
+  modal.value.dialogRef.hide()
 }
 </script>
 

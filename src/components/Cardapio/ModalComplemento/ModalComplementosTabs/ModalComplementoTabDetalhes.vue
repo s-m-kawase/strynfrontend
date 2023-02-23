@@ -9,6 +9,8 @@
       name="nome_grupo_complementos"
       counter
       maxlength="90"
+      :hide-bottom-space="true"
+      :rules="[(val) => !!val]"
       v-model="inputGrupoComplemento.nome"
     >
     </o-input>
@@ -55,58 +57,79 @@
       </q-item>
     </div>
   </section>
-  <section class="px-24 py-24 border-b border-neutral-30">
+  <section class="px-24 py-24 border-b border-neutral-30 btns-complemento">
     <h3 class="text-title-8 text-neutral-100">Quantidade</h3>
     <p class="text-neutral-75 text-paragraph-2 !font-light mt-6">
       O cliente pode ou não selecionar os itens
     </p>
     <div class="flex">
-      <div class="flex gap-8 counter-container mt-24 mr-24">
-        <label class="text-paragraph-3 ml-10 select-none">Mínimo</label>
+      <div
+        class="counter-wrapper !w-[160px] mt-24 mr-24 h-48 border border-neutral-30 bg-white"
+      >
+        <label
+          class="text-paragraph-3 ml-10 px-2 !bg-white select-none title-desc"
+          >Mínimo</label
+        >
         <o-button
           color="--neutral-100"
-          class="h-full w-48"
+          class="w-48 h-full px-12 flex justify-center items-center"
           @click="
             inputGrupoComplemento.quantidade_minima > 0
               ? inputGrupoComplemento.quantidade_minima--
               : inputGrupoComplemento.quantidade_minima
           "
         >
-          <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+          <q-icon size="0.5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
         </o-button>
 
-        <p class="counter-value text-paragraph-1 select-none">
-          {{ inputGrupoComplemento.quantidade_minima }}
-        </p>
+        <q-input
+          v-model="inputGrupoComplemento.quantidade_minima"
+          class="text-neutral-100 w-max"
+        ></q-input>
         <o-button
-          class="h-full w-48"
           color="--neutral-100"
-          @click="inputGrupoComplemento.quantidade_minima++"
+          class="w-48 h-full px-12 flex justify-center items-center"
+          @click="
+            inputGrupoComplemento.quantidade_minima < 10
+              ? inputGrupoComplemento.quantidade_minima++
+              : inputGrupoComplemento.quantidade_minima
+          "
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
         </o-button>
       </div>
-      <div class="flex gap-8 counter-container mt-24">
-        <label class="text-paragraph-3 ml-10 select-none">Máximo</label>
+      <div
+        class="counter-wrapper !w-[160px] mt-24 mr-24 h-48 border border-neutral-30 bg-white"
+      >
+        <label
+          class="text-paragraph-3 ml-10 px-2 !bg-white select-none title-desc"
+          >Máximo</label
+        >
         <o-button
           color="--neutral-100"
-          class="h-full w-48"
+          class="w-48 h-full px-12 flex justify-center items-center"
           @click="
             inputGrupoComplemento.quantidade_maxima > 0
               ? inputGrupoComplemento.quantidade_maxima--
               : inputGrupoComplemento.quantidade_maxima
           "
         >
-          <q-icon size=".5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
+          <q-icon size="0.5rem" name="svguse:/icons.svg#icon-minus"></q-icon>
         </o-button>
 
-        <p class="counter-value text-paragraph-1 select-none">
-          {{ inputGrupoComplemento.quantidade_maxima }}
-        </p>
+        <q-input
+          type="text"
+          v-model="inputGrupoComplemento.quantidade_maxima"
+          class="text-neutral-100 w-max"
+        ></q-input>
         <o-button
           color="--neutral-100"
-          class="h-full w-48"
-          @click="inputGrupoComplemento.quantidade_maxima++"
+          class="w-48 h-full px-12 flex justify-center items-center"
+          @click="
+            inputGrupoComplemento.quantidade_maxima < 10
+              ? inputGrupoComplemento.quantidade_maxima++
+              : inputGrupoComplemento.quantidade_maxima
+          "
         >
           <q-icon size=".5rem" name="svguse:/icons.svg#icon-plus"></q-icon>
         </o-button>
@@ -116,32 +139,44 @@
 </template>
 
 <script setup>
-import { ref, nextTick, watch, inject } from 'vue'
+import { ref, nextTick, watch, inject, defineEmits, defineProps } from 'vue'
 import { storeToRefs } from 'pinia'
-import BaseCardDashed from 'src/components/DashedCard/BaseCardDashed.vue'
-import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import OSelect from 'src/components/Select/OSelect.vue'
+
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import OCounter from 'src/components/Counter/OCounter.vue'
 
 const { inputGrupoComplemento } = storeToRefs(useCardapioStore())
-
-// const props = defineProps(['nome_grupo', 'obrigatoriedade'])
-// const emit = defineEmits(['update:nome_grupo', 'update:obrigatoriedade'])
-console.log('DETALHES', inputGrupoComplemento.value)
-function ruleSelect(val) {
-  if (val === null) {
-    return 'Você deve escolher uma categoria!'
-  }
-}
 </script>
 
 <style lang="sass" scoped>
+.counter-wrapper
+  position: relative
+
+  .q-btn--actionable.q-btn--standard:active:before, .q-btn--actionable.q-btn--standard.q-btn--active:before
+    box-shadow: none !important
+  display: flex
+  align-items: center
+  border-radius: 6px
+  width: max-content
+  box-shadow: 0px 4px 6px rgba(33, 36, 41, 0.15), 0px 0px 2px rgba(33, 36, 41, 0.1)
+
+  :deep(.q-field)
+    --input-size: 32px
+
+  :deep(.q-field__native)
+    text-align: center
+  label.title-desc
+    position: absolute
+    top: -8px
+
+    font-weight: 400
 
 .counter-container
+  .q-btn--actionable.q-btn--standard:active:before, .q-btn--actionable.q-btn--standard.q-btn--active:before
+    box-shadow: none !important
+
   width: max-content
   border: 1px solid rgba(1, 7, 27, 0.1)
 

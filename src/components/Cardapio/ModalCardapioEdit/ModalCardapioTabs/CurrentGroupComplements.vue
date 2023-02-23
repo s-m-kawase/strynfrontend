@@ -25,11 +25,11 @@
                 <OButton class="bg-neutral-30 text-neutral-100">
                   {{ gp.obrigatoriedade ? 'Obrigatório' : 'Opcional' }}
                 </OButton>
+
                 <q-icon
                   @click="handleOpenComplementoEditar(gp.id)"
-                  class="-mt-3"
-                  size="24px"
-                  name="svguse:/icons.svg#icon-search"
+                  size="30px"
+                  name="svguse:/icons.svg#icon-edit"
                 ></q-icon>
               </div>
             </div>
