@@ -29,7 +29,7 @@
         class="flex flex-col h-full flex-nowrap"
         @submit.prevent="handleSubmitEdit(itemProduto.id, categoriaSelecionada)"
       >
-        <q-tab-panels v-model="tab" animated>
+        <q-tab-panels v-model="tab" animated style="height: 100%">
           <q-tab-panel name="detalhes">
             <ModalCardapioTabDetalhesEdit
               v-model:categoria="itemProduto.categoria"
@@ -48,6 +48,7 @@
           </q-tab-panel>
         </q-tab-panels>
         <CurrentGroupComplements :grupos="itemProduto?.grupo_read" />
+
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton

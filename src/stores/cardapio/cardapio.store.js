@@ -17,6 +17,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     {
       id: new Date().getTime(),
       nome: '',
+      saveBD: false,
       codigo_complemento: '',
       descricao: '',
       preco: '',
@@ -163,11 +164,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function filterprodutosFromCategory(dadoSelect = null, id) {
-    console.log(id, 'asbjhdgashjdgjh', dadoSelect, produtos)
     produtosPorCategoria.value = produtos.value.filter((prato) => {
       return prato.categoria.includes(id)
     })
-    console.log(produtosPorCategoria.value)
+
     return produtosPorCategoria.value
   }
 
@@ -487,14 +487,19 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         formData.append('nome', obj.nome)
         formData.append('preco', String(obj.preco).replace(',', '.'))
         formData.append('status_venda', obj.status_venda)
-        const { data } = await api.put(
-          `${URLS.complemento}${obj.id}/`,
+
+        const { data } = await api[obj.saveBD ? 'put' : 'post'](
+          `${URLS.complemento}${obj.saveBD ? obj.id + '/' : ''}`,
           formData,
           {
             headers: { 'Content-type': 'multipart/form-data' },
           }
         )
-        idComplementos.push(obj.id)
+        if (obj.saveBD) {
+          idComplementos.push(obj.id)
+        } else {
+          idComplementos.push(data.id)
+        }
       }
       const data = {
         ...inputGrupoComplemento.value,

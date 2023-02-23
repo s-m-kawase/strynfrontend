@@ -1,6 +1,6 @@
 <template>
   <o-modal ref="modal" @hide="null">
-    <o-card class="modal-content q-dialog-plugin">
+    <o-card class="modal-content q-dialog-plugin overflow-hidden">
       <div class="px-24">
         <div class="header-modal">
           <h1 class="text-title-3">

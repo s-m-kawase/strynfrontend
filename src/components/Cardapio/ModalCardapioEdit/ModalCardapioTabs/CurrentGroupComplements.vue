@@ -113,7 +113,13 @@ onMounted(() => {
 
 const handleOpenComplementoEditar = (id) => {
   inputGrupoComplemento.value = props.grupos.find((gp) => gp.id === id)
-  complementos.value = props.grupos.find((gp) => gp.id === id).complemento_read
+  console.log(
+    'LEITURA',
+    props.grupos.find((gp) => gp.id === id).complemento_read
+  )
+  complementos.value = props.grupos
+    .find((gp) => gp.id === id)
+    .complemento_read.map((complemento) => ({ ...complemento, saveBD: true }))
 
   openComplementoCreateModal()
 }
