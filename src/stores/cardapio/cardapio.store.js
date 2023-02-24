@@ -578,6 +578,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     complementos,
     novoGrupoComplemento,
     editarGrupoComplemento,
-    categoriaComProdutos
+    categoriaComProdutos,
+    changePrecoPromocional
   }
 })
