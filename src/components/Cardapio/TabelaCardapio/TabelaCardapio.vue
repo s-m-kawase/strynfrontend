@@ -103,7 +103,10 @@
     label-class="text-teal"
     color="#3377FF"
   />
-  <div class="w-full flex justify-end mt-8">
+  <div
+    class="w-full flex justify-end mt-8"
+    v-if="produtosPorCategoria.length && produtosPorCategoria.length > 3"
+  >
     <o-pagination
       v-model="pagination.page"
       :max="pagesNumber"
