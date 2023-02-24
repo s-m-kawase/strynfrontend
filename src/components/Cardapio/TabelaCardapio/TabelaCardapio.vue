@@ -7,7 +7,6 @@
     primary
     v-model:pagination="pagination"
     hide-bottom
-    :loading="isLoading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
