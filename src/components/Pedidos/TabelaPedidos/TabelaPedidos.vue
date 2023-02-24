@@ -143,6 +143,7 @@ import OPagination from 'src/components/OPagination/OPagination.vue'
 
 const props = defineProps({
   rows: [],
+  columns: [],
 })
 
 const pedidos = ref(props.rows)
@@ -155,58 +156,17 @@ watch(
   }
 )
 
+watch(
+  () => props.columns,
+  () => {
+    console.log('PROPS', props.columns)
+    pedidos.value = props.columns
+  }
+)
+
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 const openPedidoViewModal = inject('openPedidoViewModal')
-
-const columns = [
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'pedido',
-    required: true,
-    label: 'Pedido',
-    align: 'left',
-    field: (row) => row.name,
-    format: (val) => `${val}`,
-    sortable: true,
-  },
-
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'status',
-    label: 'Status',
-    field: 'status',
-    align: 'left',
-  },
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'incentivo_promocional',
-    label: 'Incentivo promocional',
-    field: 'incentivo_promocional',
-    align: 'left',
-  },
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'valor_itens',
-    label: 'Valor dos itens',
-    field: 'valor_itens',
-    align: 'left',
-  },
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'total_pedido',
-    label: 'Total de pedido',
-    field: 'total_pedido',
-    align: 'left',
-  },
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'acoes',
-    label: 'Ações',
-    field: 'acoes',
-    align: 'center',
-  },
-]
 
 const pagination = ref({
   sortBy: 'desc',
@@ -219,53 +179,6 @@ const pagination = ref({
 const pagesNumber = computed(() =>
   Math.ceil(props.rows.length / pagination.value.rowsPerPage)
 )
-
-function wrapCsvValue(val, formatFn, row) {
-  let formatted = formatFn !== void 0 ? formatFn(val, row) : val
-
-  formatted =
-    formatted === void 0 || formatted === null ? '' : String(formatted)
-
-  formatted = formatted.split('"').join('""')
-  /**
-   * Excel accepts \n and \r in strings, but some other CSV parsers do not
-   * Uncomment the next two lines to escape new lines
-   */
-  // .split('\n').join('\\n')
-  // .split('\r').join('\\r')
-
-  return `"${formatted}"`
-}
-const exportTable = () => {
-  // naive encoding to csv format
-  const content = [columns.map((col) => wrapCsvValue(col.label))]
-    .concat(
-      pedidos.value.map((row) =>
-        columns
-          .map((col) =>
-            wrapCsvValue(
-              typeof col.field === 'function'
-                ? col.field(row)
-                : row[col.field === void 0 ? col.name : col.field],
-              col.format,
-              row
-            )
-          )
-          .join(',')
-      )
-    )
-    .join('\r\n')
-
-  const status = exportFile('table-export.csv', content, 'text/csv')
-
-  if (status !== true) {
-    $q.notify({
-      message: 'Browser denied file download...',
-      color: 'negative',
-      icon: 'warning',
-    })
-  }
-}
 </script>
 
 <style lang="sass">
