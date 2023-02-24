@@ -26,8 +26,7 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     try {
       isLoading.value = true
       const { data } = await api.get(
-        `${URLS.pedidos}?search=${filter.search || ''}&status_pedido=${
-          filter.status_pedido || ''
+        `${URLS.pedidos}?search=${filter.search || ''}&status_pedido=${filter.status_pedido || ''
         }&data_inicial=${filter.data_inicial}&data_final=${filter.data_final}`
       )
 
@@ -52,6 +51,8 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
       data_final: '',
     }
   }
+
+
 
   return {
     getPedidos,

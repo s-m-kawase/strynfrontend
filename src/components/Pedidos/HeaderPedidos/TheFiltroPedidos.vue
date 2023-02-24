@@ -90,7 +90,11 @@
       Mais filtros</OButton
     >
 
-    <OButton size="lg" tertiary class="md:w-full !text-14 !px-28 !py-14"
+    <OButton
+      size="lg"
+      tertiary
+      class="md:w-full !text-14 !px-28 !py-14"
+      @click="$emit('exportTable')"
       >Exportar pedidos</OButton
     >
     <OButton
@@ -109,8 +113,9 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, defineEmits } from 'vue'
 import { storeToRefs } from 'pinia'
+import { exportFile, useQuasar } from 'quasar'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'

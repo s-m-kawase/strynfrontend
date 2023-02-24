@@ -135,7 +135,7 @@
 
 <script setup>
 import { ref, inject, computed, watch } from 'vue'
-import { useQuasar } from 'quasar'
+import { useQuasar, exportFile } from 'quasar'
 import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
@@ -171,14 +171,6 @@ const columns = [
     sortable: true,
   },
 
-  // {
-  //   style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-  //   name: 'pagamento',
-  //   label: 'Pagamento',
-  //   field: 'pagamento',
-  //   align: 'left',
-  //   sortable: true,
-  // },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'status',
@@ -216,53 +208,6 @@ const columns = [
   },
 ]
 
-// const rows = [
-//   {
-//     pedido: {
-//       numero: '103',
-//       horario: '16:21',
-//     },
-//     pagamento: 'Crédito',
-//     status: 'Concluido',
-//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
-//     valor_itens: 10,
-//     total_pedido: 10.9,
-//   },
-//   {
-//     pedido: {
-//       numero: '103',
-//       horario: '16:21',
-//     },
-//     pagamento: 'Crédito',
-//     status: 'Cancelado',
-//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
-//     valor_itens: 25.0,
-//     total_pedido: 10.9,
-//   },
-//   {
-//     pedido: {
-//       numero: '103',
-//       horario: '16:21',
-//     },
-//     pagamento: 'Crédito',
-//     status: 'Cancelado',
-//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
-//     valor_itens: 25.0,
-//     total_pedido: 10.9,
-//   },
-//   {
-//     pedido: {
-//       numero: '103',
-//       horario: '16:21',
-//     },
-//     pagamento: 'Crédito',
-//     status: 'Cancelado',
-//     incentivo_promocional: '-R$ 4,99 pagos pela loja',
-//     valor_itens: 25.0,
-//     total_pedido: 10.9,
-//   },
-// ]
-
 const loading = ref(false)
 
 const pagination = ref({
@@ -277,61 +222,52 @@ const pagesNumber = computed(() =>
   Math.ceil(props.rows.length / pagination.value.rowsPerPage)
 )
 
-// function wrapCsvValue(val, formatFn, row) {
-//   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
+function wrapCsvValue(val, formatFn, row) {
+  let formatted = formatFn !== void 0 ? formatFn(val, row) : val
 
-//   formatted =
-//     formatted === void 0 || formatted === null ? '' : String(formatted)
+  formatted =
+    formatted === void 0 || formatted === null ? '' : String(formatted)
 
-//   formatted = formatted.split('"').join('""')
-//   /**
-//    * Excel accepts \n and \r in strings, but some other CSV parsers do not
-//    * Uncomment the next two lines to escape new lines
-//    */
-//   // .split('\n').join('\\n')
-//   // .split('\r').join('\\r')
+  formatted = formatted.split('"').join('""')
+  /**
+   * Excel accepts \n and \r in strings, but some other CSV parsers do not
+   * Uncomment the next two lines to escape new lines
+   */
+  // .split('\n').join('\\n')
+  // .split('\r').join('\\r')
 
-//   return `"${formatted}"`
-// }
-// const exportTable = () => {
-//   // naive encoding to csv format
-//   const content = [columns.map((col) => wrapCsvValue(col.label))]
-//     .concat(
-//       rows.value.map((row) =>
-//         columns
-//           .map((col) =>
-//             wrapCsvValue(
-//               typeof col.field === 'function'
-//                 ? col.field(row)
-//                 : row[col.field === void 0 ? col.name : col.field],
-//               col.format,
-//               row
-//             )
-//           )
-//           .join(',')
-//       )
-//     )
-//     .join('\r\n')
+  return `"${formatted}"`
+}
+const exportTable = () => {
+  // naive encoding to csv format
+  const content = [columns.map((col) => wrapCsvValue(col.label))]
+    .concat(
+      pedidos.value.map((row) =>
+        columns
+          .map((col) =>
+            wrapCsvValue(
+              typeof col.field === 'function'
+                ? col.field(row)
+                : row[col.field === void 0 ? col.name : col.field],
+              col.format,
+              row
+            )
+          )
+          .join(',')
+      )
+    )
+    .join('\r\n')
 
-//   const status = exportFile('table-export.csv', content, 'text/csv')
+  const status = exportFile('table-export.csv', content, 'text/csv')
 
-//   if (status !== true) {
-//     $q.notify({
-//       message: 'Browser denied file download...',
-//       color: 'negative',
-//       icon: 'warning',
-//     })
-//   }
-// }
-
-// function setStatusVenda(id) {
-//   console.log(id)
-//   if (status === 'ativar') {
-//     console.log('ativo')
-//   } else {
-//     console.log('inativo')
-//   }
-// }
+  if (status !== true) {
+    $q.notify({
+      message: 'Browser denied file download...',
+      color: 'negative',
+      icon: 'warning',
+    })
+  }
+}
 </script>
 
 <style lang="sass">
