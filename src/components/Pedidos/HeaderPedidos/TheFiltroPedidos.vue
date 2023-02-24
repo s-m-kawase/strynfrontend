@@ -94,7 +94,7 @@
       size="lg"
       tertiary
       class="md:w-full !text-14 !px-28 !py-14"
-      @click="$emit('exportTable')"
+      @click="$emit('exportar')"
       >Exportar pedidos</OButton
     >
     <OButton
