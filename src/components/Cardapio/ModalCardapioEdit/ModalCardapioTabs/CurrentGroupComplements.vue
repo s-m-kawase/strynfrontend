@@ -25,11 +25,11 @@
                 <OButton class="bg-neutral-30 text-neutral-100">
                   {{ gp.obrigatoriedade ? 'Obrigatório' : 'Opcional' }}
                 </OButton>
+
                 <q-icon
                   @click="handleOpenComplementoEditar(gp.id)"
-                  class="-mt-3"
-                  size="24px"
-                  name="svguse:/icons.svg#icon-search"
+                  size="30px"
+                  name="svguse:/icons.svg#icon-edit"
                 ></q-icon>
               </div>
             </div>
@@ -113,7 +113,13 @@ onMounted(() => {
 
 const handleOpenComplementoEditar = (id) => {
   inputGrupoComplemento.value = props.grupos.find((gp) => gp.id === id)
-  complementos.value = props.grupos.find((gp) => gp.id === id).complemento_read
+  console.log(
+    'LEITURA',
+    props.grupos.find((gp) => gp.id === id).complemento_read
+  )
+  complementos.value = props.grupos
+    .find((gp) => gp.id === id)
+    .complemento_read.map((complemento) => ({ ...complemento, saveBD: true }))
 
   openComplementoCreateModal()
 }
