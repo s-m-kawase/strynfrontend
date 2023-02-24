@@ -27,7 +27,7 @@
     primary
     v-model:pagination="pagination"
     hide-pagination
-    :loading="loading"
+    :loading="isLoading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -207,8 +207,6 @@ const columns = [
     align: 'center',
   },
 ]
-
-const loading = ref(false)
 
 const pagination = ref({
   sortBy: 'desc',
