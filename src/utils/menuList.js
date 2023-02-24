@@ -28,7 +28,7 @@ const menuList = [
   {
     title: 'Design System',
     nivel: 0,
-    icon: 'svguse:/icons.svg#icon-menu-restaurant',
+    icon: 'svguse:/icons.svg#icon-design',
     href: '/design-system',
   },
   // {
