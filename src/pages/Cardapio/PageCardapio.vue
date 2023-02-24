@@ -13,25 +13,39 @@
             :options="options"
           ></the-header-cardapio>
           <section class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
-            <div class="flex mb-20 items-center justify-between">
-              <div class="title">
-                <h3 class="text-title-4 font-light text-neutral-100 capitalize">
-                  {{ categoriaSelecionada.nome }}
-                </h3>
+            <o-accordion
+              class="rounded-[3px] overflow-hidden"
+              expand-icon-toggle
+              default-opened
+            >
+              <template v-slot:header>
+                <q-item-section>
+                  <div class="flex items-center justify-between">
+                    <div class="title">
+                      <h3
+                        class="text-title-4 font-light text-neutral-100 capitalize"
+                      >
+                        {{ categoriaSelecionada.nome }}
+                      </h3>
+                    </div>
+                    <div class="filtro">
+                      <o-button-table
+                        size="sm"
+                        toggle-color="primary"
+                        toggle-text-color="white"
+                        text-color="neutral-60"
+                        v-model="filtro"
+                        @update:model-value="filtrarPorStatus"
+                      >
+                      </o-button-table>
+                    </div>
+                  </div>
+                </q-item-section>
+              </template>
+              <div class="mt-16">
+                <TabelaCardapio />
               </div>
-              <div class="filtro">
-                <o-button-table
-                  size="sm"
-                  toggle-color="primary"
-                  toggle-text-color="white"
-                  text-color="neutral-60"
-                  v-model="filtro"
-                  @update:model-value="filtrarPorStatus"
-                >
-                </o-button-table>
-              </div>
-            </div>
-            <TabelaCardapio />
+            </o-accordion>
           </section>
         </div>
       </div>
@@ -80,6 +94,7 @@ import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategori
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import OAccordion from 'src/components/Accordion/OAccordion.vue'
 
 onMounted(async () => {
   await getProdutos()

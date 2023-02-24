@@ -197,7 +197,11 @@ const emit = defineEmits([
   'update:tamanho_fome',
   'update:grupo_complemento',
 ])
-const imageInicial = ref(itemProduto.value.foto)
+const imageInicial = ref(
+  itemProduto.value.foto
+    ? itemProduto.value.foto
+    : 'https://luigispizzakenosha.com/wp-content/uploads/placeholder.png'
+)
 const image = ref(null)
 const inputFile = ref(null)
 

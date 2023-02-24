@@ -7,7 +7,6 @@
     primary
     v-model:pagination="pagination"
     hide-bottom
-    :loading="loading"
   >
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -18,7 +17,7 @@
                 :src="
                   props.row.foto
                     ? props.row.foto
-                    : 'https://toppng.com/uploads/preview/clipart-free-seaweed-clipart-draw-food-placeholder-11562968708qhzooxrjly.png'
+                    : 'https://luigispizzakenosha.com/wp-content/uploads/placeholder.png'
                 "
                 spinner-color="primary"
                 style="height: 64px; max-width: 84px"
@@ -104,7 +103,10 @@
     label-class="text-teal"
     color="#3377FF"
   />
-  <div class="w-full flex justify-end mt-8">
+  <div
+    class="w-full flex justify-end mt-8"
+    v-if="produtosPorCategoria.length && produtosPorCategoria.length > 3"
+  >
     <o-pagination
       v-model="pagination.page"
       :max="pagesNumber"
