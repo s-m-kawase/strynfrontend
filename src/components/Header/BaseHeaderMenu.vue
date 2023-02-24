@@ -27,16 +27,13 @@ import { useRouter } from 'vue-router'
 import OInput from 'src/components/Input/OInput.vue'
 
 const auth = useAuthStore()
-
 const router = useRouter()
-
 const dark = useDarkMode()
 
 async function logout() {
   auth.logout()
   router.push({ name: 'login' })
 }
-const { darkMode } = storeToRefs(dark)
 </script>
 
 <style lang="sass" scoped></style>
