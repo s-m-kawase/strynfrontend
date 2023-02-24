@@ -83,70 +83,10 @@
               Aparece na listagem e no detalhe do prato.
             </p>
             <base-card-dashed class="w-full h-[237px] mt-12">
-              <o-foto-upload @imageUrl="getFoto" />
+              <o-foto-upload :url="props.foto" @imageUrl="getFoto" />
             </base-card-dashed>
           </div>
         </div>
-        <section class="p-24">
-          <h3 class="text-title-4 text-neutral-100 !font-light">
-            Pra qual tamanho de fome é esse item
-          </h3>
-          <p class="text-paragraph-2 text-neutral-75 !font-light">
-            Dê mais detalhes para que o cliente possa planejar a refeição
-          </p>
-          <div class="flex items-center mt-24 gap-24">
-            <o-radio
-              size="md"
-              class="flex gap-4"
-              val="Nao se aplica"
-              :model-value="tamanho_fome"
-              @update:model-value="
-                (value) => emit('update:tamanho_fome', value)
-              "
-              label="Não se aplica"
-            ></o-radio>
-            <o-radio
-              size="md"
-              val="1 pessoa"
-              class="flex gap-4"
-              :model-value="tamanho_fome"
-              @update:model-value="
-                (value) => emit('update:tamanho_fome', value)
-              "
-              label="1 pessoa"
-            ></o-radio>
-            <o-radio
-              size="md"
-              val="2 pessoas"
-              class="flex gap-4"
-              :model-value="tamanho_fome"
-              @update:model-value="
-                (value) => emit('update:tamanho_fome', value)
-              "
-              label="2 pessoas"
-            ></o-radio>
-            <o-radio
-              size="md"
-              val="3 pessoas"
-              class="flex gap-4"
-              :model-value="tamanho_fome"
-              @update:model-value="
-                (value) => emit('update:tamanho_fome', value)
-              "
-              label="3 pessoas"
-            ></o-radio>
-            <o-radio
-              size="md"
-              val="4 pessoas"
-              class="flex gap-4"
-              :model-value="tamanho_fome"
-              @update:model-value="
-                (value) => emit('update:tamanho_fome', value)
-              "
-              label="4 pessoas"
-            ></o-radio>
-          </div>
-        </section>
       </div>
     </q-scroll-area>
   </div>

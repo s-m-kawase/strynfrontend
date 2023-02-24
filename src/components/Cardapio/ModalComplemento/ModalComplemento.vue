@@ -3,7 +3,13 @@
     <o-card class="modal-content q-dialog-plugin overflow-hidden">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">Novo grupo de complemento</h1>
+          <h1 class="text-title-3">
+            {{
+              inputGrupoComplemento.id
+                ? `Editar grupo de complemento - ${inputGrupoComplemento.nome}`
+                : 'Novo grupo de complemento'
+            }}
+          </h1>
           <button
             type="button"
             class="cursor-pointer"
@@ -46,10 +52,11 @@
             size="lg"
             primary
             type="submit"
-            @click="handleRequest"
             :disabled="!formIsValid"
+            @click="handleRequest"
             >Salvar alterações</OButton
           >
+          <!-- :disabled="!formIsValid" -->
         </q-card-actions>
       </q-form>
     </o-card>
@@ -57,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, provide } from 'vue'
+import { ref, onMounted, watch, provide, onUpdated } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -65,7 +72,6 @@ import OButton from 'src/components/Button/OButton.vue'
 import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplementoTabDetalhes.vue'
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
-
 const {
   setNovoGrupoComplemento,
   novoGrupoComplemento,
@@ -77,10 +83,13 @@ const tab = ref('detalhes')
 
 const modal = ref(null)
 const formIsValid = ref(false)
-
+onUpdated(() => {
+  tab.value = 'detalhes'
+})
 watch(
   () => [inputGrupoComplemento.value, complementos.value],
   () => {
+    console.log('INPUT FORM', inputGrupoComplemento.value)
     const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
       ([col, val]) => {
         if (col === 'obrigatoriedade') {
@@ -97,7 +106,7 @@ watch(
 
     const complementosIsValid = complementos.value.every((complemento) => {
       return Object.entries(complemento).every(([col, val]) => {
-        if (col === 'foto') {
+        if (col === 'foto' || col === 'descricao') {
           // if (val)
           return true
         }
@@ -120,6 +129,7 @@ watch(
 provide('inputGrupoComplemento', inputGrupoComplemento.value)
 
 const handleRequest = () => {
+  if (!formIsValid.value) return
   if (!inputGrupoComplemento.value.id) {
     novoGrupoComplemento(modal.value)
   } else {

@@ -450,13 +450,13 @@
         viewBox="0 0 22 22">
         <path
           fillRule="evenodd"
-          stroke="#323232"
+          stroke="#3377FF"
           strokeLinecap="round"
           strokeLinejoin="round"
           d="M16.836 18.503H5.251c-.916 0-1.66-.739-1.667-1.655L3.497 5.177a1.668 1.668 0 011.668-1.68h9.313c.443 0 .867.176 1.18.488l2.357 2.358c.313.313.488.737.488 1.179v9.314a1.667 1.667 0 01-1.667 1.667z"
           clipRule="evenodd"></path>
         <path
-          stroke="#323232"
+          stroke="#3377FF"
           strokeLinecap="round"
           strokeLinejoin="round"
           d="M14.33 3.497v3.335c0 .46-.374.833-.834.833H8.494a.834.834 0 01-.834-.833V3.497"></path>
@@ -464,7 +464,7 @@
           cx="11"
           cy="13.084"
           r="2.084"
-          stroke="#323232"
+          stroke="#3377FF"
           strokeLinecap="round"
           strokeLinejoin="round"></circle>
       </symbol>
