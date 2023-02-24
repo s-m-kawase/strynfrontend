@@ -5,10 +5,11 @@
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
-        <the-header-pedidos />
+        <the-header-pedidos @exportar="exportTable" />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
           <TabelaPedidos
             :rows="pedidos"
+            :columns="columns"
             @modalPedido="(id) => handleOpenModal(id)"
           />
         </div>
@@ -33,13 +34,118 @@ import ModalPedido from 'src/components/Pedidos/ModalPedido/ModalPedido.vue'
 
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
+import { useQuasar, exportFile } from 'quasar'
 
 const { openPedidoViewModal } = useModalStore()
 const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
 const { getPedidos } = usePedidosStore()
 const { isLoading, pedidos } = storeToRefs(usePedidosStore())
+
 const idAtivo = ref(null)
+
+const $q = useQuasar()
+const handleOpenModal = (id) => {
+  console.log('HANDLE MODAL', id)
+  idAtivo.value = id
+  openPedidoViewModal()
+}
+
+const columns = [
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'pedido',
+    required: true,
+    label: 'Pedido',
+    align: 'left',
+    field: (row) => row.name,
+    format: (val) => `${val}`,
+    sortable: true,
+  },
+
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'status',
+    label: 'Status',
+    field: 'status',
+    align: 'left',
+  },
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'incentivo_promocional',
+    label: 'Incentivo promocional',
+    field: 'incentivo_promocional',
+    align: 'left',
+  },
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'valor_itens',
+    label: 'Valor dos itens',
+    field: 'valor_itens',
+    align: 'left',
+  },
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'total_pedido',
+    label: 'Total de pedido',
+    field: 'total_pedido',
+    align: 'left',
+  },
+  {
+    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+    name: 'acoes',
+    label: 'Ações',
+    field: 'acoes',
+    align: 'center',
+  },
+]
+
+function wrapCsvValue(val, formatFn, row) {
+  let formatted = formatFn !== void 0 ? formatFn(val, row) : val
+
+  formatted =
+    formatted === void 0 || formatted === null ? '' : String(formatted)
+
+  formatted = formatted.split('"').join('""')
+  /**
+   * Excel accepts \n and \r in strings, but some other CSV parsers do not
+   * Uncomment the next two lines to escape new lines
+   */
+  // .split('\n').join('\\n')
+  // .split('\r').join('\\r')
+
+  return `"${formatted}"`
+}
+const exportTable = () => {
+  // naive encoding to csv format
+  const content = [columns.map((col) => wrapCsvValue(col.label))]
+    .concat(
+      pedidos.value.map((row) =>
+        columns
+          .map((col) =>
+            wrapCsvValue(
+              typeof col.field === 'function'
+                ? col.field(row)
+                : row[col.field === void 0 ? col.name : col.field],
+              col.format,
+              row
+            )
+          )
+          .join(',')
+      )
+    )
+    .join('\r\n')
+
+  const status = exportFile('table-export.csv', content, 'text/csv')
+
+  if (status !== true) {
+    $q.notify({
+      message: 'Browser denied file download...',
+      color: 'negative',
+      icon: 'warning',
+    })
+  }
+}
 
 getPedidos()
 provide('openPedidoViewModal', openPedidoViewModal)
@@ -48,12 +154,6 @@ onMounted(async () => {
   await getPedidos()
   console.log('ORDERRR', pedidos)
 })
-
-const handleOpenModal = (id) => {
-  console.log('HANDLE MODAL', id)
-  idAtivo.value = id
-  openPedidoViewModal()
-}
 </script>
 
 <style lang="sass">
