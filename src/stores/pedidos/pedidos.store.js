@@ -6,6 +6,8 @@ const { URLS } = api.defaults
 
 export const usePedidosStore = defineStore('pedidosStore', () => {
   const pedidos = ref([])
+  const dataInicial = ref('')
+  const dataFinal = ref('')
   const isLoading = ref(false)
   const pedidosFilter = ref({
     status_pedido: '',
@@ -21,14 +23,20 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     { value: 'Cancelado', label: 'Cancelado' },
   ])
 
+
+
   async function getPedidos() {
     const filter = pedidosFilter.value
+
+    dataInicial.value = filter.data_inicial;
+    dataFinal.value = filter.data_final;
     try {
       isLoading.value = true
       const { data } = await api.get(
         `${URLS.pedidos}?search=${filter.search || ''}&status_pedido=${filter.status_pedido || ''
         }&data_inicial=${filter.data_inicial}&data_final=${filter.data_final}`
       )
+
 
       setPedidos(data.results)
     } catch (err) {
@@ -61,5 +69,7 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     pedidosFilter,
     optionsStatusPedido,
     clearFilterPedidos,
+    dataInicial,
+    dataFinal
   }
 })

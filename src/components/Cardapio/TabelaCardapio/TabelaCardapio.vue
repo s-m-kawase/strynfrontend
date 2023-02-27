@@ -17,7 +17,7 @@
                 :src="
                   props.row.foto
                     ? props.row.foto
-                    : 'https://luigispizzakenosha.com/wp-content/uploads/placeholder.png'
+                    : 'src/assets/img/placeholder.png'
                 "
                 spinner-color="primary"
                 style="height: 64px; max-width: 84px"

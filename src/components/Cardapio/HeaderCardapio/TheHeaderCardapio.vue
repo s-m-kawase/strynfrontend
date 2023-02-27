@@ -41,6 +41,7 @@
             behavior="menu"
             use-input
             label="Categorias"
+            dropdown-icon="img:src/assets/img/arrow.svg"
             class="w-full mr-6 max-w-[320px]"
             @update:model-value="
               $emit('categoriaSelecionada', categoriaSelecionada)

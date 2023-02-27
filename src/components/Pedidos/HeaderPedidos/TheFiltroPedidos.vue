@@ -19,6 +19,7 @@
       map-options
       behavior="menu"
       label="Status do pedido"
+      dropdown-icon="img:src/assets/img/arrow.svg"
     >
     </o-select>
     <o-input
