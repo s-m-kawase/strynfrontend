@@ -10,6 +10,7 @@ const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
   const categorias = ref([])
+  const primeiraOpcaoSelect = { id: 0, nome: 'Todas as categorias', status: false, em_promocao: false }
   const isLoading = ref(false)
   const produtos = ref([])
   const gruposComplementos = ref([])
@@ -26,7 +27,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     },
   ])
   const produtosPorCategoria = ref([])
-  const categoriaSelecionada = ref('')
+  const categoriaSelecionada = ref({})
   const itemProduto = ref({})
   const { modalCategoriaCreateIsOpen } = storeToRefs(useCardapioStore())
 
@@ -55,7 +56,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         const categorias = produto.categoria_read.filter(
           (categoria) => categoria.id === item.id
         )
-        if (categorias.length) return produto
+
+        if (categorias.length) {
+          return produto
+        }
         else return null
       })
 
@@ -65,6 +69,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       }
     })
   })
+
+
 
   function clearGpComplemento() {
     inputGrupoComplemento.value = {
@@ -156,6 +162,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setProdutos(value, id) {
     produtos.value = value
+    produtosPorCategoria.value = produtos
     filterprodutosFromCategory(value, id)
   }
 
@@ -245,7 +252,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function setCategorias(value) {
-    categorias.value = value
+    categorias.value = [primeiraOpcaoSelect]
+    categorias.value = [...categorias.value, ...value]
+    console.log(categorias.value)
   }
 
   async function setNovoProduto(obj, id, modal) {
@@ -368,11 +377,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function setCategoriaSelecionada(value) {
-    if (Array.isArray(value)) {
-      categoriaSelecionada.value = value[0]
-    } else {
-      categoriaSelecionada.value = value
-    }
+
+    categoriaSelecionada.value = value
+
   }
 
   function handleCategoria(value) {

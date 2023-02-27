@@ -18,23 +18,6 @@
             dropdown-icon="img:src/assets/img/arrow.svg"
           ></o-select>
 
-          <o-select
-            :model-value="grupo_complemento"
-            @update:model-value="
-              (value) => emit('update:grupo_complemento', value)
-            "
-            :options="
-              gruposComplementos.map((gp) => ({ value: gp.id, label: gp.nome }))
-            "
-            multiple
-            map-options
-            emit-value
-            size="lg"
-            label="Grupo de complemento*"
-            :rules="[ruleSelect]"
-            :reactive-rules="true"
-            dropdown-icon="img:src/assets/img/arrow.svg"
-          ></o-select>
           <o-input
             class="w-full"
             label="Nome do prato*"
@@ -197,7 +180,6 @@ const emit = defineEmits([
   'update:preco',
   'update:foto',
   'update:tamanho_fome',
-  'update:grupo_complemento',
 ])
 const imageInicial = ref(
   itemProduto.value.foto
