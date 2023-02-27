@@ -16,6 +16,7 @@
               label="Categorias*"
               :rules="[ruleSelect]"
               :reactive-rules="true"
+              dropdown-icon="img:src/assets/img/arrow.svg"
             ></o-select>
 
             <o-select
@@ -32,6 +33,7 @@
               label="Grupo de complemento*"
               :rules="[ruleSelect]"
               :reactive-rules="true"
+              dropdown-icon="img:src/assets/img/arrow.svg"
             ></o-select>
 
             <o-input

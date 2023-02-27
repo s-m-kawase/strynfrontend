@@ -70,7 +70,6 @@
 <script setup>
 import { ref } from 'vue'
 import OCard from 'src/components/Card/BaseCard.vue'
-
 </script>
 
 <style lang="sass">

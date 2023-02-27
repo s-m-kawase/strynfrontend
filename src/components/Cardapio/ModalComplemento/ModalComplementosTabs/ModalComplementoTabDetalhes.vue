@@ -149,7 +149,7 @@
 </template>
 
 <script setup>
-import { ref, nextTick, watch, inject, defineEmits, defineProps } from 'vue'
+import { ref, nextTick, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
