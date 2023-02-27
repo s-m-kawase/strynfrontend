@@ -9,6 +9,7 @@
         behavior="menu"
         class="secondary"
         standout
+        dropdown-icon="img:src/assets/img/arrow.svg"
       >
       </o-select>
     </div>

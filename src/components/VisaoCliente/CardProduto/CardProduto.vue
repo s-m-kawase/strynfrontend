@@ -22,7 +22,7 @@
 </template>
 
 <script setup>
-import { ref, defineProps } from 'vue'
+import { ref } from 'vue'
 import produtoImg from 'src/assets/img/fetuccine.png'
 
 const props = defineProps(['produto'])

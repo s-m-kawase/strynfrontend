@@ -1,10 +1,13 @@
 <template>
-  <div class="flex mb-18">
-    <div class="periodo flex items-center">
+  <div class="flex">
+    <div
+      class="periodo flex items-center mb-18"
+      v-if="dataInicial && dataFinal"
+    >
       <div class="periodo-item">
         <p class="block font-light text-neutral-80 text-sm">De</p>
         <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
-          01 de Outubro
+          {{ dataInicial }}
         </p>
       </div>
       <q-icon
@@ -15,7 +18,7 @@
       <div class="periodo-item">
         <p class="block font-light text-neutral-80 text-sm">Até</p>
         <p class="text-neutral-100 text-sm font-normal tracking-tight mt-4">
-          31 de Outubro
+          {{ dataFinal }}
         </p>
       </div>
     </div>
@@ -136,10 +139,16 @@
 <script setup>
 import { ref, inject, computed, watch } from 'vue'
 import { useQuasar, exportFile } from 'quasar'
+import { storeToRefs } from 'pinia'
+import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
+
+const { optionsStatusPedido, dataInicial, dataFinal, isLoading } = storeToRefs(
+  usePedidosStore()
+)
 
 const props = defineProps({
   rows: [],

@@ -78,6 +78,7 @@ const handleClick = () => {
   width: calc(100% - var(--Nv0-sidebar-width))
   margin-left: auto
   color: var(--header-color)
+  border-bottom: 1px solid rgba(var(--neutral-30))
   // border-bottom: 1px solid rgba(var(--white),0.1) !important
 
 

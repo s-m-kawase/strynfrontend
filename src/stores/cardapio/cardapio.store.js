@@ -182,7 +182,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       nome: obj.nome,
       descricao: obj.descricao,
       preco: obj.preco,
-      foto: obj.foto,
+      foto: obj.foto ? obj.foto : 'src/assets/img/placeholder.png',
       status_venda: obj.status_venda,
       tamanho_fome: obj.tamanho_fome,
       opcao: obj.opcao,
