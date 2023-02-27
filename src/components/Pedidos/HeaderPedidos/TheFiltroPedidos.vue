@@ -114,7 +114,7 @@
 </template>
 
 <script setup>
-import { ref, defineEmits } from 'vue'
+import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { exportFile, useQuasar } from 'quasar'
 import OButton from 'src/components/Button/OButton.vue'
