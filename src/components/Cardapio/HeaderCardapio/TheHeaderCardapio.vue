@@ -62,6 +62,7 @@
           size="lg"
           debounce="300"
           v-model="search"
+          @update:model-value="$emit('search', search)"
           placeholder="Search"
           clearable
         >
@@ -103,44 +104,44 @@ const props = defineProps({
 const search = ref('')
 const initialResult = ref(produtosPorCategoria.value)
 
-watch(
-  () => categoriaSelecionada.value,
-  () => {
-    initialResult.value = produtosPorCategoria.value
-  }
-)
+// watch(
+//   () => categoriaSelecionada.value,
+//   () => {
+//     initialResult.value = produtosPorCategoria.value
+//   }
+// )
 
-watch(
-  () => [search.value],
-  () => {
-    const newResult = initialResult.value.filter((produto) => {
-      if (
-        produto.nome
-          .toLocaleLowerCase()
-          .includes(String(search.value).toLocaleLowerCase())
-      ) {
-        return produto
-      }
-      const categories = produto.categoria_read.filter((categoria) => {
-        if (
-          categoria.nome
-            .toLocaleLowerCase()
-            .includes(String(search.value).toLocaleLowerCase())
-        ) {
-          return produto
-        }
-        return false
-      })
-      return categories[0]
-    })
-    produtosPorCategoria.value = newResult
+// watch(
+//   () => [search.value],
+//   () => {
+//     const newResult = initialResult.value.filter((produto) => {
+//       if (
+//         produto.nome
+//           .toLocaleLowerCase()
+//           .includes(String(search.value).toLocaleLowerCase())
+//       ) {
+//         return produto
+//       }
+//       const categories = produto.categoria_read.filter((categoria) => {
+//         if (
+//           categoria.nome
+//             .toLocaleLowerCase()
+//             .includes(String(search.value).toLocaleLowerCase())
+//         ) {
+//           return produto
+//         }
+//         return false
+//       })
+//       return categories[0]
+//     })
+//     produtosPorCategoria.value = newResult
 
-    if (!search.value) {
-      produtosPorCategoria.value = initialResult.value
-    }
-    console.log('CATEGORIAS', produtosPorCategoria.value)
-  }
-)
+//     if (!search.value) {
+//       produtosPorCategoria.value = initialResult.value
+//     }
+//     console.log('CATEGORIAS', produtosPorCategoria.value)
+//   }
+// )
 </script>
 
 <style lang="sass">

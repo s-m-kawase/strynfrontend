@@ -55,7 +55,7 @@
                 emit-value
                 size="lg"
                 label="Grupo de complemento*"
-                :rules="[ruleSelect]"
+                :rules="[ruleSelectComplementos]"
                 :reactive-rules="true"
                 dropdown-icon="img:src/assets/img/arrow.svg"
               ></o-select>
@@ -103,7 +103,7 @@ const props = defineProps({
   },
 })
 
-function ruleSelect(val) {
+function ruleSelectComplementos(val) {
   if (val === null) {
     return 'Você deve escolher uma categoria!'
   }

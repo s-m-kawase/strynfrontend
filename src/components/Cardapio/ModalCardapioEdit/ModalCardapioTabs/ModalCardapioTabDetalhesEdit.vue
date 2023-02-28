@@ -171,7 +171,6 @@ const props = defineProps([
   'categoria',
   'foto',
   'tamanho_fome',
-  'grupo_complemento',
 ])
 const emit = defineEmits([
   'update:categoria',

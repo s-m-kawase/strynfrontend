@@ -80,8 +80,6 @@ const { setNovoProduto, handleCategoria } = useCardapioStore()
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 
-const possuiComplemento = ref(false)
-
 watch(
   () => itemProduto.value,
   () => {

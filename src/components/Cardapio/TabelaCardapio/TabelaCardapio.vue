@@ -1,6 +1,6 @@
 <template>
   <o-table
-    :rows="produtosPorCategoria"
+    :rows="produtos_categoria"
     v-if="categoriaSelecionada"
     :columns="columns"
     row-key="name"
@@ -105,7 +105,7 @@
   />
   <div
     class="w-full flex justify-end mt-8"
-    v-if="produtosPorCategoria.length && produtosPorCategoria.length > 3"
+    v-if="produtos_categoria.length && produtos_categoria.length > 3"
   >
     <o-pagination
       v-model="pagination.page"
@@ -118,7 +118,7 @@
 </template>
 
 <script setup>
-import { ref, inject, computed } from 'vue'
+import { ref, inject, computed, onMounted } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -130,10 +130,10 @@ import OPagination from 'src/components/OPagination/OPagination.vue'
 import ModalConfirm from 'src/components/Modal/ModalConfirm.vue'
 const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { produtosPorCategoria, isLoading, categoriaSelecionada } = storeToRefs(
+const { categorias, isLoading, categoriaSelecionada, produtos } = storeToRefs(
   useCardapioStore()
 )
-const { changeStatus, changePrecoPromocional } = useCardapioStore()
+const { changeStatusProduto, changePrecoPromocional } = useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
 
 const $q = useQuasar()
@@ -162,8 +162,14 @@ const openModal = (id, preco) => {
     .onCancel(async () => {})
 }
 
+const props = defineProps({
+  produtos_categoria: {
+    type: Array,
+  },
+})
+
 const pagesNumber = computed(() =>
-  Math.ceil(produtosPorCategoria.value.length / pagination.value.rowsPerPage)
+  Math.ceil(props.produtos_categoria.length / pagination.value.rowsPerPage)
 )
 
 const columns = [
@@ -203,7 +209,7 @@ const columns = [
 ]
 
 function setStatusVenda(id, valor) {
-  changeStatus(id, valor)
+  changeStatusProduto(id, valor)
 }
 </script>
 

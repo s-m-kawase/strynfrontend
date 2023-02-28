@@ -27,10 +27,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     },
   ])
   const produtosPorCategoria = ref([])
-  const categoriaSelecionada = ref({})
+  const categoriaSelecionada = ref(null)
   const itemProduto = ref({})
   const { modalCategoriaCreateIsOpen } = storeToRefs(useCardapioStore())
-
+  let todos;
   const inputModels = ref({
     categoria: null,
     grupo_complemento: null,
@@ -162,8 +162,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setProdutos(value, id) {
     produtos.value = value
-    produtosPorCategoria.value = produtos
-    filterprodutosFromCategory(value, id)
+    produtosPorCategoria.value = produtos.value
+    // filterprodutosFromCategory(value, id)
   }
 
   async function setGruposComplementos(value) {
@@ -171,9 +171,15 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function filterprodutosFromCategory(dadoSelect = null, id) {
-    produtosPorCategoria.value = produtos.value.filter((prato) => {
-      return prato.categoria.includes(id)
-    })
+    console.log(dadoSelect)
+    console.log(categoriaComProdutos.value, 'shagdjhasgdhjgsdhjgjh')
+    const arr = categoriaComProdutos.value.filter(i => i.categoria.id === dadoSelect.id)
+
+
+
+    // produtosPorCategoria.value = categoriaComProdutos.value.filter((prato) => {
+    //   return prato.categoria.includes(id)
+    // })
 
     return produtosPorCategoria.value
   }
@@ -206,7 +212,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         return gpID
       })
       formData.append('categoria', itemProduto.value.categoriaId)
-
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))
@@ -254,7 +259,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   function setCategorias(value) {
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
-    console.log(categorias.value)
   }
 
   async function setNovoProduto(obj, id, modal) {
@@ -325,12 +329,29 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function changeStatus(id, valor) {
+  async function changeStatusProduto(id, valor) {
     try {
       const formData = new FormData()
       formData.append('status_venda', valor)
       const { data } = await api.patch(
         `${URLS.itens_cardapio}${id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
+      return data.value
+    } catch (err) {
+      return err
+    }
+  }
+
+  async function changeStatusCategoria(id, state) {
+    try {
+      const formData = new FormData()
+      formData.append('status', state)
+      const { data } = await api.patch(
+        `${URLS.categoria_cardapio}${id}/`,
         formData,
         {
           headers: { 'Content-type': 'multipart/form-data' },
@@ -377,7 +398,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function setCategoriaSelecionada(value) {
-
     categoriaSelecionada.value = value
 
   }
@@ -386,13 +406,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     setCategoriaSelecionada(value)
     let id
     console.log('VALOR ARRAY', value)
-    if (Array.isArray(value)) {
-      id = value[0].id
-    } else {
-      id = value.id
-    }
+    // if (Array.isArray(value)) {
+    //   id = value[0].id
+    // } else {
+    //   id = value.id
+    // }
 
-    if (id) filterprodutosFromCategory(value, id)
+    filterprodutosFromCategory(value, id)
   }
 
   async function novoGrupoComplemento(modal) {
@@ -575,6 +595,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+
+
   return {
     categoriaSelecionada,
     produtosPorCategoria,
@@ -592,7 +614,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     getItemProduto,
     itemProduto,
     setProdutoEditado,
-    changeStatus,
+    changeStatusProduto,
+    changeStatusCategoria,
     inputModels,
     gruposComplementos,
     setGruposComplementos,
@@ -606,5 +629,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaComProdutos,
     clearComplementos,
     clearGpComplemento,
+
   }
 })
