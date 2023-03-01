@@ -92,8 +92,11 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
-const { categoriaSelecionada, produtosPorCategoria, categoriaComProdutos } =
-  storeToRefs(useCardapioStore())
+const {
+  categoriaSelecionada,
+  produtosPorCategoria,
+  categoriaComProdutosOrganizados,
+} = storeToRefs(useCardapioStore())
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
@@ -101,13 +104,12 @@ const props = defineProps({
   options: Array,
 })
 const search = ref('')
-const initialResult = ref(categoriaComProdutos.value)
+const initialResult = ref(categoriaComProdutosOrganizados.value)
 
 watch(
   () => categoriaSelecionada.value,
   () => {
-    console.log(categoriaComProdutos.value)
-    initialResult.value = categoriaComProdutos.value
+    initialResult.value = categoriaComProdutosOrganizados.value
   }
 )
 
@@ -115,6 +117,7 @@ watch(
   () => [search.value],
   () => {
     const newResult = initialResult.value.filter((produto) => {
+      console.log(produto)
       if (
         produto.nome
           .toLocaleLowerCase()
@@ -134,12 +137,12 @@ watch(
       })
       return categories[0]
     })
-    categoriaComProdutos.value = newResult
+    categoriaComProdutosOrganizados.value = newResult
 
     if (!search.value) {
-      categoriaComProdutos.value = initialResult.value
+      categoriaComProdutosOrganizados.value = initialResult.value
     }
-    console.log('CATEGORIAS', categoriaComProdutos.value)
+    console.log('CATEGORIAS', categoriaComProdutosOrganizados.value)
   }
 )
 </script>

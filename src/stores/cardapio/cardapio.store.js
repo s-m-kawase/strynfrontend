@@ -50,8 +50,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
+  const categoriaComProdutosOrganizados = ref([])
+
+
   const categoriaComProdutos = computed(() => {
-    return categorias.value.map((item) => {
+    const arrOrganizado = categorias.value.map((item) => {
       const produtosDaCategoria = produtos.value.filter((produto) => {
         const categorias = produto.categoria_read.filter(
           (categoria) => categoria.id === item.id
@@ -68,6 +71,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         produtos: produtosDaCategoria,
       }
     })
+
+    categoriaComProdutosOrganizados.value = arrOrganizado;
+
+    return arrOrganizado
   })
 
 
@@ -634,6 +641,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaComProdutos,
     clearComplementos,
     clearGpComplemento,
+    categoriaComProdutosOrganizados
 
 
   }

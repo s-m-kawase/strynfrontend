@@ -122,7 +122,9 @@ import OAccordion from 'src/components/Accordion/OAccordion.vue'
 
 const { changeStatusCategoria } = useCardapioStore()
 
-const { categoriaComProdutos } = storeToRefs(useCardapioStore())
+const { categoriaComProdutos, categoriaComProdutosOrganizados } = storeToRefs(
+  useCardapioStore()
+)
 
 function setStatusCategoria({ id, status }) {
   changeStatusCategoria(id, status)
@@ -214,11 +216,11 @@ watch(
 
 const categoriaComProdutosFilter = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
-    return categoriaComProdutos.value.filter(
+    return categoriaComProdutosOrganizados.value.filter(
       (i) => i.categoria.id === categoriaSelecionada.value.id
     )
   }
-  return categoriaComProdutos.value
+  return categoriaComProdutosOrganizados.value
 })
 </script>
 
