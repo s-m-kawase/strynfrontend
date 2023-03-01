@@ -89,6 +89,66 @@
             </base-card-dashed>
           </div>
         </div>
+        <section class="p-24">
+          <h3 class="text-title-4 text-neutral-100 !font-light">
+            Pra qual tamanho de fome é esse item
+          </h3>
+          <p class="text-paragraph-2 text-neutral-75 !font-light">
+            Dê mais detalhes para que o cliente possa planejar a refeição
+          </p>
+          <div class="flex items-center mt-24 gap-24">
+            <o-radio
+              size="md"
+              val="Nao se aplica"
+              label="Não se aplica"
+              class="flex gap-4"
+              :model-value="tamanho_fome"
+              @update:model-value="
+                (value) => emit('update:tamanho_fome', value)
+              "
+            ></o-radio>
+            <o-radio
+              size="md"
+              val="1 pessoa"
+              label="1 pessoa"
+              class="flex gap-4"
+              :model-value="tamanho_fome"
+              @update:model-value="
+                (value) => emit('update:tamanho_fome', value)
+              "
+            ></o-radio>
+            <o-radio
+              size="md"
+              val="2 pessoas"
+              label="2 pessoas"
+              class="flex gap-4"
+              :model-value="tamanho_fome"
+              @update:model-value="
+                (value) => emit('update:tamanho_fome', value)
+              "
+            ></o-radio>
+            <o-radio
+              size="md"
+              val="3 pessoas"
+              label="3 pessoas"
+              class="flex gap-4"
+              :model-value="tamanho_fome"
+              @update:model-value="
+                (value) => emit('update:tamanho_fome', value)
+              "
+            ></o-radio>
+            <o-radio
+              size="md"
+              val="4 pessoas"
+              label="4 pessoas"
+              class="flex gap-4"
+              :model-value="tamanho_fome"
+              @update:model-value="
+                (value) => emit('update:tamanho_fome', value)
+              "
+            ></o-radio>
+          </div>
+        </section>
       </div>
     </q-scroll-area>
   </div>

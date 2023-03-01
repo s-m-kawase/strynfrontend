@@ -38,16 +38,19 @@
               v-model:preco="itemProduto.preco"
               v-model:foto="itemProduto.foto"
               v-model:tamanho_fome="itemProduto.tamanho_fome"
-              v-model:grupo_complemento="itemProduto.grupo_complemento"
             />
           </q-tab-panel>
           <q-tab-panel name="complementos">
             <ModalCardapioTabComplementosEdit
               v-model:opcao="itemProduto.opcao"
+              v-model:grupo_complemento="itemProduto.grupo_complemento"
             />
           </q-tab-panel>
         </q-tab-panels>
-        <CurrentGroupComplements :grupos="itemProduto?.grupo_read" />
+        <CurrentGroupComplements
+          :grupos="itemProduto?.grupo_read"
+          v-if="itemProduto.opcao"
+        />
 
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
@@ -61,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, inject } from 'vue'
+import { ref, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import OModal from 'src/components/Modal/OModal.vue'
@@ -71,9 +74,8 @@ import CurrentGroupComplements from './ModalCardapioTabs/CurrentGroupComplements
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
 import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
-const { itemProduto, modalProdutoCreateIsOpen, categoriaSelecionada } =
-  storeToRefs(useCardapioStore())
-const { setNovoProduto, handleCategoria } = useCardapioStore()
+const { itemProduto, categoriaSelecionada } = storeToRefs(useCardapioStore())
+
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 

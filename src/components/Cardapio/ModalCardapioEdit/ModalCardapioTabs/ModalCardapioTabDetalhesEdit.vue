@@ -18,23 +18,6 @@
             dropdown-icon="img:src/assets/img/arrow.svg"
           ></o-select>
 
-          <o-select
-            :model-value="grupo_complemento"
-            @update:model-value="
-              (value) => emit('update:grupo_complemento', value)
-            "
-            :options="
-              gruposComplementos.map((gp) => ({ value: gp.id, label: gp.nome }))
-            "
-            multiple
-            map-options
-            emit-value
-            size="lg"
-            label="Grupo de complemento*"
-            :rules="[ruleSelect]"
-            :reactive-rules="true"
-            dropdown-icon="img:src/assets/img/arrow.svg"
-          ></o-select>
           <o-input
             class="w-full"
             label="Nome do prato*"
@@ -178,9 +161,8 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
-const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
+const { categorias } = storeToRefs(useCardapioStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
-const groups = ref([])
 const props = defineProps([
   'nome',
   'descricao',
@@ -188,7 +170,6 @@ const props = defineProps([
   'categoria',
   'foto',
   'tamanho_fome',
-  'grupo_complemento',
 ])
 const emit = defineEmits([
   'update:categoria',
@@ -197,7 +178,6 @@ const emit = defineEmits([
   'update:preco',
   'update:foto',
   'update:tamanho_fome',
-  'update:grupo_complemento',
 ])
 const imageInicial = ref(
   itemProduto.value.foto
