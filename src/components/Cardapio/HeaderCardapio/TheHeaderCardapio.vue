@@ -92,9 +92,8 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
-const { categoriaSelecionada, produtosPorCategoria } = storeToRefs(
-  useCardapioStore()
-)
+const { categoriaSelecionada, produtosPorCategoria, categoriaComProdutos } =
+  storeToRefs(useCardapioStore())
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
@@ -102,46 +101,47 @@ const props = defineProps({
   options: Array,
 })
 const search = ref('')
-const initialResult = ref(produtosPorCategoria.value)
+const initialResult = ref(categoriaComProdutos.value)
 
-// watch(
-//   () => categoriaSelecionada.value,
-//   () => {
-//     initialResult.value = produtosPorCategoria.value
-//   }
-// )
+watch(
+  () => categoriaSelecionada.value,
+  () => {
+    console.log(categoriaComProdutos.value)
+    initialResult.value = categoriaComProdutos.value
+  }
+)
 
-// watch(
-//   () => [search.value],
-//   () => {
-//     const newResult = initialResult.value.filter((produto) => {
-//       if (
-//         produto.nome
-//           .toLocaleLowerCase()
-//           .includes(String(search.value).toLocaleLowerCase())
-//       ) {
-//         return produto
-//       }
-//       const categories = produto.categoria_read.filter((categoria) => {
-//         if (
-//           categoria.nome
-//             .toLocaleLowerCase()
-//             .includes(String(search.value).toLocaleLowerCase())
-//         ) {
-//           return produto
-//         }
-//         return false
-//       })
-//       return categories[0]
-//     })
-//     produtosPorCategoria.value = newResult
+watch(
+  () => [search.value],
+  () => {
+    const newResult = initialResult.value.filter((produto) => {
+      if (
+        produto.nome
+          .toLocaleLowerCase()
+          .includes(String(search.value).toLocaleLowerCase())
+      ) {
+        return produto
+      }
+      const categories = produto.categoria_read.filter((categoria) => {
+        if (
+          categoria.nome
+            .toLocaleLowerCase()
+            .includes(String(search.value).toLocaleLowerCase())
+        ) {
+          return produto
+        }
+        return false
+      })
+      return categories[0]
+    })
+    categoriaComProdutos.value = newResult
 
-//     if (!search.value) {
-//       produtosPorCategoria.value = initialResult.value
-//     }
-//     console.log('CATEGORIAS', produtosPorCategoria.value)
-//   }
-// )
+    if (!search.value) {
+      categoriaComProdutos.value = initialResult.value
+    }
+    console.log('CATEGORIAS', categoriaComProdutos.value)
+  }
+)
 </script>
 
 <style lang="sass">

@@ -168,7 +168,7 @@ const openModal = (id, preco) => {
 
 const props = defineProps({
   produtos_categoria: {
-    type: Array,
+    type: Object,
   },
 })
 
