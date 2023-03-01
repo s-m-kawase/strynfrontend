@@ -64,7 +64,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, inject } from 'vue'
+import { ref, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 
 import OModal from 'src/components/Modal/OModal.vue'
@@ -74,9 +74,8 @@ import CurrentGroupComplements from './ModalCardapioTabs/CurrentGroupComplements
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
 import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
-const { itemProduto, modalProdutoCreateIsOpen, categoriaSelecionada } =
-  storeToRefs(useCardapioStore())
-const { setNovoProduto, handleCategoria } = useCardapioStore()
+const { itemProduto, categoriaSelecionada } = storeToRefs(useCardapioStore())
+
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
 

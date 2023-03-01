@@ -66,11 +66,20 @@
                     categoriaSelecionada?.id !== 0
                   "
                 >
-                  <TabelaCardapio :produtos_categoria="categoriaProduto" />
+                  <TabelaCardapio
+                    :produtos_categoria="categoriaProduto"
+                    :categoria_com_produtos_filter="categoriaComProdutosFilter"
+                  />
                 </div>
               </o-accordion>
             </section>
           </template>
+          <q-inner-loading
+            :showing="isLoading"
+            label="Carregando"
+            label-class="text-teal"
+            color="#3377FF"
+          />
         </div>
       </div>
       <router-view />
@@ -122,20 +131,18 @@ import OAccordion from 'src/components/Accordion/OAccordion.vue'
 
 const { changeStatusCategoria } = useCardapioStore()
 
-const { categoriaComProdutos, categoriaComProdutosOrganizados } = storeToRefs(
-  useCardapioStore()
-)
+const { categoriaComProdutos } = storeToRefs(useCardapioStore())
 
 function setStatusCategoria({ id, status }) {
   changeStatusCategoria(id, status)
 }
 
 onMounted(async () => {
-  await getProdutos()
   await getCategorias()
+  await getProdutos()
   await getGrupoComplementos()
-  setCategoriaSelecionada()
   setInitialValues()
+  setCategoriaSelecionada()
 })
 
 const {
@@ -156,14 +163,9 @@ const {
   todosOsProdutosObj,
 } = useCardapioStore()
 
-const {
-  produtos,
-  isLoading,
-  categorias,
-  produtosPorCategoria,
-  categoriaSelecionada,
-  gruposComplementos,
-} = storeToRefs(useCardapioStore())
+const { categorias, categoriaSelecionada, isLoading } = storeToRefs(
+  useCardapioStore()
+)
 
 const {
   position,
@@ -179,11 +181,7 @@ provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('setProdutoEditado', setProdutoEditado)
 
-const visible = ref(true)
 const options = ref([])
-
-const filtro = ref(false)
-const nomeCategoria = ref('')
 
 const setInitialValues = () => {
   options.value = categorias.value
@@ -216,11 +214,11 @@ watch(
 
 const categoriaComProdutosFilter = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
-    return categoriaComProdutosOrganizados.value.filter(
+    return categoriaComProdutos.value.filter(
       (i) => i.categoria.id === categoriaSelecionada.value.id
     )
   }
-  return categoriaComProdutosOrganizados.value
+  return categoriaComProdutos.value
 })
 </script>
 

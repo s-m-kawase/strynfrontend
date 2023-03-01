@@ -161,9 +161,8 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
-const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
+const { categorias } = storeToRefs(useCardapioStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
-const groups = ref([])
 const props = defineProps([
   'nome',
   'descricao',

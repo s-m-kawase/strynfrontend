@@ -29,8 +29,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const produtosPorCategoria = ref([])
   const categoriaSelecionada = ref(null)
   const itemProduto = ref({})
-  const { modalCategoriaCreateIsOpen } = storeToRefs(useCardapioStore())
-  let todos;
+
   const inputModels = ref({
     categoria: null,
     grupo_complemento: null,
@@ -49,20 +48,21 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_minima: 1,
     quantidade_maxima: 10,
   })
+  const search = ref('');
+  const initialResult = ref('')
 
-  const categoriaComProdutosOrganizados = ref([])
 
 
   const categoriaComProdutos = computed(() => {
+
     const arrOrganizado = categorias.value.map((item) => {
       const produtosDaCategoria = produtos.value.filter((produto) => {
         const categorias = produto.categoria_read.filter(
           (categoria) => categoria.id === item.id
         )
 
-        if (categorias.length) {
-          return produto
-        }
+        if (categorias.length) return produto
+
         else return null
       })
 
@@ -71,8 +71,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         produtos: produtosDaCategoria,
       }
     })
-
-    categoriaComProdutosOrganizados.value = arrOrganizado;
 
     return arrOrganizado
   })
@@ -112,6 +110,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         method: 'GET',
       })
       setProdutos(data.results, id)
+      initialResult.value = data.results
       return data
     } catch (err) {
       return err
@@ -167,29 +166,16 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   /* Funções de setter */
 
-  async function setProdutos(value, id) {
+  async function setProdutos(value) {
     produtos.value = value
     produtosPorCategoria.value = produtos.value
-    // filterprodutosFromCategory(value, id)
   }
 
   async function setGruposComplementos(value) {
     gruposComplementos.value = value
   }
 
-  function filterprodutosFromCategory(dadoSelect = null, id) {
-    console.log(dadoSelect)
-    console.log(categoriaComProdutos.value, 'shagdjhasgdhjgsdhjgjh')
-    const arr = categoriaComProdutos.value.filter(i => i.categoria.id === dadoSelect.id)
 
-
-
-    // produtosPorCategoria.value = categoriaComProdutos.value.filter((prato) => {
-    //   return prato.categoria.includes(id)
-    // })
-
-    return produtosPorCategoria.value
-  }
 
   async function setItemProduto(obj) {
     // const { id, categoria_read, grupo_complemento, nome, descricao, preco, foto, tamanho_fome } = obj;
@@ -263,7 +249,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  function setCategorias(value) {
+  async function setCategorias(value) {
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
   }
@@ -318,7 +304,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function setNovoGrupoComplemento(obj, id, categoriaAtual) {
+  async function setNovoGrupoComplemento(obj) {
     const formData = new FormData()
     formData.append('nome', obj.nome)
     formData.append('obrigatoriedade', obj.obrigatoriedade)
@@ -420,10 +406,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       categoriaData = value
       setCategoriaSelecionada(categoriaData)
     }
-
-
-
-    // filterprodutosFromCategory(value, id)
   }
 
   async function novoGrupoComplemento(modal) {
@@ -610,7 +592,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   return {
     categoriaSelecionada,
-    produtosPorCategoria,
     produtos,
     handleCategoria,
     isLoading,
@@ -628,12 +609,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     changeStatusProduto,
     changeStatusCategoria,
     inputModels,
+    inputGrupoComplemento,
     gruposComplementos,
     setGruposComplementos,
     getGrupoComplementos,
-    inputGrupoComplemento,
     setNovoGrupoComplemento,
     changePrecoPromocional,
+    search,
     clearInputModels,
     complementos,
     novoGrupoComplemento,
@@ -641,7 +623,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaComProdutos,
     clearComplementos,
     clearGpComplemento,
-    categoriaComProdutosOrganizados
+    initialResult
 
 
   }

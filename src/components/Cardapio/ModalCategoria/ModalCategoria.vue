@@ -90,10 +90,9 @@ const itemCategoria = ref({
   em_promocao: false,
 })
 
-const tituloCategoria = ref('')
 const modal = ref(null)
 
-const { novaCategoria, categorias, isLoading } = useCardapioStore()
+const { novaCategoria } = useCardapioStore()
 
 async function handleSubmit(titulo, promocional) {
   if (!itemCategoria.value) return

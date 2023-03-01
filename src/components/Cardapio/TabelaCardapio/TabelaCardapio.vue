@@ -1,7 +1,7 @@
 <template>
   <o-table
     :rows="produtos_categoria.produtos"
-    v-if="categoriaSelecionada"
+    v-if="produtos_categoria.produtos"
     :columns="columns"
     row-key="name"
     primary
@@ -99,14 +99,6 @@
   </o-table>
   <!-- <template v-slot:bottom> -->
 
-  <!-- </template> -->
-  <q-inner-loading
-    v-else
-    :showing="isLoading"
-    label="Carregando"
-    label-class="text-teal"
-    color="#3377FF"
-  />
   <div
     class="w-full flex justify-end mt-8"
     v-if="produtos_categoria.length && produtos_categoria.length > 3"
@@ -132,22 +124,18 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
 import ModalConfirm from 'src/components/Modal/ModalConfirm.vue'
-const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
 
-const { categorias, isLoading, categoriaSelecionada, produtos } = storeToRefs(
+const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
-)
-const { changeStatusProduto, changePrecoPromocional } = useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
 
 const $q = useQuasar()
 
-const { getItemProduto } = useCardapioStore()
 const pagination = ref({
   sortBy: 'desc',
   descending: false,
   page: 1,
-  rowsPerPage: 5,
+  rowsPerPage: 40,
   // rowsNumber: xx if getting data from a server
 })
 
@@ -170,10 +158,13 @@ const props = defineProps({
   produtos_categoria: {
     type: Object,
   },
+  categoria_com_produtos_filter: {
+    type: Array,
+  },
 })
 
 const pagesNumber = computed(() =>
-  Math.ceil(props.produtos_categoria.length / pagination.value.rowsPerPage)
+  Math.ceil(props.categoria_com_produtos_filter / pagination.value.rowsPerPage)
 )
 
 const columns = [
