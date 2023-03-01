@@ -1,6 +1,6 @@
 <template>
   <o-table
-    :rows="produtos_categoria"
+    :rows="produtos_categoria.produtos"
     v-if="categoriaSelecionada"
     :columns="columns"
     row-key="name"
@@ -40,8 +40,12 @@
 
         <q-td key="preco" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="line-through mr-16">R$ {{ props.row.preco }}</p>
-
+            <p
+              class="line-through mr-16"
+              v-if="produtos_categoria.categoria.em_promocao"
+            >
+              R$ {{ props.row.preco }}
+            </p>
             <o-input
               reverse-fill-mask
               mask="###.###.###.###.###,##"
@@ -50,13 +54,13 @@
               size="lg"
               type="text"
               name="name"
-              v-model="props.row.preco_promocao"
+              v-model="props.row.preco"
             >
             </o-input>
             <o-button
               size="sm"
               secondary
-              @click="openModal(props.row.id, props.row.preco_promocao)"
+              @click="openModal(props.row.id, props.row.preco)"
               class="shadow-sm !p-0 !max-w-[40px] !min-w-[40px] ml-8 h-32 !text-24"
             >
               <q-icon
@@ -152,7 +156,7 @@ const openModal = (id, preco) => {
     component: ModalConfirm,
     componentProps: {
       title: 'Confirmar',
-      text: 'Deseja alterar o preço promocional?',
+      text: 'Deseja alterar o preço do produto?',
       persistent: true,
     },
   })

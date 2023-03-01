@@ -363,11 +363,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function novaCategoria(valorInput, modal) {
+  async function novaCategoria(valorInput, promocional, modal) {
     try {
       const { data } = await api.post(URLS.categoria_cardapio, {
         nome: valorInput,
         status: false,
+        em_promocao: promocional,
       })
       categorias.value.push(data)
 
@@ -403,16 +404,19 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   function handleCategoria(value) {
-    setCategoriaSelecionada(value)
     let id
-    console.log('VALOR ARRAY', value)
-    // if (Array.isArray(value)) {
-    //   id = value[0].id
-    // } else {
-    //   id = value.id
-    // }
+    let categoriaData;
+    if (Array.isArray(value)) {
+      categoriaData = value[0]
+      setCategoriaSelecionada(categoriaData)
+    } else {
+      categoriaData = value
+      setCategoriaSelecionada(categoriaData)
+    }
 
-    filterprodutosFromCategory(value, id)
+
+
+    // filterprodutosFromCategory(value, id)
   }
 
   async function novoGrupoComplemento(modal) {
@@ -470,7 +474,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function changePrecoPromocional(id, preco) {
     try {
       const formData = new FormData()
-      formData.append('preco_promocao', String(preco).replace(',', '.'))
+      formData.append('preco', String(preco).replace(',', '.'))
       const { data } = await api.patch(
         `${URLS.itens_cardapio}${id}/`,
         formData,
@@ -622,6 +626,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     getGrupoComplementos,
     inputGrupoComplemento,
     setNovoGrupoComplemento,
+    changePrecoPromocional,
     clearInputModels,
     complementos,
     novoGrupoComplemento,
@@ -629,6 +634,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaComProdutos,
     clearComplementos,
     clearGpComplemento,
+
 
   }
 })

@@ -19,13 +19,17 @@
             :key="categoriaProduto.categoria.id"
           >
             <section
-              class="bg-neutral-10 p-24"
-              v-if="categoriaProduto.categoria.id"
+              class="bg-neutral-10"
+              v-if="categoriaProduto.categoria.id && categoriaProduto.produtos"
             >
               <o-accordion
-                class="rounded-[3px] overflow-hidden"
+                class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30"
                 expand-icon-toggle
                 default-opened
+                v-if="
+                  categoriaProduto.produtos.length ||
+                  categoriaSelecionada?.id !== 0
+                "
               >
                 <template v-slot:header>
                   <q-item-section>
@@ -55,55 +59,17 @@
                   </q-item-section>
                 </template>
 
-                <div class="mt-16" v-if="categoriaProduto.produtos">
-                  <TabelaCardapio
-                    :produtos_categoria="categoriaProduto.produtos"
-                  />
+                <div
+                  class="mt-16"
+                  v-if="
+                    categoriaProduto.produtos.length ||
+                    categoriaSelecionada?.id !== 0
+                  "
+                >
+                  <TabelaCardapio :produtos_categoria="categoriaProduto" />
                 </div>
               </o-accordion>
             </section>
-
-            <!-- <section class="bg-neutral-10 p-24" v-else>
-                <o-accordion
-                  class="rounded-[3px] overflow-hidden"
-                  expand-icon-toggle
-                  default-opened
-                >
-                  <template v-slot:header>
-                    <q-item-section>
-                      <div class="flex items-center justify-between">
-                        <div class="title">
-                          <h3
-                            class="text-title-4 font-light text-neutral-100 capitalize"
-                          >
-                            {{ categoriaProduto.categoria.nome }}
-                          </h3>
-                        </div>
-  
-                        <div class="filtro">
-                          <o-button-table
-                            size="sm"
-                            toggle-color="primary"
-                            toggle-text-color="white"
-                            text-color="neutral-60"
-                            v-model="categoriaProduto.categoria.status"
-                            @update:model-value="
-                              setStatusCategoria(categoriaProduto.categoria)
-                            "
-                          >
-                          </o-button-table>
-                        </div>
-                      </div>
-                    </q-item-section>
-                  </template>
-  
-                  <div class="mt-16">
-                    <TabelaCardapio
-                      :produtos_categoria="categoriaProduto.produtos"
-                    />
-                  </div>
-                </o-accordion>
-              </section> -->
           </template>
         </div>
       </div>
