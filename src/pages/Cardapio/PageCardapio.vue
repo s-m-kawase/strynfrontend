@@ -10,43 +10,76 @@
         <div class="border border-neutral-30 rounded-md overflow-hidden">
           <the-header-cardapio
             @categoriaSelecionada="handleCategoria"
+            @search="searchTerm"
             :options="options"
           ></the-header-cardapio>
-          <section class="bg-neutral-10 p-24" v-if="categoriaSelecionada">
-            <o-accordion
-              class="rounded-[3px] overflow-hidden"
-              expand-icon-toggle
-              default-opened
+
+          <template
+            v-for="categoriaProduto in categoriaComProdutosFilter"
+            :key="categoriaProduto.categoria.id"
+          >
+            <section
+              class="bg-neutral-10"
+              v-if="categoriaProduto.categoria.id && categoriaProduto.produtos"
             >
-              <template v-slot:header>
-                <q-item-section>
-                  <div class="flex items-center justify-between">
-                    <div class="title">
-                      <h3
-                        class="text-title-4 font-light text-neutral-100 capitalize"
-                      >
-                        {{ categoriaSelecionada.nome }}
-                      </h3>
+              <o-accordion
+                class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30"
+                expand-icon-toggle
+                default-opened
+                v-if="
+                  categoriaProduto.produtos.length ||
+                  categoriaSelecionada?.id !== 0
+                "
+              >
+                <template v-slot:header>
+                  <q-item-section>
+                    <div class="flex items-center justify-between">
+                      <div class="title">
+                        <h3
+                          class="text-title-4 font-light text-neutral-100 capitalize"
+                        >
+                          {{ categoriaProduto.categoria.nome }}
+                        </h3>
+                      </div>
+
+                      <div class="filtro">
+                        <o-button-table
+                          size="sm"
+                          toggle-color="primary"
+                          toggle-text-color="white"
+                          text-color="neutral-60"
+                          v-model="categoriaProduto.categoria.status"
+                          @update:model-value="
+                            setStatusCategoria(categoriaProduto.categoria)
+                          "
+                        >
+                        </o-button-table>
+                      </div>
                     </div>
-                    <div class="filtro">
-                      <o-button-table
-                        size="sm"
-                        toggle-color="primary"
-                        toggle-text-color="white"
-                        text-color="neutral-60"
-                        v-model="filtro"
-                        @update:model-value="filtrarPorStatus"
-                      >
-                      </o-button-table>
-                    </div>
-                  </div>
-                </q-item-section>
-              </template>
-              <div class="mt-16">
-                <TabelaCardapio />
-              </div>
-            </o-accordion>
-          </section>
+                  </q-item-section>
+                </template>
+
+                <div
+                  class="mt-16"
+                  v-if="
+                    categoriaProduto.produtos.length ||
+                    categoriaSelecionada?.id !== 0
+                  "
+                >
+                  <TabelaCardapio
+                    :produtos_categoria="categoriaProduto"
+                    :categoria_com_produtos_filter="categoriaComProdutosFilter"
+                  />
+                </div>
+              </o-accordion>
+            </section>
+          </template>
+          <q-inner-loading
+            :showing="isLoading"
+            label="Carregando"
+            label-class="text-teal"
+            color="#3377FF"
+          />
         </div>
       </div>
       <router-view />
@@ -96,12 +129,20 @@ import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapi
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
 
+const { changeStatusCategoria } = useCardapioStore()
+
+const { categoriaComProdutos } = storeToRefs(useCardapioStore())
+
+function setStatusCategoria({ id, status }) {
+  changeStatusCategoria(id, status)
+}
+
 onMounted(async () => {
-  await getProdutos()
   await getCategorias()
+  await getProdutos()
   await getGrupoComplementos()
-  setCategoriaSelecionada()
   setInitialValues()
+  setCategoriaSelecionada()
 })
 
 const {
@@ -118,16 +159,13 @@ const {
   setCategoriaSelecionada,
   getGrupoComplementos,
   setProdutoEditado,
+  setTodosOsProdutos,
+  todosOsProdutosObj,
 } = useCardapioStore()
 
-const {
-  produtos,
-  isLoading,
-  categorias,
-  produtosPorCategoria,
-  categoriaSelecionada,
-  gruposComplementos,
-} = storeToRefs(useCardapioStore())
+const { categorias, categoriaSelecionada, isLoading } = storeToRefs(
+  useCardapioStore()
+)
 
 const {
   position,
@@ -143,34 +181,45 @@ provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('setProdutoEditado', setProdutoEditado)
 
-const visible = ref(true)
 const options = ref([])
-
-const filtro = ref(false)
-const nomeCategoria = ref('')
 
 const setInitialValues = () => {
   options.value = categorias.value
 }
 
-function filtrarPorStatus() {
-  if (filtro.value === true) {
-    produtosPorCategoria.value = produtosPorCategoria.value.sort(
-      (a, b) => Number(b.status_venda) - Number(a.status_venda)
-    )
-  } else {
-    produtosPorCategoria.value = produtosPorCategoria.value.sort(
-      (a, b) => Number(a.status_venda) - Number(b.status_venda)
-    )
-  }
+const termoBusca = ref('')
+
+function searchTerm(val) {
+  termoBusca.value = val
 }
+
+// function filtrarPorStatus() {
+//   if (filtro.value === true) {
+//     produtosPorCategoria.value = produtosPorCategoria.value.sort(
+//       (a, b) => Number(b.status_venda) - Number(a.status_venda)
+//     )
+//   } else {
+//     produtosPorCategoria.value = produtosPorCategoria.value.sort(
+//       (a, b) => Number(a.status_venda) - Number(b.status_venda)
+//     )
+//   }
+// }
 
 watch(
   () => options.value,
   (options) => {
-    // nomeCategoria.value = options[0].nome
+    categoriaSelecionada.value = options[0]
   }
 )
+
+const categoriaComProdutosFilter = computed(() => {
+  if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
+    return categoriaComProdutos.value.filter(
+      (i) => i.categoria.id === categoriaSelecionada.value.id
+    )
+  }
+  return categoriaComProdutos.value
+})
 </script>
 
 <style lang="sass">

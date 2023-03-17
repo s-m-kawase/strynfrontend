@@ -62,6 +62,7 @@
           size="lg"
           debounce="300"
           v-model="search"
+          @update:model-value="$emit('search', search)"
           placeholder="Search"
           clearable
         >
@@ -85,34 +86,35 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, inject, computed } from 'vue'
+import { watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
-const { categoriaSelecionada, produtosPorCategoria } = storeToRefs(
+
+const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
 )
+
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
 const props = defineProps({
   options: Array,
 })
-const search = ref('')
-const initialResult = ref(produtosPorCategoria.value)
 
 watch(
-  () => categoriaSelecionada.value,
+  () => categoriaSelecionada,
   () => {
-    initialResult.value = produtosPorCategoria.value
+    initialResult.value = produtos.value
   }
 )
 
 watch(
-  () => [search.value],
+  () => search,
   () => {
+    console.log('mudou search')
     const newResult = initialResult.value.filter((produto) => {
       if (
         produto.nome
@@ -133,13 +135,14 @@ watch(
       })
       return categories[0]
     })
-    produtosPorCategoria.value = newResult
+    produtos.value = newResult
 
     if (!search.value) {
-      produtosPorCategoria.value = initialResult.value
+      produtos.value = initialResult.value
     }
-    console.log('CATEGORIAS', produtosPorCategoria.value)
-  }
+    console.log('CATEGORIAS', produtos.value)
+  },
+  { deep: true }
 )
 </script>
 
