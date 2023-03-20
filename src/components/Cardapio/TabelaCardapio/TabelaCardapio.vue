@@ -14,14 +14,11 @@
           <div class="flex flex-nowrap gap-8 items-center">
             <div class="img-prato flex-shrink-0 w-[5.25rem] !rounded-md">
               <q-img
-                :src="
-                  props.row.foto
-                    ? props.row.foto
-                    : 'src/assets/img/placeholder.png'
-                "
+                :src="props.row.foto ? props.row.foto : setPlaceholderPic"
                 spinner-color="primary"
                 style="height: 64px; max-width: 84px"
               >
+                {{ setPlaceholderPic }}
                 <template v-slot:loading>
                   <div class="text-subtitle1 text-white">Loading...</div>
                 </template>
@@ -128,7 +125,9 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
+const { NODE_ENV } = process.env
 
+console.log(NODE_ENV)
 const $q = useQuasar()
 
 const pagination = ref({
@@ -204,9 +203,10 @@ const columns = [
 
 const setPlaceholderPic = computed(() => {
   if (process.env.DEV) {
-    return `http://localhost:9000/${imgPlaceholder}`
+    return `http://localhost:9000${imgPlaceholder}`
   }
-  return `${process.env.APP_URL}/assets/img/placeholder.png`
+
+  return `${process.env.APP_URL}assets/img/placeholder.png`
 })
 
 const setStatusVenda = (id, valor) => {

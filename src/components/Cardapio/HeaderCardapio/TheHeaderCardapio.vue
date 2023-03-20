@@ -95,8 +95,6 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
 // import arrowSelect from '@/assets/img/arrow.svg'
 
-console.log(process.env)
-
 const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
 )
