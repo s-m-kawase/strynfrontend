@@ -19,7 +19,7 @@
       map-options
       behavior="menu"
       label="Status do pedido"
-      dropdown-icon="img:src/assets/img/arrow.svg"
+      :dropdown-icon="`img: ${arrowSelect}`"
     >
     </o-select>
     <o-input
@@ -121,6 +121,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
+import arrowSelect from 'src/assets/img/arrow.svg'
 
 const { optionsStatusPedido, pedidosFilter } = storeToRefs(usePedidosStore())
 const { clearFilterPedidos, getPedidos } = usePedidosStore()

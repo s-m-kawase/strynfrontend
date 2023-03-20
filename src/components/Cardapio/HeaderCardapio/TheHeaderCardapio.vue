@@ -41,7 +41,7 @@
             behavior="menu"
             use-input
             label="Categorias"
-            :dropdown-icon="arrowSelect"
+            :dropdown-icon="`img: ${arrowSelect}`"
             class="w-full mr-6 max-w-[320px]"
             @update:model-value="
               $emit('categoriaSelecionada', categoriaSelecionada)
@@ -93,7 +93,7 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
-// import arrowSelect from '@/assets/img/arrow.svg'
+import arrowSelect from 'src/assets/img/arrow.svg'
 
 const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
