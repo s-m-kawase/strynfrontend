@@ -43,7 +43,6 @@ module.exports = configure(function (ctx) {
       // 'themify',
       // 'line-awesome',
       // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
-
       //  'roboto-font', // optional, you are not bound to it
       // 'material-icons-round' // optional, you are not bound to it
       // 'svg-mdi-v6'
@@ -52,13 +51,7 @@ module.exports = configure(function (ctx) {
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#build
     build: {
       target: {
-        browser: [
-          'es2019',
-          'edge88',
-          'firefox78',
-          'chrome87',
-          'safari13.1',
-        ],
+        browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
         node: 'node16',
       },
       showProgress: true,
@@ -73,8 +66,12 @@ module.exports = configure(function (ctx) {
       // publicPath: 'dist/spa',
       // analyze: true,
       env: {
-        API_URL: ctx.dev ? 'http://localhost:8000/api/' : 'https://stryn.dokku.outboxsistemas.com/api/',
-        BACKEND_URL: ctx.dev ? 'http://localhost:8000/api/' : 'https://stryn.dokku.outboxsistemas.com/api/',
+        API_URL: ctx.dev
+          ? 'http://localhost:8000/api/'
+          : 'https://stryn.dokku.outboxsistemas.com/api/',
+        BACKEND_URL: ctx.dev
+          ? 'http://localhost:8000/api/'
+          : 'https://stryn.dokku.outboxsistemas.com/api/',
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
       },
@@ -137,12 +134,7 @@ module.exports = configure(function (ctx) {
 
     // animations: 'all', // --- includes all animations
     // https://v2.quasar.dev/options/animations
-    animations: [
-      'fadeIn',
-      'fadeOut',
-      'fadeInRight',
-      'fadeOutRight'
-    ],
+    animations: ['fadeIn', 'fadeOut', 'fadeInRight', 'fadeOutRight'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#property-sourcefiles
     // sourceFiles: {
@@ -242,7 +234,6 @@ module.exports = configure(function (ctx) {
         appId: 'stryn.administrativo',
         win: {
           target: 'portable',
-
         },
 
         linux: {
