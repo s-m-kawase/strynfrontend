@@ -203,6 +203,7 @@ const setPlaceholderPic = computed(() => {
   if (process.env.DEV) {
     return `http://localhost:9000${imgPlaceholder}`
   }
+  console.log(process.env)
   return `${process.env.APP_URL}assets/img/placeholder.png`
 })
 
