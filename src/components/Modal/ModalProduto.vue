@@ -13,10 +13,9 @@
       />
       <div class="h-[240px] relative bg-foto">
         <q-img
-          v-if="currentProduct.foto"
           :no-spinner="true"
           class="rounded-0 w-full h-full object-cover"
-          :src="currentProduct.foto"
+          :src="currentProduct.foto ? currentProduct.foto : imgPlaceholder"
         />
       </div>
       <div class="produtoInfo">
@@ -137,6 +136,7 @@ import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const props = defineProps({
   idAtivo: [Number, String],
