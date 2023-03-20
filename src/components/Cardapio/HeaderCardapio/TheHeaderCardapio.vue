@@ -41,7 +41,7 @@
             behavior="menu"
             use-input
             label="Categorias"
-            dropdown-icon="img:src/assets/img/arrow.svg"
+            :dropdown-icon="arrowSelect"
             class="w-full mr-6 max-w-[320px]"
             @update:model-value="
               $emit('categoriaSelecionada', categoriaSelecionada)
@@ -88,10 +88,14 @@
 <script setup>
 import { watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useQuasar } from 'quasar'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
+// import arrowSelect from '@/assets/img/arrow.svg'
+
+console.log(process.env)
 
 const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
