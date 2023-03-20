@@ -57,7 +57,7 @@
                 label="Grupo de complemento*"
                 :rules="[ruleSelectComplementos]"
                 :reactive-rules="true"
-                dropdown-icon="img:src/assets/img/arrow.svg"
+                :dropdown-icon="`img: ${arrowSelect}`"
               ></o-select>
             </div>
             <OButton
@@ -88,6 +88,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
+import arrowSelect from 'src/assets/img/arrow.svg'
 const { clearComplementos, clearGpComplemento } = useCardapioStore()
 const { gruposComplementos } = storeToRefs(useCardapioStore())
 const openComplementoCreateModal = inject('openComplementoCreateModal')

@@ -15,7 +15,7 @@
             :rules="[ruleSelect]"
             :reactive-rules="true"
             disable
-            dropdown-icon="img:src/assets/img/arrow.svg"
+            :dropdown-icon="`img: ${arrowSelect}`"
           ></o-select>
 
           <o-input
@@ -159,6 +159,7 @@ import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
+import arrowSelect from 'src/assets/img/arrow.svg'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
 const { categorias } = storeToRefs(useCardapioStore())

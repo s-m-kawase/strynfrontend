@@ -9,7 +9,7 @@
         behavior="menu"
         class="secondary"
         standout
-        dropdown-icon="img:src/assets/img/arrow.svg"
+        :dropdown-icon="`img: ${arrowSelect}`"
       >
       </o-select>
     </div>
@@ -18,10 +18,8 @@
 
 <script setup>
 import { ref } from 'vue'
-import { storeToRefs } from 'pinia'
-import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-import OInput from 'src/components/Input/OInput.vue'
+import arrowSelect from 'src/assets/img/arrow.svg'
 
 const options = ref(['Outubro de 2022'])
 const modelSingle = ref(options.value[0])
