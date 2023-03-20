@@ -16,7 +16,7 @@
               label="Categorias*"
               :rules="[ruleSelect]"
               :reactive-rules="true"
-              dropdown-icon="img:src/assets/img/arrow.svg"
+              :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
             <o-select
@@ -33,7 +33,7 @@
               label="Grupo de complemento*"
               :rules="[ruleSelect]"
               :reactive-rules="true"
-              dropdown-icon="img:src/assets/img/arrow.svg"
+              :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
             <o-input
@@ -163,6 +163,7 @@ import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import arrowSelect from 'src/assets/img/arrow.svg'
 const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
 
 const props = defineProps([

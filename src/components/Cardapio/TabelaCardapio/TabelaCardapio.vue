@@ -14,11 +14,10 @@
           <div class="flex flex-nowrap gap-8 items-center">
             <div class="img-prato flex-shrink-0 w-[5.25rem] !rounded-md">
               <q-img
-                :src="props.row.foto ? props.row.foto : setPlaceholderPic"
+                :src="props.row.foto ? props.row.foto : imgPlaceholder"
                 spinner-color="primary"
                 style="height: 64px; max-width: 84px"
               >
-                {{ setPlaceholderPic }}
                 <template v-slot:loading>
                   <div class="text-subtitle1 text-white">Loading...</div>
                 </template>
@@ -198,16 +197,6 @@ const columns = [
     align: 'center',
   },
 ]
-
-const setPlaceholderPic = computed(() => {
-  const url = window.location.origin
-
-  if (process.env.dev && process.env.DEV) {
-    return `http://localhost:9000${imgPlaceholder}`
-  }
-
-  return `${url}/assets/img/placeholder.png`
-})
 
 const setStatusVenda = (id, valor) => {
   changeStatusProduto(id, valor)
