@@ -74,12 +74,8 @@
               </o-accordion>
             </section>
           </template>
-          <q-inner-loading
-            :showing="isLoading"
-            label="Carregando"
-            label-class="text-teal"
-            color="#3377FF"
-          />
+          <q-inner-loading :showing="isLoading" color="primary">
+          </q-inner-loading>
         </div>
       </div>
       <router-view />
