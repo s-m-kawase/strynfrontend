@@ -124,7 +124,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
 import ModalConfirm from 'src/components/Modal/ModalConfirm.vue'
-
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
@@ -139,6 +139,14 @@ const pagination = ref({
   // rowsNumber: xx if getting data from a server
 })
 
+const props = defineProps({
+  produtos_categoria: {
+    type: Object,
+  },
+  categoria_com_produtos_filter: {
+    type: Array,
+  },
+})
 const openModal = (id, preco) => {
   $q.dialog({
     component: ModalConfirm,
@@ -153,15 +161,6 @@ const openModal = (id, preco) => {
     })
     .onCancel(async () => {})
 }
-
-const props = defineProps({
-  produtos_categoria: {
-    type: Object,
-  },
-  categoria_com_produtos_filter: {
-    type: Array,
-  },
-})
 
 const pagesNumber = computed(() =>
   Math.ceil(props.categoria_com_produtos_filter / pagination.value.rowsPerPage)
@@ -203,7 +202,14 @@ const columns = [
   },
 ]
 
-function setStatusVenda(id, valor) {
+const setPlaceholderPic = computed(() => {
+  if (process.env.DEV) {
+    return `http://localhost:9000/${imgPlaceholder}`
+  }
+  return `${process.env.APP_URL}/assets/img/placeholder.png`
+})
+
+const setStatusVenda = (id, valor) => {
   changeStatusProduto(id, valor)
 }
 </script>
