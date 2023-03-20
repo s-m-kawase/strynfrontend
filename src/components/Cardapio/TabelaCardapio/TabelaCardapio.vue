@@ -125,9 +125,7 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
-const { NODE_ENV } = process.env
 
-console.log(NODE_ENV)
 const $q = useQuasar()
 
 const pagination = ref({
@@ -204,7 +202,7 @@ const columns = [
 const setPlaceholderPic = computed(() => {
   const url = window.location.origin
 
-  if (process.env.DEV) {
+  if (process.env.dev && process.env.DEV) {
     return `http://localhost:9000${imgPlaceholder}`
   }
 
