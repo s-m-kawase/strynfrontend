@@ -202,11 +202,13 @@ const columns = [
 ]
 
 const setPlaceholderPic = computed(() => {
+  const url = window.location.origin
+
   if (process.env.DEV) {
     return `http://localhost:9000${imgPlaceholder}`
   }
 
-  return `${process.env.APP_URL}assets/img/placeholder.png`
+  return `${url}/assets/img/placeholder.png`
 })
 
 const setStatusVenda = (id, valor) => {
