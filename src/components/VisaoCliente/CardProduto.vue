@@ -19,7 +19,11 @@
     </div>
 
     <div class="rounded-md overflow-hidden w-96 h-80">
-      <img :src="image" :alt="title" class="object-cover w-full h-full" />
+      <img
+        :src="image ? image : imgPlaceholder"
+        :alt="title"
+        class="object-cover w-full h-full"
+      />
     </div>
   </div>
 </template>
@@ -27,6 +31,7 @@
 <script setup>
 import { ref } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const { FMoney } = GLOBAL
 

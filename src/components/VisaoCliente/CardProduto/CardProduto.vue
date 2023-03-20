@@ -24,6 +24,7 @@
 <script setup>
 import { ref } from 'vue'
 import produtoImg from 'src/assets/img/fetuccine.png'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const props = defineProps(['produto'])
 </script>

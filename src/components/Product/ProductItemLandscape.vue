@@ -47,6 +47,7 @@
 <script setup>
 import { NotifySucess } from 'src/boot/Notify'
 import OButton from 'src/components/Button/OButton.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 import GLOBAL from 'src/utils/GLOBAL'
 
 const { FMoney } = GLOBAL
