@@ -1,26 +1,30 @@
 <template>
-  <HeaderMobile 
-    title="Sacola" 
-    :showButton="true" 
+  <HeaderMobile
+    title="Sacola"
+    :showButton="true"
     @click:add="handleClick"
     @click="$NotifySucess('Item removido com sucesso!')"
   />
-  <q-list class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12">
-    <ItemSacola 
+  <q-list
+    class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
+  >
+    <ItemSacola
       subtitle="Nº da sua mesa"
       title="-"
       buttonMessage="Selecione"
-      :showIcon="false" 
+      :showIcon="false"
     />
 
-    <ItemSacola 
+    <ItemSacola
       subtitle="Tempo estimado"
       title="15 - 20 min"
-      :showIcon="true" 
+      :showIcon="true"
     />
 
     <div clickable v-ripple class="item-sacola2 border border-neutral-30">
-      <p class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed">
+      <p
+        class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
+      >
         Resumo de valores
       </p>
 
@@ -34,7 +38,9 @@
         </div>
 
         <div class="flex justify-between items-center">
-          <p class="text-neutral-75 text-paragraph-3">10% - Taxa de atendimento </p>
+          <p class="text-neutral-75 text-paragraph-3">
+            10% - Taxa de atendimento
+          </p>
           <p class="text-neutral-100 text-title-9 ml-2">
             <span class="text-neutral-75 text-paragraph-4">R$</span>
             40,00
@@ -51,14 +57,16 @@
       </div>
     </div>
 
-    <ItemSacola 
+    <ItemSacola
       title="Formas de pagamento"
       buttonMessage="Selecione"
-      :showIcon="false" 
+      :showIcon="false"
     />
 
     <div clickable v-ripple class="item-sacola2 border border-neutral-30">
-      <p class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed">
+      <p
+        class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
+      >
         Resumo de valores
       </p>
 
@@ -72,7 +80,9 @@
         </div>
 
         <div class="flex justify-between items-center">
-          <p class="text-neutral-75 text-paragraph-3">10% - Taxa de atendimento </p>
+          <p class="text-neutral-75 text-paragraph-3">
+            10% - Taxa de atendimento
+          </p>
           <p class="text-neutral-100 text-title-9 ml-2">
             <span class="text-neutral-75 text-paragraph-4">R$</span>
             40,00
@@ -90,9 +100,11 @@
     </div>
   </q-list>
 
-  <div class="mt-64 flex justify-center bg-white border-t border-t-neutral-30 py-8 px-20">
+  <div
+    class="mt-64 flex justify-center bg-white border-t border-t-neutral-30 py-8 px-20"
+  >
     <q-btn color="primary" class="h-40 w-full px-20">
-      <p class="text-title-9">Selecione a forma de pagamento</p> 
+      <p class="text-title-9">Selecione a forma de pagamento</p>
     </q-btn>
   </div>
 </template>
@@ -100,8 +112,8 @@
 <script setup>
 import { ref } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
-import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue';
-import OButton from 'src/components/Button/OButton.vue';
+import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
+import OButton from 'src/components/Button/OButton.vue'
 
 function handleClick(id) {
   console.log(id)
@@ -110,7 +122,7 @@ function handleClick(id) {
 
 <style lang="sass" scoped>
 .item-sacola2
-  border-radius: 6px 
+  border-radius: 6px
   display: flex
   flex-direction: column
   background: white
