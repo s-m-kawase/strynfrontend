@@ -1,7 +1,5 @@
 <template>
-  <q-header class="mobile-header static">
-    <q-img :src="BackgroundHeader" class="w-full h-full object-cover" />
-  </q-header>
+  <q-img :src="BackgroundHeader" class="w-full h-full object-cover" />
 </template>
 
 <script setup>
@@ -13,7 +11,7 @@ const emit = defineEmits(['tree-points-click'])
 const tab = ref('quadro')
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 :root
   --store-header-bg: linear-gradient(90.4deg, rgba(77, 29, 215, 0.1) -0.7%, rgba(51, 119, 255, 0.1) 100%)
   --header-color: rgb(var(--neutral-60))
