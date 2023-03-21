@@ -4,7 +4,7 @@
     @click="handleClick(id)"
   >
     <div class="flex flex-col">
-      <h4 class="text-paragraph-2 capitalize">{{ title }}</h4>
+      <h4 class="text-paragraph-2 capitalize text-neutral-100">{{ title }}</h4>
       <p class="text-paragraph-3 text-neutral-75 two-lines mt-[6px] capitalize">
         {{ description }}
       </p>
