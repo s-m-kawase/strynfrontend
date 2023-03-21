@@ -10,7 +10,12 @@ const { URLS } = api.defaults
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
   const categorias = ref([])
-  const primeiraOpcaoSelect = { id: 0, nome: 'Todas as categorias', status: false, em_promocao: false }
+  const primeiraOpcaoSelect = {
+    id: 0,
+    nome: 'Todas as categorias',
+    status: false,
+    em_promocao: false,
+  }
   const isLoading = ref(false)
   const produtos = ref([])
   const gruposComplementos = ref([])
@@ -48,34 +53,34 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_minima: 1,
     quantidade_maxima: 10,
   })
-  const search = ref('');
+  const search = ref('')
   const initialResult = ref('')
 
-
-
   const categoriaComProdutos = computed(() => {
-
     const arrOrganizado = categorias.value.map((item) => {
-      const produtosDaCategoria = produtos.value.filter((produto) => {
-        const categorias = produto.categoria_read.filter(
-          (categoria) => categoria.id === item.id
-        )
+      if (item.id !== 0) {
+        const produtosDaCategoria = produtos.value.filter((produto) => {
+          const categorias = produto.categoria_read.filter(
+            (categoria) => categoria.id === item.id
+          )
+          if (categorias.length) return produto
+          else return null
+        })
 
-        if (categorias.length) return produto
-
-        else return null
-      })
-
-      return {
-        categoria: item,
-        produtos: produtosDaCategoria,
+        return {
+          categoria: item,
+          produtos: produtosDaCategoria,
+        }
+      } else {
+        return {
+          categoria: item,
+          produtos: produtos.value,
+        }
       }
     })
 
     return arrOrganizado
   })
-
-
 
   function clearGpComplemento() {
     inputGrupoComplemento.value = {
@@ -175,10 +180,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     gruposComplementos.value = value
   }
 
-
-
   async function setItemProduto(obj) {
-    // const { id, categoria_read, grupo_complemento, nome, descricao, preco, foto, tamanho_fome } = obj;
     itemProduto.value = {
       id: obj.id,
       categoriaId: obj.categoria.map((item) => item),
@@ -393,12 +395,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   function setCategoriaSelecionada(value) {
     categoriaSelecionada.value = value
-
   }
 
   function handleCategoria(value) {
     let id
-    let categoriaData;
+    let categoriaData
     if (Array.isArray(value)) {
       categoriaData = value[0]
       setCategoriaSelecionada(categoriaData)
@@ -588,8 +589,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-
-
   return {
     categoriaSelecionada,
     produtos,
@@ -623,8 +622,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     categoriaComProdutos,
     clearComplementos,
     clearGpComplemento,
-    initialResult
-
-
+    initialResult,
   }
 })
