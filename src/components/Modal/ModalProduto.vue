@@ -50,9 +50,7 @@
         </div>
 
         <ListaComplementos
-          v-for="grupo in currentProduct.grupo_complemento_read"
-          :key="grupo.id"
-          :grupo_complemento="grupo"
+          :grupo_complemento="currentProduct.grupo_complemento_read"
         />
       </div>
 
@@ -148,73 +146,6 @@ const observacao = ref('')
 
 // ITEM DO PRODUTO
 // const pontoDaCarne = ref('aoPonto')
-
-const pontosDaCarne = [
-  {
-    id: 1,
-    ponto: '1° Ao ponto',
-    value: 'aoPonto',
-  },
-  {
-    id: 2,
-    ponto: '1° Bem passada',
-    value: 'bemPassada',
-  },
-  {
-    id: 3,
-    ponto: '1º Mal passada',
-    value: 'malPassada',
-  },
-]
-
-const acompanhamentos = [
-  {
-    id: 1,
-    title: 'Alface',
-    subtitle: '+ 3,00',
-    image: 'src/assets/img/alface.png',
-    price: 3,
-  },
-  {
-    id: 2,
-    title: 'Bacon',
-    subtitle: '+ 3,00',
-    image: 'src/assets/img/bacon.png',
-    price: 3,
-  },
-]
-
-const sobremesas = [
-  {
-    id: 1,
-    title: 'Brownie de avelã',
-    weight: 70,
-    price: 9,
-  },
-]
-
-const dadosListHeader = ref([
-  {
-    title: 'Escolha o ponto da carne',
-    number: 10,
-    options: 'Obrigatório',
-  },
-  {
-    title: 'Adicione acompanhamentos',
-    number: 10,
-    options: 'Opcional',
-  },
-  {
-    title: 'Adicione Sobremesas ao pedido',
-    number: 10,
-    options: 'Opcional',
-  },
-  {
-    title: 'Adicione bebidas ao pedido',
-    number: 10,
-    options: 'Opcional',
-  },
-])
 
 function handleSubmitForm() {
   emit('submit:close')

@@ -35,7 +35,7 @@
     class="px-20 py-0 flex items-center h-80 gap-4 border-b border-neutral-30"
     @click.prevent.stop="handleClick"
   >
-    <q-item-label class="flex-1 ml-8">
+    <q-item-label class="flex-1">
       <p class="text-paragraph-5 text-neutral-100 font-light two-lines">
         {{ title }}
       </p>
