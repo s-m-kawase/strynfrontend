@@ -1,7 +1,7 @@
 <template>
   <div class="list-header bg-neutral-10 border w-screen border-neutral-30">
     <div>
-      <p class="text-paragraph-3 text-neutral-80">{{ title }}</p>
+      <p class="text-paragraph-3 text-neutral-100">{{ title }}</p>
       <span class="text-paragraph-4 text-neutral-75"
         >Escolha até {{ number }} opções</span
       >

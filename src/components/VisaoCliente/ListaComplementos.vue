@@ -1,16 +1,20 @@
 <template>
   <q-form ref="form">
     <HeaderComplemento
-      title="Selecione o ponto da carne"
-      :number="10"
-      options="Obrigatório"
+      :title="grupo_complemento.nome"
+      :number="grupo_complemento.quantidade_maxima"
+      :options="grupo_complemento.obrigatoriedade ? 'Obrigatório' : 'Opcional'"
     />
     <section class="flex flex-col divide-y">
       <ItemListaComplemento
         :model-value="model"
         @update:model-value="updateModelValue"
-        value="1"
-        title="1° Ao ponto"
+        v-for="complemento in grupo_complemento.complemento_read"
+        :key="complemento.id"
+        :value="1"
+        :title="complemento.nome"
+        :img="complemento.foto"
+        :preco="complemento.preco"
         type="multiple"
       />
     </section>
@@ -38,6 +42,9 @@ function updateModelValue(value) {
   model.value = value
 }
 
+const props = defineProps(['grupo_complemento'])
+
+console.log(props.grupo_complemento)
 watch(
   () => model,
   (v) => {
