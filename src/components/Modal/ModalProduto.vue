@@ -11,47 +11,50 @@
         :title="currentProduct.nome"
         @click:close="dialogRef.hide()"
       />
-      <div class="h-[240px] relative bg-foto">
-        <q-img
-          :no-spinner="true"
-          class="rounded-0 w-full h-full object-cover"
-          :src="currentProduct.foto ? currentProduct.foto : imgPlaceholder"
-        />
-      </div>
-      <div class="produtoInfo">
-        <h4 class="pdt-title text-title-6 text-neutral-100">
-          {{ currentProduct.nome }}
-        </h4>
-        <p class="text-paragraph-3 text-neutral-75 font-thin">
-          {{ currentProduct.descricao }}
-        </p>
-        <span class="text-paragraph-3 text-neutral-100 font-medium">
-          Serve {{ currentProduct.tamanho_fome }}</span
-        >
-        <div class="price flex gap-12 items-end">
-          <p class="inline text-primary-pure">
-            R$ <span>{{ FMoney(currentProduct.preco) }}</span>
-          </p>
-          <!-- <p v-if="discount" class="inline text-paragraph-3 line-through">
-            R$ <span>{{ FMoney(discount) }}</span>
-          </p> -->
-        </div>
 
-        <div class="time border border-neutral-30 rounded-md">
-          <div>
-            <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
-            <p class="text-neutral-80 text-paragraph-3">15 a 20 minutos</p>
+      <div class="pt-[64px]">
+        <div class="h-[240px] relative bg-foto">
+          <q-img
+            :no-spinner="true"
+            class="rounded-0 w-full h-full object-cover"
+            :src="currentProduct.foto ? currentProduct.foto : imgPlaceholder"
+          />
+        </div>
+        <div class="produtoInfo">
+          <h4 class="pdt-title text-title-6 text-neutral-100">
+            {{ currentProduct.nome }}
+          </h4>
+          <p class="text-paragraph-3 text-neutral-75 font-thin">
+            {{ currentProduct.descricao }}
+          </p>
+          <span class="text-paragraph-3 text-neutral-100 font-medium">
+            Serve {{ currentProduct.tamanho_fome }}</span
+          >
+          <div class="price flex gap-12 items-end">
+            <p class="inline text-primary-pure">
+              R$ <span>{{ FMoney(currentProduct.preco) }}</span>
+            </p>
+            <!-- <p v-if="discount" class="inline text-paragraph-3 line-through">
+              R$ <span>{{ FMoney(discount) }}</span>
+            </p> -->
           </div>
 
-          <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
-        </div>
-      </div>
+          <div class="time border border-neutral-30 rounded-md">
+            <div>
+              <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
+              <p class="text-neutral-80 text-paragraph-3">15 a 20 minutos</p>
+            </div>
 
-      <ListaComplementos />
-      <ListaComplementos />
-      <ListaComplementos />
-      <ListaComplementos />
-      <ListaComplementos />
+            <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
+          </div>
+        </div>
+
+        <ListaComplementos
+          v-for="grupo in currentProduct.grupo_complemento_read"
+          :key="grupo.id"
+          :grupo_complemento="grupo"
+        />
+      </div>
 
       <!-- <q-form
         ref="form"
@@ -130,42 +133,18 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { storeToRefs } from 'pinia'
-import ItemSingleProduto from 'src/components/Header/HeaderComplemento.vue'
-import ItemListaComplemento from 'src/components/VisaoCliente/ItemListaComplemento.vue'
-import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
-import OInput from 'src/components/Input/OInput.vue'
-import OButton from 'src/components/Button/OButton.vue'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
-
+const { produtos } = storeToRefs(useCardapioStore())
 const props = defineProps({
   idAtivo: [Number, String],
 })
-
 const emit = defineEmits(['click:close'])
-
-function handleSubmitForm() {
-  emit('submit:close')
-  console.log('Fechou!')
-}
-
-const { produtos } = storeToRefs(useCardapioStore())
-
 const currentProduct = ref()
-
-watch(
-  () => props.idAtivo,
-  () => {
-    currentProduct.value = produtos.value.find(
-      (produto) => produto.id === props.idAtivo
-    )
-  },
-  { deep: true }
-)
-
 const dialogRef = ref(Element)
-
 const { FMoney } = GLOBAL
+
+const observacao = ref('')
 
 // ITEM DO PRODUTO
 // const pontoDaCarne = ref('aoPonto')
@@ -214,12 +193,6 @@ const sobremesas = [
   },
 ]
 
-const observacao = ref('')
-
-defineExpose({
-  dialogRef,
-})
-
 const dadosListHeader = ref([
   {
     title: 'Escolha o ponto da carne',
@@ -242,6 +215,25 @@ const dadosListHeader = ref([
     options: 'Opcional',
   },
 ])
+
+function handleSubmitForm() {
+  emit('submit:close')
+  console.log('Fechou!')
+}
+
+defineExpose({
+  dialogRef,
+})
+
+watch(
+  () => props.idAtivo,
+  () => {
+    currentProduct.value = produtos.value.find(
+      (produto) => produto.id === props.idAtivo
+    )
+  },
+  { deep: true }
+)
 </script>
 
 <style lang="sass" scoped>
