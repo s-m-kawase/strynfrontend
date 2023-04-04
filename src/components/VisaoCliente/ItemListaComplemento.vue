@@ -32,31 +32,31 @@
     clickable
     tag="label"
     v-ripple.stop
-    class="px-20 py-0 flex items-center h-80 gap-4"
+    class="px-20 py-0 flex items-center h-80 gap-4 border-b border-neutral-30"
     @click.prevent.stop="handleClick"
   >
-    <div class="w-56 h-56 overflow-hidden rounded-md relative">
-      <img
-        class="absolute w-full object-cover h-full inset-0 m-0"
-        src="https://plus.unsplash.com/premium_photo-1663852297267-827c73e7529e?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHw%3D&auto=format&fit=crop&w=500&q=60"
-        alt=""
-      />
-    </div>
-
-    <q-item-label class="flex-1 ml-8">
-      <p class="text-paragraph-2 text-neutral-100 font-light two-lines">
+    <q-item-label class="flex-1">
+      <p class="text-paragraph-5 text-neutral-100 font-light two-lines">
         {{ title }}
       </p>
-      <span class="text-paragraph-3 text-neutral-75 font-light">
+      <p class="text-paragraph-7 text-neutral-75 font-light mt-4">
         {{ subtitle }}
-      </span>
+      </p>
+      <p class="mt-4 text-neutral-75 text-paragraph-6">+ {{ price }}</p>
     </q-item-label>
+    <div class="relative flex items-center w-[108px]">
+      <img
+        class="w-56 h-56 object-cover inset-0 m-0"
+        :src="img ? img : imgPlaceholder"
+        alt=""
+      />
 
-    <InputNumberCliente
-      class="ml-20"
-      @update:model-value="(value) => $emit('update:model-value', value)"
-      :model-value="modelValue"
-    />
+      <InputNumberCliente
+        class="absolute right-0 top-2/4 -translate-y-2/4"
+        @update:model-value="(value) => $emit('update:model-value', value)"
+        :model-value="modelValue"
+      />
+    </div>
   </q-item>
 </template>
 
@@ -69,6 +69,7 @@ import { ref } from 'vue'
 import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const props = defineProps({
   id: [Number, String],
@@ -77,6 +78,8 @@ const props = defineProps({
   modelValue: [String, Number],
   value: [Number, String],
   type: String,
+  img: String,
+  price: String,
 })
 
 const emit = defineEmits(['update:model-value'])
@@ -86,7 +89,4 @@ function handleClick() {
 }
 </script>
 
-<style lang="sass" scoped>
-.text-paragraph-2
-  font-weight: 300
-</style>
+<style lang="sass" scoped></style>

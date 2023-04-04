@@ -1,47 +1,58 @@
 <template>
-  <q-form ref="form">
-    <HeaderComplemento
-      title="Selecione o ponto da carne"
-      :number="10"
-      options="Obrigatório"
+  <HeaderComplemento
+    :title="grupo_complemento.nome"
+    :number="grupo_complemento.quantidade_maxima"
+    :options="grupo_complemento.obrigatoriedade ? 'Obrigatório' : 'Opcional'"
+  />
+
+  <section class="flex flex-col divide-y">
+    <ItemListaComplemento
+      :model-value="quantityComplement"
+      @update:model-value="updateQuantityComplement"
+      v-for="complemento in grupo_complemento.complemento_read"
+      :key="complemento.id"
+      :value="1"
+      :title="complemento.nome"
+      :img="complemento.foto"
+      :price="complemento.preco"
+      type="multiple"
     />
-    <section class="flex flex-col divide-y">
-      <ItemListaComplemento
-        :model-value="model"
-        @update:model-value="updateModelValue"
-        value="1"
-        title="1° Ao ponto"
-        type="multiple"
-      />
-    </section>
-    <!-- <ItemListaCompĺemento
+  </section>
+
+  <!-- <ItemListaCompĺemento
       :model-value="model"
       @update:model-value="(value) => (model = value)"
       value="2"
       title="1° Mal passada"
       type="single"
     /> -->
-  </q-form>
 </template>
 
 <script setup>
 import { ref, watch } from 'vue'
+import GLOBAL from 'src/utils/GLOBAL'
 import HeaderComplemento from 'src/components/Header/HeaderComplemento.vue'
 import ItemListaComplemento from 'src/components/VisaoCliente/ItemListaComplemento.vue'
+import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+const { FMoney } = GLOBAL
+const quantityComplement = ref(0)
 
-const model = ref(0)
-
-const form = ref(Element)
-
-function updateModelValue(value) {
+function updateQuantityComplement(value) {
   console.log('chegou aqui', value)
-  model.value = value
+  quantityComplement.value = value
 }
 
+const props = defineProps({
+  grupo_complemento: Object,
+  form: undefined,
+})
+
+console.log(props.grupo_complemento.complemento_read)
+
 watch(
-  () => model,
+  () => quantityComplement,
   (v) => {
-    const a = form.value
+    const a = props.form
   },
   { deep: true }
 )

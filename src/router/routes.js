@@ -23,22 +23,19 @@ const routes = [
         path: '/home',
         component: PageHome,
         meta: {
-
           breadcrumbs: [{ label: 'Home', name: 'home' }],
         },
-
       },
       {
         name: 'cardapio',
         path: '/cardapio',
         component: PageCardapio,
         meta: {
-
           breadcrumbs: [
             { label: 'Home', name: 'home' },
-            { label: 'Cardápio', name: 'cardapio' }],
+            { label: 'Cardápio', name: 'cardapio' },
+          ],
         },
-
       },
       {
         name: 'pedidos',
@@ -47,7 +44,7 @@ const routes = [
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'home' },
-            { label: 'Pedidos', name: 'pedidos' }
+            { label: 'Pedidos', name: 'pedidos' },
           ],
         },
       },
@@ -58,11 +55,11 @@ const routes = [
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'home' },
-            { label: 'Financeiro', name: 'financeiro' }
+            { label: 'Financeiro', name: 'financeiro' },
           ],
         },
       },
-    ]
+    ],
   },
   {
     path: '/cliente',
@@ -73,23 +70,20 @@ const routes = [
         path: '/cliente/visao-geral',
         component: PageHomeCliente,
         meta: {
-
           breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
         },
-
       },
       {
-        path: '/resumo',
+        path: '/cliente/resumo',
         name: 'resumo',
         component: PageResumoDeItens,
         meta: {
-          breadcrumbs: [
-            { label: 'Resumo de itens', name: 'resumo' },
-          ],
+          breadcrumbs: [{ label: 'Resumo de itens', name: 'resumo' }],
 
           title: 'Produto',
         },
       },
+
       {
         path: '/formapagamento',
         name: 'formapagamento',
@@ -107,16 +101,13 @@ const routes = [
         name: 'mesa',
         component: PageSelecioneMesa,
         meta: {
-          breadcrumbs: [
-            { label: 'Selecione a mesa', name: 'mesa' },
-          ],
+          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
 
           title: 'Produto',
         },
       },
-    ]
+    ],
   },
-
 
   {
     path: '/login',
@@ -129,9 +120,6 @@ const routes = [
     path: '/design-system',
     component: DesignSystem,
   },
-
 ]
-
-
 
 export default routes

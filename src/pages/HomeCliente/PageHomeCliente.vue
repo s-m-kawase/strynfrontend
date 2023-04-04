@@ -53,6 +53,7 @@
                 :description="produto.descricao"
                 :price="produto.preco"
                 :image="produto.foto"
+                :grupo_complemento="produto.grupo_complemento_read"
                 @click:open="handleClick"
               />
             </template>
@@ -88,8 +89,6 @@ const { categorias, produtos, categoriaComProdutos } = storeToRefs(
   useCardapioStore()
 )
 const { getProdutos, getCategorias, getItemProduto } = useCardapioStore()
-
-const { FMoney } = GLOBAL
 
 const idAtivo = ref()
 const pontoDaCarne = ref('aoPonto')

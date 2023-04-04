@@ -161,7 +161,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function getCategorias() {
     try {
-      const { data } = await api.get(URLS.categoria_cardapio, { method: 'GET' })
+      const { data } = await api.get(
+        `${URLS.categoria_cardapio}?meus_cardapios=true`,
+        {
+          method: 'GET',
+        }
+      )
       setCategorias(data.results)
       return data.value
     } catch (e) {
