@@ -48,81 +48,54 @@
             <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
           </div>
         </div>
+        <q-form ref="form">
+          <ListaComplementos
+            v-for="grupo_complemento in currentProduct.grupo_complemento_read"
+            :key="grupo_complemento.id"
+            :grupo_complemento="grupo_complemento"
+            :form="form"
+          />
 
-        <ListaComplementos
-          v-for="grupo in currentProduct.grupo_complemento_read"
-          :key="grupo.id"
-          :grupo_complemento="grupo"
-        />
+          <div class="mx-20 my-24">
+            <o-input
+              label="Alguma observação?"
+              size="lg"
+              type="textarea"
+              name="descricao_prato"
+              placeholder="Ex: tirar cebola, maionese à parte etc"
+              counter
+              maxlength="140"
+              :model-value="observacao"
+            ></o-input>
+          </div>
+          <div class="pt-64">
+            <q-footer bordered class="bg-white text-primary px-20 pb-20">
+              <div class="btn-container flex gap-8 py-8">
+                <InputNumberCliente
+                  @update:model-value="
+                    (value) => $emit('update:model-value', value)
+                  "
+                  :model-value="quantidadeProduto"
+                />
+                <OButton
+                  primary
+                  type="submit"
+                  align="between"
+                  class="flex-1 h-40 p-12"
+                >
+                  <p class="text-paragraph-3">Adicionar</p>
+                  <p class="text-paragraph-3">
+                    <span class="text-paragraph-4 mr-8 text-neutral-30"
+                      >R$</span
+                    >
+                    {{ FMoney(50.25) }}
+                  </p>
+                </OButton>
+              </div>
+            </q-footer>
+          </div>
+        </q-form>
       </div>
-
-      <!-- <q-form
-        ref="form"
-        class="flex flex-col flex-nowrap"
-        @submit="handleSubmitForm"
-      >
-        <ItemSingleProduto
-          :title="dadosListHeader[0].title"
-          :number="dadosListHeader[0].number"
-          :options="dadosListHeader[0].options"
-        />
-
-        <div>
-          <q-list v-for="ponto in pontosDaCarne" :key="ponto.id">
-            <ItemListaComplemento :title="ponto.ponto" :value="ponto.value" />
-          </q-list>
-        </div>
-
-        <ItemSingleProduto
-          :title="dadosListHeader[1].title"
-          :number="dadosListHeader[1].number"
-          :options="dadosListHeader[1].options"
-        />
-
-        <q-list v-for="item in acompanhamentos" :key="item.id">
-          <ItemListaComplemento :title="item.title" :subtitle="item.subtitle" />
-        </q-list>
-
-        <ItemSingleProduto
-          :title="dadosListHeader[2].title"
-          :number="dadosListHeader[2].number"
-          :options="dadosListHeader[2].options"
-        />
-
-        <q-list v-for="item in sobremesas" :key="item.id">
-          <ItemListaComplemento :title="item.title" :subtitle="item.subtitle" />
-        </q-list>
-
-        <div class="mx-20 my-24">
-          <o-input
-            label="Alguma observação?"
-            size="lg"
-            type="textarea"
-            name="descricao_prato"
-            placeholder="Ex: tirar cebola, maionese à parte etc"
-            counter
-            maxlength="140"
-            :model-value="observacao"
-          ></o-input>
-        </div>
-
-        <q-separator />
-
-        <div class="flex gap-8 mx-20 py-8">
-          <OButton
-            primary
-            type="submit"
-            align="between"
-            class="flex-1 h-40 p-12"
-          >
-            <p class="text-paragraph-3">Adicionar</p>
-            <p class="text-paragraph-3">
-              <span class="text-paragraph-4 mr-8 text-neutral-30">R$</span>
-              {{ FMoney(50.25) }}
-            </p>
-          </OButton>
-        </div>
-      </q-form> -->
     </q-layout>
   </q-dialog>
 </template>
@@ -134,7 +107,10 @@ import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { storeToRefs } from 'pinia'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
+import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
+import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+import OButton from 'src/components/Button/OButton.vue'
 const { produtos } = storeToRefs(useCardapioStore())
 const props = defineProps({
   idAtivo: [Number, String],
@@ -143,83 +119,18 @@ const emit = defineEmits(['click:close'])
 const currentProduct = ref()
 const dialogRef = ref(Element)
 const { FMoney } = GLOBAL
-
+const form = ref(Element)
 const observacao = ref('')
-
+const quantidadeProduto = ref(1)
 // ITEM DO PRODUTO
 // const pontoDaCarne = ref('aoPonto')
-
-const pontosDaCarne = [
-  {
-    id: 1,
-    ponto: '1° Ao ponto',
-    value: 'aoPonto',
-  },
-  {
-    id: 2,
-    ponto: '1° Bem passada',
-    value: 'bemPassada',
-  },
-  {
-    id: 3,
-    ponto: '1º Mal passada',
-    value: 'malPassada',
-  },
-]
-
-const acompanhamentos = [
-  {
-    id: 1,
-    title: 'Alface',
-    subtitle: '+ 3,00',
-    image: 'src/assets/img/alface.png',
-    price: 3,
-  },
-  {
-    id: 2,
-    title: 'Bacon',
-    subtitle: '+ 3,00',
-    image: 'src/assets/img/bacon.png',
-    price: 3,
-  },
-]
-
-const sobremesas = [
-  {
-    id: 1,
-    title: 'Brownie de avelã',
-    weight: 70,
-    price: 9,
-  },
-]
-
-const dadosListHeader = ref([
-  {
-    title: 'Escolha o ponto da carne',
-    number: 10,
-    options: 'Obrigatório',
-  },
-  {
-    title: 'Adicione acompanhamentos',
-    number: 10,
-    options: 'Opcional',
-  },
-  {
-    title: 'Adicione Sobremesas ao pedido',
-    number: 10,
-    options: 'Opcional',
-  },
-  {
-    title: 'Adicione bebidas ao pedido',
-    number: 10,
-    options: 'Opcional',
-  },
-])
 
 function handleSubmitForm() {
   emit('submit:close')
   console.log('Fechou!')
 }
+
+function updateQuantityProduct(value) {}
 
 defineExpose({
   dialogRef,
@@ -237,6 +148,8 @@ watch(
 </script>
 
 <style lang="sass" scoped>
+.counter-wrapper
+  position: relative !important
 .produtoInfo
   display: flex
   flex-direction: column

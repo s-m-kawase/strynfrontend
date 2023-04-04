@@ -35,27 +35,28 @@
     class="px-20 py-0 flex items-center h-80 gap-4 border-b border-neutral-30"
     @click.prevent.stop="handleClick"
   >
-    <q-item-label class="flex-1 ml-8">
+    <q-item-label class="flex-1">
       <p class="text-paragraph-5 text-neutral-100 font-light two-lines">
         {{ title }}
       </p>
       <p class="text-paragraph-7 text-neutral-75 font-light mt-4">
         {{ subtitle }}
       </p>
-      <p class="mt-4 text-neutral-75 text-paragraph-6">+ {{ preco }}</p>
+      <p class="mt-4 text-neutral-75 text-paragraph-6">+ {{ price }}</p>
     </q-item-label>
-    <div class="w-56 h-56 overflow-hidden rounded-md relative">
+    <div class="relative flex items-center w-[108px]">
       <img
-        class="absolute w-full object-cover h-full inset-0 m-0"
+        class="w-56 h-56 object-cover inset-0 m-0"
         :src="img ? img : imgPlaceholder"
         alt=""
       />
+
+      <InputNumberCliente
+        class="absolute right-0 top-2/4 -translate-y-2/4"
+        @update:model-value="(value) => $emit('update:model-value', value)"
+        :model-value="modelValue"
+      />
     </div>
-    <InputNumberCliente
-      class="ml-20"
-      @update:model-value="(value) => $emit('update:model-value', value)"
-      :model-value="modelValue"
-    />
   </q-item>
 </template>
 
@@ -78,7 +79,7 @@ const props = defineProps({
   value: [Number, String],
   type: String,
   img: String,
-  preco: String,
+  price: String,
 })
 
 const emit = defineEmits(['update:model-value'])
