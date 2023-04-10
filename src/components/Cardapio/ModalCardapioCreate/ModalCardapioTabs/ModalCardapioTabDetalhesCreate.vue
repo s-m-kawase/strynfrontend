@@ -31,8 +31,6 @@
               size="lg"
               behavior="menu"
               label="Grupo de complemento*"
-              :rules="[ruleSelect]"
-              :reactive-rules="true"
               :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
