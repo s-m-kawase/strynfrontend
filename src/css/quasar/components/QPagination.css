@@ -1,0 +1,28 @@
+.q-pagination .q-btn {
+  border-radius: 6px;
+  border: 1px solid rgba(var(--neutral-30), 1);
+  padding: 0.875rem 1.125rem !important;
+  min-width: 2.5rem !important;
+}
+.q-pagination .q-btn .q-btn__content {
+  font-size: 14px;
+}
+.q-pagination input {
+  text-align: center;
+  -moz-appearance: textfield;
+}
+.q-pagination input::-webkit-outer-spin-button,
+.q-pagination input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.q-pagination__content {
+  --q-pagination-gutter-parent: -2px;
+  --q-pagination-gutter-child: 2px;
+  margin-top: var(--q-pagination-gutter-parent);
+  margin-left: var(--q-pagination-gutter-parent);
+}
+.q-pagination__content > .q-btn, .q-pagination__content > .q-input, .q-pagination__middle > .q-btn {
+  margin-top: var(--q-pagination-gutter-child);
+  margin-left: var(--q-pagination-gutter-child);
+}/*# sourceMappingURL=QPagination.css.map */

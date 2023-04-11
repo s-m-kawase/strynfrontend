@@ -51,7 +51,7 @@
         alt=""
       />
 
-      <InputNumberCliente
+      <InputNumberClienteComplemento
         class="absolute right-0 top-2/4 -translate-y-2/4"
         @update:model-value="(value) => $emit('update:model-value', value)"
         :model-value="modelValue"
@@ -66,7 +66,7 @@ export default { inheritAttrs: false }
 
 <script setup>
 import { ref } from 'vue'
-import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+import InputNumberClienteComplemento from 'src/components/Input/InputNumberClienteComplemento.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'

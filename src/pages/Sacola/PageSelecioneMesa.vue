@@ -1,10 +1,4 @@
 <template>
-  <HeaderMobile
-    title="Sacola"
-    :showButton="true"
-    @click:add="handleClick"
-    @click="$NotifySucess('Item removido com sucesso!')"
-  />
   <q-list
     class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
   >

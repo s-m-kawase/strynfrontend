@@ -1,0 +1,22 @@
+.q-avatar {
+  position: relative;
+  vertical-align: middle;
+  display: inline-block;
+  border-radius: 50%;
+  font-size: 48px;
+  height: 1em;
+  width: 1em;
+}
+.q-avatar img {
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.q-avatar__content,
+.q-avatar img:not(.q-icon):not(.q-img__image) {
+  border-radius: inherit;
+  height: inherit;
+  width: inherit;
+}
+.q-avatar--square {
+  border-radius: 0;
+}/*# sourceMappingURL=QAvatar.css.map */
