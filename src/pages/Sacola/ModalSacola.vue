@@ -6,8 +6,12 @@
     ref="dialogRef"
     :seamless="true"
   >
-    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen">
-      <HeaderMobile title="Sacola" />
+    <q-layout
+      view="hHh lpr lFf"
+      class="w-full h-screen"
+      style="background-color: #f8f9fa"
+    >
+      <HeaderMobile title="Sacola" :showButton="true" />
       <PageResumoDeItens />
     </q-layout>
   </q-dialog>

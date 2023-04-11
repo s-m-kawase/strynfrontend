@@ -21,6 +21,8 @@
     <p
       class="text-[#EC3539] text-paragraph-3 absolute right-20"
       v-show="showButton"
+      @click:add="handleClick"
+      @click="$NotifySucess('Item removido com sucesso!')"
     >
       Limpar
     </p>
