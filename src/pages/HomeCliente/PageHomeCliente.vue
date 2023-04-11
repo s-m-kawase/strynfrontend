@@ -75,6 +75,8 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import GLOBAL from 'src/utils/GLOBAL'
 import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
 import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
@@ -83,8 +85,7 @@ import OTabs from 'src/components/Tabs/OTabs.vue'
 
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
-import { storeToRefs } from 'pinia'
-import GLOBAL from 'src/utils/GLOBAL'
+
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/pages/Sacola/ModalSacola.vue'
 

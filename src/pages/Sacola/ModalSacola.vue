@@ -13,6 +13,7 @@
     >
       <HeaderMobile title="Sacola" :showButton="true" />
       <PageResumoDeItens />
+      <PageSelecioneMesa v-if="false" />
     </q-layout>
   </q-dialog>
 </template>
@@ -21,6 +22,7 @@
 import { ref } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
+import PageSelecioneMesa from './PageSelecioneMesa.vue'
 const dialogRef = ref(Element)
 
 defineExpose({
