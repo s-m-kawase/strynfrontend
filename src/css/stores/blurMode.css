@@ -1,0 +1,91 @@
+.blur--mode.body--light #q-app {
+  --sidebar-bg: rgba(var(--white),0.6);
+  --Nv1-sidebar-bg: rgba(var(--white),0.6);
+  --Nv2-sidebar-bg: rgba(var(--white),0.6);
+  --kanban-col-bg: rgba(var(--neutral-10), 0.5);
+}
+.blur--mode.body--light .kanban-modal-right .content {
+  -webkit-backdrop-filter: blur(40px);
+          backdrop-filter: blur(40px);
+  background: rgba(var(--neutral-10), 0.5) !important;
+}
+.blur--mode .OSidebar,
+.blur--mode .submenu,
+.blur--mode .q-header,
+.blur--mode .q-menu {
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+}
+.blur--mode .q-menu {
+  background: rgba(var(--white), 0.6) !important;
+}
+.blur--mode .kanban-modal {
+  transition: background 0.1s ease-out 0s;
+}
+.blur--mode .kanban-modal header {
+  transition: background 0.3s ease-in 0.1s;
+}
+.blur--mode.body--dark #q-app {
+  --sidebar-bg: rgb(var(--d-neutral-10),0.4);
+  --Nv0-sidebar-border: 1px solid rgba(var(--white),0.05);
+  --Nv1-sidebar-bg: rgb(var(--d-neutral-20),0.8);
+  --Nv2-sidebar-bg: rgb(var(--d-neutral-30),0.8);
+  --kanban-col-bg: rgba(var(--d-neutral-10), 0.5);
+}
+.blur--mode.body--dark .kanban-modal {
+  transition: background 0.1s ease-out 0s;
+}
+.blur--mode.body--dark .kanban-modal header {
+  transition: background 0.3s ease-in 0.1s;
+}
+.blur--mode.body--dark.kanban-modal-show .kanban-modal {
+  background: linear-gradient(254deg, rgba(217, 217, 217, 0.0901960784) -40.48%, rgba(0, 0, 0, 0.52) 100%) !important;
+}
+.blur--mode.body--dark.kanban-modal-show .kanban-modal > header {
+  background: rgba(var(--white), 0.1) !important;
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+}
+.blur--mode.body--dark .kanban-modal-right .content {
+  background: rgba(var(--white), 0.1) !important;
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+}
+.blur--mode.body--dark .kanban-modal-right .content::after {
+  content: "";
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(254deg, rgba(217, 217, 217, 0.0901960784) -40.48%, rgba(0, 0, 0, 0.52) 100%) !important;
+}
+.blur--mode .q-header {
+  -webkit-backdrop-filter: blur(16px);
+          backdrop-filter: blur(16px);
+}
+.blur--mode .OSidebar,
+.blur--mode .submenu {
+  -webkit-backdrop-filter: blur(20px);
+          backdrop-filter: blur(20px);
+}
+.blur--mode .kanban-col {
+  -webkit-backdrop-filter: blur(40px);
+          backdrop-filter: blur(40px);
+}
+.blur--mode .q-menu.q-dark {
+  background: rgba(var(--d-neutral-30), 0.3) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+          backdrop-filter: blur(16px) !important;
+}
+.blur--mode .q-field.q-field--dark .q-field__control .q-field__label {
+  background: rgba(var(--d-neutral-30), 0.1);
+}
+.blur--mode .q-header {
+  background: rgba(0, 0, 0, 0.3);
+}
+.blur--mode .base-header,
+.blur--mode .kanban-header {
+  border-bottom: 1px solid rgba(var(--white), 0.04) !important;
+}/*# sourceMappingURL=blurMode.css.map */

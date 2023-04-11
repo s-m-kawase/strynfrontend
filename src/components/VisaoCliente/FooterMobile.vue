@@ -1,5 +1,15 @@
 <template>
   <q-footer bordered class="bg-white text-primary">
+    <q-list bordered separator>
+      <q-item-section
+        class="py-16 flex justify-center bg-primary-pure"
+        @click="$emit('openModalSacola')"
+      >
+        <p class="text-white text-paragraph-3 !font-normal text-center">
+          Ver sacola
+        </p>
+      </q-item-section>
+    </q-list>
     <q-tabs
       no-caps
       active-color="primary-pure"

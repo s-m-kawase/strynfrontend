@@ -1,0 +1,16 @@
+.q-touch {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  user-drag: none;
+  -khtml-user-drag: none;
+  -webkit-user-drag: none;
+}
+
+.q-touch-x {
+  touch-action: pan-x;
+}
+
+.q-touch-y {
+  touch-action: pan-y;
+}/*# sourceMappingURL=touch.css.map */

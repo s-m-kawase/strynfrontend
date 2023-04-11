@@ -33,7 +33,7 @@ import { ref, watch } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import HeaderComplemento from 'src/components/Header/HeaderComplemento.vue'
 import ItemListaComplemento from 'src/components/VisaoCliente/ItemListaComplemento.vue'
-import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+
 const { FMoney } = GLOBAL
 const quantityComplement = ref(0)
 

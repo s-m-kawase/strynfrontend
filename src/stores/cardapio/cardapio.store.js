@@ -269,10 +269,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       return item.id
     })
 
-    formData.append(
-      'grupo_complemento',
-      obj.grupo_complemento && obj.grupo_complemento.map((item) => item.id)
-    )
+    obj.grupo_complemento &&
+      formData.append(
+        'grupo_complemento',
+        obj.grupo_complemento.map((item) => item.id)
+      )
     formData.append('nome', obj.nome)
     formData.append('descricao', obj.descricao)
     formData.append('preco', obj.preco.replace(',', '.'))

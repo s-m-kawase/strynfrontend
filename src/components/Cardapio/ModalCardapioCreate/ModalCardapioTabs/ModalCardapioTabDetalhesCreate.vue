@@ -7,7 +7,7 @@
             <o-select
               :model-value="categoria"
               @update:model-value="(value) => emit('update:categoria', value)"
-              :options="categorias"
+              :options="categorias.filter((item) => item.id !== 0)"
               option-value="id"
               option-label="nome"
               size="lg"
@@ -35,7 +35,7 @@
             ></o-select>
 
             <o-input
-              class="w-full"
+              class="w-full mt-20"
               label="Nome do prato*"
               size="lg"
               placeholder="Novo item ao cardápio"

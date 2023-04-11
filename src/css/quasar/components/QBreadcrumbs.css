@@ -1,0 +1,31 @@
+.q-breadcrumbs__el {
+  color: rgba(var(--neutral-75), 1);
+  font-size: 0.875rem;
+}
+.q-breadcrumbs__el-icon {
+  font-size: 125%;
+}
+.q-breadcrumbs__el-icon--with-label {
+  margin-right: 8px;
+}
+.q-breadcrumbs .q-breadcrumbs__separator {
+  color: rgba(var(--neutral-75), 1);
+}
+.q-breadcrumbs .q-breadcrumbs--last span {
+  color: rgba(var(--primary-pure), 1);
+}
+
+[dir=rtl] .q-breadcrumbs__separator .q-icon {
+  transform: scaleX(-1) /* rtl:ignore */;
+}
+
+.body--dark .q-breadcrumbs__el {
+  color: rgba(var(--white), 0.7);
+}
+.body--dark .q-breadcrumbs .q-breadcrumbs__separator {
+  color: rgba(var(--white), 0.7);
+}
+
+.q-router-link--active {
+  color: rgb(var(--primary-pure)) !important;
+}/*# sourceMappingURL=QBreadcrumbs.css.map */
