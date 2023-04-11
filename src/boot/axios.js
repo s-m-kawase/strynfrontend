@@ -20,6 +20,7 @@ const api = axios.create({
     grupo_complemento: 'grupo_complemento/',
     complemento: 'complemento/',
     pedidos: 'pedido/',
+    restaurante: 'restaurante/',
   },
 })
 
