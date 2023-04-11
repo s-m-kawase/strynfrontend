@@ -35,7 +35,7 @@
         :price="2300.9"
         :discount="3000.0"
         amount="1L"
-        image="src/assets/img/coquinha.png"
+        :image="coca"
         :class="slide"
         notification="Teste"
         @click:add="handleClick"
@@ -69,7 +69,7 @@ import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OButton from 'src/components/Button/OButton.vue'
 
 import coca from 'src/assets/img/coca.png'
-
+import strogonoff from 'src/assets/img/strogonofff.png'
 import ProductItemLandscape from 'src/components/Product/ProductItemLandscape.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 
@@ -84,7 +84,7 @@ const itemsProducts = [
     title: 'Estrogonoff de frango com arroz e batata a dorê!',
     ingredients: 'Arroz, batata dorê e frango',
     price: 34.5,
-    image: 'src/assets/img/strogonofff.png',
+    image: strogonoff,
   },
   {
     id: 2,
@@ -92,7 +92,7 @@ const itemsProducts = [
     title: 'Coca-cola, 350ml',
     ingredients: '',
     price: 8.5,
-    image: 'src/assets/img/coca.png',
+    image: coca,
   },
 ]
 

@@ -30,7 +30,7 @@
               option-label="nome"
               size="lg"
               behavior="menu"
-              label="Grupo de complemento*"
+              label="Grupo de complemento"
               :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
