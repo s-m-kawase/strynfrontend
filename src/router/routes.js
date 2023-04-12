@@ -96,16 +96,16 @@ const routes = [
           title: 'Produto',
         },
       },
-      {
-        path: '/selecioneamesa',
-        name: 'mesa',
-        component: PageSelecioneMesa,
-        meta: {
-          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
+      // {
+      //   path: '/sacola',
+      //   name: 'sacola',
+      //   component: PageResumoDeItens,
+      //   meta: {
+      //     breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
 
-          title: 'Produto',
-        },
-      },
+      //     title: 'Produto',
+      //   },
+      // },
     ],
   },
 

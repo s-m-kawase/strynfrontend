@@ -1,10 +1,10 @@
 <template>
   <div class="pt-[-160px]">
     <q-header class="mobile-header static">
-      <BgHeaderMobile />
+      <BgHeaderMobile :restaurante="restaurante" />
 
       <div class="-mt-48 bg-neutral-20">
-        <TheIntroducao />
+        <TheIntroducao :restaurante="restaurante" />
         <div class="border-b border-neutral-30 pt-12">
           <OTabs v-model="tab">
             <q-tab
@@ -32,7 +32,7 @@
                 :description="produto.descricao"
                 :price="produto.preco"
                 :image="produto.foto"
-                @click:open="handleClick"
+                @click:open="handleClickModalProduto"
               />
             </template>
           </div>
@@ -54,7 +54,7 @@
                 :price="produto.preco"
                 :image="produto.foto"
                 :grupo_complemento="produto.grupo_complemento_read"
-                @click:open="handleClick"
+                @click:open="handleClickModalProduto"
               />
             </template>
           </div>
@@ -62,6 +62,7 @@
       </div>
     </q-tab-panels>
   </div>
+  <FooterMobile @openModalSacola="handleClickModalSacola" />
 
   <ModalProduto
     :idAtivo="idAtivo"
@@ -69,11 +70,13 @@
     @submit:close="handleSubmitForm"
   />
 
-  <FooterMobile />
+  <ModalSacola ref="modalSacola" />
 </template>
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
+import { storeToRefs } from 'pinia'
+import GLOBAL from 'src/utils/GLOBAL'
 import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
 import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
@@ -81,31 +84,38 @@ import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
 
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
-import { storeToRefs } from 'pinia'
-import GLOBAL from 'src/utils/GLOBAL'
+import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
+
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
+import ModalSacola from 'src/pages/Sacola/ModalSacola.vue'
 
 const { categorias, produtos, categoriaComProdutos } = storeToRefs(
   useCardapioStore()
 )
+
+const { restaurante } = storeToRefs(useRestauranteStore())
 const { getProdutos, getCategorias, getItemProduto } = useCardapioStore()
 
 const idAtivo = ref()
-const pontoDaCarne = ref('aoPonto')
 const modalProduto = ref(Element)
+const modalSacola = ref(Element)
 const tab = ref('categoria0')
-const menuTab = ref('home')
 const isModalOpen = ref(false)
 
-function handleOpenModal() {
-  console.log('handleOpenModal')
+// function handleOpenModal() {
+//   console.log('handleOpenModal')
+//   modalProduto.value.dialogRef.show()
+// }
+
+function handleClickModalProduto(id) {
+  idAtivo.value = id
+  console.log(modalProduto.value, 'MODAL PRODUTO')
   modalProduto.value.dialogRef.show()
 }
 
-function handleClick(id) {
-  idAtivo.value = id
-  console.log(modalProduto.value)
-  modalProduto.value.dialogRef.show()
+function handleClickModalSacola() {
+  console.log(modalSacola)
+  modalSacola.value.dialogRef.show()
 }
 
 function handleSubmitForm() {

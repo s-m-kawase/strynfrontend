@@ -1,0 +1,124 @@
+.q-radio {
+  vertical-align: middle;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.q-radio__native {
+  width: 1px;
+  height: 1px;
+}
+.q-radio__bg, .q-radio__icon-container {
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+}
+.q-radio[data-size=sm] .q-radio__label {
+  font-size: 0.75rem;
+}
+.q-radio[data-size=md] .q-radio__label {
+  font-size: 0.875rem;
+}
+.q-radio[data-size=lg] .q-radio__label {
+  font-size: 1rem;
+}
+.q-radio__label {
+  color: rgba(var(--neutral-75), 1);
+  margin-left: 6px;
+  line-height: 150%;
+}
+.q-radio[aria-checked=true] .q-radio__label {
+  color: rgba(var(--neutral-80), 1);
+}
+.q-radio__bg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-print-color-adjust: exact;
+}
+.q-radio__bg path {
+  fill: currentColor;
+}
+.q-radio__icon {
+  color: currentColor;
+  font-size: 0.5em;
+}
+.q-radio__check {
+  transform-origin: 50% 50%;
+  transform: scale3d(0, 0, 1);
+  transition: transform 0.22s cubic-bezier(0, 0, 0.2, 1) 0ms;
+}
+.q-radio__inner {
+  width: 1em;
+  min-width: 1em;
+  height: 1em;
+  outline: 0;
+  border-radius: 50%;
+  color: rgb(206, 210, 218);
+}
+.q-radio__inner--truthy {
+  color: var(--q-primary);
+}
+.q-radio__inner--truthy .q-radio__check {
+  transform: scale3d(1, 1, 1);
+}
+.q-radio.disabled {
+  opacity: 0.75 !important;
+  pointer-events: none;
+}
+.q-radio.disabled * {
+  pointer-events: none;
+}
+.q-radio--dark .q-radio__inner {
+  color: rgba(255, 255, 255, 0.7);
+}
+.q-radio--dark .q-radio__inner:before {
+  opacity: 0.32 !important;
+}
+.q-radio--dark .q-radio__inner--truthy {
+  color: var(--q-primary);
+}
+.q-radio--dark .q-radio__label {
+  color: rgba(var(--white), 0.7);
+}
+.q-radio[aria-checked=true].q-radio--dark .q-radio__label {
+  color: rgba(var(--white), 0.9);
+}
+.q-radio--dense .q-radio__inner {
+  width: 0.5em;
+  min-width: 0.5em;
+  height: 0.5em;
+}
+.q-radio--dense .q-radio__bg {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.q-radio--dense .q-radio__label {
+  padding-left: 0.5em;
+}
+.q-radio--dense.reverse .q-radio__label {
+  padding-left: 0;
+  padding-right: 0.5em;
+}
+
+body.desktop .q-radio:not(.disabled) .q-radio__inner:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.12;
+  transform: scale3d(0, 0, 1);
+  transition: transform 0.22s cubic-bezier(0, 0, 0.2, 1) 0ms;
+}
+body.desktop .q-radio:not(.disabled):focus .q-radio__inner:before, body.desktop .q-radio:not(.disabled):hover .q-radio__inner:before {
+  transform: scale3d(1.5, 1.5, 1);
+}
+body.desktop .q-radio--dense:not(.disabled):focus .q-radio__inner:before, body.desktop .q-radio--dense:not(.disabled):hover .q-radio__inner:before {
+  transform: scale3d(1.5, 1.5, 1);
+}/*# sourceMappingURL=QRadio.css.map */

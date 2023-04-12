@@ -1,0 +1,12 @@
+.q-dialog-plugin {
+  width: 400px;
+}
+.q-dialog-plugin__form {
+  max-height: 50vh;
+}
+.q-dialog-plugin .q-card__section + .q-card__section {
+  padding-top: 0;
+}
+.q-dialog-plugin--progress {
+  text-align: center;
+}/*# sourceMappingURL=DialogPlugin.css.map */

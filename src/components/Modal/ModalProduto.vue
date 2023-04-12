@@ -12,7 +12,7 @@
         @click:close="dialogRef.hide()"
       />
 
-      <div class="pt-[64px]">
+      <div class="pt-64">
         <div class="h-[240px] relative bg-foto">
           <q-img
             :no-spinner="true"
@@ -68,14 +68,13 @@
               :model-value="observacao"
             ></o-input>
           </div>
+
           <div class="pt-64">
             <q-footer bordered class="bg-white text-primary px-20 pb-20">
               <div class="btn-container flex gap-8 py-8">
-                <InputNumberCliente
-                  @update:model-value="
-                    (value) => $emit('update:model-value', value)
-                  "
-                  :model-value="quantidadeProduto"
+                <InputNumberClienteProduto
+                  @update:model-value="updateQuantityProduct"
+                  :model-value="quantityProduct"
                 />
                 <OButton
                   primary
@@ -88,7 +87,7 @@
                     <span class="text-paragraph-4 mr-8 text-neutral-30"
                       >R$</span
                     >
-                    {{ FMoney(50.25) }}
+                    {{ FMoney(finalProductPrice) }}
                   </p>
                 </OButton>
               </div>
@@ -101,7 +100,7 @@
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
@@ -109,28 +108,40 @@ import { storeToRefs } from 'pinia'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
-import InputNumberCliente from 'src/components/Input/InputNumberCliente.vue'
+import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
+const emit = defineEmits(['click:close', 'update:model-value'])
 const { produtos } = storeToRefs(useCardapioStore())
+const { FMoney } = GLOBAL
+
+/**
+ * The size of the button
+ * @values small, normal, large
+ */
+const currentProduct = ref()
+const dialogRef = ref(Element)
+const form = ref(Element)
+const observacao = ref('')
+const quantityProduct = ref(1)
+
 const props = defineProps({
   idAtivo: [Number, String],
 })
-const emit = defineEmits(['click:close'])
-const currentProduct = ref()
-const dialogRef = ref(Element)
-const { FMoney } = GLOBAL
-const form = ref(Element)
-const observacao = ref('')
-const quantidadeProduto = ref(1)
-// ITEM DO PRODUTO
-// const pontoDaCarne = ref('aoPonto')
 
 function handleSubmitForm() {
   emit('submit:close')
   console.log('Fechou!')
 }
 
-function updateQuantityProduct(value) {}
+const finalProductPrice = computed(() => {
+  if (quantityProduct.value === 0) return currentProduct.value.preco
+  return Number(currentProduct.value.preco * quantityProduct.value)
+})
+
+function updateQuantityProduct(value) {
+  console.log('chegou aqui', value)
+  quantityProduct.value = value
+}
 
 defineExpose({
   dialogRef,
@@ -142,6 +153,7 @@ watch(
     currentProduct.value = produtos.value.find(
       (produto) => produto.id === props.idAtivo
     )
+    console.log(currentProduct.value)
   },
   { deep: true }
 )
