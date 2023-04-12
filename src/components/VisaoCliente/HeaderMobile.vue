@@ -21,7 +21,7 @@
     <p
       class="text-[#EC3539] text-paragraph-3 absolute right-20"
       v-show="showButton"
-      @click:add="handleClick"
+      @click:add="$emit('click:limpar')"
       @click="$NotifySucess('Item removido com sucesso!')"
     >
       Limpar
@@ -39,7 +39,7 @@ const props = defineProps({
   showButton: Boolean,
 })
 
-const emit = defineEmits(['click:close'])
+const emit = defineEmits(['click:close', "click:limpar"])
 
 // function handleClick(id) {
 //   emit('click:clear', id)

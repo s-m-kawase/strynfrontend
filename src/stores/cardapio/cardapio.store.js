@@ -106,9 +106,15 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   /* Funções de get */
-
+  let controller
   async function getProdutos(id) {
-    console.log(id)
+    console.log({ idProduto: id })
+
+    if (controller?.signal && !controller.signal.aborted) {
+      controller.abort()
+    }
+    controller = new AbortController()
+
     try {
       isLoading.value = true
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {

@@ -1,24 +1,44 @@
 {
   "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": true,
-  "editor.codeActionsOnSave": ["source.fixAll.eslint"],
-  "eslint.validate": ["javascript", "javascriptreact", "typescript", "vue"],
+  "editor.codeActionsOnSave": [
+    "source.fixAll.eslint"
+  ],
+  "eslint.validate": [
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "vue"
+  ],
   "editor.defaultFormatter": "rvest.vs-code-prettier-eslint",
   "editor.formatOnPaste": false, // required
   "editor.formatOnType": false, // required
   "editor.formatOnSave": true, // optional
-  "editor.formatOnSaveMode": "file", // required to format on save
+  "editor.formatOnSaveMode": "modificationsIfAvailable", // required to format on save
+  "prettier.htmlWhitespaceSensitivity": "ignore",
+  "prettier.vueIndentScriptAndStyle": true,
   "files.autoSave": "onFocusChange", // optional but recommended
-  "[xml]": {
-    "editor.defaultFormatter": "redhat.vscode-xml"
-  },
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "volar.completion.preferredTagNameCase": "pascal",
+  "volar.inlayHints.eventArgumentInInlineHandlers": false,
   "[sass]": {
     "editor.defaultFormatter": "syler.sass-indented"
   },
   "[javascript]": {
-    "editor.defaultFormatter": "vscode.typescript-language-features"
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[vue]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+  },
+  "[html]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "vscode.json-language-features"
+  },
+  "[mdx]": {
+    "editor.defaultFormatter": "rvest.vs-code-prettier-eslint"
+  },
+  "mdx.experimentalLanguageServer": true,
+  "volar.autoCompleteRefs": true
 }

@@ -1,0 +1,39 @@
+<template>
+  <q-dialog
+    transition-show="slide-left"
+    transition-hide="slide-right"
+    transition-duration="250"
+    :seamless="true"
+    :model-value="state.open"
+    @update:model-value="close()"
+  >
+    <q-layout
+      view="hHh lpr lFf"
+      class="w-full h-screen"
+      style="background-color: #f8f9fa"
+    >
+      <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  />
+      <!-- <router-view v-slot="{ Component }">
+        <component :is="Component" />
+      </router-view> -->
+      <SacolaResumo></SacolaResumo>
+    </q-layout>
+  </q-dialog>
+</template>
+
+<script setup>
+import { ref } from 'vue'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
+import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
+
+const props = defineProps({
+  idAtivo: [Number, String],
+  /**
+   *  Estado que vem do composable
+   */
+  state: { type: Object, required: true },
+  open: { type: Function, required: true },
+  close: { type: Function, required: true },
+})
+
+</script>

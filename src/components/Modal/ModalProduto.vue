@@ -3,36 +3,34 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    ref="dialogRef"
     :seamless="true"
+    :model-value="state.open"
+    @update:model-value="close()"
   >
     <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen">
-      <HeaderMobile
-        :title="currentProduct.nome"
-        @click:close="dialogRef.hide()"
-      />
+      <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
         <div class="h-[240px] relative bg-foto">
           <q-img
             :no-spinner="true"
             class="rounded-0 w-full h-full object-cover"
-            :src="currentProduct.foto ? currentProduct.foto : imgPlaceholder"
+            :src="currentProduct?.foto ? currentProduct?.foto : imgPlaceholder"
           />
         </div>
         <div class="produtoInfo">
           <h4 class="pdt-title text-title-6 text-neutral-100">
-            {{ currentProduct.nome }}
+            {{ currentProduct?.nome }}
           </h4>
           <p class="text-paragraph-3 text-neutral-75 font-thin">
-            {{ currentProduct.descricao }}
+            {{ currentProduct?.descricao }}
           </p>
           <span class="text-paragraph-3 text-neutral-100 font-medium">
-            Serve {{ currentProduct.tamanho_fome }}</span
+            Serve {{ currentProduct?.tamanho_fome }}</span
           >
           <div class="price flex gap-12 items-end">
             <p class="inline text-primary-pure">
-              R$ <span>{{ FMoney(currentProduct.preco) }}</span>
+              R$ <span>{{currentProduct?.preco &&  FMoney(currentProduct.preco) }}</span>
             </p>
             <!-- <p v-if="discount" class="inline text-paragraph-3 line-through">
               R$ <span>{{ FMoney(discount) }}</span>
@@ -50,7 +48,7 @@
         </div>
         <q-form ref="form">
           <ListaComplementos
-            v-for="grupo_complemento in currentProduct.grupo_complemento_read"
+            v-for="grupo_complemento in currentProduct?.grupo_complemento_read"
             :key="grupo_complemento.id"
             :grupo_complemento="grupo_complemento"
             :form="form"
@@ -110,28 +108,38 @@ import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
-const emit = defineEmits(['click:close', 'update:model-value'])
-const { produtos } = storeToRefs(useCardapioStore())
-const { FMoney } = GLOBAL
 
-/**
- * The size of the button
- * @values small, normal, large
- */
-const currentProduct = ref()
-const dialogRef = ref(Element)
-const form = ref(Element)
-const observacao = ref('')
-const quantityProduct = ref(1)
+const emit = defineEmits(['click:close', 'update:model-value'])
+
+const { produtos,  } = storeToRefs(useCardapioStore())
+const { getProdutos } = useCardapioStore()
+
 
 const props = defineProps({
   idAtivo: [Number, String],
+  /**
+   *  Estado que vem do composable
+   */
+  state: { type: Object, required: true },
+  open: { type: Function, required: true },
+  close: { type: Function, required: true },
 })
 
-function handleSubmitForm() {
-  emit('submit:close')
-  console.log('Fechou!')
-}
+const { FMoney } = GLOBAL
+
+const currentProduct = ref({
+  nome:'',
+  foto: "",
+  descricao: "",
+  tamanho_fome: "",
+  preco:0,
+  grupo_complemento_read: []
+})
+
+const form = ref(null)
+const observacao = ref('')
+const quantityProduct = ref(1)
+
 
 const finalProductPrice = computed(() => {
   if (quantityProduct.value === 0) return currentProduct.value.preco
@@ -143,20 +151,26 @@ function updateQuantityProduct(value) {
   quantityProduct.value = value
 }
 
-defineExpose({
-  dialogRef,
-})
+const getCurrentProduct = (id) => produtos.value.find((produto) => Number(produto.id) === Number(id)) 
 
 watch(
-  () => props.idAtivo,
-  () => {
-    currentProduct.value = produtos.value.find(
-      (produto) => produto.id === props.idAtivo
-    )
-    console.log(currentProduct.value)
-  },
-  { deep: true }
+  () => props.state.id,
+  async (id) => {
+
+    if (produtos.value.length) {
+      const current = getCurrentProduct(id)
+
+      current && (currentProduct.value = current)
+      
+    } else {
+      await getProdutos()
+      const current = getCurrentProduct(id)
+      current && (currentProduct.value = current)
+    }
+
+  }
 )
+
 </script>
 
 <style lang="sass" scoped>
