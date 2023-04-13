@@ -7,29 +7,36 @@
         <TheIntroducao :restaurante="restaurante" />
         <div class="border-b border-neutral-30 pt-12">
           <OTabs v-model="tab">
-            <q-route-tab
-              v-for="(categoria, index) in categorias.slice(1)"
-              :key="categoria.id"
-              :name="'categoria' + index"
-              :label="categoria.nome"
-              @click="scrollToSection(`${categoria.id}`)"
-            >
-            </q-route-tab>
+            <template v-for="(categoria, index) in categorias" :key="categoria.id">
+              <q-tab
+                :name="'categoria' + index"
+                :label="categoria.nome"
+                @click="scrollToSection(`${categoria.id}`)"
+                v-if="categoriaComProdutos[index].produtos.length"
+              >
+              </q-tab>
+              
+            </template>
           </OTabs>
         </div>
       </div>
     </q-header>
 
-    <div
-      v-for="({ produtos, categoria }, index) in categoriaComProdutos.slice(1)"
-      :key="categoria.id"
-      :name="'categoria' + index"
-      @click="isModalOpen = true"
-      ref="sectionRef" :id="categoria.id"
-    >
-    <h1 class="text-headline-2 px-20 py-16 border-b border-neutral-30 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
-      <div>
-        <template v-for="produto in produtos" :key="produto.id">
+    <section class="produtos">
+      <template
+        v-for="({ produtos, categoria }, index) in categoriaComProdutos"
+        :key="categoria.id"
+      >
+        <div
+          :name="'categoria' + index"
+          @click="isModalOpen = true"
+          ref="sectionRef"
+          :id="categoria.id"
+          v-if="produtos.length"
+        >
+          <div class="titulo-categoria border-b border-neutral-30">
+            <h1 class="text-headline-2 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
+          </div>
           <CardProduto
             :id="produto.id"
             :title="produto.nome"
@@ -37,16 +44,14 @@
             :price="produto.preco"
             :image="produto.foto"
             @click:open="handleClickModalProduto"
-            
+            v-for="produto in produtos"
+            :key="produto.id"
           />
-        </template>
-      </div>
-    </div>
-
-    <!-- <q-tab-panels v-model="tab" animated swipeable clickable>
-      
-    </q-tab-panels> -->
+        </div>
+      </template>
+    </section>
   </div>
+
   <FooterMobile @openModalSacola="handleClickModalSacola" />
 </template>
 
@@ -60,27 +65,20 @@ import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
 
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
+import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
-const { categorias, produtos, categoriaComProdutos } = storeToRefs(
-  useCardapioStore()
-)
+const { categorias, categoriaComProdutos } = storeToRefs(useHomeClienteStore())
 
-const sectionRef = ref(null);
+const sectionRef = ref(null)
 
 const { restaurante } = storeToRefs(useRestauranteStore())
-const { getProdutos, getCategorias, getItemProduto } = useCardapioStore()
+const { getProdutos, getCategorias } = useHomeClienteStore()
 
 const tab = ref('categoria0')
 const isModalOpen = ref(false)
-
-// function handleOpenModal() {
-//   console.log('handleOpenModal')
-//   modalProduto.value.dialogRef.show()
-// }
 
 function handleClickModalProduto(id) {
   // idAtivo.value = id
@@ -94,7 +92,7 @@ function handleClickModalSacola() {
 }
 
 function scrollToSection(sectionId) {
-  const section = sectionRef.value.filter(el => el.id === sectionId)[0]
+  const section = sectionRef.value.filter((el) => el.id === sectionId)[0]
   if (section) {
     section.scrollIntoView({ behavior: 'smooth' })
   }
@@ -114,4 +112,7 @@ const removeEventsWrapper = ref(false)
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
 </script>
 
-<style lang="sass"></style>
+<style lang="sass">
+.titulo-categoria
+  padding: 1rem 1.25rem
+</style>
