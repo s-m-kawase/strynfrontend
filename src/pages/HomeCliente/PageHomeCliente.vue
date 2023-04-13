@@ -21,7 +21,6 @@
         </div>
       </div>
     </q-header>
-
     <section class="produtos">
       <template
         v-for="({ produtos, categoria }, index) in categoriaComProdutos"

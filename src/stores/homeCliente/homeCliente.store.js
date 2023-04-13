@@ -48,6 +48,11 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
 
   /* Funções de get */
   let controller
+
+  /**
+   * @description Função que busca os produtos
+   * @param {number} id
+   */
   async function getProdutos(id) {
     console.log({ idProduto: id })
 
@@ -71,6 +76,11 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     }
   }
 
+  /**
+   * @description Função que busca os grupos de complementos
+   * @param {number} id
+   */
+
   async function getGrupoComplementos(id) {
     try {
       isLoading.value = true
@@ -88,6 +98,11 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
       isLoading.value = false
     }
   }
+
+  /**
+   * @description Função que busca um único produto
+   * @param {number} id
+   */
 
   async function getItemProduto(id) {
     try {
@@ -107,8 +122,8 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   }
 
   /**
-   *
-   **/
+   * @description Função que busca categorias
+   */
 
   async function getCategorias() {
     try {
@@ -125,16 +140,29 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     }
   }
 
-  /* Funções de setter */
+  /**
+   * @description Função que seta os produtos dentro do estado a partir do resultado da requisição
+   * @param {Array} value
+   */
 
   async function setProdutos(value) {
     produtos.value = value
     produtosPorCategoria.value = produtos.value
   }
 
+  /**
+   * @description Função que seta os grupos de complementos dentro do estado a partir do resultado da requisição
+   * @param {Array} value
+   */
+
   async function setGruposComplementos(value) {
     gruposComplementos.value = value
   }
+
+  /**
+   * @description Função que seta um unico produto dentro do estado a partir do resultado da requisição
+   * @param {Object} value
+   */
 
   async function setItemProduto(obj) {
     itemProduto.value = {
@@ -152,6 +180,11 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
       opcao: obj.opcao,
     }
   }
+
+  /**
+   * @description Função que seta as categorias dentro do estado a partir do resultado da requisição
+   * @param {Array} value
+   */
 
   async function setCategorias(value) {
     categorias.value = [...categorias.value, ...value]
