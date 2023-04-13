@@ -12,6 +12,7 @@
   />
 
   <ModalProduto
+    v-if="stateModalProduto.id"
     :state="stateModalProduto"
     :open="openModalProduto"
     :close="closeModalProduto"
@@ -23,6 +24,9 @@ import { provide, ref } from 'vue'
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import useModal from 'src/composables/useModal'
+import { useSacolaStore } from 'src/stores/sacola/sacola.store'
+
+const { sacola } = useSacolaStore()
 
 const {
   state: stateModalProduto,
@@ -59,4 +63,5 @@ provide('modalSacola', {
     setState: setStateModalSacola,
   },
 })
+provide('sacola', { sacola })
 </script>

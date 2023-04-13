@@ -69,25 +69,25 @@ import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
+const {modalSacola} = inject('modalSacola');
+
 const { categorias, categoriaComProdutos } = storeToRefs(useHomeClienteStore())
-
-const sectionRef = ref(null)
-
 const { restaurante } = storeToRefs(useRestauranteStore())
 const { getProdutos, getCategorias } = useHomeClienteStore()
+const { getRestaurante } = useRestauranteStore();
 
+
+const sectionRef = ref(null)
 const tab = ref('categoria0')
 const isModalOpen = ref(false)
 
 function handleClickModalProduto(id) {
-  // idAtivo.value = id
-  // console.log(modalProduto.value, 'MODAL PRODUTO')
-  // modalProduto.value.dialogRef.show()
   modalProduto.open({ id })
 }
 
 function handleClickModalSacola() {
-  // modalSacola.value.dialogRef.show()
+  modalSacola.open();
+
 }
 
 function scrollToSection(sectionId) {
@@ -98,6 +98,7 @@ function scrollToSection(sectionId) {
 }
 
 onMounted(async () => {
+  await getRestaurante();
   await getProdutos()
   await getCategorias()
   console.log('montou')

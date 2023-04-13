@@ -5,6 +5,7 @@
       class="counter-wrapper border border-neutral-30 top-0 right-0 bg-white"
     >
       <button
+        :class="{'pointer-events-none opacity-20':disableDecrement}"
         type="button"
         class="w-32 h-32 p-0 grid place-items-center"
         @click.prevent.stop="
@@ -19,11 +20,13 @@
       </button>
 
       <q-input
+        :readonly="true"
         :model-value="modelValue"
         @update:model-value="handleInputChange"
         class="text-neutral-100 w-32"
       ></q-input>
       <button
+        :class="{'pointer-events-none opacity-20':disableAdd}"
         type="button"
         class="w-32 h-32 p-0 grid place-items-center"
         @click.prevent.stop="() => $emit('update:model-value', modelValue + 1)"
@@ -49,6 +52,16 @@ const props = defineProps({
     default: 0,
   },
   value: [Number, String],
+
+  disableAdd:{
+    type:Boolean,
+    default:false
+  },
+  disableDecrement: {
+    type:Boolean,
+    default:false
+  }
+
 })
 const emit = defineEmits(['update:model-value'])
 

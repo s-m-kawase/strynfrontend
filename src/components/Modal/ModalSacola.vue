@@ -22,12 +22,11 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { inject, ref } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
 
 const props = defineProps({
-  idAtivo: [Number, String],
   /**
    *  Estado que vem do composable
    */
@@ -35,5 +34,9 @@ const props = defineProps({
   open: { type: Function, required: true },
   close: { type: Function, required: true },
 })
+
+
+
+const { sacola } = inject('sacola')
 
 </script>

@@ -12,7 +12,7 @@
             <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
           </button>
         </div>
-        <div class="border-b border-neutral-30 mt-16">
+        <!-- <div class="border-b border-neutral-30 mt-16">
           <q-tabs
             v-model="tab"
             class="text-neutral-75 dark:text-white/90 h-40 text-paragraph-1 w-max"
@@ -22,7 +22,7 @@
             <q-tab name="detalhes" label="Detalhes"></q-tab>
             <q-tab name="complementos" label="Complementos"></q-tab>
           </q-tabs>
-        </div>
+        </div> -->
       </div>
       <q-form
         ref="form"
@@ -31,7 +31,7 @@
       >
         <q-tab-panels v-model="tab" animated style="height: 100%">
           <q-tab-panel name="detalhes">
-            <ModalCardapioTabDetalhesEdit
+            <ModalProdutoEditInputs
               v-model:categoria="itemProduto.categoria"
               v-model:nome="itemProduto.nome"
               v-model:descricao="itemProduto.descricao"
@@ -40,17 +40,17 @@
               v-model:tamanho_fome="itemProduto.tamanho_fome"
             />
           </q-tab-panel>
-          <q-tab-panel name="complementos">
+          <!-- <q-tab-panel name="complementos">
             <ModalCardapioTabComplementosEdit
               v-model:opcao="itemProduto.opcao"
               v-model:grupo_complemento="itemProduto.grupo_complemento"
             />
-          </q-tab-panel>
+          </q-tab-panel> -->
         </q-tab-panels>
-        <CurrentGroupComplements
+        <!-- <CurrentGroupComplements
           :grupos="itemProduto?.grupo_read"
           v-if="itemProduto.opcao"
-        />
+        /> -->
 
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
@@ -72,8 +72,9 @@ import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import CurrentGroupComplements from './ModalCardapioTabs/CurrentGroupComplements.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
-import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
+// import ModalCardapioTabDetalhesEdit from './ModalCardapioTabs/ModalCardapioTabDetalhesEdit.vue'
+// import ModalCardapioTabComplementosEdit from './ModalCardapioTabs/ModalCardapioTabComplementosEdit.vue'
+import ModalProdutoEditInputs from './ModalProdutoEditInputs.vue'
 const { itemProduto, categoriaSelecionada } = storeToRefs(useCardapioStore())
 
 const setProdutoEditado = inject('setProdutoEditado')

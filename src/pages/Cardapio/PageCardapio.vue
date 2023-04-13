@@ -82,13 +82,13 @@
     </q-page-container>
   </q-layout>
 
-  <ModalCardapioCreate
+  <ModalProdutoCreate
     ref="modal"
     :position="position"
     v-model="modalProdutoCreateIsOpen"
   />
 
-  <ModalCardapioEdit
+  <ModalProdutoEdit
     ref="modal"
     :position="position"
     v-model="modalProdutoEditIsOpen"
@@ -117,8 +117,10 @@ import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
-import ModalCardapioCreate from 'src/components/Cardapio/ModalCardapioCreate/ModalCardapioCreate.vue'
-import ModalCardapioEdit from 'src/components/Cardapio/ModalCardapioEdit/ModalCardapioEdit.vue'
+import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
+import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProdutoEdit.vue'
+// // import ModalCardapioCreate from 'src/components/Cardapio/ModalCardapioCreate/ModalCardapioCreate.vue'
+// import ModalCardapioEdit from 'src/components/Cardapio/ModalCardapioEdit/ModalCardapioEdit.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
@@ -225,7 +227,7 @@ body
   --bottom-size: 3rem
 
 .cardapio-page-container
-  margin-left: var(--Nv0-sidebar-width)
+  // margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
   .titulo

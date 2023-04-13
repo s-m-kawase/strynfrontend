@@ -5,6 +5,7 @@ import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
+import { NotifyError, NotifySucess } from 'src/boot/Notify'
 
 const { URLS } = api.defaults
 
@@ -236,28 +237,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       )
 
       await getProdutos(categoriaID)
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Produto editado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+
+      NotifySucess('Produto editado com sucesso.')
       modal.value.dialogRef.hide()
+
       return data.value
     } catch (err) {
-      console.log(err)
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao editar produto, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifyError('Erro ao editar produto, tente novamente.')
       return err
     }
   }
@@ -269,7 +255,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
-
+    // console.log(obj, 'jswhbaqdkjhasjkdhjskdh')
+    // formData.append('categoria', obj.categoria.id)
     obj.categoria.map((item) => {
       formData.append('categoria', item.id)
       return item.id
