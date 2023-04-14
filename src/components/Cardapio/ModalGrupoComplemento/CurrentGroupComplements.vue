@@ -44,7 +44,7 @@
           >
             <div class="flex justify-between items-center w-full">
               <div class="flex items-center gap-12">
-                {{ complemento.foto }}
+         
                 <img
                   class="w-[84px] h-[64px] rounded-md"
                   :src="
