@@ -26,7 +26,7 @@
      
       <CurrentGroupComplements
         :grupos="itemProduto?.grupo_read"
-        v-if="itemProduto.opcao"
+        v-if="itemProduto.opcao && itemProduto?.grupo_read.length > 0 "
       />
 
 

@@ -89,7 +89,7 @@
             class="shadow-sm !p-0 w-32 h-32 !text-24"
             @click="openProdutoEditModal(props.row.id)"
           >
-          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]">
+          <q-tooltip class="text-sm" anchor="top middle" self="bottom middle" :offset="[10, 10]">
             Visualizar Produto
             
             </q-tooltip>
@@ -101,7 +101,7 @@
             class="shadow-sm !p-0 w-32 h-32 !text-24 ml-8"
             @click="openGrupoModalComplemento(props.row.id)"
           >
-          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]">
+          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]" class="text-sm">
             Adicione um complemento
             
         </q-tooltip>
