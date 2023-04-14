@@ -5,10 +5,10 @@
     href="#"
     class="item-sacola border border-neutral-30"
   >
-    <div>
+    <q-item-section>
       <p class="text-neutral-75 text-paragraph-4">{{ subtitle }}</p>
       <p class="text-neutral-100 text-title-6 mt-2">{{ title }}</p>
-    </div>
+    </q-item-section>
 
     <q-icon
       size="1.5rem"
@@ -16,6 +16,7 @@
       class="absolute right-12"
       v-show="showIcon"
     ></q-icon>
+
     <OButton tertiary size="sm" height="md" class="text-title-9">
       {{ buttonMessage }}
     </OButton>

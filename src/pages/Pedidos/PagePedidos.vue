@@ -163,7 +163,7 @@ body
   --bottom-size: 3rem
 
 .pedidos-page-container
-  margin-left: var(--Nv0-sidebar-width)
+  // margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
   .titulo

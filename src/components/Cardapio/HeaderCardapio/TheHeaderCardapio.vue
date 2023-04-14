@@ -39,7 +39,7 @@
             option-label="nome"
             size="lg"
             behavior="menu"
-            use-input
+          
             label="Categorias"
             :dropdown-icon="`img: ${arrowSelect}`"
             class="w-full mr-6 max-w-[320px]"

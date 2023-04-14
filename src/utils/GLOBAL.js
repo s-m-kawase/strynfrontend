@@ -1,6 +1,8 @@
 import gsap from 'gsap/dist/gsap'
 import { Notify } from 'quasar'
 export default {
+  URLSearch: new URLSearchParams(window.location.search),
+
   debounce: (time, fn, name) => {
     return (...args) => {
       clearTimeout(window[name])

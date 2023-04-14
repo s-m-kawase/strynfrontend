@@ -45,7 +45,7 @@
   </q-list>
 
   <q-footer bordered class="bg-white text-primary px-20 pt-12 pb-32">
-    <q-item clickable v-ripple class="flex flex-col px-0">
+    <q-item clickable v-ripple class="flex flex-col !p-0">
       <q-item-section
         class="flex flex-row justify-between items-center text-neutral-100 mt-4"
       >
@@ -54,8 +54,10 @@
       </q-item-section>
 
       <q-item-section class="!ml-0">
-        <OButton size="lg" primary type="submit" class="w-full mt-12">
-          Continuar
+        <OButton size="lg" primary type="submit" class="w-full mt-12 text">
+          <span class="text-paragraph-3 !font-normal">
+            Selecione a sua mesa
+          </span>
         </OButton>
       </q-item-section>
     </q-item>
@@ -72,6 +74,7 @@ import coca from 'src/assets/img/coca.png'
 import strogonoff from 'src/assets/img/strogonofff.png'
 import ProductItemLandscape from 'src/components/Product/ProductItemLandscape.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
+
 
 function handleClick(id) {
   console.log(id)

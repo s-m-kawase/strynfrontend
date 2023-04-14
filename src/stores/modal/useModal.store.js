@@ -12,6 +12,7 @@ export const useModalStore = defineStore('modalStore', () => {
   const modalComplementoCreateIsOpen = ref(false)
   const modalPedidoViewIsOpen = ref(false)
   const modalFinancaViewIsOpen = ref(false)
+  const modalGrupoComplementoIsOpen = ref(false)
   const position = ref('right')
   const situationModal = ref('')
 
@@ -26,6 +27,12 @@ export const useModalStore = defineStore('modalStore', () => {
 
     await getItemProduto(id)
     modalProdutoEditIsOpen.value = true
+
+  }
+
+  const openGrupoModalComplemento = async (id)=>{
+    await getItemProduto(id)
+    modalGrupoComplementoIsOpen.value = true
 
   }
 
@@ -55,12 +62,14 @@ export const useModalStore = defineStore('modalStore', () => {
     modalComplementoCreateIsOpen,
     modalPedidoViewIsOpen,
     modalFinancaViewIsOpen,
+    modalGrupoComplementoIsOpen,
     openProdutoCreateModal,
     openProdutoEditModal,
     openCategoriaCreateModal,
     openComplementoCreateModal,
     openFinancaViewModal,
-    openPedidoViewModal
+    openPedidoViewModal,
+    openGrupoModalComplemento
   }
 
 })

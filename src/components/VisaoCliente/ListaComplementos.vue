@@ -6,56 +6,57 @@
   />
 
   <section class="flex flex-col divide-y">
-    <ItemListaComplemento
-      :model-value="quantityComplement"
-      @update:model-value="updateQuantityComplement"
+    <ListaComplementoItem
       v-for="complemento in grupo_complemento.complemento_read"
+      :model-value="complemento.qnt"
       :key="complemento.id"
       :value="1"
       :title="complemento.nome"
       :img="complemento.foto"
       :price="complemento.preco"
       type="multiple"
+      @update:model-value="(qnt) => handleClickItem({qnt, complemento_read_ID: complemento.id})"
+      :quantidade-maxima="qntMaxima"
     />
   </section>
 
   <!-- <ItemListaCompĺemento
       :model-value="model"
       @update:model-value="(value) => (model = value)"
-      value="2"
+    value="2"
       title="1° Mal passada"
       type="single"
     /> -->
 </template>
 
 <script setup>
-import { ref, watch } from 'vue'
+import { ref, watch, computed } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import HeaderComplemento from 'src/components/Header/HeaderComplemento.vue'
-import ItemListaComplemento from 'src/components/VisaoCliente/ItemListaComplemento.vue'
+import ListaComplementoItem from 'src/components/VisaoCliente/ListaComplementoItem.vue'
 
 const { FMoney } = GLOBAL
-const quantityComplement = ref(0)
+const emit = defineEmits(['update:model-value'])
 
-function updateQuantityComplement(value) {
-  console.log('chegou aqui', value)
-  quantityComplement.value = value
-}
+const props = defineProps({ grupo_complemento: Object, form: undefined })
 
-const props = defineProps({
-  grupo_complemento: Object,
-  form: undefined,
+const qntMaxima = computed(() => {
+  return props.grupo_complemento.quantidade_maxima 
+  // subtraçao
+  // da quantidade adicionada 
+  // com a quantidade maxima do complemento 
+  // com quantidade maxima  do grupo 
+  // com quantidade total adicionada
+
+
 })
 
-console.log(props.grupo_complemento.complemento_read)
 
-watch(
-  () => quantityComplement,
-  (v) => {
-    const a = props.form
-  },
-  { deep: true }
-)
+function handleClickItem({qnt, complemento_read_ID}) {
+  emit('update:model-value', {qnt, complemento_read_ID})
+  
+}
+
 </script>
 
 <style lang="sass" scoped></style>
