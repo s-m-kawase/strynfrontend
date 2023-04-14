@@ -56,7 +56,6 @@
             @click="handleRequest"
             >Salvar alterações</OButton
           >
-          <!-- :disabled="!formIsValid" -->
         </q-card-actions>
       </q-form>
     </o-card>
@@ -64,7 +63,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, provide, onUpdated } from 'vue'
+import { ref, watch, provide, onUpdated } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -73,7 +72,6 @@ import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplement
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 const {
-  setNovoGrupoComplemento,
   novoGrupoComplemento,
   editarGrupoComplemento,
 } = useCardapioStore()
@@ -83,6 +81,7 @@ const tab = ref('detalhes')
 
 const modal = ref(null)
 const formIsValid = ref(false)
+
 onUpdated(() => {
   tab.value = 'detalhes'
 })
@@ -127,12 +126,12 @@ watch(
 )
 
 provide('inputGrupoComplemento', inputGrupoComplemento.value)
-
 const handleRequest = () => {
   if (!formIsValid.value) return
   if (!inputGrupoComplemento.value.id) {
     novoGrupoComplemento(modal.value)
   } else {
+    console.log(modal.value, 'hgashdjgashjdghjds')
     editarGrupoComplemento(modal.value)
   }
 }

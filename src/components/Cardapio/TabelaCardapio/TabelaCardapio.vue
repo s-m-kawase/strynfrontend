@@ -78,6 +78,7 @@
               setStatusVenda(props.row.id, props.row.status_venda)
             "
           >
+   
           </o-button-table>
         </q-td>
         <q-td key="acoes" :props="props">
@@ -88,6 +89,23 @@
             class="shadow-sm !p-0 w-32 h-32 !text-24"
             @click="openProdutoEditModal(props.row.id)"
           >
+          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]">
+            Visualizar Produto
+            
+            </q-tooltip>
+          </o-button>
+          <o-button
+            size="sm"
+            secondary
+            icon="sym_r_add"
+            class="shadow-sm !p-0 w-32 h-32 !text-24 ml-8"
+            @click="openGrupoModalComplemento(props.row.id)"
+          >
+          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]">
+            Adicione um complemento
+            
+        </q-tooltip>
+             
           </o-button>
         </q-td>
       </q-tr>
@@ -124,6 +142,7 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
+const openGrupoModalComplemento = inject("openGrupoModalComplemento");
 
 const $q = useQuasar()
 

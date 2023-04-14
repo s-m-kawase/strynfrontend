@@ -156,6 +156,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    */
 
   async function setGruposComplementos(value) {
+
     gruposComplementos.value = value
   }
 

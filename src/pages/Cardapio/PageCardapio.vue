@@ -94,6 +94,12 @@
     v-model="modalProdutoEditIsOpen"
   />
 
+  <ModalGrupoComplemento
+  ref="modal"
+    :position="position"
+    v-model="modalGrupoComplementoIsOpen"
+  />
+
   <ModalCategoria
     ref="modal"
     :position="position"
@@ -123,6 +129,7 @@ import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProd
 // import ModalCardapioEdit from 'src/components/Cardapio/ModalCardapioEdit/ModalCardapioEdit.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
+import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento/ModalGrupoComplemento.vue';
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
@@ -148,6 +155,7 @@ const {
   openProdutoEditModal,
   openCategoriaCreateModal,
   openComplementoCreateModal,
+  openGrupoModalComplemento
 } = useModalStore()
 
 const {
@@ -171,12 +179,14 @@ const {
   modalProdutoEditIsOpen,
   modalCategoriaCreateIsOpen,
   modalComplementoCreateIsOpen,
+  modalGrupoComplementoIsOpen
 } = storeToRefs(useModalStore())
 
 provide('openProdutoCreateModal', openProdutoCreateModal)
 provide('openProdutoEditModal', openProdutoEditModal)
 provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
+provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
 
 const options = ref([])
