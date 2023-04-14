@@ -9,8 +9,8 @@ import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
 
-import PageResumoDeItens from 'src/pages/Sacola/PageResumoDeItens.vue'
-import PageSelecioneMesa from 'src/pages/Sacola/PageSelecioneMesa.vue'
+import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
+import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
 
 const routes = [
   {
@@ -73,16 +73,17 @@ const routes = [
           breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
         },
       },
-      {
-        path: '/cliente/resumo',
-        name: 'resumo',
-        component: PageResumoDeItens,
-        meta: {
-          breadcrumbs: [{ label: 'Resumo de itens', name: 'resumo' }],
 
-          title: 'Produto',
-        },
-      },
+      // {
+      //   path: '/cliente/resumo',
+      //   name: 'resumo',
+      //   component: PageResumoDeItens,
+      //   meta: {
+      //     breadcrumbs: [{ label: 'Resumo de itens', name: 'resumo' }],
+
+      //     title: 'Produto',
+      //   },
+      // },
 
       {
         path: '/formapagamento',
@@ -96,16 +97,27 @@ const routes = [
           title: 'Produto',
         },
       },
-      // {
-      //   path: '/sacola',
-      //   name: 'sacola',
-      //   component: PageResumoDeItens,
-      //   meta: {
-      //     breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
+      /*   {
+        path: '/sacola/resumo/:id',
+        name: 'resumo',
+        component: ModalSacolaResumoItem,
 
-      //     title: 'Produto',
-      //   },
-      // },
+        meta: {
+          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
+
+          title: 'Produto',
+        },
+      }, */
+      /* {
+        path: '/sacola/pagamento/:id',
+        name: 'sacola',
+        component: ModalSacolaResumoItem,
+        meta: {
+          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
+
+          title: 'Produto',
+        },
+      }, */
     ],
   },
 

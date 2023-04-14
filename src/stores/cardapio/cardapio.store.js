@@ -5,6 +5,7 @@ import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
+import { NotifyError, NotifySucess } from 'src/boot/Notify'
 
 const { URLS } = api.defaults
 
@@ -106,9 +107,15 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   /* Funções de get */
-
+  let controller
   async function getProdutos(id) {
-    console.log(id)
+
+
+    if (controller?.signal && !controller.signal.aborted) {
+      controller.abort()
+    }
+    controller = new AbortController()
+
     try {
       isLoading.value = true
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
@@ -133,6 +140,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
           page_size: 999,
         },
       })
+
+   
       await setGruposComplementos(data.results)
       return data
     } catch (err) {
@@ -203,7 +212,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function setProdutoEditado(id, categoriaID, modal) {
-    console.log('ITEM', itemProduto.value.grupo_complemento)
+
 
     try {
       const formData = new FormData()
@@ -230,28 +239,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       )
 
       await getProdutos(categoriaID)
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Produto editado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+
+      NotifySucess('Produto editado com sucesso.')
       modal.value.dialogRef.hide()
+
       return data.value
     } catch (err) {
-      console.log(err)
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao editar produto, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifyError('Erro ao editar produto, tente novamente.')
       return err
     }
   }
@@ -264,6 +258,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
 
+    // formData.append('categoria', obj.categoria.id)
     obj.categoria.map((item) => {
       formData.append('categoria', item.id)
       return item.id
@@ -287,45 +282,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       handleCategoria(id)
       modal.value.dialogRef.hide()
 
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Produto cadastrado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
-
+      NotifySucess('Produto cadastrado com sucesso.')
       return data
     } catch (e) {
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao cadastrar produto, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
-      return data
-    }
-  }
-
-  async function setNovoGrupoComplemento(obj) {
-    const formData = new FormData()
-    formData.append('nome', obj.nome)
-    formData.append('obrigatoriedade', obj.obrigatoriedade)
-    formData.append('quantidade_minima', obj.quantidade_minima)
-    formData.append('quantidade_maxima', obj.quantidade_minima)
-    try {
-      const { data } = await api.post(URLS.itens_cardapio, formData, {
-        headers: { 'Content-type': 'multipart/form-data' },
-      })
-      gruposComplementos.value.unshift(data.results)
-      await getGrupoComplementos()
-      return data.results
-    } catch (e) {
+      NotifyError('Erro ao cadastrar produto, tente novamente.')
       return data
     }
   }
@@ -372,29 +332,14 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         em_promocao: promocional,
       })
       categorias.value.push(data)
+      NotifySucess('Categoria cadastrada com sucesso.')
 
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Categoria cadastrada com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
       modal.value.dialogRef.hide()
       return true
     } catch (e) {
       console.log(e)
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao cadastrar categoria, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifyError('Erro ao cadastrar categoria, tente novamente.')
+
       return false
     }
   }
@@ -435,17 +380,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         ...inputGrupoComplemento.value,
         complemento: idComplementos,
       }
+
+
       await api.post(URLS.grupo_complemento, data)
 
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Grupo de complemento criado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifySucess('Grupo de complemento criado com sucesso.')
+
       modal.dialogRef.hide()
       clearComplementos()
       clearGpComplemento()
@@ -454,15 +394,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       if (err.response.data) {
         GLOBAL.printErrors(err.response.data)
       } else {
-        Notify.create({
-          type: 'error',
-          icon: '',
-          iconColor: '#fff',
-          message: 'Erro ao criar grupo de complemento, tente novamente.',
-          position: 'top-right',
-          timeout: 2000,
-          html: true,
-        })
+        NotifyError('Erro ao criar grupo de complemento, tente novamente.')
       }
     }
   }
@@ -478,26 +410,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
           headers: { 'Content-type': 'multipart/form-data' },
         }
       )
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Preço promocional atualizado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifySucess('Preço promocional atualizado com sucesso.')
+
       return data.value
     } catch (err) {
-      Notify.create({
-        type: 'error',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Erro ao tentar atualizar, tente novamente.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+      NotifyError('Erro ao tentar atualizar, tente novamente.')
+
       return err
     }
   }
@@ -537,6 +455,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         `${URLS.grupo_complemento}${data.id}/`,
         data
       )
+      
 
       itemProduto.value = {
         ...itemProduto.value,
@@ -549,16 +468,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       }
 
       await getGrupoComplementos()
+      NotifySucess('Grupo de complemento editado com sucesso.')
 
-      Notify.create({
-        type: 'success',
-        icon: '',
-        iconColor: '#fff',
-        message: 'Grupo de complemento editado com sucesso.',
-        position: 'top-right',
-        timeout: 2000,
-        html: true,
-      })
+
       // clearComplementos()
       // clearGpComplemento()
       modal.dialogRef.hide()
@@ -566,15 +478,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       if (err.response.data) {
         GLOBAL.printErrors(err.response.data)
       } else {
-        Notify.create({
-          type: 'error',
-          icon: '',
-          iconColor: '#fff',
-          message: 'Erro ao editar grupo de complemento, tente novamente.',
-          position: 'top-right',
-          timeout: 2000,
-          html: true,
-        })
+        NotifyError('Erro ao editar grupo de complemento, tente novamente.')
       }
     }
   }
@@ -618,7 +522,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     gruposComplementos,
     setGruposComplementos,
     getGrupoComplementos,
-    setNovoGrupoComplemento,
     changePrecoPromocional,
     search,
     clearInputModels,

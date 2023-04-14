@@ -7,6 +7,7 @@
       title="-"
       buttonMessage="Selecione"
       :showIcon="false"
+      @click="handleClickModalMesa"
     />
 
     <ItemSacola
@@ -94,23 +95,46 @@
     </div>
   </q-list>
 
-  <div
-    class="mt-64 flex justify-center bg-white border-t border-t-neutral-30 py-8 px-20"
-  >
-    <q-btn color="primary" class="h-40 w-full px-20">
-      <p class="text-title-9">Selecione a forma de pagamento</p>
-    </q-btn>
-  </div>
+  <q-footer bordered class="bg-white text-primary px-20 pt-8 pb-32">
+    <q-item clickable v-ripple class="flex flex-col !p-0">
+      <q-item-section class="!ml-0">
+        <OButton size="lg" primary type="submit" class="w-full">
+          <span class="text-paragraph-3 !font-normal">
+            Selecione a sua mesa</span
+          >
+        </OButton>
+      </q-item-section>
+    </q-item>
+  </q-footer>
+  <ModalSelecaoMesa
+    ref="modalMesa"
+    :model-value="mesaSelecionada"
+    @update:mesa_selecionada="updateMesaSelecionada"
+  />
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
+
+const modalMesa = ref(Element)
+
+const mesaSelecionada = ref(null)
 
 function handleClick(id) {
   console.log(id)
+}
+
+function updateMesaSelecionada(value) {
+  mesaSelecionada.value = value
+  console.log(value)
+}
+
+function handleClickModalMesa() {
+  console.log('oi')
+  modalMesa.value.dialogRef.show()
 }
 </script>
 

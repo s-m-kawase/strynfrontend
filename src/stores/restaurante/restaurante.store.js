@@ -23,11 +23,10 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
     restaurante.value = value[0]
   }
 
-  onMounted(async () => {
-    await getRestaurante()
-  })
+
 
   return {
     restaurante,
+    getRestaurante
   }
 })

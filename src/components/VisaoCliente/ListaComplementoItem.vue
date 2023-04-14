@@ -53,8 +53,9 @@
 
       <InputNumberClienteComplemento
         class="absolute right-0 top-2/4 -translate-y-2/4"
-        @update:model-value="(value) => $emit('update:model-value', value)"
+        @update:model-value="handleClickInput"
         :model-value="modelValue"
+        :disableAdd="qntMaxima"
       />
     </div>
   </q-item>
@@ -65,7 +66,7 @@ export default { inheritAttrs: false }
 </script>
 
 <script setup>
-import { ref } from 'vue'
+import { ref , computed } from 'vue'
 import InputNumberClienteComplemento from 'src/components/Input/InputNumberClienteComplemento.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
@@ -80,12 +81,25 @@ const props = defineProps({
   type: String,
   img: String,
   price: String,
+  quantidadeMaxima: {
+    required:true,
+    type:Number,
+
+  }
+})
+const qntMaxima = computed(() => {
+  return props.modelValue + 1  >=  props.quantidadeMaxima
 })
 
 const emit = defineEmits(['update:model-value'])
 
 function handleClick() {
   if (props.modelValue === 0) emit('update:model-value', 1)
+}
+
+function handleClickInput(value) {
+  if(value  >=  props.quantidadeMaxima) return 
+  emit('update:model-value', value)
 }
 </script>
 

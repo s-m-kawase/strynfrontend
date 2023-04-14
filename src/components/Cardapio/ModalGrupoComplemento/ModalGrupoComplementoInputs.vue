@@ -38,12 +38,12 @@
             <div
               class="select-box min-w-[320px] max-w-[320px] w-full flex flex-nowrap"
             >
+      
               <o-select
                 class="w-full pb-0"
                 :model-value="grupo_complemento"
                 @update:model-value="
-                  (value) => emit('update:grupo_complemento', value)
-                "
+                  (value) => emit('update:grupo_complemento', value)"
                 :options="
                   gruposComplementos.map((gp) => ({
                     value: gp.id,
@@ -82,7 +82,7 @@
 </template>
 
 <script setup>
-import { ref, inject } from 'vue'
+import {inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
@@ -109,6 +109,8 @@ function ruleSelectComplementos(val) {
     return 'Você deve escolher uma categoria!'
   }
 }
+
+
 
 const emit = defineEmits(['update:opcao', 'update:grupo_complemento'])
 </script>

@@ -21,14 +21,12 @@
 <script setup>
 import { ref, inject } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useDarkMode } from 'src/stores/darkMode'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useRouter } from 'vue-router'
 import OInput from 'src/components/Input/OInput.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
-const dark = useDarkMode()
 
 async function logout() {
   auth.logout()
