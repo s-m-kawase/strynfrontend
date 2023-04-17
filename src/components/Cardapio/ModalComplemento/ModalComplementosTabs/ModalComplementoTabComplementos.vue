@@ -3,7 +3,7 @@
     <q-scroll-area style="height: 100%">
       <section class="px-24 pb-24">
         <div
-          class="p-24 pt-48 border relative border-neutral-30 rounded-md mt-32 item-complemento"
+          class="p-24 border relative border-neutral-30 rounded-md mt-32 item-complemento"
           v-for="(complemento, i) in complementos"
           :key="complemento.id"
         >
@@ -95,8 +95,7 @@
         </div>
         <div class="btn-container flex justify-end mt-16">
           <o-button secondary size="lg" @click="newItem"
-            >Novo complemento</o-button
-          >
+            >Novo complemento</o-button>
         </div>
       </section>
     </q-scroll-area>
