@@ -89,7 +89,7 @@
   />
 
   <ModalProdutoEdit
-    ref="modal"
+  ref="modal"
     :position="position"
     v-model="modalProdutoEditIsOpen"
   />

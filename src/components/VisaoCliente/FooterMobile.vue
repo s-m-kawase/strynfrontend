@@ -22,11 +22,13 @@
         title="Início"
         name="inicio"
         icon="svguse:/icons.svg#icon-home"
+        to="/cliente/visao-geral"
       />
       <ItemMenu
         title="Buscar"
         name="buscar"
         icon="svguse:/icons.svg#icon-search"
+        to="/busca"
       />
       <ItemMenu
         title="Pedidos"
@@ -45,6 +47,7 @@
 <script setup>
 import { ref } from 'vue'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
+
 
 const menuTab = ref('inicio')
 </script>

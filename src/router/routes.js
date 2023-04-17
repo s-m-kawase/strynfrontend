@@ -8,6 +8,7 @@ import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
+import PageBusca from 'src/pages/Busca/PageBusca.vue'
 
 import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -95,6 +96,18 @@ const routes = [
           ],
 
           title: 'Produto',
+        },
+      },
+      {
+        path: '/busca',
+        name: 'busca',
+        component: PageBusca ,
+        meta: {
+          breadcrumbs: [
+            { label: '', name: 'Busca' },
+          ],
+
+          title: 'Buscar',
         },
       },
       /*   {
