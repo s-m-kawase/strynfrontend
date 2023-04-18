@@ -1,12 +1,13 @@
 <template>
-  <div class="pt-[100px] px-20">
+  <div class="p-20">
     <div class="grid grid-cols-2 gap-12">
       <CardCategoria
         v-for="categoria in categorias"
         :key="categoria.id"
         :nome="categoria.nome"
         :id="categoria.id"
-        @click="$emit('openModalCategoriaBusca')"
+        @click="$emit('openModalCategoriaBusca', '2', categoria)"
+        
       />
     </div>
   </div>

@@ -1,37 +1,45 @@
 <template>
-
-  <HeaderMobileBusca />
-  <SelecaoCategoria @openModalCategoriaBusca="handleModalCategoriaBusca" />
-  <NaoEncontrado v-if="false"/>
-  
-  <FooterMobile />
+  <HeaderMobileBusca  v-model:searchTerm="searchTerm" />
+  <q-page-container>
+    <SelecaoCategoria @openModalCategoriaBusca="handleModalCategoriaBusca" />
+    <NaoEncontrado v-if="false" />
+  </q-page-container>
+  <FooterMobile @openModalSacola="modalSacola.open()" />
 </template>
 
 <script setup>
-import { ref, onMounted, provide, inject} from 'vue'
+import { ref, onMounted, provide, inject } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store';
+import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
-import SelecaoCategoria from 'src/components/Busca/SelecaoCategoria.vue';
+import SelecaoCategoria from 'src/components/Busca/SelecaoCategoria.vue'
 import HeaderMobileBusca from 'src/components/Busca/HeaderMobileBusca.vue'
 import NaoEncontrado from 'src/components/Busca/NaoEncontrado.vue'
-const {getCategorias} = useHomeClienteStore()
-const { categorias } = storeToRefs(useHomeClienteStore())
+
+const { getCategorias, getProdutos } = useHomeClienteStore()
+const { categorias, produtos } = storeToRefs(useHomeClienteStore())
 
 provide('categorias', categorias)
+provide('produtos', produtos)
 
 const { modalCategoriaBusca } = inject('modalCategoriaBusca')
 
-function handleModalCategoriaBusca() {
-  modalCategoriaBusca.open();
+const { modalSacola } = inject('modalSacola')
 
+function handleModalCategoriaBusca(tipo, categoria) {
+  modalCategoriaBusca.setState({
+    ...modalCategoriaBusca.state,
+    data: { tipo, produtos: produtos.value, categoria },
+  })
+  modalCategoriaBusca.open()
 }
 
 
+
+const searchTerm = ref('')
+
 onMounted(async () => {
   await getCategorias()
+  await getProdutos()
 })
-
-
-
 </script>

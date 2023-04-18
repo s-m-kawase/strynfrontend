@@ -45,7 +45,7 @@ provide('openFinancaViewModal', openFinancaViewModal)
 provide('temRepasse', temRepasse)
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 body
   --top-size-financeiro: calc(var(--header-base-height) + 3rem)

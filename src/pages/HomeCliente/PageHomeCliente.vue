@@ -32,6 +32,7 @@
           ref="sectionRef"
           :id="categoria.id"
           v-if="produtos.length"
+          class="bg-white"
         >
           <div class="titulo-categoria border-b border-neutral-30">
             <h1 class="text-headline-2 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
@@ -87,7 +88,6 @@ function handleClickModalProduto(id) {
 
 function handleClickModalSacola() {
   modalSacola.open();
-
 }
 
 function scrollToSection(sectionId) {
@@ -112,7 +112,7 @@ const removeEventsWrapper = ref(false)
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .titulo-categoria
   padding: 1rem 1.25rem
 </style>

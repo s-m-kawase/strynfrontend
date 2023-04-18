@@ -73,7 +73,7 @@ const dados = [
 ]
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .titulo
   margin-left: .75rem
   color: rgb(var(--neutral-100))

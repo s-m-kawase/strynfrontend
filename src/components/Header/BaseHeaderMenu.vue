@@ -1,8 +1,8 @@
 <template>
   <q-menu class="overflow-x-hidden">
-    <p class="px-16 pt-10 text-paragraph-2 text-start opacity-70 pb-8">
-      Seja Bem Vindo(a),<span class="capitalize">Qualquer um</span>
-    </p>
+    <!-- <p class="px-16 pt-10 text-paragraph-2 text-start opacity-70 pb-8">
+      Seja Bem Vindo(a)
+    </p> -->
     <q-separator />
     <q-list padding class="select-none min-w-[200px]">
       <q-item tag="label">

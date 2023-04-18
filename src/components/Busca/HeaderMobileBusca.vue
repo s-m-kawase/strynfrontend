@@ -4,11 +4,12 @@
           class="flex-1"
           size="lg"
           debounce="300"
-          v-model="search"
-          @update:model-value="$emit('search', search)"
+          :model-value="searchTerm"
+          @update:model-value="(value) => emit('update:searchTerm', value)"
           placeholder="Busque por categoria, nome.."
           clearable
           clear-icon="close"
+  
         >
           <template v-slot:prepend>
             <q-icon
@@ -17,31 +18,31 @@
               name="svguse:/icons.svg#icon-search"
             ></q-icon>
           </template>
-          </o-input>
-
-    <!-- <h2
-      class="header-title two-lines w-full text-title-9 text-neutral-80 max-w-[263px] mx-auto"
-    >
-      {{ title }}
-    </h2> -->
-
+    </o-input>
+  
+    <OButton type="button"  class="w-full text-paragraph-5 bg-alert-green" size="md" v-if="false">
+      Item adicionado à sacola
+    </OButton>
   </q-header>
 </template>
 
 <script setup>
-import { NotifyError } from 'src/boot/Notify'
-import { ref } from 'vue'
 import OInput from 'src/components/Input/OInput.vue'
-
-const search = ref('')
+import OButton from 'src/components/Button/OButton.vue'
 
 
 const props = defineProps({
   title: String,
   showButton: Boolean,
+  searchTerm: String,
 })
 
-const emit = defineEmits(['click:close', "click:limpar"])
+const emit = defineEmits([
+  'click:close',
+  'click:limpar',
+  'update:searchTerm',
+  'handleSearch',
+])
 
 // function handleClick(id) {
 //   emit('click:clear', id)
