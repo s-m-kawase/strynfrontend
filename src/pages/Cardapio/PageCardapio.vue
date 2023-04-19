@@ -1,10 +1,10 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-cardapio">
+
     <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
     <BaseHeader></BaseHeader>
-    <q-page-container
-      class="cardapio-page-container"
-      style="padding-top: var(--top-size-cardapio)"
+    <div
+      class="cardapio-page-container pt-48"
+
     >
       <div class="main-container">
         <div class="border border-neutral-30 rounded-md overflow-hidden">
@@ -79,8 +79,8 @@
         </div>
       </div>
       <router-view />
-    </q-page-container>
-  </q-layout>
+    </div>
+
 
   <ModalProdutoCreate
     ref="modal"
@@ -117,7 +117,6 @@
 import { ref, onMounted, watch, provide, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
@@ -125,14 +124,13 @@ import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
 import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
 import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProdutoEdit.vue'
-// // import ModalCardapioCreate from 'src/components/Cardapio/ModalCardapioCreate/ModalCardapioCreate.vue'
-// import ModalCardapioEdit from 'src/components/Cardapio/ModalCardapioEdit/ModalCardapioEdit.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento/ModalGrupoComplemento.vue';
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
+
 
 const { changeStatusCategoria } = useCardapioStore()
 
@@ -189,6 +187,7 @@ provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
 
+
 const options = ref([])
 
 const setInitialValues = () => {
@@ -201,17 +200,6 @@ function searchTerm(val) {
   termoBusca.value = val
 }
 
-// function filtrarPorStatus() {
-//   if (filtro.value === true) {
-//     produtosPorCategoria.value = produtosPorCategoria.value.sort(
-//       (a, b) => Number(b.status_venda) - Number(a.status_venda)
-//     )
-//   } else {
-//     produtosPorCategoria.value = produtosPorCategoria.value.sort(
-//       (a, b) => Number(a.status_venda) - Number(b.status_venda)
-//     )
-//   }
-// }
 
 watch(
   () => options.value,

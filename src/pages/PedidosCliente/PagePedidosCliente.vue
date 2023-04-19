@@ -24,6 +24,7 @@
         <q-tab-panel name="andamento">
           <TabAndamento/>
         </q-tab-panel>
+
       </q-tab-panels>
     </q-page>
   </q-page-container>
@@ -41,6 +42,8 @@ import ItemPedidoCliente from 'src/components/PedidosCliente/ItemPedidoCliente.v
 import TabAndamento from 'src/components/PedidosCliente/TabAndamento.vue'
 
 const { modalCategoriaBusca } = inject('modalCategoriaBusca')
+
+
 
 const { modalSacola } = inject('modalSacola')
 

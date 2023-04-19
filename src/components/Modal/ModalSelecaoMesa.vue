@@ -1,20 +1,36 @@
 <template>
   <q-dialog
-    transition-show="slide-left"
-    transition-hide="slide-right"
+    transition-show="slide-up"
+    transition-hide="slide-down"
     transition-duration="250"
-    ref="dialogRef"
-    :seamless="true"
+    :model-value="state.open"
+    :seamless="false"
+    :full-width="true"
+    position="bottom"
+    class="h-full"
+    @update:model-value="close()" 
   >
-    <q-layout view="hHh lpr lFf" class="w-full h-screen bg-white">
-      <o-radio
-        size="sm"
-        val="3"
-        label="Mesa 01"
-        :model-value="mesaSelecionada"
-        @update:model-value="(value) => emit('update:mesa_selecionada', value)"
-      ></o-radio>
-    </q-layout>
+
+    <q-card class="rounded-s-xl pt-32 px-20 h-[75vh]">
+      <div class="titulo">
+        <h3 class="text-title-5">Selecione a mesa</h3>
+      </div>
+      <div class="mt-12">
+        <q-item clickable v-ripple class="!px-0 border-b border-neutral-30" v-for="mesa in state.data.mesas" :key="mesa.id">
+          <o-radio
+            size="sm"
+            :val="mesa.numero"
+            v-model="mesa_selecionada"
+            :label="mesa.nome"
+            class="w-full"
+          ></o-radio>
+  
+        </q-item>
+
+      </div> 
+    </q-card>
+
+
   </q-dialog>
 </template>
 
@@ -37,8 +53,24 @@ const props = defineProps({
   close: { type: Function, required: true },
 })
 
+const mesa_selecionada = ref(null)
+
 console.log(props.state)
 const emit = defineEmits(['update:mesa_selecionada'])
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.q-dialog__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-color: #f8f9fa;
+}
+
+
+.my-dialog-content{
+  display: none !important;
+}
+
+
+</style>

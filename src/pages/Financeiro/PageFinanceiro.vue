@@ -1,7 +1,6 @@
 <template>
   <div
-    class="financeiro-page-container"
-    style="padding-top: var(--top-size-financeiro)"
+    class="financeiro-page-container pt-48"
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">

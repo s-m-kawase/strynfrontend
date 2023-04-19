@@ -1,6 +1,6 @@
 <template>
   <div class="p-20">
-    <div class="time border border-neutral-30 rounded-md">
+    <div class="time ">
       <div class="time-header">
         <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
         <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
@@ -15,14 +15,17 @@
         </OButton>
       </div>
     </div>
-    <div class="card-mesa border border-neutral-30 mt-12">
+
+    <div class="card-mesa mt-12">
       <div class="flex items-center justify-between">
         <div class="col-1">
           <p class="text-neutral-75 text-paragraph-4">Você está na mesa</p>
           <p class="text-neutral-80 text-paragraph-1 inline-flex items-center">01</p>
         </div>
         <div class="col-2">
-          <OButton tertiary size="md">
+          <OButton tertiary size="md" 
+            @click="handleClickModalMesa"
+          >
             <span class="text-paragraph-3 !font-normal">
             Trocar
           </span>
@@ -33,7 +36,7 @@
 
     </div>
 
-    <CardDetalhesPedido class="mt-6"/>
+    <CardDetalhesPedido class="mt-12"/>
     <CardResumoValores/>
     <CardPagamento class="mt-6"/>
  
@@ -41,14 +44,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, inject } from 'vue';
 import OButton from 'src/components/Button/OButton.vue';
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardDetalhesPedido from './CardDetalhesPedido.vue';
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue';
 
+const  {modalSelecaoMesa } = inject('modalSelecaoMesa')
+
 const progress = ref(0.5)
 
+
+function handleClickModalMesa() {
+  modalSelecaoMesa.open()
+}
 </script>
 
 <style lang="sass" scoped>
@@ -57,6 +66,8 @@ const progress = ref(0.5)
   flex-direction: column
   padding: .75rem
   background: #fff
+  border: 1px solid rgba(var(--neutral-30), 1)
+  border-radius: .375rem
   &-header
     display: flex
     justify-content: space-between
@@ -65,6 +76,8 @@ const progress = ref(0.5)
 .card-mesa
   background-color: rgba(var(--white), 1)
   padding: .75rem
+  border: 1px solid rgba(var(--neutral-30), 1)
+  border-radius: .375rem
 
 
 </style>

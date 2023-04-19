@@ -87,24 +87,25 @@ const mesas = ref([
   {
     id: 0,
     nome: 'Mesa 1',
-    selecionada: false,
+    numero: 1,
   },
   {
     id: 1,
     nome: 'Mesa 2',
-    selecionada: false,
+    numero: 2,
+
   },
   {
     id: 2,
     nome: 'Mesa 3',
-    selecionada: false,
+    numero: 3,
   },
 ])
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
-setStateModalSelecaoMesa({ name: 'modal_selecao_mesa', mesas: mesas.value })
+setStateModalSelecaoMesa({  data: {mesas: mesas.value} })
 
 provide('modalProduto', {
   modalProduto: {
@@ -134,11 +135,11 @@ provide('modalCategoriaBusca', {
 })
 
 provide('modalSelecaoMesa', {
-  ModalSelecaoMesa: {
-    state: stateModalCategoriaBusca,
-    open: openModalCategoriaBusca,
-    close: closeModalCategoriaBusca,
-    setState: setModalCategoriaBusca,
+  modalSelecaoMesa: {
+    state: stateModalSelecaoMesa,
+    open: openModalSelecaoMesa,
+    close: closeModalSelecaoMesa,
+    setState: setStateModalSelecaoMesa,
   },
 })
 
