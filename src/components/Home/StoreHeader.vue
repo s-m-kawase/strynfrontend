@@ -3,8 +3,8 @@
     <div class="flex items-center justify-between w-full py-40">
       <div class="main-container">
         <div class="flex items-center">
-          <q-avatar size="4rem" v-if="restaurante">
-            <q-img :src="restaurante_logo" alt="Foto do Restaurante"></q-img>
+          <q-avatar >
+            <q-img :src="restaurante.logo ? restaurante.logo : imgPlaceholder" alt="Foto do Restaurante"></q-img>
           </q-avatar>
           <h1 class="ml-12 text-title-2 text-neutral-100 !font-light">
             {{restaurante?.nome}}
@@ -18,7 +18,7 @@
 <script setup>
 import { ref, inject, computed } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
-import restaurantePlaceholder from 'src/assets/img/restaurante-placeholder.png'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 const emit = defineEmits(['tree-points-click'])
 const tab = ref('quadro')
 
