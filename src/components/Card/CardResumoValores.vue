@@ -1,0 +1,71 @@
+<template>
+    <div clickable v-ripple class="card-resumo border border-neutral-30 mt-12">
+      <p
+        class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
+      >
+        Resumo de valores
+      </p>
+
+      <div class="flex flex-col p-12">
+        <div class="flex justify-between items-center">
+          <p class="text-neutral-75 text-title-9">Subtotal</p>
+          <p class="text-neutral-100 text-title-9 ml-2">
+            <span class="text-neutral-75 text-paragraph-4">R$</span>
+            140,50
+          </p>
+        </div>
+
+        <div class="flex justify-between items-center mt-6">
+          <p class="text-neutral-75 text-paragraph-3">
+            {{item_resumo}}
+          </p>
+          <p class="text-neutral-100 text-title-9 ml-2">
+            <span class="text-neutral-75 text-paragraph-4">R$</span>
+            {{ FMoney(item_resumo_valor) }}
+          </p>
+        </div>
+
+
+        <div class="flex justify-between items-center text-neutral-100 mt-14">
+          <p class="text-title-9">Total</p>
+          <p class="text-title-9 ml-2">
+            <span class="text-paragraph-4">R$</span>
+            {{ FMoney(10.67) }}
+          </p>
+        </div>
+      </div>
+    </div>
+</template>
+
+<script setup>
+import GLOBAL from 'src/utils/GLOBAL';
+import { ref } from 'vue';
+
+const { FMoney } = GLOBAL
+
+
+
+const props = defineProps({
+  item_resumo: {
+    type: String,
+    default: '10% - Taxa de atendimento'
+  },
+  item_resumo_valor: {
+    type: Number,
+    default: 40.00
+  }
+  
+})
+
+
+</script>
+
+<style lang="sass" scoped>
+
+.card-resumo
+  border-radius: 6px
+  display: flex
+  flex-direction: column
+  background: white
+
+</style>

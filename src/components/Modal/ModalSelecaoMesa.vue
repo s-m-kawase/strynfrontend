@@ -29,12 +29,15 @@ defineExpose({
 })
 
 const props = defineProps({
-  mesaSelecionada: {
-    type: String,
-    default: '',
-  },
+  /**
+   *  Estado que vem do composable
+   */
+  state: { type: Object, required: true },
+  open: { type: Function, required: true },
+  close: { type: Function, required: true },
 })
 
+console.log(props.state)
 const emit = defineEmits(['update:mesa_selecionada'])
 </script>
 

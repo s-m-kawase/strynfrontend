@@ -105,7 +105,7 @@ const routes = [
       },
       {
         path: '/cliente/pedidos',
-        name: 'pedidos',
+        name: 'pedidos-cliente',
         component: PagePedidosCliente ,
         meta: {
           breadcrumbs: [
