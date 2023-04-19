@@ -11,7 +11,6 @@
               option-value="id"
               option-label="nome"
               size="lg"
-              multiple
               behavior="menu"
               label="Categorias*"
               :rules="[ruleSelect]"
@@ -19,23 +18,9 @@
               :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
-            <o-select
-              :model-value="grupo_complemento"
-              @update:model-value="
-                (value) => emit('update:grupo_complemento', value)
-              "
-              :options="gruposComplementos"
-              multiple
-              option-value="id"
-              option-label="nome"
-              size="lg"
-              behavior="menu"
-              label="Grupo de complemento"
-              :dropdown-icon="`img: ${arrowSelect}`"
-            ></o-select>
 
             <o-input
-              class="w-full mt-20"
+              class="w-full"
               label="Nome do prato*"
               size="lg"
               placeholder="Novo item ao cardápio"

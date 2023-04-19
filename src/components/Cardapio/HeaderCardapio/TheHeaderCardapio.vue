@@ -102,6 +102,7 @@ const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
+
 const props = defineProps({
   options: Array,
 })

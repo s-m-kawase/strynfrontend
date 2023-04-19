@@ -16,41 +16,7 @@
       :showIcon="true"
     />
 
-    <div clickable v-ripple class="item-sacola2 border border-neutral-30">
-      <p
-        class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
-      >
-        Resumo de valores
-      </p>
-
-      <div class="flex flex-col gap-6 p-12">
-        <div class="flex justify-between items-center">
-          <p class="text-neutral-75 text-title-9">Subtotal</p>
-          <p class="text-neutral-100 text-title-9 ml-2">
-            <span class="text-neutral-75 text-paragraph-4">R$</span>
-            140,50
-          </p>
-        </div>
-
-        <div class="flex justify-between items-center">
-          <p class="text-neutral-75 text-paragraph-3">
-            10% - Taxa de atendimento
-          </p>
-          <p class="text-neutral-100 text-title-9 ml-2">
-            <span class="text-neutral-75 text-paragraph-4">R$</span>
-            40,00
-          </p>
-        </div>
-
-        <div class="flex justify-between items-center text-neutral-100">
-          <p class="text-title-9">Total</p>
-          <p class="text-title-9 ml-2">
-            <span class="text-paragraph-4">R$</span>
-            177,50
-          </p>
-        </div>
-      </div>
-    </div>
+    <CardResumoValores/>
 
     <ItemSacola
       title="Formas de pagamento"
@@ -106,11 +72,7 @@
       </q-item-section>
     </q-item>
   </q-footer>
-  <ModalSelecaoMesa
-    ref="modalMesa"
-    :model-value="mesaSelecionada"
-    @update:mesa_selecionada="updateMesaSelecionada"
-  />
+
 </template>
 
 <script setup>
@@ -118,28 +80,20 @@ import { ref } from 'vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
+import CardResumoValores from 'src/components/Card/CardResumoValores.vue';
 
-const modalMesa = ref(Element)
 
-const mesaSelecionada = ref(null)
 
 function handleClick(id) {
   console.log(id)
 }
 
-function updateMesaSelecionada(value) {
-  mesaSelecionada.value = value
-  console.log(value)
-}
 
-function handleClickModalMesa() {
-  console.log('oi')
-  modalMesa.value.dialogRef.show()
-}
+
 </script>
 
 <style lang="sass" scoped>
-.item-sacola2
+.resumo
   border-radius: 6px
   display: flex
   flex-direction: column

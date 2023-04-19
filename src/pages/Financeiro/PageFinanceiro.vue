@@ -1,7 +1,6 @@
 <template>
   <div
-    class="financeiro-page-container"
-    style="padding-top: var(--top-size-financeiro)"
+    class="financeiro-page-container pt-48"
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
@@ -45,7 +44,7 @@ provide('openFinancaViewModal', openFinancaViewModal)
 provide('temRepasse', temRepasse)
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 body
   --top-size-financeiro: calc(var(--header-base-height) + 3rem)

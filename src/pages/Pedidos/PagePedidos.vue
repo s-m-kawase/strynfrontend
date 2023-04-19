@@ -1,7 +1,6 @@
 <template>
   <div
-    class="pedidos-page-container"
-    style="padding-top: var(--top-size-pedidos)"
+    class="pedidos-page-container pt-48"
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
@@ -156,7 +155,7 @@ onMounted(async () => {
 })
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 body
   --top-size-pedidos: calc(var(--header-base-height) + 3rem)
