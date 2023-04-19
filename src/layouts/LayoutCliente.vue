@@ -23,6 +23,14 @@
     :open="openModalCategoriaBusca"
     :close="closeModalCategoriaBusca"
   />
+
+  <ModalSelecaoMesa
+    :state="stateModalSelecaoMesa"
+    :open="openModalSelecaoMesa"
+    :close="closeModalSelecaoMesa"
+  />
+
+
 </template>
 
 <script setup>
@@ -30,15 +38,20 @@ import { provide, ref } from 'vue'
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
+import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 
+
+
 const {produtos} = storeToRefs(useHomeClienteStore());
 
 const { sacola } = useSacolaStore()
+
+
 
 const {
   state: stateModalProduto,
@@ -47,8 +60,6 @@ const {
   setState: setStateModalProduto,
 } = useModal()
 
-setStateModalProduto({ name: 'modal_produto' })
-
 const {
   state: stateModalSacola,
   open: openModalSacola,
@@ -56,7 +67,45 @@ const {
   setState: setStateModalSacola,
 } = useModal()
 
+const {
+  state: stateModalCategoriaBusca,
+  open: openModalCategoriaBusca,
+  close: closeModalCategoriaBusca,
+  setState: setModalCategoriaBusca,
+} = useModal()
+
+
+const {
+  state: stateModalSelecaoMesa,
+  open: openModalSelecaoMesa,
+  close: closeModalSelecaoMesa,
+  setState: setStateModalSelecaoMesa,
+} = useModal()
+
+
+const mesas = ref([
+  {
+    id: 0,
+    nome: 'Mesa 1',
+    numero: 1,
+  },
+  {
+    id: 1,
+    nome: 'Mesa 2',
+    numero: 2,
+
+  },
+  {
+    id: 2,
+    nome: 'Mesa 3',
+    numero: 3,
+  },
+])
+
+setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
+setModalCategoriaBusca({ name: 'modal_categoria_busca' })
+setStateModalSelecaoMesa({  data: {mesas: mesas.value} })
 
 provide('modalProduto', {
   modalProduto: {
@@ -76,17 +125,6 @@ provide('modalSacola', {
   },
 })
 
-provide('sacola', { sacola })
-
-const {
-  state: stateModalCategoriaBusca,
-  open: openModalCategoriaBusca,
-  close: closeModalCategoriaBusca,
-  setState: setModalCategoriaBusca,
-} = useModal()
-
-setModalCategoriaBusca({ name: 'modal_categoria_busca' })
-
 provide('modalCategoriaBusca', {
   modalCategoriaBusca: {
     state: stateModalCategoriaBusca,
@@ -96,6 +134,16 @@ provide('modalCategoriaBusca', {
   },
 })
 
+provide('modalSelecaoMesa', {
+  modalSelecaoMesa: {
+    state: stateModalSelecaoMesa,
+    open: openModalSelecaoMesa,
+    close: closeModalSelecaoMesa,
+    setState: setStateModalSelecaoMesa,
+  },
+})
+
+provide('sacola', { sacola })
 provide('produtos', produtos)
 
 

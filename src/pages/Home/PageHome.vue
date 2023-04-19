@@ -10,11 +10,23 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { onMounted, ref,provide } from 'vue'
+import { storeToRefs } from 'pinia'
 import StoreHeader from 'src/components/Home/StoreHeader.vue'
 import TabLink from 'src/components/Home/TabLinks.vue'
 import TheAcompanhamento from 'src/components/Home/TheAcompanhamento.vue'
 import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
+import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store.js'
+
+const {getRestaurante} = useRestauranteStore();
+const {restaurante } = storeToRefs(useRestauranteStore())
+
+provide('restaurante', restaurante)
+
+onMounted(async()=>{
+  await getRestaurante();
+})
+
 </script>
 
 <style lang="sass">
@@ -22,8 +34,6 @@ import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
 body
   --top-size: calc(var(--header-base-height))
   --bottom-size: 3rem
-
-
 
 .home-page-container
   margin-left: var(--Nv0-sidebar-width)
