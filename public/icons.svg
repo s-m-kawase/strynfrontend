@@ -631,4 +631,11 @@
 </symbol>
 
 
+<symbol id="icon-circle-delete-cross" viewBox="0 0 32 32">
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M26.719 21.384c2.332-4.621 1.434-10.217-2.226-13.877s-9.256-4.558-13.877-2.226"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M5.281 10.617c-2.332 4.621-1.434 10.217 2.226 13.877s9.256 4.558 13.877 2.226"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M5.329 5.329l21.342 21.342"></path>
+</symbol>
+
+
 </svg>

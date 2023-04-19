@@ -8,6 +8,8 @@ import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
+import PageBusca from 'src/pages/Busca/PageBusca.vue'
+import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 
 import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -61,6 +63,10 @@ const routes = [
       },
     ],
   },
+
+  /**
+   * Rotas da visão do cliente
+   */
   {
     path: '/cliente',
     component: LayoutCliente,
@@ -73,7 +79,42 @@ const routes = [
           breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
         },
       },
+      {
+        path: '/cliente/formapagamento',
+        name: 'formapagamento',
+        component: SelecionarFormaPagamento,
+        meta: {
+          breadcrumbs: [
+            { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
+          ],
 
+          title: 'Produto',
+        },
+      },
+      {
+        path: '/cliente/busca',
+        name: 'busca',
+        component: PageBusca ,
+        meta: {
+          breadcrumbs: [
+            { label: '', name: 'Busca' },
+          ],
+
+          title: 'Buscar',
+        },
+      },
+      {
+        path: '/cliente/pedidos',
+        name: 'pedidos',
+        component: PagePedidosCliente ,
+        meta: {
+          breadcrumbs: [
+            { label: '', name: 'Pedidos' },
+          ],
+
+          title: 'Pedidos',
+        },
+      },
       // {
       //   path: '/cliente/resumo',
       //   name: 'resumo',
@@ -85,18 +126,7 @@ const routes = [
       //   },
       // },
 
-      {
-        path: '/formapagamento',
-        name: 'formapagamento',
-        component: SelecionarFormaPagamento,
-        meta: {
-          breadcrumbs: [
-            { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
-          ],
 
-          title: 'Produto',
-        },
-      },
       /*   {
         path: '/sacola/resumo/:id',
         name: 'resumo',

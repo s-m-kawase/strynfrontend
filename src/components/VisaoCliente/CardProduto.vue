@@ -58,4 +58,5 @@ function handleClick(id) {
     grid-template-columns: 1fr 96px
     padding: 1.25rem
     gap: .75rem
+    
 </style>

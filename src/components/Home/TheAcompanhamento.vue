@@ -72,7 +72,7 @@ import { ref } from 'vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .titulo
   margin-left: .75rem
   color: rgb(var(--neutral-100))

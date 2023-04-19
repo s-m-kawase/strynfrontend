@@ -188,7 +188,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    */
 
   async function setCategorias(value) {
-    categorias.value = [...categorias.value, ...value]
+    categorias.value = value
   }
 
   return {

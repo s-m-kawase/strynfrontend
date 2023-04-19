@@ -258,11 +258,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
 
-    // formData.append('categoria', obj.categoria.id)
-    obj.categoria.map((item) => {
-      formData.append('categoria', item.id)
-      return item.id
-    })
+    formData.append('categoria', obj.categoria.id)
+    // obj.categoria.map((item) => {
+    //   formData.append('categoria', item.id)
+    //   return item.id
+    // })
 
     obj.grupo_complemento &&
       formData.append(

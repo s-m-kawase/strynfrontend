@@ -102,7 +102,7 @@
             @click="openGrupoModalComplemento(props.row.id)"
           >
           <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]" class="bg-primary-pure-10 text-primary-pure">
-            Adicione um complemento
+            Complementos
             
         </q-tooltip>
              

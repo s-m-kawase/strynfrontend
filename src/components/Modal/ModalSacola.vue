@@ -13,9 +13,7 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  />
-      <!-- <router-view v-slot="{ Component }">
-        <component :is="Component" />
-      </router-view> -->
+
       <SacolaResumo></SacolaResumo>
     </q-layout>
   </q-dialog>

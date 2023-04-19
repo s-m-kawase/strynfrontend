@@ -89,7 +89,7 @@
   />
 
   <ModalProdutoEdit
-    ref="modal"
+  ref="modal"
     :position="position"
     v-model="modalProdutoEditIsOpen"
   />
@@ -230,7 +230,7 @@ const categoriaComProdutosFilter = computed(() => {
 })
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 body
   --top-size-cardapio: calc(var(--header-base-height) + 3rem)
