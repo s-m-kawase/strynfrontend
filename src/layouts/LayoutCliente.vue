@@ -1,8 +1,6 @@
 <template>
   <q-layout view="hHh Lpr fFf" class="layout-home">
-    <q-page-container class="cliente-page-container !pt-0">
       <router-view />
-    </q-page-container>
   </q-layout>
 
   <ModalSacola
@@ -24,6 +22,13 @@
     :close="closeModalCategoriaBusca"
   />
 
+
+  <ModalPedidoCliente
+    :state="stateModalPedidoCliente"
+    :open="openModalPedidoCliente"
+    :close="closeModalPedidoCliente"
+  />
+
   <ModalSelecaoMesa
     :state="stateModalSelecaoMesa"
     :open="openModalSelecaoMesa"
@@ -39,6 +44,7 @@ import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
+import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue';
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
@@ -47,10 +53,28 @@ import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 
 
 
+const mesas = ref([
+  {
+    id: 0,
+    nome: 'Mesa 1',
+    numero: 1,
+  },
+  {
+    id: 1,
+    nome: 'Mesa 2',
+    numero: 2,
+
+  },
+  {
+    id: 2,
+    nome: 'Mesa 3',
+    numero: 3,
+  },
+])
+
 const {produtos} = storeToRefs(useHomeClienteStore());
 
 const { sacola } = useSacolaStore()
-
 
 
 const {
@@ -82,25 +106,14 @@ const {
   setState: setStateModalSelecaoMesa,
 } = useModal()
 
+const {
+  state: stateModalPedidoCliente,
+  open: openModalPedidoCliente,
+  close: closeModalPedidoCliente,
+  setState: setStateModalPedidoCliente,
+} = useModal()
 
-const mesas = ref([
-  {
-    id: 0,
-    nome: 'Mesa 1',
-    numero: 1,
-  },
-  {
-    id: 1,
-    nome: 'Mesa 2',
-    numero: 2,
 
-  },
-  {
-    id: 2,
-    nome: 'Mesa 3',
-    numero: 3,
-  },
-])
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
@@ -140,6 +153,17 @@ provide('modalSelecaoMesa', {
     open: openModalSelecaoMesa,
     close: closeModalSelecaoMesa,
     setState: setStateModalSelecaoMesa,
+  },
+})
+
+
+
+provide('modalPedidoCliente', {
+  modalPedidoCliente: {
+    state: stateModalPedidoCliente,
+    open: openModalPedidoCliente,
+    close: closeModalPedidoCliente,
+    setState: setStateModalPedidoCliente,
   },
 })
 

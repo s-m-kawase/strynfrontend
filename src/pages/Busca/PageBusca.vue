@@ -2,7 +2,8 @@
   <HeaderMobileBusca  v-model:searchTerm="searchTerm" />
   <q-page-container>
     <SelecaoCategoria @openModalCategoriaBusca="handleModalCategoriaBusca" />
-    <NaoEncontrado v-if="false" />
+    <NaoEncontrado v-if="false" icon="
+  'icon-circle-delete-cross'"  />
   </q-page-container>
   <FooterMobile @openModalSacola="modalSacola.open()" />
 </template>
@@ -14,7 +15,7 @@ import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import SelecaoCategoria from 'src/components/Busca/SelecaoCategoria.vue'
 import HeaderMobileBusca from 'src/components/Busca/HeaderMobileBusca.vue'
-import NaoEncontrado from 'src/components/Busca/NaoEncontrado.vue'
+import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 
 const { getCategorias, getProdutos } = useHomeClienteStore()
 const { categorias, produtos } = storeToRefs(useHomeClienteStore())

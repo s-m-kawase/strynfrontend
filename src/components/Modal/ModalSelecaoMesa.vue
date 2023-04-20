@@ -8,15 +8,24 @@
     :full-width="true"
     position="bottom"
     class="h-full"
-    @update:model-value="close()" 
+    @update:model-value="close()"
   >
-
-    <q-card class="rounded-s-xl pt-32 px-20 h-[75vh]">
-      <div class="titulo">
+    <q-card
+      class="rounded-s-xl pt-4 px-20 h-[75vh]"
+      v-touch-pan.vertical.prevent.mouse="handlePan"
+    >
+    <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>
+      <div class="titulo pt-24">
         <h3 class="text-title-5">Selecione a mesa</h3>
       </div>
       <div class="mt-12">
-        <q-item clickable v-ripple class="!px-0 border-b border-neutral-30" v-for="mesa in state.data.mesas" :key="mesa.id">
+        <q-item
+          clickable
+          v-ripple
+          class="!px-0 border-b border-neutral-30"
+          v-for="mesa in state.data.mesas"
+          :key="mesa.id"
+        >
           <o-radio
             size="sm"
             :val="mesa.numero"
@@ -24,13 +33,9 @@
             :label="mesa.nome"
             class="w-full"
           ></o-radio>
-  
         </q-item>
-
-      </div> 
+      </div>
     </q-card>
-
-
   </q-dialog>
 </template>
 
@@ -39,6 +44,9 @@ import { ref } from 'vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
 const dialogRef = ref(Element)
+
+const info = ref(null)
+const panning = ref(false)
 
 defineExpose({
   dialogRef,
@@ -57,6 +65,23 @@ const mesa_selecionada = ref(null)
 
 console.log(props.state)
 const emit = defineEmits(['update:mesa_selecionada'])
+
+function handlePan({ evt, ...newInfo }) {
+  info.value = newInfo
+
+
+
+  if (newInfo.isFirst) {
+    panning.value = true
+  } else if (newInfo.isFinal) {
+    panning.value = false
+    const direction = newInfo.direction
+    if(direction === 'down') {
+      props.close()
+    }
+
+  }
+}
 </script>
 
 <style lang="scss" scoped>
@@ -67,10 +92,7 @@ const emit = defineEmits(['update:mesa_selecionada'])
   background-color: #f8f9fa;
 }
 
-
-.my-dialog-content{
+.my-dialog-content {
   display: none !important;
 }
-
-
 </style>

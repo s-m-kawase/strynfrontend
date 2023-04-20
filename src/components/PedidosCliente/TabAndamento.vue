@@ -8,7 +8,7 @@
       <div class="time-content">
         <p class="text-neutral-80 text-paragraph-1 mt-4 inline-flex items-center">14:00 -14:15 <span class="text-paragraph-4 block text-neutral-60 mx-4">&#9632;</span>15min</p>
         <q-linear-progress :value="progress" color="progress-bar" class="rounded-md mt-12"/>
-        <OButton size="md" secondary type="button" class="w-full mt-12 ">
+        <OButton size="md" secondary type="button" class="w-full mt-12 " to="/cliente/visao-geral">
           <span class="text-paragraph-3 !font-normal">
             Ver cardápio completo
           </span>
@@ -37,8 +37,16 @@
     </div>
 
     <CardDetalhesPedido class="mt-12"/>
-    <CardResumoValores/>
+    <CardResumoValores class="mt-6"/>
     <CardPagamento class="mt-6"/>
+    <div class="btn-container mt-12 flex justify-center">
+      <OButton size="md" tertiary type="button"  >
+        <span class="text-paragraph-3 !font-normal">
+          Adicionar à sacola novamente
+            </span>
+        </OButton>
+
+    </div>
  
   </div>
 </template>

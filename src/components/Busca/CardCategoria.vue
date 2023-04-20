@@ -5,7 +5,7 @@
       class="rounded-md h-80 object-cover"
     >
       <div class="absolute-full text-paragraph-8 flex">{{nome}}</div>
-    </q-img>
+  </q-img>
   </div>
 </template>
 
