@@ -3,9 +3,11 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
     :model-value="state.open"
     @update:model-value="close()"
+    :seamless="false"
+    :full-width="true"
+    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -14,7 +16,7 @@
     >
       <HeaderMobile title="Detalhes do pedido" @click:close="close()" />
       <q-page-container>
-        <div class="p-20">
+        <q-page class="p-20">
           <div class="time">
             <div class="time-header">
               <div class="col-1">
@@ -55,7 +57,7 @@
               </span>
             </OButton>
           </div>
-        </div>
+        </q-page>
       </q-page-container>
     </q-layout>
   </q-dialog>

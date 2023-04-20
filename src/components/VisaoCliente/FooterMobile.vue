@@ -56,7 +56,6 @@ const menuTab = ref('inicio')
 
 
 <style lang="sass" scoped>
-footer
-  z-index: 3500 !important
+
 
 </style>
