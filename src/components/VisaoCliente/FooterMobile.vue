@@ -1,6 +1,6 @@
 <template>
-  <q-footer bordered class="bg-white text-primary">
-    <q-list bordered separator>
+  <q-footer bordered class="bg-white text-primary " ref="footer">
+    <q-list bordered separator v-if="sacolaShow">
       <q-item-section
         class="py-16 flex justify-center bg-primary-pure"
         @click="$emit('openModalSacola')"
@@ -40,22 +40,35 @@
         title="Perfil"
         name="perfil"
         icon="svguse:/icons.svg#icon-user"
-        
       />
     </q-tabs>
   </q-footer>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed, onMounted, watch, onUpdated } from 'vue'
+import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
 
-
+const footer = ref(null)
 const menuTab = ref('inicio')
+
+const props = defineProps({
+  sacolaShow: {
+    default: false,
+    type: Boolean,
+  },
+})
+const footerHeight = () =>
+  footer.value.$el.getBoundingClientRect().height + 'px'
+
+onMounted(() => {
+  setCssVar('footer-height', footerHeight(), document.body)
+})
+
+onUpdated(() => {
+  setCssVar('footer-height', footerHeight(), document.body)
+})
 </script>
 
-
-<style lang="sass" scoped>
-
-
-</style>
+<style lang="sass"></style>

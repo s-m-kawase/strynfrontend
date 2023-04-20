@@ -4,12 +4,14 @@
   </q-layout>
 
   <ModalSacola
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalSacola"
     :open="openModalSacola"
     :close="closeModalSacola"
   />
 
   <ModalProduto
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     v-if="stateModalProduto.id"
     :state="stateModalProduto"
     :open="openModalProduto"
@@ -17,6 +19,7 @@
   />
 
   <ModalCategoriaBusca
+  class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalCategoriaBusca"
     :open="openModalCategoriaBusca"
     :close="closeModalCategoriaBusca"
@@ -24,12 +27,14 @@
 
 
   <ModalPedidoCliente
+  class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalPedidoCliente"
     :open="openModalPedidoCliente"
     :close="closeModalPedidoCliente"
   />
 
   <ModalSelecaoMesa
+  class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalSelecaoMesa"
     :open="openModalSelecaoMesa"
     :close="closeModalSelecaoMesa"
