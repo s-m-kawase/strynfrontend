@@ -1,10 +1,11 @@
 <template>
-  <q-img :src="restaurante.logo" class="w-full h-full object-cover " />
+  <q-img :src="restaurante.logo ? restaurante.logo : BackgroundHeader" class="w-full h-full object-cover " />
 </template>
 
 <script setup>
 import { ref } from 'vue'
 import BackgroundHeader from 'src/assets/img/background-mobile.png'
+
 
 const emit = defineEmits(['tree-points-click'])
 

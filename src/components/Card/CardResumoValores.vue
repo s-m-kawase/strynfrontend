@@ -1,5 +1,5 @@
 <template>
-    <div clickable v-ripple class="card-resumo border border-neutral-30 mt-12">
+    <div clickable v-ripple class="card-resumo border border-neutral-30">
       <p
         class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
       >

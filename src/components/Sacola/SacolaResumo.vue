@@ -19,7 +19,7 @@
       </q-item>
     </q-list>
   
-    <q-list bordered class="mt-12 bg-white">
+    <!-- <q-list bordered class="mt-12 bg-white">
       <p class="text-neutral-100 text-title-6 px-20 mb-12 mt-20">
         Acrescente ao seu pedido
       </p>
@@ -42,7 +42,7 @@
           @click="$NotifySucess('Item adicionado com sucesso!')"
         />
       </div>
-    </q-list>
+    </q-list> -->
   
     <q-footer bordered class="bg-white text-primary px-20 pt-12 pb-32">
       <q-item clickable v-ripple class="flex flex-col !p-0">

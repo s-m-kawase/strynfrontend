@@ -64,6 +64,7 @@ import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'

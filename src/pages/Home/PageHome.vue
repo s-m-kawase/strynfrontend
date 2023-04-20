@@ -7,7 +7,8 @@
       <TheDesempenho class="mt-16"></TheDesempenho>
     </div>
   </div>
-</template>
+  </template>
+  
 
 <script setup>
 import { onMounted, ref,provide } from 'vue'

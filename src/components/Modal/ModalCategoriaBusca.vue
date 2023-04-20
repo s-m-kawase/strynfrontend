@@ -6,10 +6,12 @@
     :seamless="true"
     :model-value="state.open"
     @update:model-value="close()"
+    :full-width="true"
+    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
-      class="w-full h-screen"
+      class="w-full "
       style="background-color: #f8f9fa"
     >
       <HeaderMobile
@@ -17,6 +19,7 @@
         @click:close="close()"
       />
       <q-page-container>
+    
         <section v-if="state.data.tipo === '1'">
           <q-list bordered class="px-20 pb-20 pt-[84px] mt-12 bg-white">
             <p class="text-neutral-100 text-title-6 mb-6">Refrigerantes</p>

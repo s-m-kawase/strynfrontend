@@ -638,4 +638,20 @@
 </symbol>
 
 
+<symbol id="icon-sucess" viewBox="0 0 34 32">
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M15.579 19.789l-3.789-3.789"></path>
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M21.895 13.474l-6.316 6.316"></path>
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M16.842 31.158c-8.371 0-15.158-6.786-15.158-15.158v0c0-8.371 6.786-15.158 15.158-15.158v0c8.372 0 15.158 6.786 15.158 15.158v0c0 8.372-6.786 15.158-15.158 15.158v0z"></path>
+</symbol>
+
+
+<symbol id="icon-bag-shopping-cross-delete" viewBox="0 0 32 32">
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M17.334 27.922c-0.442 0.055-0.888 0.083-1.334 0.083-6.63 0-12.005-5.375-12.005-12.005s5.375-12.005 12.005-12.005c6.63 0 12.005 5.375 12.005 12.005 0 0.446-0.028 0.891-0.083 1.334"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M10.991 12.332h10.018c0.18 0 0.326 0.146 0.326 0.326v8.685c0 0.18-0.146 0.326-0.326 0.326h-10.018c-0.18 0-0.326-0.146-0.326-0.326v-8.685c0-0.18 0.146-0.326 0.326-0.326z"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M18.101 12.332v-1.234c0-1.16-0.941-2.101-2.101-2.101v0c-1.16 0-2.101 0.941-2.101 2.101v1.234"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M26.671 23.337l-3.335 3.335"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M23.337 23.337l3.335 3.335"></path>
+</symbol>
+
+
 </svg>

@@ -1,31 +1,43 @@
 <template>
   <div class="item-pedido">
     <div class="flex justify-between">
-    <p class="text-neutral-100 text-title-6">{{ dia_semana }}</p>
-    <p class="text-neutral-100 text-paragraph-3">{{ quantidade_pedidos }} {{pedidosTexto}}</p>
+      <p class="text-neutral-100 text-title-6">{{ mes_ano }}</p>
+      <p class="text-neutral-100 text-paragraph-3">
+        {{ quantidade_pedidos }} {{ pedidosTexto }}
+      </p>
     </div>
-    <CardPedido class="mt-12" dia_semana="Segunda-feira" data="01/01/2021" horario="12:00" num_pedido="000000" />
+    <CardPedido
+      class="mt-12"
+      v-for="pedido_mes in pedidos_mes"
+      :key="pedido_mes.id"
+      :id="pedido_mes.id"
+      :dia_semana="pedido_mes.dia_semana"
+      :data="pedido_mes.data"
+      :horario="pedido_mes.horario"
+      :num_pedido="pedido_mes.num_pedido"
+      @openModalPedidoCliente="$emit('openModalPedidoCliente')"
+    />
   </div>
-  
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
-import CardPedido from 'src/components/PedidosCliente/CardPedido.vue';
+import { ref, computed, inject } from 'vue'
+import CardPedido from 'src/components/PedidosCliente/CardPedido.vue'
 
 const props = defineProps({
-  dia_semana: {
+  mes_ano: {
     type: String,
-    default: 'Segunda-feira'
   },
   quantidade_pedidos: {
-    type: String,
-    default: '1'
-  }
+    type: [String, Number],
+  },
+  pedidos_mes: {
+    type: Array,
+    default: () => [],
+  },
 })
 
-
-const pedidosTexto  = computed(() => {
+const pedidosTexto = computed(() => {
   return props.quantidade_pedidos > 1 ? 'Pedidos' : 'Pedido'
 })
 
@@ -40,6 +52,4 @@ const pedidosTexto  = computed(() => {
     margin-top: 12px
     &:first-child
       margin-top: 0
-  
-
 </style>
