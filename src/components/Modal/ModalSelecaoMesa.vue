@@ -27,11 +27,12 @@
           :key="mesa.id"
         >
           <o-radio
+          left-label
             size="sm"
             :val="mesa.numero"
             v-model="mesa_selecionada"
             :label="mesa.nome"
-            class="w-full"
+            class="justify-between w-full"
           ></o-radio>
         </q-item>
       </div>
