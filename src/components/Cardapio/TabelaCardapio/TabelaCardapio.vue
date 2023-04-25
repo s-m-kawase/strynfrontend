@@ -87,7 +87,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="openProdutoEditModal(props.row.id)"
+            @click=" (props.row.id)"
           >
           <q-tooltip class="bg-primary-pure-10 text-primary-pure " anchor="top middle" self="bottom middle" :offset="[10, 10]">
             Visualizar Produto
@@ -162,6 +162,7 @@ const props = defineProps({
     type: Array,
   },
 })
+
 const openModal = (id, preco) => {
   $q.dialog({
     component: ModalConfirm,

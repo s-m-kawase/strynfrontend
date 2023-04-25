@@ -2,7 +2,7 @@
   <q-dialog ref="dialogRef">
     <q-card class="q-dialog-plugin dark:bg-d-neutral-10">
       <header
-        class="flex items-center bg-primary-pure py-16 px-24 text-title-4 text-white"
+        class="flex items-center  py-16 px-24 text-title-4 text-white" :style="{ background: backgroundHeader }"
       >
         {{ title }}
       </header>
@@ -22,7 +22,7 @@
           >
             Cancelar
           </OButton>
-          <OButton size="md" primary @click="onDialogOK" class="!px-14">
+          <OButton size="md" primary @click="onDialogOK" class="!px-14" :style="{background: buttonConfirmColor} ">
             Confirmar
           </OButton>
         </div>
@@ -40,6 +40,11 @@ const { dialogRef, onDialogOK, onDialogCancel } = useDialogPluginComponent()
 const props = defineProps({
   title: String,
   text: String,
+  backgroundHeader: {
+    type: String,
+    default: 'rgba(var(--primary-pure),1)',
+  },
+
 })
 
 defineEmits([...useDialogPluginComponent.emits])

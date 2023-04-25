@@ -17,16 +17,35 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     status: false,
     em_promocao: false,
   }
+  const isLoading = ref(false)
+  const itemCategoria = ref({})
 
   const inputsCategoria = ref({
-    tituloCategoria: '',
+    nome: '',
     status: false,
     em_promocao: false,
   })
 
+  async function setCategoriaEditada(id, categoriaID, modal) {
+    try {
+      const { data } = await api.patch(
+        `${URLS.categoria_cardapio}${id}/`,
+        itemCategoria.value
+      )
+      await getCategorias()
+      NotifySucess('Categoria editada com sucesso.')
+      modal.value.dialogRef.hide()
+      return data.value
+    } catch (err) {
+      NotifyError('Erro ao editar categoria, tente novamente.')
+      return err
+    }
+  }
+
   async function setCategorias(value) {
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
+    console.log(categorias.value)
   }
 
   /**
@@ -47,6 +66,40 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     }
   }
 
+  /**
+   * @summary Função que recebe a categoria atual para edição a partir do id;
+   * @param {*} id
+   */
+  async function getItemCategoria(id) {
+    try {
+      isLoading.value = true
+      const { data } = await api.get(`${URLS.categoria_cardapio}${id}`, {
+        method: 'GET',
+      })
+
+      setItemCategoria(data)
+
+      return data.value
+    } catch (e) {
+      return e
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  /**
+   * @summary função que seta os valores da categoria atual em um objeto
+   * @param {*} obj
+   */
+  async function setItemCategoria(obj) {
+    itemCategoria.value = {
+      id: obj.id,
+      nome: obj.nome,
+      status: obj.status,
+      em_promocao: obj.em_promocao,
+    }
+  }
+
   async function changeStatusCategoria(id, state) {
     try {
       const formData = new FormData()
@@ -63,6 +116,12 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       return err
     }
   }
+
+  /**
+   * @summary Cria uma nova categoria
+   * @param {*} modal
+   * @returns boolean
+   */
 
   async function novaCategoria(modal) {
     try {
@@ -103,7 +162,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @summary Edita a categoria escolhida
    * @param {*} id
    */
-
   async function editarCategoria(id) {
     try {
       const { data } = await api.patch(
@@ -123,7 +181,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   /**
    * @summary Remove a categoria escolhida
    * @param {*} id
-   * @returns
    */
   async function removerCategoria(id) {
     console.log(id)
@@ -141,6 +198,10 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     }
   }
 
+  /**
+   * @summary Limpa o estado da categoria quando o modal é fechado
+   */
+
   function clearCategoriaState() {
     inputsCategoria.value = {
       tituloCategoria: '',
@@ -155,11 +216,14 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     novaCategoria,
     handleCategoria,
     setCategoriaSelecionada,
+    setCategoriaEditada,
     getCategorias,
+    getItemCategoria,
     setCategorias,
     changeStatusCategoria,
     removerCategoria,
     inputsCategoria,
     editarCategoria,
+    itemCategoria,
   }
 })

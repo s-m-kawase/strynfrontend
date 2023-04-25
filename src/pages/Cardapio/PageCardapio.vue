@@ -58,26 +58,26 @@
                           color="black"
                         >
                         </q-icon>
-                        <q-menu class="overflow-x-hidden">
+                        <q-menu class="overflow-x-hidden" :auto-close="true">
                           <q-list class="select-none min-w-[100px]">
-                            <q-item tag="label">
+                            <q-item tag="label" @click="handleClickEditCategory(categoriaProduto.categoria.id)">
                               <q-item-section
                                 avatar
                                 class="flex items-center flex-row"
                               >
-                                <p class="text-paragraph-8">Editar</p>
+                                <p class="text-paragraph-8" >Editar categoria</p>
                               </q-item-section>
                             </q-item>
                             <q-separator />
                             <q-item
                               tag="label"
-                              @click="handleClickRemoveCategory(categoriaProduto.categoria.id)"
+                              @click="openModalConfirmation(categoriaProduto.categoria.id, categoriaProduto.categoria.nome)"
                             >
                               <q-item-section
                                 avatar
                                 class="flex items-center flex-row"
                               >
-                                <p class="text-paragraph-8">Excluir</p>
+                                <p class="text-paragraph-8">Excluir categoria</p>
                               </q-item-section>
                             </q-item>
                           </q-list>
@@ -134,6 +134,12 @@
     v-model="modalCategoriaCreateIsOpen"
   />
 
+  <ModalCategoriaEdit
+    ref="modal"
+    :position="position"
+    v-model="modalCategoriaEditIsOpen"
+  />
+
   <ModalComplemento
     ref="modal"
     :position="position"
@@ -154,39 +160,30 @@ import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderC
 import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
 import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProdutoEdit.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
+import ModalCategoriaEdit from 'src/components/Cardapio/ModalCategoriaEdit/ModalCategoriaEdit.vue';
 import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
 import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento/ModalGrupoComplemento.vue'
+import ModalConfirm from 'components/Modal/ModalConfirm.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
 import OButton from 'components/Button/OButton.vue'
+import { useQuasar } from 'quasar';
 
-import { useMenuStore } from 'src/stores/menu/menu.store'
+const $q = useQuasar()
+
 const {
   changeStatusCategoria,
   removerCategoria,
   getCategorias,
   handleCategoria,
   setCategoriaSelecionada,
+  editarCategoria
 } = useCategoriasStore()
 
 const { categorias, categoriaSelecionada } = storeToRefs(useCategoriasStore())
 
 const { isLoading, categoriaComProdutos } = storeToRefs(useCardapioStore())
-
-function setStatusCategoria({ id, status }) {
-  changeStatusCategoria(id, status)
-}
-
-
-async function handleClickRemoveCategory(id) {
-  await removerCategoria(id)
-  await getCategorias()
-  await getProdutos()
-  await getGrupoComplementos()
-  setInitialValues()
-  setCategoriaSelecionada()
-}
 
 
 
@@ -196,10 +193,11 @@ const {
   openCategoriaCreateModal,
   openComplementoCreateModal,
   openGrupoModalComplemento,
+  openCategoriaEditModal
 } = useModalStore()
 
 const { getProdutos, getGrupoComplementos, setProdutoEditado } =
-  useCardapioStore()
+useCardapioStore()
 
 const {
   position,
@@ -208,6 +206,7 @@ const {
   modalCategoriaCreateIsOpen,
   modalComplementoCreateIsOpen,
   modalGrupoComplementoIsOpen,
+  modalCategoriaEditIsOpen
 } = storeToRefs(useModalStore())
 
 provide('openProdutoCreateModal', openProdutoCreateModal)
@@ -229,6 +228,38 @@ function searchTerm(val) {
   termoBusca.value = val
 }
 
+function setStatusCategoria({ id, status }) {
+  changeStatusCategoria(id, status)
+}
+
+
+async function handleClickRemoveCategory(id) {
+  await removerCategoria(id)
+  await getCategorias()
+  await getProdutos()
+  await getGrupoComplementos()
+  setInitialValues()
+  setCategoriaSelecionada()
+}
+
+
+async function handleClickEditCategory(id) {
+  await openCategoriaEditModal(id);
+
+}
+
+watch(
+ () => categorias.value,
+ (categorias) => {
+  console.log(categorias)
+  if(categorias.length > 0 && categorias[0].id === 0){
+    options.value = categorias
+
+ }
+}
+
+)
+
 watch(
   () => options.value,
   (options) => {
@@ -246,6 +277,23 @@ const categoriaComProdutosFilter = computed(() => {
 })
 
 
+function openModalConfirmation(id, nomeCategoria) {
+  $q.dialog({
+    component: ModalConfirm,
+    componentProps: {
+      title: 'Remover Categoria',
+      text: `Deseja remover a categoria ${nomeCategoria}?`,
+
+      persistent: true,
+    },
+  })
+    .onOk(async () => {
+      handleClickRemoveCategory(id)
+    })
+    .onCancel(async () => {})
+
+}
+
 
 onMounted(async () => {
   await getCategorias()
@@ -254,6 +302,7 @@ onMounted(async () => {
   setInitialValues()
   setCategoriaSelecionada()
 })
+
 </script>
 
 <style lang="sass" scoped>

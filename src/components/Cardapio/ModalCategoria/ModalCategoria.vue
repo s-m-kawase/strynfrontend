@@ -17,7 +17,7 @@
         ref="form"
         class="flex flex-col h-full flex-nowrap"
         @submit.prevent="
-          handleSubmit(inputsCategoria.tituloCategoria, inputsCategoria.em_promocao)
+          handleSubmit
         "
       >
         <div class="px-24 flex flex-col h-full">
@@ -29,7 +29,7 @@
               placeholder="Digite o nome da categoria"
               type="text"
               name="nome_categoria"
-              v-model="inputsCategoria.tituloCategoria"
+              v-model="inputsCategoria.nome"
               counter
               maxlength="40"
               :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
@@ -90,9 +90,9 @@ const modal = ref(null)
 const { novaCategoria } = useCategoriasStore()
 const {inputsCategoria} = storeToRefs(useCategoriasStore())
 
-async function handleSubmit(titulo, promocional) {
+async function handleSubmit() {
   if (!inputsCategoria.value) return
-  await novaCategoria(titulo, promocional, modal)
+  await novaCategoria(modal)
 }
 </script>
 

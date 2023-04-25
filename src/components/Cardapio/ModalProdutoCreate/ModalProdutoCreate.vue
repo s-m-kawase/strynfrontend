@@ -43,10 +43,12 @@ import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
 import ModalProdutoCreateInputs from './ModalProdutoCreateInputs.vue'
+import { useCategoriasStore } from 'stores/categorias/categorias.store'
 
 
 const { inputModels, gruposComplementos } = storeToRefs(useCardapioStore())
-const { setNovoProduto, handleCategoria, clearInputModels } = useCardapioStore()
+const { setNovoProduto, clearInputModels } = useCardapioStore()
+const {handleCategoria} = useCategoriasStore();
 const tab = ref('detalhes')
 
 const modal = ref(null)
