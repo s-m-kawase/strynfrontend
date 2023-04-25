@@ -18,7 +18,6 @@
               :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
-
             <o-input
               class="w-full"
               label="Nome do prato*"

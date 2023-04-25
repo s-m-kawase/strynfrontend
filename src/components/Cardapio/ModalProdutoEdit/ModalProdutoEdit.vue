@@ -17,7 +17,7 @@
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="handleSubmitEdit(itemProduto.id, categoriaSelecionada)"
+        @submit.prevent="handleSubmitEdit(itemProduto.id, itemProduto.categoria)"
       >
 
       <div class="h-full">
@@ -52,6 +52,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import ModalProdutoEditInputs from './ModalProdutoEditInputs.vue'
+import { NotifyError } from 'boot/Notify'
 const { itemProduto} = storeToRefs(useCardapioStore())
 const {categoriaSelecionada} = storeToRefs(useCategoriasStore())
 
@@ -68,8 +69,13 @@ watch(
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  console.log(id, categoriaSelecionada, modal)
-  setProdutoEditado(id, categoria.id, modal)
+  console.log(categoria.id)
+  try{
+    setProdutoEditado(id, categoria.id, modal)
+  }
+  catch(err){
+    NotifyError(err.message)
+  }
 }
 </script>
 

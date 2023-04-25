@@ -44,6 +44,7 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 
 import ModalProdutoCreateInputs from './ModalProdutoCreateInputs.vue'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
+import { NotifyError } from 'boot/Notify'
 
 
 const { inputModels, gruposComplementos } = storeToRefs(useCardapioStore())
@@ -58,8 +59,13 @@ defineProps({
 })
 
 function submitNewItem() {
-  handleCategoria(inputModels.value.categoria)
-  setNovoProduto(inputModels.value, inputModels.value.categoria, modal)
+  try{
+    handleCategoria(inputModels.value.categoria)
+    setNovoProduto(inputModels.value, inputModels.value.categoria, modal)
+  }
+  catch(err){
+    NotifyError(err.message)
+  }
 }
 const closeModal = () => {
   tab.value = 'detalhes'

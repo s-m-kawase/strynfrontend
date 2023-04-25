@@ -1,5 +1,5 @@
 <template>
-  <q-header class="header-wrapper">
+  <q-header class="header-wrapper lg:max-w-[350px] lg:mx-auto">
     <o-input
           class="flex-1"
           size="lg"

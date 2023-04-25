@@ -16,9 +16,7 @@
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="
-          handleSubmit
-        "
+        @submit.prevent="handleSubmit"
       >
         <div class="px-24 flex flex-col h-full">
           <q-scroll-area style="height: 100%">
@@ -75,24 +73,28 @@
 <script setup>
 import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
-import {useCategoriasStore} from 'src/stores/categorias/categorias.store'
+import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import { Notify } from 'quasar'
+import { NotifyError } from 'boot/Notify'
 
 const openComplementoCreateModal = inject('openComplementoCreateModal')
 const modal = ref(null)
 
-
 const { novaCategoria } = useCategoriasStore()
-const {inputsCategoria} = storeToRefs(useCategoriasStore())
+const { inputsCategoria } = storeToRefs(useCategoriasStore())
 
 async function handleSubmit() {
-  if (!inputsCategoria.value) return
-  await novaCategoria(modal)
+  try {
+    if (!inputsCategoria.value) return
+    await novaCategoria(modal)
+  } catch (err) {
+    NotifyError(err.message)
+  }
 }
 </script>
 

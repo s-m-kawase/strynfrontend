@@ -211,7 +211,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         formData.append(`grupo_complemento`, gpID)
         return gpID
       })
-      formData.append('categoria', itemProduto.value.categoriaId)
+      // console.log(itemProduto.value.categoriaId[0])
+      formData.append('categoria', itemProduto.value.categoria.id)
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))

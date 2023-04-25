@@ -1,5 +1,5 @@
 <template>
-  <q-header class="header-wrapper">
+  <q-header class="header-wrapper lg:max-w-[350px] lg:mx-auto">
     <div class="titulo">
       <h2
         class="header-title two-lines w-full text-title-9 text-neutral-80 max-w-[263px] mx-auto"

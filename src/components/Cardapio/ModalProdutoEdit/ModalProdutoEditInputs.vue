@@ -6,7 +6,7 @@
           <o-select
             :model-value="categoria"
             @update:model-value="(value) => emit('update:categoria', value)"
-            :options="categorias"
+            :options="categorias.filter((item) => item.id !== 0)"
             option-value="id"
             option-label="nome"
             size="lg"
@@ -14,10 +14,10 @@
             label="Categorias*"
             :rules="[ruleSelect]"
             :reactive-rules="true"
-            disable
+       
             :dropdown-icon="`img: ${arrowSelect}`"
           ></o-select>
-
+       
           <o-input
             class="w-full"
             label="Nome do prato*"
