@@ -162,6 +162,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @summary Edita a categoria escolhida
    * @param {*} id
    */
+
   async function editarCategoria(id) {
     try {
       const { data } = await api.patch(

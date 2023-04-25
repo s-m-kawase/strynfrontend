@@ -212,7 +212,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         return gpID
       })
       // console.log(itemProduto.value.categoriaId[0])
-      formData.append('categoria', itemProduto.value.categoria.id)
+
+      itemProduto.value.catedoria.id &&
+        formData.append('categoria', itemProduto.value.categoria.id)
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
       formData.append('preco', itemProduto.value.preco.replace(',', '.'))
@@ -238,7 +240,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       return data.value
     } catch (err) {
       NotifyError('Erro ao editar produto, tente novamente.')
-      return err
+      throw new Error(err)
+      // return err
     }
   }
 

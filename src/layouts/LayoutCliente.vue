@@ -34,7 +34,7 @@
   />
 
   <ModalSelecaoMesa
-  class="!h-[calc(100vh_-_var(--q-footer-height))]"
+  class="!h-[calc(100vh_-_var(--q-footer-height))] "
     :state="stateModalSelecaoMesa"
     :open="openModalSelecaoMesa"
     :close="closeModalSelecaoMesa"

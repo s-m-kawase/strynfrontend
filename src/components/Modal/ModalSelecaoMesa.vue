@@ -11,7 +11,7 @@
     @update:model-value="close()"
   >
     <q-card
-      class="rounded-s-xl pt-4 px-20 h-[75vh]"
+      class="rounded-s-xl pt-4 px-20 h-[75vh] "
       v-touch-pan.vertical.prevent.mouse="handlePan"
     >
     <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>

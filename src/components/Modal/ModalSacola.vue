@@ -10,7 +10,7 @@
   >
     <q-layout
       view="hHh lpr lFf"
-      class="w-full h-screen"
+      class="w-full h-screen lg:max-w-[350px] lg:mx-auto"
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  />

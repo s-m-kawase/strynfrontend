@@ -7,7 +7,7 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen">
+    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen lg:max-w-[350px] lg:mx-auto">
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
@@ -71,8 +71,8 @@
             ></o-input>
           </div>
 
-          <div class="pt-64">
-            <q-footer bordered class="bg-white text-primary px-20 pb-20">
+          <div class="pt-64 ">
+            <q-footer bordered class="bg-white text-primary px-20 pb-20 lg:max-w-[350px] lg:mx-auto">
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
                   @update:model-value="updateQuantityProduct"

@@ -17,8 +17,10 @@ import Logo from 'src/assets/img/logo-stryn.png'
     --logo-color: white
 .logo-ndt
     width: 64px
+    height: 64px
     transition: .2s ease
     margin: 0 auto
+    border-radius: 50%
 
 .sidebar-active,
 .sidebar-open
