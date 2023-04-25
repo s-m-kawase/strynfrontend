@@ -160,8 +160,9 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import {useCategoriasStore} from 'src/stores/categorias/categorias.store.js'
 
-const { categorias } = storeToRefs(useCardapioStore())
+const { categorias } = storeToRefs(useCategoriasStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
 const props = defineProps([
   'nome',

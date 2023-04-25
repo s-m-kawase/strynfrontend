@@ -18,6 +18,12 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     em_promocao: false,
   }
 
+  const inputsCategoria = ref({
+    tituloCategoria: '',
+    status: false,
+    em_promocao: false,
+  })
+
   async function setCategorias(value) {
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
@@ -58,17 +64,16 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     }
   }
 
-  async function novaCategoria(valorInput, promocional, modal) {
+  async function novaCategoria(modal) {
     try {
-      const { data } = await api.post(URLS.categoria_cardapio, {
-        nome: valorInput,
-        status: false,
-        em_promocao: promocional,
-      })
+      const { data } = await api.post(
+        URLS.categoria_cardapio,
+        inputsCategoria.value
+      )
       categorias.value.push(data)
       NotifySucess('Categoria cadastrada com sucesso.')
-
       modal.value.dialogRef.hide()
+      clearCategoriaState()
       return true
     } catch (e) {
       console.log(e)
@@ -95,6 +100,27 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   }
 
   /**
+   * @summary Edita a categoria escolhida
+   * @param {*} id
+   */
+
+  async function editarCategoria(id) {
+    try {
+      const { data } = await api.patch(
+        `${URLS.categoria_cardapio}${id}/`,
+        inputsCategoria.value
+      )
+      NotifySucess('Categoria editada com sucesso.')
+      return true
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao cadastrar categoria, tente novamente.')
+
+      return false
+    }
+  }
+
+  /**
    * @summary Remove a categoria escolhida
    * @param {*} id
    * @returns
@@ -105,13 +131,21 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       const { data } = await api.delete(
         `${URLS.categoria_cardapio}${id}?no_loading`
       )
-      NotifySucess('Categoria cadastrada com sucesso.')
+      NotifySucess('Categoria removida com sucesso.')
       return true
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao cadastrar categoria, tente novamente.')
 
       return false
+    }
+  }
+
+  function clearCategoriaState() {
+    inputsCategoria.value = {
+      tituloCategoria: '',
+      status: false,
+      em_promocao: false,
     }
   }
 
@@ -125,5 +159,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     setCategorias,
     changeStatusCategoria,
     removerCategoria,
+    inputsCategoria,
+    editarCategoria,
   }
 })

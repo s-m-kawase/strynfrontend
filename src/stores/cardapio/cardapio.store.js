@@ -8,9 +8,18 @@ import { useCategoriasStore } from 'stores/categorias/categorias.store'
 
 export const useCardapioStore = defineStore('cardapioStore', () => {
   const { URLS } = api.defaults
+
+  const { categorias } = storeToRefs(useCategoriasStore())
+  const { handleCategoria } = useCategoriasStore()
+
   const isLoading = ref(false)
   const produtos = ref([])
   const gruposComplementos = ref([])
+  const produtosPorCategoria = ref([])
+  const itemProduto = ref({})
+  const search = ref('')
+  const initialResult = ref('')
+
   const complementos = ref([
     {
       id: new Date().getTime(),
@@ -23,13 +32,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       status_venda: true,
     },
   ])
-  const produtosPorCategoria = ref([])
-
-  const itemProduto = ref({})
-
-  const { categorias } = storeToRefs(useCategoriasStore())
-
-  const { handleCategoria } = useCategoriasStore()
 
   const inputModels = ref({
     categoria: null,
@@ -49,8 +51,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_minima: 1,
     quantidade_maxima: 10,
   })
-  const search = ref('')
-  const initialResult = ref('')
 
   const categoriaComProdutos = computed(() => {
     const arrOrganizado = categorias.value.map((item) => {

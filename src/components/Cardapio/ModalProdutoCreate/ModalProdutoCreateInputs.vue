@@ -144,9 +144,11 @@ import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import {useCategoriasStore} from 'src/stores/categorias/categorias.store';
+import {useCardapioStore} from 'src/stores/cardapio/cardapio.store';
 import arrowSelect from 'src/assets/img/arrow.svg'
-const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
+const {gruposComplementos} = storeToRefs(useCardapioStore());
+const { categorias} = storeToRefs(useCategoriasStore())
 
 const props = defineProps([
   'nome',

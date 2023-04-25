@@ -50,8 +50,10 @@ import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import ModalProdutoEditInputs from './ModalProdutoEditInputs.vue'
-const { itemProduto, categoriaSelecionada } = storeToRefs(useCardapioStore())
+const { itemProduto} = storeToRefs(useCardapioStore())
+const {categoriaSelecionada} = storeToRefs(useCategoriasStore())
 
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')

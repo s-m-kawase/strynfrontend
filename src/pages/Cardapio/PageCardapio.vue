@@ -71,9 +71,7 @@
                             <q-separator />
                             <q-item
                               tag="label"
-                              @click="
-                                removerCategoria(categoriaProduto.categoria.id)
-                              "
+                              @click="handleClickRemoveCategory(categoriaProduto.categoria.id)"
                             >
                               <q-item-section
                                 avatar
@@ -180,13 +178,17 @@ function setStatusCategoria({ id, status }) {
   changeStatusCategoria(id, status)
 }
 
-onMounted(async () => {
+
+async function handleClickRemoveCategory(id) {
+  await removerCategoria(id)
   await getCategorias()
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
   setCategoriaSelecionada()
-})
+}
+
+
 
 const {
   openProdutoCreateModal,
@@ -243,8 +245,15 @@ const categoriaComProdutosFilter = computed(() => {
   return categoriaComProdutos.value
 })
 
-const { handleUpdateState } = useMenuStore()
-const { state } = storeToRefs(useMenuStore())
+
+
+onMounted(async () => {
+  await getCategorias()
+  await getProdutos()
+  await getGrupoComplementos()
+  setInitialValues()
+  setCategoriaSelecionada()
+})
 </script>
 
 <style lang="sass" scoped>
