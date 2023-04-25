@@ -1,19 +1,23 @@
 {
-  "allowJs": true,
   "compilerOptions": {
     "baseUrl": ".",
+
     "paths": {
-      "src/*": ["src/*"],
-      "app/*": ["*"],
+      // "app/*": ["*"],
       "components/*": ["src/components/*"],
-      "layouts/*": ["src/components/*"],
+      "composables/*": ["src/composables/*"],
+      "layouts/*": ["src/layouts/*"],
       "pages/*": ["src/pages/*"],
       "assets/*": ["src/assets/*"],
       "boot/*": ["src/boot/*"],
       "stores/*": ["src/stores/*"],
-      "vue$": [
-        "node_modules/vue/dist/vue.runtime.esm-bundler.js"
-      ],
+      "css/*": ["src/css/*"],
+      "stories/*": ["src/stories/*"],
+      "router/*": ["src/router/*"],
+      "utils/*": ["src/utils/*"],
+      "public/*": ["public/*"],
+      "vue$": ["node_modules/vue/dist/vue.runtime.esm-bundler.js"],
+      "src/*": ["src/*"]
     }
   },
   "exclude": ["dist", ".quasar", "node_modules"]

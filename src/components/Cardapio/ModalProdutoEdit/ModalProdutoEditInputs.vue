@@ -44,7 +44,6 @@
             name="preco_prato"
             prefix="R$"
             counter
-            maxlength="1000"
             :model-value="preco"
             @update:model-value="(value) => emit('update:preco', value)"
           >
@@ -57,7 +56,7 @@
             name="descricao_prato"
             placeholder="Descreva seu item"
             counter
-            maxlength="90"
+            maxlength="1000"
             :model-value="descricao"
             @update:model-value="(value) => emit('update:descricao', value)"
           ></o-input>

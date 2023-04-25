@@ -35,7 +35,7 @@
             />
           </q-avatar>
           <BaseHeaderMenu></BaseHeaderMenu>
-        </OButton>
+      </OButton>
       </div>
 
       <!-- Avatar -->

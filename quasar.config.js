@@ -28,7 +28,7 @@ module.exports = configure(function (ctx) {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli/boot-files
-    boot: ['i18n', 'axios', 'apexcharts', 'LoadingBar', 'Notify'],
+    boot: ['i18n', 'axios', 'apexcharts', 'LoadingBar', 'Notify', 'BroadCastChannel'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ['app.sass'],
@@ -83,11 +83,23 @@ module.exports = configure(function (ctx) {
 
       // extendViteConf (viteConf) {},dev
       extendViteConf(viteConf) {
-        console.log('.novadata 🟢 ')
-        viteConf.resolve.alias['quasar/dist/quasar.sass'] =
-          '../src/assets/empty.js'
-        viteConf.resolve.alias['quasar/dist/quasar.css'] =
-          '../src/assets/empty.js'
+        console.log('⚡ ⠂ DEV')
+        const empty = '../src/assets/empty.js'
+
+        viteConf.resolve.alias['quasar/dist/quasar.sass'] = empty
+        viteConf.resolve.alias['quasar/dist/quasar.css'] = empty
+
+        const url = (p) => path.resolve(__dirname, p)
+
+        viteConf.resolve.alias = {
+          ...viteConf.resolve.alias,
+          composables: url('./src/composables'),
+          utils: url('./src/utils'),
+          public: url('./public'),
+          css: url('./src/css'),
+          router: url('./src/router'),
+          stories: url('./src/stories'),
+        }
       },
       // viteVuePluginOptions: {},
 

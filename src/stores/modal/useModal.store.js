@@ -3,9 +3,8 @@ import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 
-const { URLS } = api.defaults
-
 export const useModalStore = defineStore('modalStore', () => {
+  const { URLS } = api.defaults
   const modalProdutoCreateIsOpen = ref(false)
   const modalProdutoEditIsOpen = ref(false)
   const modalCategoriaCreateIsOpen = ref(false)
@@ -18,33 +17,26 @@ export const useModalStore = defineStore('modalStore', () => {
 
   const { getItemProduto, itemProduto } = useCardapioStore()
 
-
-
   const openProdutoCreateModal = () => {
     modalProdutoCreateIsOpen.value = true
   }
   const openProdutoEditModal = async (id) => {
-
     await getItemProduto(id)
     modalProdutoEditIsOpen.value = true
-
   }
 
-  const openGrupoModalComplemento = async (id)=>{
+  const openGrupoModalComplemento = async (id) => {
     await getItemProduto(id)
     modalGrupoComplementoIsOpen.value = true
-
   }
 
   const openCategoriaCreateModal = () => {
     modalCategoriaCreateIsOpen.value = true
   }
 
-
   const openComplementoCreateModal = () => {
     modalComplementoCreateIsOpen.value = true
   }
-
 
   const openPedidoViewModal = () => {
     modalPedidoViewIsOpen.value = true
@@ -69,7 +61,6 @@ export const useModalStore = defineStore('modalStore', () => {
     openComplementoCreateModal,
     openFinancaViewModal,
     openPedidoViewModal,
-    openGrupoModalComplemento
+    openGrupoModalComplemento,
   }
-
 })
