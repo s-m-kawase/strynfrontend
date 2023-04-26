@@ -212,7 +212,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         return gpID
       })
 
-      itemProduto.value.catedoria.id &&
+      itemProduto.value.categoria.id &&
         formData.append('categoria', itemProduto.value.categoria.id)
       formData.append('nome', itemProduto.value.nome)
       formData.append('descricao', itemProduto.value.descricao)
