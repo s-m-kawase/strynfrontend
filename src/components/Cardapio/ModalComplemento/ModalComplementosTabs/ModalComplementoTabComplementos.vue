@@ -33,7 +33,7 @@
                 maxlength="40"
                 name="codigo_complemento"
                 :hide-bottom-space="true"
-                :rules="[(val) => !!val]"
+                :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
                 v-model="complemento.codigo_complemento"
               />
               <div>
@@ -60,7 +60,7 @@
                 counter
                 maxlength="40"
                 :hide-bottom-space="true"
-                :rules="[(val) => !!val]"
+                :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
                 v-model="complemento.nome"
               >
               </o-input>
@@ -79,7 +79,7 @@
                 class="w-full"
                 label="Preço*"
                 :hide-bottom-space="true"
-                :rules="[(val) => !!val]"
+                :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
                 size="lg"
                 type="text"
                 required

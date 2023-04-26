@@ -89,19 +89,25 @@ watch(
     console.log('INPUT FORM', inputGrupoComplemento.value)
     const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
       ([col, val]) => {
-        if (col === 'obrigatoriedade') {
+        console.log(col,val, 'zzzzzzzzzzzzzz')
+        if (col === 'obrigatoriedade' || col === 'opcao') {
+ 
           return true
         }
 
         if (val) {
+       
           return true
         }
+
+
         return false
       }
     )
     console.log('details', detailsIsValid)
 
     const complementosIsValid = complementos.value.every((complemento) => {
+
       return Object.entries(complemento).every(([col, val]) => {
         if (col === 'foto' || col === 'descricao') {
           // if (val)
@@ -111,10 +117,13 @@ watch(
         return false
       })
     })
-    console.log(complementos.value)
+
+    console.log(complementosIsValid, detailsIsValid, 'isvalid')
+
     if (detailsIsValid && complementosIsValid) {
       formIsValid.value = true
-    } else {
+    } 
+    else {
       formIsValid.value = false
     }
   },
@@ -131,7 +140,7 @@ const handleRequest = () => {
     if (!inputGrupoComplemento.value.id) {
       novoGrupoComplemento(modal.value)
     } else {
-      console.log(modal.value, 'hgashdjgashjdghjds')
+      
       editarGrupoComplemento(modal.value)
     }
   } catch (err) {

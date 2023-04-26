@@ -147,6 +147,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     let categoriaData
     if (Array.isArray(value)) {
       categoriaData = value[0]
+      console.log(value)
       setCategoriaSelecionada(categoriaData)
     } else {
       categoriaData = value

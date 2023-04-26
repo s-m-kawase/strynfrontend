@@ -12,26 +12,25 @@
             <q-icon size="2.5rem" name="svguse:/icons.svg#icon-X"></q-icon>
           </button>
         </div>
-
       </div>
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="handleSubmitEdit(itemProduto.id, itemProduto.categoria)"
+        @submit.prevent="
+          handleSubmitEdit(itemProduto.id, itemProduto.categoria)
+        "
       >
+        <div class="h-full">
+          <ModalProdutoEditInputs
+            v-model:categoria="itemProduto.categoria"
+            v-model:nome="itemProduto.nome"
+            v-model:descricao="itemProduto.descricao"
+            v-model:preco="itemProduto.preco"
+            v-model:foto="itemProduto.foto"
+            v-model:tamanho_fome="itemProduto.tamanho_fome"
+          />
+        </div>
 
-      <div class="h-full">
-        <ModalProdutoEditInputs
-              v-model:categoria="itemProduto.categoria"
-              v-model:nome="itemProduto.nome"
-              v-model:descricao="itemProduto.descricao"
-              v-model:preco="itemProduto.preco"
-              v-model:foto="itemProduto.foto"
-              v-model:tamanho_fome="itemProduto.tamanho_fome"
-            />
-      </div>
-   
-    
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
@@ -54,8 +53,8 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import ModalProdutoEditInputs from './ModalProdutoEditInputs.vue'
 import { NotifyError } from 'boot/Notify'
-const { itemProduto} = storeToRefs(useCardapioStore())
-const {categoriaSelecionada} = storeToRefs(useCategoriasStore())
+const { itemProduto } = storeToRefs(useCardapioStore())
+const { categoriaSelecionada } = storeToRefs(useCategoriasStore())
 
 const setProdutoEditado = inject('setProdutoEditado')
 const tab = ref('detalhes')
@@ -70,14 +69,8 @@ watch(
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  console.log(categoria.id, id, categoria, 'hdgasfhjds')
-  try{
+  setProdutoEditado(id, categoria.id, modal)
 
-    setProdutoEditado(id, categoria.id, modal)
-  }
-  catch(err){
-    NotifyError(err.message)
-  }
 }
 </script>
 

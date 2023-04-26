@@ -14,8 +14,8 @@
             label="Categorias*"
             :rules="[ruleSelect]"
             :reactive-rules="true"
-    
             :dropdown-icon="`img: ${arrowSelect}`"
+            
           ></o-select>
        
           <o-input
@@ -30,6 +30,7 @@
             maxlength="90"
             :model-value="nome"
             @update:model-value="(value) => emit('update:nome', value)"
+            :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
           >
           </o-input>
           <o-input
@@ -46,6 +47,7 @@
             counter
             :model-value="preco"
             @update:model-value="(value) => emit('update:preco', value)"
+            :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
           >
           </o-input>
           <o-input
