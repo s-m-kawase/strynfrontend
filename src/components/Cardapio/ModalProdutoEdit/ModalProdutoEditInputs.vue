@@ -14,7 +14,7 @@
             label="Categorias*"
             :rules="[ruleSelect]"
             :reactive-rules="true"
-       
+    
             :dropdown-icon="`img: ${arrowSelect}`"
           ></o-select>
        

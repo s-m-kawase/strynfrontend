@@ -30,6 +30,7 @@
               v-model:tamanho_fome="itemProduto.tamanho_fome"
             />
       </div>
+   
     
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
@@ -69,8 +70,9 @@ watch(
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  console.log(categoria.id)
+  console.log(categoria.id, id, categoria, 'hdgasfhjds')
   try{
+
     setProdutoEditado(id, categoria.id, modal)
   }
   catch(err){

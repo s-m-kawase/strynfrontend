@@ -50,7 +50,7 @@
                         "
                       >
                       </o-button-table>
-                      <OButton tertiary size="sm" class="ml-16 !p-0">
+                      <OButton  size="sm" class="ml-16 !p-0 ">
                         <q-icon
                           size="2rem"
                           class="block"
@@ -60,24 +60,25 @@
                         </q-icon>
                         <q-menu class="overflow-x-hidden" :auto-close="true">
                           <q-list class="select-none min-w-[100px]">
-                            <q-item tag="label" @click="handleClickEditCategory(categoriaProduto.categoria.id)">
+                            <q-item tag="label" @click="handleClickEditCategory(categoriaProduto.categoria.id)" active-class="primary">
                               <q-item-section
                                 avatar
                                 class="flex items-center flex-row"
                               >
-                                <p class="text-paragraph-8" >Editar categoria</p>
+                                <p class="text-paragraph-2" >Editar</p>
                               </q-item-section>
                             </q-item>
-                            <q-separator />
+
                             <q-item
                               tag="label"
                               @click="openModalConfirmation(categoriaProduto.categoria.id, categoriaProduto.categoria.nome)"
+                              active-class="text-orange"
                             >
                               <q-item-section
                                 avatar
                                 class="flex items-center flex-row"
                               >
-                                <p class="text-paragraph-8">Excluir categoria</p>
+                                <p class="text-paragraph-2">Excluir</p>
                               </q-item-section>
                             </q-item>
                           </q-list>
@@ -323,6 +324,9 @@ body
     color: rgb(var(--neutral-75))
     font-weight: 300 !important
 
+
 .q-item
   align-items: center
+
+
 </style>

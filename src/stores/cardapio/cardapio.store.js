@@ -191,7 +191,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     itemProduto.value = {
       id: obj.id,
       categoriaId: obj.categoria.map((item) => item),
-      categoria: obj.categoria_read.map((item) => item.nome),
+      categoria: obj.categoria_read[0],
       grupo_read: obj.grupo_complemento_read,
       grupo_complemento: obj.grupo_complemento.map((item) => item),
       nome: obj.nome,
@@ -211,7 +211,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         formData.append(`grupo_complemento`, gpID)
         return gpID
       })
-      // console.log(itemProduto.value.categoriaId[0])
 
       itemProduto.value.catedoria.id &&
         formData.append('categoria', itemProduto.value.categoria.id)
@@ -236,11 +235,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
       NotifySucess('Produto editado com sucesso.')
       modal.value.dialogRef.hide()
-
       return data.value
     } catch (err) {
+      console.log(err.message)
       NotifyError('Erro ao editar produto, tente novamente.')
-      throw new Error(err)
+      // throw new Error(err)
       // return err
     }
   }
