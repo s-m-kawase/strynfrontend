@@ -4,70 +4,36 @@
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
-        <the-header-cardapio @categoriaSelecionada="handleCategoria" @search="searchTerm"
-          :options="options"></the-header-cardapio>
+        <the-header-cardapio
+          @categoriaSelecionada="handleCategoria"
+          @search="searchTerm"
+          :options="options"
+        ></the-header-cardapio>
 
-        <template v-for="categoriaProduto in categoriaComProdutosFilter" :key="categoriaProduto.categoria.id">
-          <section class="bg-neutral-10" v-if="categoriaProduto.categoria.id && categoriaProduto.produtos">
+        <draggable
+          tag="ul"
+          :list="listaCategoriasProdutos"
+          itemKey="id"
+          v-bind="dragOptions"
+          :component-data="{
+            tag: 'div',
+            type: 'transition-group',
+            name: !drag ? 'flip-list' : null,
+            class: 'transition-div',
+          }"
+          @start="$console"
+          @end="(evt)=> handleDraggableEnd(evt)"
+        >
+          <template #item="{ element: categoriaProduto }" >
+            <CategoriaProduto
+              :categoriaProduto="categoriaProduto"
+              :listaCategoriasProdutos="listaCategoriasProdutos"
+              @status_categoria="setStatusCategoria"
+            />
+        
+          </template>
+        </draggable>
 
-            <o-accordion class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30" expand-icon-toggle
-              default-opened v-if="categoriaProduto.produtos.length ||
-                categoriaSelecionada?.id !== 0">
-              <template v-slot:header>
-                <q-item-section>
-                  <div class="flex items-center justify-between">
-                    <div class="title">
-                      <h3 class="text-title-4 font-light text-neutral-100 capitalize">
-                        {{ categoriaProduto.categoria.nome }}
-                      </h3>
-                    </div>
-
-                    <div class="filtro flex items-center">
-                      <o-button-table size="sm" toggle-color="primary" toggle-text-color="white" text-color="neutral-60"
-                        v-model="categoriaProduto.categoria.status" @update:model-value="setStatusCategoria(categoriaProduto.categoria)
-                          ">
-                      </o-button-table>
-                      <OButton size="sm" class="ml-16 !p-0">
-                        <q-icon size="2rem" class="block" name="svguse:/icons.svg#icon-dots" color="black">
-                        </q-icon>
-                        <q-menu class="overflow-x-hidden" :auto-close="true">
-                          <q-list class="select-none min-w-[100px]">
-                            <q-item tag="label" @click="handleClickEditCategory(
-                                categoriaProduto.categoria.id
-                              )
-                              " active-class="primary">
-                              <q-item-section avatar class="flex items-center flex-row">
-                                <p class="text-paragraph-2">Editar</p>
-                              </q-item-section>
-                            </q-item>
-
-                            <q-item tag="label" @click="openModalConfirmation(
-                                categoriaProduto.categoria.id,
-                                categoriaProduto.categoria.nome
-                              )
-                              " active-class="text-orange">
-                              <q-item-section avatar class="flex items-center flex-row">
-                                <p class="text-paragraph-2">Excluir</p>
-                              </q-item-section>
-                            </q-item>
-                          </q-list>
-                        </q-menu>
-                      </OButton>
-                    </div>
-                  </div>
-                </q-item-section>
-              </template>
-
-              <div class="mt-16" v-if="categoriaProduto.produtos.length ||
-                categoriaSelecionada?.id !== 0
-                ">
-                <TabelaCardapio :produtos_categoria="categoriaProduto"
-                  :categoria_com_produtos_filter="categoriaComProdutosFilter" />
-              </div>
-            </o-accordion>
-
-          </section>
-        </template>
         <q-inner-loading :showing="isLoading" color="primary">
         </q-inner-loading>
       </div>
@@ -75,17 +41,41 @@
     <router-view />
   </div>
 
-  <ModalProdutoCreate ref="modal" :position="position" v-model="modalProdutoCreateIsOpen" />
+  <ModalProdutoCreate
+    ref="modal"
+    :position="position"
+    v-model="modalProdutoCreateIsOpen"
+  />
 
-  <ModalProdutoEdit ref="modal" :position="position" v-model="modalProdutoEditIsOpen" />
+  <ModalProdutoEdit
+    ref="modal"
+    :position="position"
+    v-model="modalProdutoEditIsOpen"
+  />
 
-  <ModalGrupoComplemento ref="modal" :position="position" v-model="modalGrupoComplementoIsOpen" />
+  <ModalGrupoComplemento
+    ref="modal"
+    :position="position"
+    v-model="modalGrupoComplementoIsOpen"
+  />
 
-  <ModalCategoria ref="modal" :position="position" v-model="modalCategoriaCreateIsOpen" />
+  <ModalCategoria
+    ref="modal"
+    :position="position"
+    v-model="modalCategoriaCreateIsOpen"
+  />
 
-  <ModalCategoriaEdit ref="modal" :position="position" v-model="modalCategoriaEditIsOpen" />
+  <ModalCategoriaEdit
+    ref="modal"
+    :position="position"
+    v-model="modalCategoriaEditIsOpen"
+  />
 
-  <ModalComplemento ref="modal" :position="position" v-model="modalComplementoCreateIsOpen" />
+  <ModalComplemento
+    ref="modal"
+    :position="position"
+    v-model="modalComplementoCreateIsOpen"
+  />
 </template>
 
 <script setup>
@@ -98,6 +88,7 @@ import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
+import CategoriaProduto from 'src/components/Cardapio/CategoriaProduto.vue'
 import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
 import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProdutoEdit.vue'
 import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
@@ -107,7 +98,7 @@ import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento
 import ModalConfirm from 'components/Modal/ModalConfirm.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-import OAccordion from 'src/components/Accordion/OAccordion.vue'
+
 import OButton from 'components/Button/OButton.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
@@ -123,9 +114,13 @@ const {
   editarCategoria,
 } = useCategoriasStore()
 
-const { categorias, categoriaSelecionada,primeiraOpcaoSelect } = storeToRefs(useCategoriasStore())
+const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
+  useCategoriasStore()
+)
 
-const { isLoading, categoriaComProdutos } = storeToRefs(useCardapioStore())
+const { isLoading, categoriaComProdutos, produtos } = storeToRefs(
+  useCardapioStore()
+)
 
 const {
   openProdutoCreateModal,
@@ -169,6 +164,7 @@ function searchTerm(val) {
 }
 
 function setStatusCategoria({ id, status }) {
+  console.log('oi')
   changeStatusCategoria(id, status)
 }
 
@@ -188,9 +184,8 @@ async function handleClickEditCategory(id) {
 watch(
   () => categorias.value,
   (categorias) => {
-
     if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = [primeiraOpcaoSelect,...categorias]
+      options.value = [primeiraOpcaoSelect, ...categorias]
     }
   }
 )
@@ -202,7 +197,9 @@ watch(
   }
 )
 
-const categoriaComProdutosFilter = computed(() => {
+const refTeste = ref([])
+
+const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
       (i) => i.categoria.id === categoriaSelecionada.value.id
@@ -210,6 +207,8 @@ const categoriaComProdutosFilter = computed(() => {
   }
   return categoriaComProdutos.value
 })
+
+
 
 function openModalConfirmation(id, nomeCategoria) {
   $q.dialog({
@@ -224,9 +223,29 @@ function openModalConfirmation(id, nomeCategoria) {
     .onOk(async () => {
       handleClickRemoveCategory(id)
     })
-    .onCancel(async () => { })
+    .onCancel(async () => {})
 }
 
+const dragOptions = computed(() => ({
+  animation: 400,
+  group: 'description',
+  disabled: false,
+  ghostClass: 'ghost',
+}))
+
+
+
+function handleDraggableEnd(evt){
+  const { oldIndex, newIndex, to, from, item } = evt
+  const categoriaId = item._underlying_vm_.categoria.id;
+  categorias.value = categorias.value.map((categoria) => {
+    if(categoria.id === categoriaId){
+      categoria.order = newIndex
+    }
+    return categoria
+  })
+  console.log(item._underlying_vm_)
+}
 onMounted(async () => {
   await getCategorias()
   await getProdutos()

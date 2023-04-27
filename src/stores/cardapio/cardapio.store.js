@@ -52,28 +52,35 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
-  const categoriaComProdutos = computed(() => {
-    const arrOrganizado = categorias.value.map((item) => {
-      if (item.id !== 0) {
-        const produtosDaCategoria = produtos.value.filter((produto) => {
-          const categorias = produto.categoria_read.filter(
-            (categoria) => categoria.id === item.id
-          )
-          if (categorias.length) return produto
-          else return null
-        })
+  /**
+   * @summary Computed que retorna os produtos filtrados por categoria
+   * @returns {Array} {categoria: Object, produtos: Array}
+   */
 
-        return {
-          categoria: item,
-          produtos: produtosDaCategoria,
+  const categoriaComProdutos = computed(() => {
+    const arrOrganizado = categorias.value
+      .map((item) => {
+        if (item.id !== 0) {
+          const produtosDaCategoria = produtos.value.filter((produto) => {
+            const categorias = produto.categoria_read.filter(
+              (categoria) => categoria.id === item.id
+            )
+            if (categorias.length) return produto
+            else return null
+          })
+
+          return {
+            categoria: item,
+            produtos: produtosDaCategoria,
+          }
+        } else {
+          return {
+            categoria: item,
+            produtos: produtos.value,
+          }
         }
-      } else {
-        return {
-          categoria: item,
-          produtos: produtos.value,
-        }
-      }
-    })
+      })
+      .sort((a, b) => a.categoria.order)
 
     return arrOrganizado
   })
