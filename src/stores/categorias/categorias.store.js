@@ -227,5 +227,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     inputsCategoria,
     editarCategoria,
     itemCategoria,
+    primeiraOpcaoSelect,
   }
 })

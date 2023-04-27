@@ -4,119 +4,68 @@
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
-        <the-header-cardapio
-          @categoriaSelecionada="handleCategoria"
-          @search="searchTerm"
-          :options="options"
-        ></the-header-cardapio>
+        <the-header-cardapio @categoriaSelecionada="handleCategoria" @search="searchTerm"
+          :options="options"></the-header-cardapio>
 
-        <template
-          v-for="categoriaProduto in categoriaComProdutosFilter"
-          :key="categoriaProduto.categoria.id"
-        >
-          <section
-            class="bg-neutral-10"
-            v-if="categoriaProduto.categoria.id && categoriaProduto.produtos"
-          >
-      
-              <o-accordion
-                class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30"
-                expand-icon-toggle
-                default-opened
-                v-if="
-                  categoriaProduto.produtos.length ||
-                  categoriaSelecionada?.id !== 0
-                "
-              >
-                <template v-slot:header>
-                  <q-item-section>
-                    <div class="flex items-center justify-between">
-                      <div class="title">
-                        <h3
-                          class="text-title-4 font-light text-neutral-100 capitalize"
-                        >
-                          {{ categoriaProduto.categoria.nome }}
-                        </h3>
-                      </div>
+        <template v-for="categoriaProduto in categoriaComProdutosFilter" :key="categoriaProduto.categoria.id">
+          <section class="bg-neutral-10" v-if="categoriaProduto.categoria.id && categoriaProduto.produtos">
 
-                      <div class="filtro flex items-center">
-                        <o-button-table
-                          size="sm"
-                          toggle-color="primary"
-                          toggle-text-color="white"
-                          text-color="neutral-60"
-                          v-model="categoriaProduto.categoria.status"
-                          @update:model-value="
-                            setStatusCategoria(categoriaProduto.categoria)
-                          "
-                        >
-                        </o-button-table>
-                        <OButton size="sm" class="ml-16 !p-0">
-                          <q-icon
-                            size="2rem"
-                            class="block"
-                            name="svguse:/icons.svg#icon-dots"
-                            color="black"
-                          >
-                          </q-icon>
-                          <q-menu class="overflow-x-hidden" :auto-close="true">
-                            <q-list class="select-none min-w-[100px]">
-                              <q-item
-                                tag="label"
-                                @click="
-                                  handleClickEditCategory(
-                                    categoriaProduto.categoria.id
-                                  )
-                                "
-                                active-class="primary"
-                              >
-                                <q-item-section
-                                  avatar
-                                  class="flex items-center flex-row"
-                                >
-                                  <p class="text-paragraph-2">Editar</p>
-                                </q-item-section>
-                              </q-item>
-
-                              <q-item
-                                tag="label"
-                                @click="
-                                  openModalConfirmation(
-                                    categoriaProduto.categoria.id,
-                                    categoriaProduto.categoria.nome
-                                  )
-                                "
-                                active-class="text-orange"
-                              >
-                                <q-item-section
-                                  avatar
-                                  class="flex items-center flex-row"
-                                >
-                                  <p class="text-paragraph-2">Excluir</p>
-                                </q-item-section>
-                              </q-item>
-                            </q-list>
-                          </q-menu>
-                        </OButton>
-                      </div>
+            <o-accordion class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30" expand-icon-toggle
+              default-opened v-if="categoriaProduto.produtos.length ||
+                categoriaSelecionada?.id !== 0">
+              <template v-slot:header>
+                <q-item-section>
+                  <div class="flex items-center justify-between">
+                    <div class="title">
+                      <h3 class="text-title-4 font-light text-neutral-100 capitalize">
+                        {{ categoriaProduto.categoria.nome }}
+                      </h3>
                     </div>
-                  </q-item-section>
-                </template>
 
-                <div
-                  class="mt-16"
-                  v-if="
-                    categoriaProduto.produtos.length ||
-                    categoriaSelecionada?.id !== 0
-                  "
-                >
-                  <TabelaCardapio
-                    :produtos_categoria="categoriaProduto"
-                    :categoria_com_produtos_filter="categoriaComProdutosFilter"
-                  />
-                </div>
-              </o-accordion>
-     
+                    <div class="filtro flex items-center">
+                      <o-button-table size="sm" toggle-color="primary" toggle-text-color="white" text-color="neutral-60"
+                        v-model="categoriaProduto.categoria.status" @update:model-value="setStatusCategoria(categoriaProduto.categoria)
+                          ">
+                      </o-button-table>
+                      <OButton size="sm" class="ml-16 !p-0">
+                        <q-icon size="2rem" class="block" name="svguse:/icons.svg#icon-dots" color="black">
+                        </q-icon>
+                        <q-menu class="overflow-x-hidden" :auto-close="true">
+                          <q-list class="select-none min-w-[100px]">
+                            <q-item tag="label" @click="handleClickEditCategory(
+                                categoriaProduto.categoria.id
+                              )
+                              " active-class="primary">
+                              <q-item-section avatar class="flex items-center flex-row">
+                                <p class="text-paragraph-2">Editar</p>
+                              </q-item-section>
+                            </q-item>
+
+                            <q-item tag="label" @click="openModalConfirmation(
+                                categoriaProduto.categoria.id,
+                                categoriaProduto.categoria.nome
+                              )
+                              " active-class="text-orange">
+                              <q-item-section avatar class="flex items-center flex-row">
+                                <p class="text-paragraph-2">Excluir</p>
+                              </q-item-section>
+                            </q-item>
+                          </q-list>
+                        </q-menu>
+                      </OButton>
+                    </div>
+                  </div>
+                </q-item-section>
+              </template>
+
+              <div class="mt-16" v-if="categoriaProduto.produtos.length ||
+                categoriaSelecionada?.id !== 0
+                ">
+                <TabelaCardapio :produtos_categoria="categoriaProduto"
+                  :categoria_com_produtos_filter="categoriaComProdutosFilter" />
+              </div>
+            </o-accordion>
+
           </section>
         </template>
         <q-inner-loading :showing="isLoading" color="primary">
@@ -126,41 +75,17 @@
     <router-view />
   </div>
 
-  <ModalProdutoCreate
-    ref="modal"
-    :position="position"
-    v-model="modalProdutoCreateIsOpen"
-  />
+  <ModalProdutoCreate ref="modal" :position="position" v-model="modalProdutoCreateIsOpen" />
 
-  <ModalProdutoEdit
-    ref="modal"
-    :position="position"
-    v-model="modalProdutoEditIsOpen"
-  />
+  <ModalProdutoEdit ref="modal" :position="position" v-model="modalProdutoEditIsOpen" />
 
-  <ModalGrupoComplemento
-    ref="modal"
-    :position="position"
-    v-model="modalGrupoComplementoIsOpen"
-  />
+  <ModalGrupoComplemento ref="modal" :position="position" v-model="modalGrupoComplementoIsOpen" />
 
-  <ModalCategoria
-    ref="modal"
-    :position="position"
-    v-model="modalCategoriaCreateIsOpen"
-  />
+  <ModalCategoria ref="modal" :position="position" v-model="modalCategoriaCreateIsOpen" />
 
-  <ModalCategoriaEdit
-    ref="modal"
-    :position="position"
-    v-model="modalCategoriaEditIsOpen"
-  />
+  <ModalCategoriaEdit ref="modal" :position="position" v-model="modalCategoriaEditIsOpen" />
 
-  <ModalComplemento
-    ref="modal"
-    :position="position"
-    v-model="modalComplementoCreateIsOpen"
-  />
+  <ModalComplemento ref="modal" :position="position" v-model="modalComplementoCreateIsOpen" />
 </template>
 
 <script setup>
@@ -198,7 +123,7 @@ const {
   editarCategoria,
 } = useCategoriasStore()
 
-const { categorias, categoriaSelecionada } = storeToRefs(useCategoriasStore())
+const { categorias, categoriaSelecionada,primeiraOpcaoSelect } = storeToRefs(useCategoriasStore())
 
 const { isLoading, categoriaComProdutos } = storeToRefs(useCardapioStore())
 
@@ -263,9 +188,9 @@ async function handleClickEditCategory(id) {
 watch(
   () => categorias.value,
   (categorias) => {
-    console.log(categorias)
+
     if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = categorias
+      options.value = [primeiraOpcaoSelect,...categorias]
     }
   }
 )
@@ -299,7 +224,7 @@ function openModalConfirmation(id, nomeCategoria) {
     .onOk(async () => {
       handleClickRemoveCategory(id)
     })
-    .onCancel(async () => {})
+    .onCancel(async () => { })
 }
 
 onMounted(async () => {

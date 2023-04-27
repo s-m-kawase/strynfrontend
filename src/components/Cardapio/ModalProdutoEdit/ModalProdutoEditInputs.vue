@@ -15,9 +15,8 @@
             :rules="[ruleSelect]"
             :reactive-rules="true"
             :dropdown-icon="`img: ${arrowSelect}`"
-            
           ></o-select>
-       
+
           <o-input
             class="w-full"
             label="Nome do prato*"
@@ -76,11 +75,11 @@
                 class="w-full h-full rounded-md"
               ></q-img>
               <label
-                class="bg-primary-pure-10 input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
+                class=" input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
                 for="input_file_1 "
                 @click="handleClickInLabel"
               >
-                <span class="text-paragraph-2 text-primary-pure"
+                <span class="text-paragraph-2 text-white"
                   >Trocar imagem</span
                 >
               </label>
@@ -162,7 +161,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import {useCategoriasStore} from 'src/stores/categorias/categorias.store.js'
+import { useCategoriasStore } from 'src/stores/categorias/categorias.store.js'
 
 const { categorias } = storeToRefs(useCategoriasStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
@@ -238,4 +237,8 @@ textarea
   gap: 1rem
   @media (max-width: 599px)
     grid-template-columns: 1fr
+
+
+.input-image
+  background: rgba(0, 0, 0, 0.5)
 </style>
