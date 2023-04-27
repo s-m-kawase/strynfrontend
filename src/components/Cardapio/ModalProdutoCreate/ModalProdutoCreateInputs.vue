@@ -192,7 +192,7 @@ watch(
 )
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 textarea
   resize: none
