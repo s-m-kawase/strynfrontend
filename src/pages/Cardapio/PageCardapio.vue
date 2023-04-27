@@ -28,7 +28,8 @@
             <CategoriaProduto
               :categoriaProduto="categoriaProduto"
               :listaCategoriasProdutos="listaCategoriasProdutos"
-              @status_categoria="setStatusCategoria"
+
+              v-model:status_categoria="categoriaProduto.categoria"
             />
         
           </template>
@@ -118,7 +119,7 @@ const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
   useCategoriasStore()
 )
 
-const { isLoading, categoriaComProdutos, produtos } = storeToRefs(
+const { isLoading, categoriaComProdutos} = storeToRefs(
   useCardapioStore()
 )
 
@@ -144,20 +145,15 @@ const {
   modalCategoriaEditIsOpen,
 } = storeToRefs(useModalStore())
 
-provide('openProdutoCreateModal', openProdutoCreateModal)
-provide('openProdutoEditModal', openProdutoEditModal)
-provide('openCategoriaCreateModal', openCategoriaCreateModal)
-provide('openComplementoCreateModal', openComplementoCreateModal)
-provide('openGrupoModalComplemento', openGrupoModalComplemento)
-provide('setProdutoEditado', setProdutoEditado)
+
 
 const options = ref([])
+const termoBusca = ref('')
 
-const setInitialValues = () => {
+const setInitialValues  = () => {
   options.value = categorias.value
 }
 
-const termoBusca = ref('')
 
 function searchTerm(val) {
   termoBusca.value = val
@@ -181,33 +177,18 @@ async function handleClickEditCategory(id) {
   await openCategoriaEditModal(id)
 }
 
-watch(
-  () => categorias.value,
-  (categorias) => {
-    if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = [primeiraOpcaoSelect, ...categorias]
+
+function handleDraggableEnd(evt){
+  const { oldIndex, newIndex, to, from, item } = evt
+  const categoriaId = item._underlying_vm_.categoria.id;
+  categorias.value = categorias.value.map((categoria) => {
+    if(categoria.id === categoriaId){
+      categoria.order = newIndex
     }
-  }
-)
-
-watch(
-  () => options.value,
-  (options) => {
-    categoriaSelecionada.value = options[0]
-  }
-)
-
-const refTeste = ref([])
-
-const listaCategoriasProdutos = computed(() => {
-  if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
-    return categoriaComProdutos.value.filter(
-      (i) => i.categoria.id === categoriaSelecionada.value.id
-    )
-  }
-  return categoriaComProdutos.value
-})
-
+    return categoria
+  })
+  console.log(item._underlying_vm_)
+}
 
 
 function openModalConfirmation(id, nomeCategoria) {
@@ -226,6 +207,34 @@ function openModalConfirmation(id, nomeCategoria) {
     .onCancel(async () => {})
 }
 
+
+watch(
+  () => categorias.value,
+  (categorias) => {
+    if (categorias.length > 0 && categorias[0].id === 0) {
+      options.value = [primeiraOpcaoSelect, ...categorias]
+    }
+  }
+)
+
+watch(
+  () => options.value,
+  (options) => {
+    categoriaSelecionada.value = options[0]
+  }
+)
+
+
+
+const listaCategoriasProdutos = computed(() => {
+  if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
+    return categoriaComProdutos.value.filter(
+      (i) => i.categoria.id === categoriaSelecionada.value.id
+    )
+  }
+  return categoriaComProdutos.value
+})
+
 const dragOptions = computed(() => ({
   animation: 400,
   group: 'description',
@@ -235,17 +244,12 @@ const dragOptions = computed(() => ({
 
 
 
-function handleDraggableEnd(evt){
-  const { oldIndex, newIndex, to, from, item } = evt
-  const categoriaId = item._underlying_vm_.categoria.id;
-  categorias.value = categorias.value.map((categoria) => {
-    if(categoria.id === categoriaId){
-      categoria.order = newIndex
-    }
-    return categoria
-  })
-  console.log(item._underlying_vm_)
-}
+provide('openProdutoCreateModal', openProdutoCreateModal)
+provide('openProdutoEditModal', openProdutoEditModal)
+provide('openCategoriaCreateModal', openCategoriaCreateModal)
+provide('openComplementoCreateModal', openComplementoCreateModal)
+provide('openGrupoModalComplemento', openGrupoModalComplemento)
+provide('setProdutoEditado', setProdutoEditado)
 onMounted(async () => {
   await getCategorias()
   await getProdutos()
@@ -253,6 +257,8 @@ onMounted(async () => {
   setInitialValues()
   setCategoriaSelecionada()
 })
+
+
 </script>
 
 <style lang="sass" scoped>

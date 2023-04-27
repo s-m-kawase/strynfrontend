@@ -24,9 +24,11 @@
                 toggle-color="primary"
                 toggle-text-color="white"
                 text-color="neutral-60"
-                :model-value="categoriaProduto.categoria.status"
-                @update:model-value="$emit('update:status_categoria', categoriaProduto.categoria)"
+                :model-value="status_categoria.status"
+                @update:model-value="emit('update:status_categoria', categoriaProduto.categoria)"
               >
+     
+            
               </o-button-table>
               <OButton size="sm" class="ml-16 !p-0">
                 <q-icon
@@ -104,5 +106,11 @@ const props = defineProps({
     type: Array,
     required: true,
   },
+  status_categoria: {
+    type: Object,
+    required: true,
+  },
 })
+
+const emit = defineEmits(['update:status_categoria'])
 </script>
