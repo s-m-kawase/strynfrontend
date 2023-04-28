@@ -58,31 +58,28 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    */
 
   const categoriaComProdutos = computed(() => {
-    const arrOrganizado = categorias.value
-      .map((item) => {
-        if (item.id !== 0) {
-          const produtosDaCategoria = produtos.value.filter((produto) => {
-            const categorias = produto.categoria_read.filter(
-              (categoria) => categoria.id === item.id
-            )
-            if (categorias.length) return produto
-            else return null
-          })
+    const arrOrganizado = categorias.value.map((item) => {
+      if (item.id !== 0) {
+        const produtosDaCategoria = produtos.value.filter((produto) => {
+          const categorias = produto.categoria_read.filter(
+            (categoria) => categoria.id === item.id
+          )
+          if (categorias.length) return produto
+          else return null
+        })
 
-          return {
-            categoria: item,
-            produtos: produtosDaCategoria,
-          }
-        } else {
-          return {
-            categoria: item,
-            produtos: produtos.value,
-          }
+        return {
+          categoria: item,
+          produtos: produtosDaCategoria,
         }
-      })
-      .sort((a, b) => a.categoria.order)
-
-    return arrOrganizado
+      } else {
+        return {
+          categoria: item,
+          produtos: produtos.value,
+        }
+      }
+    })
+    return arrOrganizado.sort((a, b) => a.categoria.ordem - b.categoria.ordem)
   })
 
   let controller

@@ -12,8 +12,16 @@
       <template v-slot:header>
         <q-item-section>
           <div class="flex items-center justify-between">
-            <div class="title">
+            <div class="title flex items-center">
+              <q-icon
+                  size="2rem"
+                  class="block mr-16 cursor-grab handle"
+                  name="svguse:/icons.svg#icon-draggable"
+                  color="black"
+                >
+                </q-icon> 
               <h3 class="text-title-4 font-light text-neutral-100 capitalize">
+   
                 {{ categoriaProduto.categoria.nome }}
               </h3>
             </div>

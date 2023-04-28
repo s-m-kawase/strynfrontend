@@ -213,6 +213,31 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     }
   }
 
+  /**
+   * @summary reorganiza as categorias pelo drag and drop
+   * @param {number} id ID da categoria
+   */
+  async function reorderCategory(id, index) {
+    console.log(id, index)
+    try {
+      const { data } = await api.patch(
+        `${URLS.categoria_cardapio}${id}/`,
+        {
+          ordem: index,
+        },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      )
+      console.log(data)
+      return data
+    } catch (e) {
+      console.log(e)
+    }
+  }
+
   return {
     categorias,
     categoriaSelecionada,
@@ -229,5 +254,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     editarCategoria,
     itemCategoria,
     primeiraOpcaoSelect,
+    reorderCategory,
   }
 })

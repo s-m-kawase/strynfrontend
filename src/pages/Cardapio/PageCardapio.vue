@@ -21,6 +21,7 @@
             name: !drag ? 'flip-list' : null,
             class: 'transition-div',
           }"
+          handle=".handle"
           @end="(evt)=> handleDraggableEnd(evt)"
         >
           <template #item="{ element: categoriaProduto }" >
@@ -114,6 +115,7 @@ const {
   handleCategoria,
   setCategoriaSelecionada,
   editarCategoria,
+  reorderCategory
 } = useCategoriasStore()
 
 const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
@@ -184,11 +186,15 @@ function handleDraggableEnd(evt){
   const categoriaId = item._underlying_vm_.categoria.id;
   categorias.value = categorias.value.map((categoria) => {
     if(categoria.id === categoriaId){
-      categoria.order = newIndex
+      console.log(oldIndex,newIndex, 'novo index')
+      categoria.ordem = newIndex
+      reorderCategory(categoria.id, newIndex)
+
+      console.log(item._underlying_vm_)
     }
     return categoria
   })
-  console.log(item._underlying_vm_)
+  // console.log(item._underlying_vm_)
 }
 
 
