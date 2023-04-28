@@ -86,12 +86,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   let controller
 
-  /**
-   * @summary Função que recebe os produtos da API
-   * @param {number} id id da categoria
-   * @returns
-   */
-
   async function getCardapios() {
     try {
       const { data } = await api.get(`${URLS.cardapios}?page_size=999`, {
@@ -107,6 +101,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function setCardapios(value) {
     cardapios.value = value
   }
+
+  /**
+   * @summary Função que recebe os produtos da API
+   * @param {number} id id da categoria
+   * @returns
+   */
 
   async function getProdutos(id) {
     if (controller?.signal && !controller.signal.aborted) {
