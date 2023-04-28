@@ -188,7 +188,7 @@ function handleDraggableEnd(evt){
     if(categoria.id === categoriaId){
       console.log(oldIndex,newIndex, 'novo index')
       categoria.ordem = newIndex
-      reorderCategory(categoria.id, newIndex)
+      // reorderCategory(categoria.id, newIndex)
 
       console.log(item._underlying_vm_)
     }
