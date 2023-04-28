@@ -44,6 +44,10 @@ const props = defineProps({
     type: String,
     default: 'rgba(var(--primary-pure),1)',
   },
+  buttonConfirmColor: {
+    type: String,
+    default: 'rgba(var(--primary-pure),1)',
+  },
 
 })
 

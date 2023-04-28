@@ -21,15 +21,16 @@
             name: !drag ? 'flip-list' : null,
             class: 'transition-div',
           }"
-          @start="$console"
           @end="(evt)=> handleDraggableEnd(evt)"
         >
           <template #item="{ element: categoriaProduto }" >
             <CategoriaProduto
               :categoriaProduto="categoriaProduto"
               :listaCategoriasProdutos="listaCategoriasProdutos"
-
-              v-model:status_categoria="categoriaProduto.categoria"
+              v-model:status_categoria="categoriaProduto.categoria.status"
+              @update:status_categoria="setStatusCategoria(categoriaProduto.categoria)"
+              @open-modal-edit="handleClickEditCategory"
+              @open-delete-modal="openModalConfirmation"
             />
         
           </template>
@@ -160,7 +161,7 @@ function searchTerm(val) {
 }
 
 function setStatusCategoria({ id, status }) {
-  console.log('oi')
+
   changeStatusCategoria(id, status)
 }
 
@@ -212,15 +213,8 @@ watch(
   () => categorias.value,
   (categorias) => {
     if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = [primeiraOpcaoSelect, ...categorias]
+      options.value = categorias;
     }
-  }
-)
-
-watch(
-  () => options.value,
-  (options) => {
-    categoriaSelecionada.value = options[0]
   }
 )
 
@@ -241,6 +235,7 @@ const dragOptions = computed(() => ({
   disabled: false,
   ghostClass: 'ghost',
 }))
+const drag = ref(false);
 
 
 
@@ -255,7 +250,6 @@ onMounted(async () => {
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
-  setCategoriaSelecionada()
 })
 
 

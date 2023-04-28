@@ -184,12 +184,12 @@ function ruleSelect(val) {
     return 'Você deve escolher uma categoria!'
   }
 }
-watch(
-  () => categorias.value,
-  (categorias) => {
-    categoriaSelecionada.value = categorias[0]
-  }
-)
+// watch(
+//   () => categorias.value,
+//   (categorias) => {
+//     categoriaSelecionada.value = categorias[0]
+//   }
+// )
 </script>
 
 <style lang="sass" scoped>

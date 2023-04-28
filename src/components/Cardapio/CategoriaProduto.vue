@@ -24,11 +24,10 @@
                 toggle-color="primary"
                 toggle-text-color="white"
                 text-color="neutral-60"
-                :model-value="status_categoria.status"
-                @update:model-value="emit('update:status_categoria', categoriaProduto.categoria)"
+                :model-value="status_categoria"
+                @update:model-value="emit('update:status_categoria', $event)"
               >
-     
-            
+
               </o-button-table>
               <OButton size="sm" class="ml-16 !p-0">
                 <q-icon
@@ -40,11 +39,10 @@
                 </q-icon>
                 <q-menu class="overflow-x-hidden" :auto-close="true">
                   <q-list class="select-none min-w-[100px]">
+                    
                     <q-item
                       tag="label"
-                      @click="
-                        handleClickEditCategory(categoriaProduto.categoria.id)
-                      "
+                      @click="emit('open-modal-edit', categoriaProduto.categoria.id)"
                       active-class="primary"
                     >
                       <q-item-section avatar class="flex items-center flex-row">
@@ -54,12 +52,8 @@
 
                     <q-item
                       tag="label"
-                      @click="
-                        openModalConfirmation(
-                          categoriaProduto.categoria.id,
-                          categoriaProduto.categoria.nome
-                        )
-                      "
+                      @click="emit('open-delete-modal',categoriaProduto.categoria.id,
+                          categoriaProduto.categoria.nome)"
                       active-class="text-orange"
                     >
                       <q-item-section avatar class="flex items-center flex-row">
@@ -90,6 +84,7 @@
 </template>
 
 <script setup>
+import {ref} from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
@@ -107,10 +102,12 @@ const props = defineProps({
     required: true,
   },
   status_categoria: {
-    type: Object,
-    required: true,
+
+    required: false,
   },
 })
 
-const emit = defineEmits(['update:status_categoria'])
+const emit = defineEmits(['update:status_categoria', 'open-modal-edit', 'open-delete-modal'])
+
+
 </script>

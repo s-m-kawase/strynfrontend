@@ -53,7 +53,7 @@ import CurrentGroupComplements from 'src/components/Cardapio/ModalGrupoComplemen
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import ModalGrupoComplementoInputs from './ModalGrupoComplementoInputs.vue';
 import { NotifyError } from 'boot/Notify'
-const { itemProduto, categoriaSelecionada } = storeToRefs(useCardapioStore())
+const { itemProduto} = storeToRefs(useCardapioStore())
 
 const setProdutoEditado = inject('setProdutoEditado')
 

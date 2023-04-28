@@ -85,34 +85,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     return arrOrganizado
   })
 
-  function clearGpComplemento() {
-    inputGrupoComplemento.value = {
-      nome: '',
-      obrigatoriedade: true,
-      quantidade_minima: 1,
-      quantidade_maxima: 10,
-    }
-  }
-
-  function clearComplementos() {
-    complementos.value = [
-      {
-        id: new Date().getTime(),
-        nome: '',
-        codigo_complemento: '',
-        descricao: '',
-        preco: '',
-        foto: '',
-        status_venda: true,
-      },
-    ]
-  }
-
   let controller
 
   /**
    * @summary Função que recebe os produtos da API
-   * @param {*} id
+   * @param {number} id id da categoria
    * @returns
    */
 
@@ -253,13 +230,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   async function setNovoProduto(obj, id, modal) {
     const formData = new FormData()
-
     formData.append('categoria', obj.categoria.id)
-    // obj.categoria.map((item) => {
-    //   formData.append('categoria', item.id)
-    //   return item.id
-    // })
-
     obj.grupo_complemento &&
       formData.append(
         'grupo_complemento',
@@ -286,6 +257,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  /**
+   * @summary altera o status do produto e envia para o backend
+   * @param {number} id id do produto
+   * @param {boolean} valor valor do status
+   * @returns
+   */
   async function changeStatusProduto(id, valor) {
     try {
       const formData = new FormData()
@@ -302,6 +279,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       return err
     }
   }
+
+  /**
+   * @summary cria um novo grupo de complemento e enviar para o backend
+   * @param {*} modal modal do grupo de complemento criacao
+   */
 
   async function novoGrupoComplemento(modal) {
     try {
@@ -341,6 +323,12 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  /**
+   * @summary atualiza valor do produto na tabela de produtos e enviar para o backend
+   * @param {number} id id do produto
+   * @param {number | string} preco novo valor do produto
+   * @returns
+   */
   async function changePrecoPromocional(id, preco) {
     try {
       const formData = new FormData()
@@ -352,7 +340,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
           headers: { 'Content-type': 'multipart/form-data' },
         }
       )
-      NotifySucess('Preço promocional atualizado com sucesso.')
+      NotifySucess('Preço atualizado com sucesso.')
 
       return data.value
     } catch (err) {
@@ -362,6 +350,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  /**
+   * @summary edita um grupo de complemento e ebvua para o backend
+   * @param {*} modal modal do grupo de complemento edicao
+   */
   async function editarGrupoComplemento(modal) {
     try {
       const idComplementos = []
@@ -423,7 +415,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  // Cleaning STATES
+  /**
+   * @summary limpa os campos de inputModels do Modal de produto
+   */
 
   function clearInputModels() {
     inputModels.value = {
@@ -437,6 +431,36 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       codigo_item: '',
       tamanho_fome: 'Nao se aplica',
     }
+  }
+
+  /**
+   * @summary limpa os campos do Modal de grupo de complemento
+   */
+
+  function clearGpComplemento() {
+    inputGrupoComplemento.value = {
+      nome: '',
+      obrigatoriedade: true,
+      quantidade_minima: 1,
+      quantidade_maxima: 10,
+    }
+  }
+
+  /**
+   * @summary limpa os campos do Modal de complemento
+   */
+  function clearComplementos() {
+    complementos.value = [
+      {
+        id: new Date().getTime(),
+        nome: '',
+        codigo_complemento: '',
+        descricao: '',
+        preco: '',
+        foto: '',
+        status_venda: true,
+      },
+    ]
   }
 
   return {

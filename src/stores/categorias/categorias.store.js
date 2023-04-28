@@ -45,7 +45,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   async function setCategorias(value) {
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
-    console.log(categorias.value)
+    categoriaSelecionada.value = categorias.value[0]
   }
 
   /**
@@ -59,7 +59,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
           method: 'GET',
         }
       )
-      setCategorias(data.results)
+      await setCategorias(data.results)
       return data.value
     } catch (e) {
       return e
@@ -145,9 +145,10 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   function handleCategoria(value) {
     let id
     let categoriaData
+    console.log(value)
     if (Array.isArray(value)) {
       categoriaData = value[0]
-      console.log(value)
+
       setCategoriaSelecionada(categoriaData)
     } else {
       categoriaData = value
