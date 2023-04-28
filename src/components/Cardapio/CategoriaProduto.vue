@@ -14,7 +14,7 @@
           <div class="flex items-center justify-between">
             <div class="title flex items-center">
               <q-icon
-                  size="2rem"
+                  size="1.5rem"
                   class="block mr-16 cursor-grab handle"
                   name="svguse:/icons.svg#icon-draggable"
                   color="black"
