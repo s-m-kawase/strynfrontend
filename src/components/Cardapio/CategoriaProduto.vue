@@ -19,6 +19,10 @@
                   name="svguse:/icons.svg#icon-draggable"
                   color="black"
                 >
+                <q-tooltip class="text-white" anchor="center right" self="bottom start" :offset="[10, 10]" style="background: rgba(0, 0, 0, 0.5);">
+                    Arraste e solte para reordenar
+            
+            </q-tooltip>
                 </q-icon> 
               <h3 class="text-title-4 font-light text-neutral-100 capitalize">
    
