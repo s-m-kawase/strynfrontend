@@ -135,7 +135,7 @@ const {
   openCategoriaEditModal,
 } = useModalStore()
 
-const { getProdutos, getGrupoComplementos, setProdutoEditado } =
+const { getProdutos, getGrupoComplementos,getCardapios, setProdutoEditado } =
   useCardapioStore()
 
 const {
@@ -252,6 +252,7 @@ provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
 onMounted(async () => {
+  await getCardapios();
   await getCategorias()
   await getProdutos()
   await getGrupoComplementos()

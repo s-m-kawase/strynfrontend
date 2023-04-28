@@ -82,6 +82,8 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     return arrOrganizado.sort((a, b) => a.categoria.ordem - b.categoria.ordem)
   })
 
+  const cardapios = ref([])
+
   let controller
 
   /**
@@ -89,6 +91,22 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    * @param {number} id id da categoria
    * @returns
    */
+
+  async function getCardapios() {
+    try {
+      const { data } = await api.get(`${URLS.cardapios}?page_size=999`, {
+        method: 'GET',
+      })
+      setCardapios(data.results)
+      return data
+    } catch (err) {
+      return err
+    }
+  }
+
+  async function setCardapios(value) {
+    cardapios.value = value
+  }
 
   async function getProdutos(id) {
     if (controller?.signal && !controller.signal.aborted) {
@@ -462,7 +480,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   return {
     produtos,
-
     isLoading,
     getProdutos,
     setProdutos,
@@ -486,5 +503,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     clearComplementos,
     clearGpComplemento,
     initialResult,
+    getCardapios,
+    cardapios,
   }
 })
