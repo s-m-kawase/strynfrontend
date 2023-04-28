@@ -90,14 +90,17 @@ import { watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useQuasar } from 'quasar'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import {useCategoriasStore} from 'stores/categorias/categorias.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 
-const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
+const {produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
 )
+
+const {categoriaSelecionada} = storeToRefs(useCategoriasStore());
 
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')

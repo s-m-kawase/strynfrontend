@@ -2,9 +2,9 @@ import { defineStore } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 
-const { URLS } = api.defaults
 
 export const usePedidosStore = defineStore('pedidosStore', () => {
+  const { URLS } = api.defaults
   const pedidos = ref([])
   const dataInicial = ref('')
   const dataFinal = ref('')
@@ -43,7 +43,6 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
       isLoading.value = false
     }
   }
-  getPedidos()
 
   function setPedidos(value) {
     pedidos.value = value

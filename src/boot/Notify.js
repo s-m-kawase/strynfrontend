@@ -41,6 +41,7 @@ export default boot(async ({ app }) => {
   app.config.globalProperties.$Notify = Notify
   app.config.globalProperties.$NotifyError = NotifyError
   app.config.globalProperties.$NotifySucess = NotifySucess
+  app.config.globalProperties.$console = console.log
   window.NotifySucess = NotifySucess
 })
 

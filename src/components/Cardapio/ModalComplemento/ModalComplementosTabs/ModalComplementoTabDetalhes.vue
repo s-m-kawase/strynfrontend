@@ -12,7 +12,7 @@
           counter
           maxlength="90"
           :hide-bottom-space="true"
-          :rules="[(val) => !!val]"
+          :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
           v-model="inputGrupoComplemento.nome"
         >
         </o-input>
@@ -89,7 +89,7 @@
 
             <q-input
               v-model="inputGrupoComplemento.quantidade_minima"
-              class="text-neutral-100 w-max"
+              class="text-neutral-100 w-max" readonly
             ></q-input>
             <o-button
               color="--neutral-100"
@@ -129,6 +129,7 @@
               type="text"
               v-model="inputGrupoComplemento.quantidade_maxima"
               class="text-neutral-100 w-max"
+              readonly
             ></q-input>
             <o-button
               color="--neutral-100"

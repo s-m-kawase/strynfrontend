@@ -1,5 +1,5 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-home">
+  <q-layout view="hHh Lpr fFf" class="layout-home lg:max-w-[350px] lg:mx-auto ">
       <router-view />
   </q-layout>
 
@@ -34,7 +34,7 @@
   />
 
   <ModalSelecaoMesa
-  class="!h-[calc(100vh_-_var(--q-footer-height))]"
+  class="!h-[calc(100vh_-_var(--q-footer-height))] "
     :state="stateModalSelecaoMesa"
     :open="openModalSelecaoMesa"
     :close="closeModalSelecaoMesa"

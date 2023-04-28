@@ -15,7 +15,7 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Detalhes do pedido" @click:close="close()" />
-      <q-page-container>
+      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
         <q-page class="p-20">
           <div class="time">
             <div class="time-header">

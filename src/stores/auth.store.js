@@ -81,7 +81,6 @@ export const useAuthStore = defineStore('auth', () => {
     LoadingBar.stop()
     Cookies.remove('NDT_REFRESH_TOKEN')
     Cookies.remove('NDT_TOKEN')
-    
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }

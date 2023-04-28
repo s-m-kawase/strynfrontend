@@ -31,7 +31,7 @@ const props = defineProps(['produto'])
 
 <style lang="sass">
 .product-wrapper
-    width: 100vw
+    width: 100%
     display: grid
     grid-template-columns: 1fr 96px
     padding: 1.25rem

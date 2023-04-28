@@ -18,7 +18,6 @@
               :dropdown-icon="`img: ${arrowSelect}`"
             ></o-select>
 
-
             <o-input
               class="w-full"
               label="Nome do prato*"
@@ -31,6 +30,7 @@
               maxlength="90"
               :model-value="nome"
               @update:model-value="(value) => emit('update:nome', value)"
+              :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
             >
             </o-input>
             <o-input
@@ -44,9 +44,9 @@
               counter
               reverse-fill-mask
               mask="###.###.###.###.###,##"
-              maxlength="1000"
               :model-value="preco"
               @update:model-value="(value) => emit('update:preco', value)"
+              :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
             >
             </o-input>
             <o-input
@@ -57,7 +57,7 @@
               name="descricao_prato"
               placeholder="Descreva seu item"
               counter
-              maxlength="90"
+              maxlength="1000"
               :model-value="descricao"
               @update:model-value="(value) => emit('update:descricao', value)"
             ></o-input>
@@ -145,9 +145,11 @@ import OFotoUpload from 'src/components/FotoUpload/OFotoUpload.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import {useCategoriasStore} from 'src/stores/categorias/categorias.store';
+import {useCardapioStore} from 'src/stores/cardapio/cardapio.store';
 import arrowSelect from 'src/assets/img/arrow.svg'
-const { categorias, gruposComplementos } = storeToRefs(useCardapioStore())
+const {gruposComplementos} = storeToRefs(useCardapioStore());
+const { categorias} = storeToRefs(useCategoriasStore())
 
 const props = defineProps([
   'nome',
@@ -182,15 +184,15 @@ function ruleSelect(val) {
     return 'Você deve escolher uma categoria!'
   }
 }
-watch(
-  () => categorias.value,
-  (categorias) => {
-    categoriaSelecionada.value = categorias[0]
-  }
-)
+// watch(
+//   () => categorias.value,
+//   (categorias) => {
+//     categoriaSelecionada.value = categorias[0]
+//   }
+// )
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 textarea
   resize: none

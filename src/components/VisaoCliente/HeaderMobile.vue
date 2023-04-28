@@ -1,5 +1,5 @@
 <template>
-  <q-header class="header-wrapper">
+  <q-header class="header-wrapper lg:max-w-[350px] lg:mx-auto">
     <OButton
       size="md"
       class="h-40 w-40 left-8 absolute top-0 bottom-0 my-auto"

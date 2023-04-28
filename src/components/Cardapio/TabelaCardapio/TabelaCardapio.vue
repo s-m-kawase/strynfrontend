@@ -162,6 +162,7 @@ const props = defineProps({
     type: Array,
   },
 })
+
 const openModal = (id, preco) => {
   $q.dialog({
     component: ModalConfirm,

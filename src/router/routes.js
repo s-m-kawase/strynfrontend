@@ -94,11 +94,9 @@ const routes = [
       {
         path: '/cliente/busca',
         name: 'busca',
-        component: PageBusca ,
+        component: PageBusca,
         meta: {
-          breadcrumbs: [
-            { label: '', name: 'Busca' },
-          ],
+          breadcrumbs: [{ label: '', name: 'Busca' }],
 
           title: 'Buscar',
         },
@@ -106,11 +104,9 @@ const routes = [
       {
         path: '/cliente/pedidos',
         name: 'pedidos-cliente',
-        component: PagePedidosCliente ,
+        component: PagePedidosCliente,
         meta: {
-          breadcrumbs: [
-            { label: '', name: 'Pedidos' },
-          ],
+          breadcrumbs: [{ label: '', name: 'Pedidos' }],
 
           title: 'Pedidos',
         },
@@ -125,7 +121,6 @@ const routes = [
       //     title: 'Produto',
       //   },
       // },
-
 
       /*   {
         path: '/sacola/resumo/:id',

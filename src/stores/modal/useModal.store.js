@@ -2,13 +2,14 @@ import { defineStore } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
-
-const { URLS } = api.defaults
+import { useCategoriasStore } from 'stores/categorias/categorias.store'
 
 export const useModalStore = defineStore('modalStore', () => {
+  const { URLS } = api.defaults
   const modalProdutoCreateIsOpen = ref(false)
   const modalProdutoEditIsOpen = ref(false)
   const modalCategoriaCreateIsOpen = ref(false)
+  const modalCategoriaEditIsOpen = ref(false)
   const modalComplementoCreateIsOpen = ref(false)
   const modalPedidoViewIsOpen = ref(false)
   const modalFinancaViewIsOpen = ref(false)
@@ -18,33 +19,33 @@ export const useModalStore = defineStore('modalStore', () => {
 
   const { getItemProduto, itemProduto } = useCardapioStore()
 
-
+  const { getItemCategoria } = useCategoriasStore()
 
   const openProdutoCreateModal = () => {
     modalProdutoCreateIsOpen.value = true
   }
   const openProdutoEditModal = async (id) => {
-
     await getItemProduto(id)
     modalProdutoEditIsOpen.value = true
-
   }
 
-  const openGrupoModalComplemento = async (id)=>{
+  const openGrupoModalComplemento = async (id) => {
     await getItemProduto(id)
     modalGrupoComplementoIsOpen.value = true
-
   }
 
   const openCategoriaCreateModal = () => {
     modalCategoriaCreateIsOpen.value = true
   }
 
+  const openCategoriaEditModal = async (id) => {
+    await getItemCategoria(id)
+    modalCategoriaEditIsOpen.value = true
+  }
 
   const openComplementoCreateModal = () => {
     modalComplementoCreateIsOpen.value = true
   }
-
 
   const openPedidoViewModal = () => {
     modalPedidoViewIsOpen.value = true
@@ -59,6 +60,7 @@ export const useModalStore = defineStore('modalStore', () => {
     modalProdutoCreateIsOpen,
     modalProdutoEditIsOpen,
     modalCategoriaCreateIsOpen,
+    modalCategoriaEditIsOpen,
     modalComplementoCreateIsOpen,
     modalPedidoViewIsOpen,
     modalFinancaViewIsOpen,
@@ -66,10 +68,10 @@ export const useModalStore = defineStore('modalStore', () => {
     openProdutoCreateModal,
     openProdutoEditModal,
     openCategoriaCreateModal,
+    openCategoriaEditModal,
     openComplementoCreateModal,
     openFinancaViewModal,
     openPedidoViewModal,
-    openGrupoModalComplemento
+    openGrupoModalComplemento,
   }
-
 })

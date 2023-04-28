@@ -18,7 +18,7 @@
         :title="state.data.categoria?.nome"
         @click:close="close()"
       />
-      <q-page-container>
+      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
     
         <section v-if="state.data.tipo === '1'">
           <q-list bordered class="px-20 pb-20 pt-[84px] mt-12 bg-white">
