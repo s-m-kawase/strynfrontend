@@ -37,16 +37,19 @@
           <div class="titulo-categoria border-b border-neutral-30">
             <h1 class="text-headline-2 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
           </div>
-          <CardProduto
-            :id="produto.id"
-            :title="produto.nome"
-            :description="produto.descricao"
-            :price="produto.preco"
-            :image="produto.foto"
-            @click:open="handleClickModalProduto"
-            v-for="produto in produtos"
-            :key="produto.id"
-          />
+          <template v-for="produto in produtos" 
+            :key="produto.id">
+            <CardProduto
+              :id="produto.id"
+              :title="produto.nome"
+              :description="produto.descricao"
+              :price="produto.preco"
+              :image="produto.foto"
+              @click:open="handleClickModalProduto"
+              v-if="produto.status_venda === true"
+              />
+
+          </template>
         </div>
       </template>
     </section>
