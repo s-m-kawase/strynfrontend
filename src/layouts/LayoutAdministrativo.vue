@@ -12,7 +12,21 @@
 </template>
 
 <script setup>
+import {ref, onMounted, provide} from 'vue';
+import { storeToRefs } from 'pinia';
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store';
+const {getCardapios} = useCardapioStore();
+
+const {ultimoCardapio} = storeToRefs(useCardapioStore());
+
+provide('ultimoCardapio', ultimoCardapio);
+
+onMounted(async ()=>{
+  await getCardapios();
+})
+
+
 </script>

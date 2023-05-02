@@ -19,6 +19,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const itemProduto = ref({})
   const search = ref('')
   const initialResult = ref('')
+  let controller
 
   const complementos = ref([
     {
@@ -39,7 +40,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     nome: '',
     descricao: '',
     preco: null,
-    status_venda: false,
+    status_venda: true,
     foto: null,
     codigo_item: '',
     tamanho_fome: 'Nao se aplica',
@@ -84,7 +85,17 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
 
   const cardapios = ref([])
 
-  let controller
+  /**
+   * @summary Computed que retorna o ultimo cardapio
+   */
+  const ultimoCardapio = computed(() => {
+    const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
+    const ultimoCardapioId = Math.max(...cardapioIds)
+    const ultimoCardapio = cardapios.value.find(
+      (cardapio) => cardapio.id === ultimoCardapioId
+    )
+    return ultimoCardapio
+  })
 
   async function getCardapios() {
     try {
@@ -105,7 +116,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   /**
    * @summary Função que recebe os produtos da API
    * @param {number} id id da categoria
-   * @returns
+   * @returns {Array} Array de produtos
    */
 
   async function getProdutos(id) {
@@ -128,6 +139,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       isLoading.value = false
     }
   }
+
   /**
    * @summary Função que recebe os grupos de complementos da API
    */
@@ -174,8 +186,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    */
 
   async function setProdutos(value) {
-    produtos.value = value
-    produtosPorCategoria.value = produtos.value
+    const produtoPorCardapio = value.filter((produto) =>
+      ultimoCardapio.value.categorias.includes(produto.categoria[0])
+    )
+    produtos.value = produtoPorCardapio
+    produtosPorCategoria.value = produtoPorCardapio
   }
 
   /**
@@ -505,5 +520,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     initialResult,
     getCardapios,
     cardapios,
+    ultimoCardapio,
   }
 })

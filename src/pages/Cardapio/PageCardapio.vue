@@ -122,7 +122,7 @@ const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
   useCategoriasStore()
 )
 
-const { isLoading, categoriaComProdutos} = storeToRefs(
+const { isLoading, categoriaComProdutos,ultimoCardapio} = storeToRefs(
   useCardapioStore()
 )
 
@@ -251,8 +251,8 @@ provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
+
 onMounted(async () => {
-  await getCardapios();
   await getCategorias()
   await getProdutos()
   await getGrupoComplementos()
