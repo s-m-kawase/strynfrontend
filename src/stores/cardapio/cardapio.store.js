@@ -186,9 +186,13 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    */
 
   async function setProdutos(value) {
-    const produtoPorCardapio = value.filter((produto) =>
-      ultimoCardapio.value.categorias.includes(produto.categoria[0])
-    )
+    const produtoPorCardapio = value.filter((produto) => {
+      if (ultimoCardapio.value) {
+        return ultimoCardapio.value.categorias.includes(produto.categoria[0])
+      } else {
+        return produto
+      }
+    })
     produtos.value = produtoPorCardapio
     produtosPorCategoria.value = produtoPorCardapio
   }
