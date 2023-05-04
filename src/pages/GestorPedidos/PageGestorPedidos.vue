@@ -11,7 +11,7 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
-              <CardItemPedido v-for="n in 5" :key="n"/>
+              <CardItemPedido v-for="n in 5" :key="n" />
     
           </q-list>
         </base-card>
@@ -23,6 +23,10 @@
             ></q-icon>
             <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
           </div>
+          <q-card-actions class="mt-24 justify-end">
+          <OButton size="lg" class="flex-1" secondary @click="closeModal">Recusar pedido</OButton>
+          <OButton size="lg" class="flex-1" primary type="submit">Aceitar pedido</OButton>
+        </q-card-actions>
         </base-card>
       </div>
     </div>
@@ -32,6 +36,9 @@
 <script setup>
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
+import OButton from 'components/Button/OButton.vue';
+import {ref} from 'vue';
+
 </script>
 
 <style lang="sass" scoped>
