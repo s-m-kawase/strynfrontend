@@ -11,6 +11,7 @@ import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagament
 import PageBusca from 'src/pages/Busca/PageBusca.vue'
 import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
+import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 
 import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -59,6 +60,17 @@ const routes = [
           breadcrumbs: [
             { label: 'Home', name: 'home' },
             { label: 'Financeiro', name: 'financeiro' },
+          ],
+        },
+      },
+      {
+        name: 'gestor-pedidos',
+        path: '/gestor-pedidos',
+        component: PageGestorPedidos,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
           ],
         },
       },

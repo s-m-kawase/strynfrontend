@@ -53,17 +53,33 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
+  const cardapios = ref([])
+
+  /**
+   * @summary Computed que retorna o ultimo cardapio
+   */
+  const ultimoCardapio = computed(() => {
+    const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
+    const ultimoCardapioId = Math.max(...cardapioIds)
+    const ultimoCardapio = cardapios.value.find(
+      (cardapio) => cardapio.id === ultimoCardapioId
+    )
+    return ultimoCardapio
+  })
+
   /**
    * @summary Computed que retorna os produtos filtrados por categoria
    * @returns {Array} {categoria: Object, produtos: Array}
    */
 
   const categoriaComProdutos = computed(() => {
-    const arrOrganizado = categorias.value.map((item) => {
+    if (!ultimoCardapio.value) return
+    // console.log(ultimoCardapio.value.ordens)
+    const arrOrganizado = ultimoCardapio.value.ordens.map((item) => {
       if (item.id !== 0) {
         const produtosDaCategoria = produtos.value.filter((produto) => {
           const categorias = produto.categoria_read.filter(
-            (categoria) => categoria.id === item.id
+            (categoria) => categoria.id === item.categoria_read.id
           )
           if (categorias.length) return produto
           else return null
@@ -82,26 +98,14 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     })
     return arrOrganizado.sort((a, b) => a.categoria.ordem - b.categoria.ordem)
   })
-
-  const cardapios = ref([])
-
-  /**
-   * @summary Computed que retorna o ultimo cardapio
-   */
-  const ultimoCardapio = computed(() => {
-    const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
-    const ultimoCardapioId = Math.max(...cardapioIds)
-    const ultimoCardapio = cardapios.value.find(
-      (cardapio) => cardapio.id === ultimoCardapioId
-    )
-    return ultimoCardapio
-  })
-
   async function getCardapios() {
     try {
-      const { data } = await api.get(`${URLS.cardapios}?page_size=999`, {
-        method: 'GET',
-      })
+      const { data } = await api.get(
+        `${URLS.cardapio_com_ordem}?page_size=999`,
+        {
+          method: 'GET',
+        }
+      )
       setCardapios(data.results)
       return data
     } catch (err) {
@@ -262,7 +266,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function setNovoProduto(obj, id, modal) {
+  async function setNovoProduto(obj, categoriaAtual, modal) {
     const formData = new FormData()
     formData.append('categoria', obj.categoria.id)
     obj.grupo_complemento &&
@@ -280,7 +284,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         headers: { 'Content-type': 'multipart/form-data' },
       })
       produtos.value.unshift(data)
-      handleCategoria(id)
+      handleCategoria(categoriaAtual)
       modal.value.dialogRef.hide()
 
       NotifySucess('Produto cadastrado com sucesso.')

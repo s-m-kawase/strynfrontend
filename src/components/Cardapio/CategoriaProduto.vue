@@ -1,7 +1,7 @@
 <template>
   <section
     class="bg-neutral-10"
-    v-if="categoriaProduto.categoria.id && categoriaProduto.produtos"
+    v-if="categoriaProduto.categoria.categoria_read.id && categoriaProduto.produtos"
   >
     <o-accordion
       class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30"
@@ -25,8 +25,8 @@
             </q-tooltip>
                 </q-icon> 
               <h3 class="text-title-4 font-light text-neutral-100 capitalize">
-   
-                {{ categoriaProduto.categoria.nome }}
+                {{ categoriaProduto.categoria.categoria_read.nome }}
+      
               </h3>
             </div>
 
@@ -54,7 +54,7 @@
                     
                     <q-item
                       tag="label"
-                      @click="emit('open-modal-edit', categoriaProduto.categoria.id)"
+                      @click="emit('open-modal-edit', categoriaProduto.categoria.categoria_read.id)"
                       active-class="primary"
                     >
                       <q-item-section avatar class="flex items-center flex-row">
@@ -64,8 +64,8 @@
 
                     <q-item
                       tag="label"
-                      @click="emit('open-delete-modal',categoriaProduto.categoria.id,
-                          categoriaProduto.categoria.nome)"
+                      @click="emit('open-delete-modal',categoriaProduto.categoria.categoria_read.id,
+                          categoriaProduto.categoria.categoria_read.nome)"
                       active-class="text-orange"
                     >
                       <q-item-section avatar class="flex items-center flex-row">

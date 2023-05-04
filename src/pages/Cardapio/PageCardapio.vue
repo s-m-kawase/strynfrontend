@@ -22,18 +22,21 @@
             class: 'transition-div',
           }"
           handle=".handle"
-          @end="(evt)=> handleDraggableEnd(evt)"
+          @end="(evt) => handleDraggableEnd(evt)"
         >
-          <template #item="{ element: categoriaProduto }" >
+          <template #item="{ element: categoriaProduto }">
             <CategoriaProduto
               :categoriaProduto="categoriaProduto"
               :listaCategoriasProdutos="listaCategoriasProdutos"
-              v-model:status_categoria="categoriaProduto.categoria.status"
-              @update:status_categoria="setStatusCategoria(categoriaProduto.categoria)"
+              v-model:status_categoria="
+                categoriaProduto.categoria.categoria_read.status
+              "
+              @update:status_categoria="
+                setStatusCategoria(categoriaProduto.categoria.categoria_read)
+              "
               @open-modal-edit="handleClickEditCategory"
               @open-delete-modal="openModalConfirmation"
             />
-        
           </template>
         </draggable>
 
@@ -101,7 +104,7 @@ import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento
 import ModalConfirm from 'components/Modal/ModalConfirm.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-
+import { api } from 'boot/axios'
 import OButton from 'components/Button/OButton.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
@@ -115,14 +118,15 @@ const {
   handleCategoria,
   setCategoriaSelecionada,
   editarCategoria,
-  reorderCategory
+  reorderCategory,
+  sendActualOrderCategory,
 } = useCategoriasStore()
 
 const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
   useCategoriasStore()
 )
 
-const { isLoading, categoriaComProdutos,ultimoCardapio} = storeToRefs(
+const { isLoading, categoriaComProdutos, ultimoCardapio } = storeToRefs(
   useCardapioStore()
 )
 
@@ -135,7 +139,7 @@ const {
   openCategoriaEditModal,
 } = useModalStore()
 
-const { getProdutos, getGrupoComplementos,getCardapios, setProdutoEditado } =
+const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado } =
   useCardapioStore()
 
 const {
@@ -148,28 +152,24 @@ const {
   modalCategoriaEditIsOpen,
 } = storeToRefs(useModalStore())
 
-
-
 const options = ref([])
 const termoBusca = ref('')
 
-const setInitialValues  = () => {
+const setInitialValues = () => {
   options.value = categorias.value
 }
-
 
 function searchTerm(val) {
   termoBusca.value = val
 }
 
 function setStatusCategoria({ id, status }) {
-
   changeStatusCategoria(id, status)
 }
 
 async function handleClickRemoveCategory(id) {
   await removerCategoria(id)
-  await getCategorias()
+  await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
@@ -181,22 +181,26 @@ async function handleClickEditCategory(id) {
 }
 
 
-function handleDraggableEnd(evt){
+
+function handleDraggableEnd(evt) {
   const { oldIndex, newIndex, to, from, item } = evt
-  const categoriaId = item._underlying_vm_.categoria.id;
-  categorias.value = categorias.value.map((categoria) => {
-    if(categoria.id === categoriaId){
-      console.log(oldIndex,newIndex, 'novo index')
-      categoria.ordem = newIndex
-      // reorderCategory(categoria.id, newIndex)
+  const categoriaId = item._underlying_vm_.categoria.id
+  const ids = []
+  const formData = new FormData()
 
-      console.log(item._underlying_vm_)
+  ultimoCardapio.value.ordens = ultimoCardapio.value.ordens.map((ordem) => {
+    if (ordem.id === categoriaId) {
+      ordem.ordem = newIndex
+      reorderCategory(ordem.id, newIndex)
+      console.log(ordem)
     }
-    return categoria
+    formData.append('id_categoria', ordem.categoria)
+    return ordem
   })
-  // console.log(item._underlying_vm_)
-}
 
+  formData.append('id_cardapio_atual', ultimoCardapio.value.id)
+  sendActualOrderCategory('http://google.com',formData);
+}
 
 function openModalConfirmation(id, nomeCategoria) {
   $q.dialog({
@@ -214,22 +218,19 @@ function openModalConfirmation(id, nomeCategoria) {
     .onCancel(async () => {})
 }
 
-
 watch(
   () => categorias.value,
   (categorias) => {
     if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = categorias;
+      options.value = categorias
     }
   }
 )
 
-
-
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
-      (i) => i.categoria.id === categoriaSelecionada.value.id
+      (i) => i.categoria.categoria_read.id === categoriaSelecionada.value.id
     )
   }
   return categoriaComProdutos.value
@@ -241,9 +242,7 @@ const dragOptions = computed(() => ({
   disabled: false,
   ghostClass: 'ghost',
 }))
-const drag = ref(false);
-
-
+const drag = ref(false)
 
 provide('openProdutoCreateModal', openProdutoCreateModal)
 provide('openProdutoEditModal', openProdutoEditModal)
@@ -253,13 +252,12 @@ provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
 
 onMounted(async () => {
-  await getCategorias()
+  await getCardapios()
+  await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
 })
-
-
 </script>
 
 <style lang="sass" scoped>

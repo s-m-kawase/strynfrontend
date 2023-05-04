@@ -40,6 +40,31 @@
     :close="closeModalSelecaoMesa"
   />
 
+  <ModalNotificacoes
+  :state="stateModalNotificacoes"
+    :open="openModalNotificacoes"
+    :close="closeModalNotificacoes"
+  />
+
+  <ModalCartoes
+  :state="stateModalCartoes"
+    :open="openModalCartoes"
+    :close="closeModalCartoes"
+  />
+
+  <ModalTermos
+  :state="stateModalTermos"
+    :open="openModalTermos"
+    :close="closeModalTermos"
+  />
+
+  <ModalCartoes
+  :state="stateModalCartoes"
+    :open="openModalCartoes"
+    :close="closeModalCartoes"
+  />
+
+
 
 </template>
 
@@ -50,6 +75,9 @@ import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue';
+import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
+import ModalCartoes from 'components/Modal/ModalCartoes.vue'
+import ModalTermos from 'components/Modal/ModalTermos.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
@@ -119,6 +147,29 @@ const {
 } = useModal()
 
 
+const {
+  state: stateModalNotificacoes,
+  open: openModalNotificacoes,
+  close: closeModalNotificacoes,
+  setState: setStateModalNotificacoes,
+} = useModal()
+
+
+const {
+  state: stateModalTermos,
+  open: openModalTermos,
+  close: closeModalTermos,
+  setState: setStateModalTermos,
+} = useModal()
+
+
+const {
+  state: stateModalCartoes,
+  open: openModalCartoes,
+  close: closeModalCartoes,
+  setState: setStateModalCartoes,
+} = useModal()
+
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
@@ -169,6 +220,33 @@ provide('modalPedidoCliente', {
     open: openModalPedidoCliente,
     close: closeModalPedidoCliente,
     setState: setStateModalPedidoCliente,
+  },
+})
+
+provide('modalNotificacoes', {
+  modalNotificacoes: {
+    state: stateModalNotificacoes,
+    open: openModalNotificacoes,
+    close: closeModalNotificacoes,
+    setState: setStateModalNotificacoes,
+  },
+})
+
+provide('modalTermos', {
+  modalTermos: {
+    state: stateModalTermos,
+    open: openModalTermos,
+    close: closeModalTermos,
+    setState: setStateModalTermos,
+  },
+})
+
+provide('modalCartoes', {
+  modalCartoes: {
+    state: stateModalCartoes,
+    open: openModalCartoes,
+    close: closeModalCartoes,
+    setState: setStateModalCartoes,
   },
 })
 

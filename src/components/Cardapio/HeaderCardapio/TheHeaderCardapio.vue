@@ -7,7 +7,7 @@
             size="1.5rem"
             name="svguse:/icons.svg#icon-menu-restaurant"
           ></q-icon>
-          <h1 class="text-title-2 titulo">Cardápio {{ ultimoCardapio?.nome }}</h1>
+          <h1 class="text-title-2 titulo">{{ ultimoCardapio?.nome }}</h1>
         </div>
         <p class="subtitulo text-title-6 mt-6 md:mb-16">
           Este é o seu cardápio. Aqui você define quais itens os clientes vão
