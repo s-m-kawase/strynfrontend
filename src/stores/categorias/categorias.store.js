@@ -223,19 +223,10 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @param {number} id ID da categoria
    */
   async function reorderCategory(id, novaOrdem) {
-    console.log(id, novaOrdem)
     try {
-      const { data } = await api.patch(
-        `${URLS.ordem_cardapio}${id}/`,
-        {
-          ordem: novaOrdem,
-        },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      )
+      const { data } = await api.patch(`${URLS.ordem_cardapio}${id}/`, {
+        ordem: novaOrdem,
+      })
       console.log(data)
       return data
     } catch (e) {
@@ -243,10 +234,14 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     }
   }
 
-  async function sendActualOrderCategory(url, formData) {
-    const { data } = await api.post(`${url}`, formData, {
-      headers: { 'Content-type': 'multipart/form-data' },
-    })
+  async function sendActualOrderCategory(url, dataObj) {
+    try {
+      const { data } = await api.post(`${url}`, dataObj)
+      console.log(data)
+      NotifySucess('Ordem das categorias atualizada com sucesso.')
+    } catch (err) {
+      NotifyError(`Erro ao enviar a ordem das categorias: ${err}`)
+    }
   }
 
   return {

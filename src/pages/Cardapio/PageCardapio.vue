@@ -1,3 +1,4 @@
+
 <template>
   <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
   <BaseHeader></BaseHeader>
@@ -9,11 +10,12 @@
           @search="searchTerm"
           :options="options"
         ></the-header-cardapio>
-
+        <pre>{{listaCategoriasProdutos?.sort((a,b)=> a.categoria.ordem - b.categoria.ordem).map(i=> i.categoria.ordem)}}</pre>
+         
         <draggable
           tag="ul"
-          :list="listaCategoriasProdutos"
-          itemKey="id"
+          v-model="draggableList"
+          itemKey="cardapio"
           v-bind="dragOptions"
           :component-data="{
             tag: 'div',
@@ -28,6 +30,7 @@
             <CategoriaProduto
               :categoriaProduto="categoriaProduto"
               :listaCategoriasProdutos="listaCategoriasProdutos"
+              :data-id="categoriaProduto.categoria.categoria"
               v-model:status_categoria="
                 categoriaProduto.categoria.categoria_read.status
               "
@@ -111,6 +114,7 @@ import draggable from 'vuedraggable'
 
 const $q = useQuasar()
 
+const draggableList = ref([]);
 const {
   changeStatusCategoria,
   removerCategoria,
@@ -155,6 +159,7 @@ const {
 const options = ref([])
 const termoBusca = ref('')
 
+
 const setInitialValues = () => {
   options.value = categorias.value
 }
@@ -183,24 +188,23 @@ async function handleClickEditCategory(id) {
 
 
 function handleDraggableEnd(evt) {
-  const { oldIndex, newIndex, to, from, item } = evt
-  const categoriaId = item._underlying_vm_.categoria.id
-  const ids = []
-  const formData = new FormData()
+  console.log(evt)
 
-  ultimoCardapio.value.ordens = ultimoCardapio.value.ordens.map((ordem) => {
-    if (ordem.id === categoriaId) {
-      ordem.ordem = newIndex
-      reorderCategory(ordem.id, newIndex)
-      console.log(ordem)
-    }
-    formData.append('id_categoria', ordem.categoria)
-    return ordem
-  })
+  const data = {
+    id_cardapio: 0,
+    ids_categorias: []
+  }
+console.log(draggableList.value)
 
-  formData.append('id_cardapio_atual', ultimoCardapio.value.id)
-  sendActualOrderCategory('http://google.com',formData);
+  data.id_cardapio = ultimoCardapio.value.id;
+  data.ids_categorias = draggableList.value.map(i => i.categoria.categoria)
+
+
+  // // formData.append('id_cardapio', ultimoCardapio.value.id)
+  sendActualOrderCategory('ordem_categoria_cardapio/alterar_ordem/',data);
 }
+
+
 
 function openModalConfirmation(id, nomeCategoria) {
   $q.dialog({
@@ -227,6 +231,7 @@ watch(
   }
 )
 
+
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
@@ -235,6 +240,14 @@ const listaCategoriasProdutos = computed(() => {
   }
   return categoriaComProdutos.value
 })
+watch(
+ () =>  listaCategoriasProdutos.value,
+ (v) => {
+  draggableList.value = v
+ }
+
+)
+
 
 const dragOptions = computed(() => ({
   animation: 400,
