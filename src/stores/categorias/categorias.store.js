@@ -238,7 +238,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     try {
       const { data } = await api.post(`${url}`, dataObj)
       console.log(data)
-      NotifySucess('Ordem das categorias atualizada com sucesso.')
     } catch (err) {
       NotifyError(`Erro ao enviar a ordem das categorias: ${err}`)
     }

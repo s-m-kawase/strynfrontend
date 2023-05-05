@@ -10,7 +10,7 @@
           @search="searchTerm"
           :options="options"
         ></the-header-cardapio>
-        <pre>{{listaCategoriasProdutos?.sort((a,b)=> a.categoria.ordem - b.categoria.ordem).map(i=> i.categoria.ordem)}}</pre>
+
          
         <draggable
           tag="ul"
