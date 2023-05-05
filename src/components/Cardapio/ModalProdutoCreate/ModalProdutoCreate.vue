@@ -59,6 +59,7 @@ defineProps({
 })
 
 function submitNewItem() {
+  
   try{
     handleCategoria(inputModels.value.categoria)
     setNovoProduto(inputModels.value, inputModels.value.categoria, modal)

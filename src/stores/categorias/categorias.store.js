@@ -3,11 +3,14 @@ import { ref, onMounted, computed } from 'vue'
 import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
 import GLOBAL from 'src/utils/GLOBAL'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
 
 export const useCategoriasStore = defineStore('categoriasStore', () => {
   const { URLS } = api.defaults
+
+  const { cardapios, ultimoCardapio } = storeToRefs(useCardapioStore())
 
   const categorias = ref([])
   const categoriaSelecionada = ref(null)
@@ -50,11 +53,13 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
 
   /**
    * @summary Função que recebe as categorias da API
+   *
    */
-  async function getCategorias() {
+  async function getCategorias(idCardapio) {
+    console.log(idCardapio)
     try {
       const { data } = await api.get(
-        `${URLS.categoria_cardapio}?meus_cardapios=true`,
+        `${URLS.categoria_cardapio}?cardapio=${idCardapio}`,
         {
           method: 'GET',
         }
@@ -186,7 +191,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @param {*} id
    */
   async function removerCategoria(id) {
-    console.log(id)
+    console.log(id, 'ID EXCLUSÃO')
     try {
       const { data } = await api.delete(
         `${URLS.categoria_cardapio}${id}?no_loading`
@@ -217,24 +222,24 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @summary reorganiza as categorias pelo drag and drop
    * @param {number} id ID da categoria
    */
-  async function reorderCategory(id, index) {
-    console.log(id, index)
+  async function reorderCategory(id, novaOrdem) {
     try {
-      const { data } = await api.patch(
-        `${URLS.categoria_cardapio}${id}/`,
-        {
-          ordem: index,
-        },
-        {
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        }
-      )
+      const { data } = await api.patch(`${URLS.ordem_cardapio}${id}/`, {
+        ordem: novaOrdem,
+      })
       console.log(data)
       return data
     } catch (e) {
       console.log(e)
+    }
+  }
+
+  async function sendActualOrderCategory(url, dataObj) {
+    try {
+      const { data } = await api.post(`${url}`, dataObj)
+      console.log(data)
+    } catch (err) {
+      NotifyError(`Erro ao enviar a ordem das categorias: ${err}`)
     }
   }
 
@@ -255,5 +260,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     itemCategoria,
     primeiraOpcaoSelect,
     reorderCategory,
+    sendActualOrderCategory,
   }
 })

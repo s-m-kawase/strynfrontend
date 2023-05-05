@@ -17,7 +17,9 @@ const api = axios.create({
   URLS: {
     itens_cardapio: 'item_cardapio/',
     categoria_cardapio: 'categoria_cardapio/',
+    cardapio_com_ordem: 'cardapio_com_ordem/', // para pegar as ordens das categorias do cardápio
     grupo_complemento: 'grupo_complemento/',
+    ordem_cardapio: 'ordem_categoria_cardapio/', // para editar as ordens das categorias do cardápio
     complemento: 'complemento/',
     pedidos: 'pedido/',
     restaurante: 'restaurante/',

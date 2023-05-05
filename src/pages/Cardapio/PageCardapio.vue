@@ -1,3 +1,4 @@
+
 <template>
   <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
   <BaseHeader></BaseHeader>
@@ -10,10 +11,11 @@
           :options="options"
         ></the-header-cardapio>
 
+         
         <draggable
           tag="ul"
-          :list="listaCategoriasProdutos"
-          itemKey="id"
+          v-model="draggableList"
+          itemKey="cardapio"
           v-bind="dragOptions"
           :component-data="{
             tag: 'div',
@@ -22,18 +24,22 @@
             class: 'transition-div',
           }"
           handle=".handle"
-          @end="(evt)=> handleDraggableEnd(evt)"
+          @end="(evt) => handleDraggableEnd(evt)"
         >
-          <template #item="{ element: categoriaProduto }" >
+          <template #item="{ element: categoriaProduto }">
             <CategoriaProduto
               :categoriaProduto="categoriaProduto"
               :listaCategoriasProdutos="listaCategoriasProdutos"
-              v-model:status_categoria="categoriaProduto.categoria.status"
-              @update:status_categoria="setStatusCategoria(categoriaProduto.categoria)"
+              :data-id="categoriaProduto.categoria.categoria"
+              v-model:status_categoria="
+                categoriaProduto.categoria.categoria_read.status
+              "
+              @update:status_categoria="
+                setStatusCategoria(categoriaProduto.categoria.categoria_read)
+              "
               @open-modal-edit="handleClickEditCategory"
               @open-delete-modal="openModalConfirmation"
             />
-        
           </template>
         </draggable>
 
@@ -101,13 +107,14 @@ import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento
 import ModalConfirm from 'components/Modal/ModalConfirm.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-
+import { api } from 'boot/axios'
 import OButton from 'components/Button/OButton.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
 
 const $q = useQuasar()
 
+const draggableList = ref([]);
 const {
   changeStatusCategoria,
   removerCategoria,
@@ -115,14 +122,15 @@ const {
   handleCategoria,
   setCategoriaSelecionada,
   editarCategoria,
-  reorderCategory
+  reorderCategory,
+  sendActualOrderCategory,
 } = useCategoriasStore()
 
 const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
   useCategoriasStore()
 )
 
-const { isLoading, categoriaComProdutos} = storeToRefs(
+const { isLoading, categoriaComProdutos, ultimoCardapio } = storeToRefs(
   useCardapioStore()
 )
 
@@ -135,7 +143,7 @@ const {
   openCategoriaEditModal,
 } = useModalStore()
 
-const { getProdutos, getGrupoComplementos,getCardapios, setProdutoEditado } =
+const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado } =
   useCardapioStore()
 
 const {
@@ -148,28 +156,25 @@ const {
   modalCategoriaEditIsOpen,
 } = storeToRefs(useModalStore())
 
-
-
 const options = ref([])
 const termoBusca = ref('')
 
-const setInitialValues  = () => {
+
+const setInitialValues = () => {
   options.value = categorias.value
 }
-
 
 function searchTerm(val) {
   termoBusca.value = val
 }
 
 function setStatusCategoria({ id, status }) {
-
   changeStatusCategoria(id, status)
 }
 
 async function handleClickRemoveCategory(id) {
   await removerCategoria(id)
-  await getCategorias()
+  await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
@@ -181,21 +186,24 @@ async function handleClickEditCategory(id) {
 }
 
 
-function handleDraggableEnd(evt){
-  const { oldIndex, newIndex, to, from, item } = evt
-  const categoriaId = item._underlying_vm_.categoria.id;
-  categorias.value = categorias.value.map((categoria) => {
-    if(categoria.id === categoriaId){
-      console.log(oldIndex,newIndex, 'novo index')
-      categoria.ordem = newIndex
-      // reorderCategory(categoria.id, newIndex)
 
-      console.log(item._underlying_vm_)
-    }
-    return categoria
-  })
-  // console.log(item._underlying_vm_)
+function handleDraggableEnd(evt) {
+  console.log(evt)
+
+  const data = {
+    id_cardapio: 0,
+    ids_categorias: []
+  }
+console.log(draggableList.value)
+
+  data.id_cardapio = ultimoCardapio.value.id;
+  data.ids_categorias = draggableList.value.map(i => i.categoria.categoria)
+
+
+  // // formData.append('id_cardapio', ultimoCardapio.value.id)
+  sendActualOrderCategory('ordem_categoria_cardapio/alterar_ordem/',data);
 }
+
 
 
 function openModalConfirmation(id, nomeCategoria) {
@@ -214,26 +222,32 @@ function openModalConfirmation(id, nomeCategoria) {
     .onCancel(async () => {})
 }
 
-
 watch(
   () => categorias.value,
   (categorias) => {
     if (categorias.length > 0 && categorias[0].id === 0) {
-      options.value = categorias;
+      options.value = categorias
     }
   }
 )
 
 
-
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
-      (i) => i.categoria.id === categoriaSelecionada.value.id
+      (i) => i.categoria.categoria_read.id === categoriaSelecionada.value.id
     )
   }
   return categoriaComProdutos.value
 })
+watch(
+ () =>  listaCategoriasProdutos.value,
+ (v) => {
+  draggableList.value = v
+ }
+
+)
+
 
 const dragOptions = computed(() => ({
   animation: 400,
@@ -241,9 +255,7 @@ const dragOptions = computed(() => ({
   disabled: false,
   ghostClass: 'ghost',
 }))
-const drag = ref(false);
-
-
+const drag = ref(false)
 
 provide('openProdutoCreateModal', openProdutoCreateModal)
 provide('openProdutoEditModal', openProdutoEditModal)
@@ -251,15 +263,14 @@ provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
+
 onMounted(async () => {
-  await getCardapios();
-  await getCategorias()
+  await getCardapios()
+  await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
 })
-
-
 </script>
 
 <style lang="sass" scoped>

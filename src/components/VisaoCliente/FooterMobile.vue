@@ -40,6 +40,7 @@
         title="Perfil"
         name="perfil"
         icon="svguse:/icons.svg#icon-user"
+        to="/cliente/perfil"
       />
     </q-tabs>
   </q-footer>

@@ -10,6 +10,8 @@ import LayoutCliente from 'src/layouts/LayoutCliente.vue'
 import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
 import PageBusca from 'src/pages/Busca/PageBusca.vue'
 import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
+import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
+import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 
 import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -61,6 +63,17 @@ const routes = [
           ],
         },
       },
+      {
+        name: 'gestor-pedidos',
+        path: '/gestor-pedidos',
+        component: PageGestorPedidos,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
+          ],
+        },
+      },
     ],
   },
 
@@ -109,6 +122,16 @@ const routes = [
           breadcrumbs: [{ label: '', name: 'Pedidos' }],
 
           title: 'Pedidos',
+        },
+      },
+      {
+        path: '/cliente/perfil',
+        name: 'pefil',
+        component: PagePerfilCliente,
+        meta: {
+          breadcrumbs: [{ label: '', name: 'Perfil' }],
+
+          title: 'Perfil',
         },
       },
       // {

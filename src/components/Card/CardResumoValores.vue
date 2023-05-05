@@ -1,5 +1,5 @@
 <template>
-    <div clickable v-ripple class="card-resumo border border-neutral-30">
+    <q-card class="card-resumo" :flat="true">
       <p
         class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
       >
@@ -34,7 +34,7 @@
           </p>
         </div>
       </div>
-    </div>
+    </q-card>
 </template>
 
 <script setup>
@@ -67,5 +67,7 @@ const props = defineProps({
   display: flex
   flex-direction: column
   background: white
+  border: 1px solid rgba(var(--neutral-30), 1)
+ 
 
 </style>

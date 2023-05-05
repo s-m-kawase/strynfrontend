@@ -73,11 +73,12 @@
                 :src="imageInicial"
                 spinner-color="white"
                 class="w-full h-full rounded-md"
-                @click="handleClickInLabel"
+                
               ></q-img>
               <label
                 class=" input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
                 for="input_file_1 "
+                @click="handleClickInLabel"
            
               >
                 <span class="text-paragraph-2 text-white"

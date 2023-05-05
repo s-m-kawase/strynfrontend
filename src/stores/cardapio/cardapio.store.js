@@ -19,6 +19,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const itemProduto = ref({})
   const search = ref('')
   const initialResult = ref('')
+  let controller
 
   const complementos = ref([
     {
@@ -39,7 +40,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     nome: '',
     descricao: '',
     preco: null,
-    status_venda: false,
+    status_venda: true,
     foto: null,
     codigo_item: '',
     tamanho_fome: 'Nao se aplica',
@@ -52,17 +53,32 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     quantidade_maxima: 10,
   })
 
+  const cardapios = ref([])
+
+  /**
+   * @summary Computed que retorna o ultimo cardapio
+   */
+  const ultimoCardapio = computed(() => {
+    const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
+    const ultimoCardapioId = Math.max(...cardapioIds)
+    const ultimoCardapio = cardapios.value.find(
+      (cardapio) => cardapio.id === ultimoCardapioId
+    )
+    return ultimoCardapio
+  })
+
   /**
    * @summary Computed que retorna os produtos filtrados por categoria
    * @returns {Array} {categoria: Object, produtos: Array}
    */
 
   const categoriaComProdutos = computed(() => {
-    const arrOrganizado = categorias.value.map((item) => {
+  
+    const arrOrganizado = ultimoCardapio.value?.ordens.map((item) => {
       if (item.id !== 0) {
         const produtosDaCategoria = produtos.value.filter((produto) => {
           const categorias = produto.categoria_read.filter(
-            (categoria) => categoria.id === item.id
+            (categoria) => categoria.id === item.categoria_read.id
           )
           if (categorias.length) return produto
           else return null
@@ -79,18 +95,17 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         }
       }
     })
-    return arrOrganizado.sort((a, b) => a.categoria.ordem - b.categoria.ordem)
+
+    return arrOrganizado
   })
-
-  const cardapios = ref([])
-
-  let controller
-
   async function getCardapios() {
     try {
-      const { data } = await api.get(`${URLS.cardapios}?page_size=999`, {
-        method: 'GET',
-      })
+      const { data } = await api.get(
+        `${URLS.cardapio_com_ordem}?page_size=999`,
+        {
+          method: 'GET',
+        }
+      )
       setCardapios(data.results)
       return data
     } catch (err) {
@@ -105,7 +120,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   /**
    * @summary Função que recebe os produtos da API
    * @param {number} id id da categoria
-   * @returns
+   * @returns {Array} Array de produtos
    */
 
   async function getProdutos(id) {
@@ -128,6 +143,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       isLoading.value = false
     }
   }
+
   /**
    * @summary Função que recebe os grupos de complementos da API
    */
@@ -174,8 +190,15 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    */
 
   async function setProdutos(value) {
-    produtos.value = value
-    produtosPorCategoria.value = produtos.value
+    const produtoPorCardapio = value.filter((produto) => {
+      if (ultimoCardapio.value) {
+        return ultimoCardapio.value.categorias.includes(produto.categoria[0])
+      } else {
+        return produto
+      }
+    })
+    produtos.value = produtoPorCardapio
+    produtosPorCategoria.value = produtoPorCardapio
   }
 
   /**
@@ -243,7 +266,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
-  async function setNovoProduto(obj, id, modal) {
+  async function setNovoProduto(obj, categoriaAtual, modal) {
     const formData = new FormData()
     formData.append('categoria', obj.categoria.id)
     obj.grupo_complemento &&
@@ -261,7 +284,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         headers: { 'Content-type': 'multipart/form-data' },
       })
       produtos.value.unshift(data)
-      handleCategoria(id)
+      handleCategoria(categoriaAtual)
       modal.value.dialogRef.hide()
 
       NotifySucess('Produto cadastrado com sucesso.')
@@ -505,5 +528,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     initialResult,
     getCardapios,
     cardapios,
+    ultimoCardapio,
   }
 })
