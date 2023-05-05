@@ -25,7 +25,7 @@
             </q-tooltip>
                 </q-icon> 
               <h3 class="text-title-4 font-light text-neutral-100 capitalize">
-                {{ categoriaProduto.categoria.categoria_read.nome }} - {{ categoriaProduto.categoria.categoria_read.id }}
+                {{ categoriaProduto.categoria.categoria_read.nome }}
       
               </h3>
             </div>
