@@ -265,6 +265,10 @@ function toggleActiveOnLis(current) {
 .OSidebar-header
   padding: .75rem .5rem
   border-bottom: var(--Nv0-sidebar-border)
+  height: 160px
+  display: flex
+  flex-direction: column
+  justify-content: center
   // height: var(--sidebar-header-height)
 
 //itens
