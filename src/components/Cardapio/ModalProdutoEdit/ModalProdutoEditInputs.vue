@@ -6,7 +6,7 @@
           <o-select
             :model-value="categoria"
             @update:model-value="(value) => emit('update:categoria', value)"
-            :options="categorias"
+            :options="categorias.filter((item) => item.id !== 0)"
             option-value="id"
             option-label="nome"
             size="lg"
@@ -14,7 +14,6 @@
             label="Categorias*"
             :rules="[ruleSelect]"
             :reactive-rules="true"
-            disable
             :dropdown-icon="`img: ${arrowSelect}`"
           ></o-select>
 
@@ -30,6 +29,7 @@
             maxlength="90"
             :model-value="nome"
             @update:model-value="(value) => emit('update:nome', value)"
+            :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
           >
           </o-input>
           <o-input
@@ -44,9 +44,9 @@
             name="preco_prato"
             prefix="R$"
             counter
-            maxlength="1000"
             :model-value="preco"
             @update:model-value="(value) => emit('update:preco', value)"
+            :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
           >
           </o-input>
           <o-input
@@ -57,7 +57,7 @@
             name="descricao_prato"
             placeholder="Descreva seu item"
             counter
-            maxlength="90"
+            maxlength="1000"
             :model-value="descricao"
             @update:model-value="(value) => emit('update:descricao', value)"
           ></o-input>
@@ -73,13 +73,15 @@
                 :src="imageInicial"
                 spinner-color="white"
                 class="w-full h-full rounded-md"
+                
               ></q-img>
               <label
-                class="bg-primary-pure-10 input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
+                class=" input-image absolute h-40 inline-flex items-center justify-center rounded-md w-max py-10 px-16 cursor-pointer"
                 for="input_file_1 "
                 @click="handleClickInLabel"
+           
               >
-                <span class="text-paragraph-2 text-primary-pure"
+                <span class="text-paragraph-2 text-white"
                   >Trocar imagem</span
                 >
               </label>
@@ -161,8 +163,9 @@ import OInput from 'src/components/Input/OInput.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { useCategoriasStore } from 'src/stores/categorias/categorias.store.js'
 
-const { categorias } = storeToRefs(useCardapioStore())
+const { categorias } = storeToRefs(useCategoriasStore())
 const { itemProduto } = storeToRefs(useCardapioStore())
 const props = defineProps([
   'nome',
@@ -223,7 +226,7 @@ onMounted(() => {
 })
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 textarea
   resize: none
@@ -236,4 +239,8 @@ textarea
   gap: 1rem
   @media (max-width: 599px)
     grid-template-columns: 1fr
+
+
+.input-image
+  background: rgba(0, 0, 0, 0.5)
 </style>

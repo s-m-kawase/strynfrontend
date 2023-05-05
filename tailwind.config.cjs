@@ -38,8 +38,6 @@ module.exports = {
       'alert-success': withOpacity('--alert-success'),
       'alert-green': withOpacity('--alert-green'),
 
-
-
       // DARK MODE -----------------------------------------------
       'd-neutral-40': withOpacity('--d-neutral-40'),
       'd-neutral-30': withOpacity('--d-neutral-30'),
@@ -60,8 +58,6 @@ module.exports = {
 
       'd-alert-success-10': withOpacity('--d-success-10'),
       'd-alert-success': withOpacity('--d-success'),
-
-
     },
 
     spacing: {
@@ -122,10 +118,10 @@ module.exports = {
 
     extend: {
       screens: {
-        md2: { 'max': '1180px' },
+        md2: { max: '1180px' },
         // => @media (max-width: 767px) { ... }
 
-        md: { 'max': '912px' },
+        md: { max: '912px' },
         // => @media (max-width: 912px) { ... }
 
         sm: { max: '48rem' },
@@ -146,8 +142,8 @@ module.exports = {
         150: '150%',
       },
       borderRadius: {
-        'generic': "3px"
-      }
+        generic: '3px',
+      },
     },
   },
   plugins: [],

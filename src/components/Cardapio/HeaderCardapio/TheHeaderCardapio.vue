@@ -7,7 +7,7 @@
             size="1.5rem"
             name="svguse:/icons.svg#icon-menu-restaurant"
           ></q-icon>
-          <h1 class="text-title-2 titulo">Cardápio</h1>
+          <h1 class="text-title-2 titulo">{{ ultimoCardapio?.nome }}</h1>
         </div>
         <p class="subtitulo text-title-6 mt-6 md:mb-16">
           Este é o seu cardápio. Aqui você define quais itens os clientes vão
@@ -39,7 +39,6 @@
             option-label="nome"
             size="lg"
             behavior="menu"
-          
             label="Categorias"
             :dropdown-icon="`img: ${arrowSelect}`"
             class="w-full mr-6 max-w-[320px]"
@@ -90,18 +89,22 @@ import { watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useQuasar } from 'quasar'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import {useCategoriasStore} from 'stores/categorias/categorias.store.js'
 import OButton from 'src/components/Button/OButton.vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 
-const { categoriaSelecionada, produtos, search, initialResult } = storeToRefs(
+const {produtos, search, initialResult } = storeToRefs(
   useCardapioStore()
 )
+
+const {categoriaSelecionada} = storeToRefs(useCategoriasStore());
 
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
+const ultimoCardapio = inject('ultimoCardapio');
 
 const props = defineProps({
   options: Array,

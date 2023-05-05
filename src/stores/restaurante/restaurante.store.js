@@ -2,9 +2,9 @@ import { defineStore } from 'pinia'
 import { api } from 'src/boot/axios'
 import { ref, onMounted } from 'vue'
 
-const { URLS } = api.defaults
 
 export const useRestauranteStore = defineStore('restauranteStore', () => {
+  const { URLS } = api.defaults
   const restaurante = ref({})
 
   async function getRestaurante() {

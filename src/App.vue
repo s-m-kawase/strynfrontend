@@ -3,10 +3,10 @@
 </template>
 
 <script>
-import { defineComponent, provide } from 'vue'
-import { useUserStore } from './stores/usuarios/user.store'
-import { useAuthStore } from './stores/auth.store'
-import { storeToRefs } from 'pinia'
+// import { defineComponent, provide } from 'vue'
+// import { useUserStore } from './stores/usuarios/user.store'
+// import { useAuthStore } from './stores/auth.store'
+// import { storeToRefs } from 'pinia'
 import 'src/css/cores.sass'
 import 'src/css/quasar/@index.sass'
 import 'src/css/body.sass'
@@ -15,9 +15,6 @@ import 'src/css/tailwind.css'
 import 'src/css/stores/blurMode.sass'
 import 'src/css/vendor/materialSymbols.sass'
 
-export default defineComponent({
-  name: 'App',
-})
 </script>
 
 <style>

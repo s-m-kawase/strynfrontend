@@ -16,9 +16,7 @@
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="
-          handleSubmit(itemCategoria.tituloCategoria, itemCategoria.em_promocao)
-        "
+        @submit.prevent="handleSubmit"
       >
         <div class="px-24 flex flex-col h-full">
           <q-scroll-area style="height: 100%">
@@ -29,7 +27,7 @@
               placeholder="Digite o nome da categoria"
               type="text"
               name="nome_categoria"
-              v-model="itemCategoria.tituloCategoria"
+              v-model="inputsCategoria.nome"
               counter
               maxlength="40"
               :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
@@ -44,14 +42,14 @@
                     size="md"
                     :val="false"
                     label="Não, esta categoria não é promocional"
-                    v-model="itemCategoria.em_promocao"
+                    v-model="inputsCategoria.em_promocao"
                   ></o-radio>
                 </q-item>
                 <q-item tag="label" v-ripple class="flex-col px-0">
                   <o-radio
                     size="md"
                     :val="true"
-                    v-model="itemCategoria.em_promocao"
+                    v-model="inputsCategoria.em_promocao"
                     label="Sim, esta categoria é promocional"
                   ></o-radio>
                 </q-item>
@@ -75,28 +73,28 @@
 <script setup>
 import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 import { Notify } from 'quasar'
+import { NotifyError } from 'boot/Notify'
+
 const openComplementoCreateModal = inject('openComplementoCreateModal')
-
-const itemCategoria = ref({
-  tituloCategoria: '',
-  status: false,
-  em_promocao: false,
-})
-
 const modal = ref(null)
 
-const { novaCategoria } = useCardapioStore()
+const { novaCategoria } = useCategoriasStore()
+const { inputsCategoria } = storeToRefs(useCategoriasStore())
 
-async function handleSubmit(titulo, promocional) {
-  if (!itemCategoria.value) return
-  await novaCategoria(titulo, promocional, modal)
+async function handleSubmit() {
+  try {
+    if (!inputsCategoria.value) return
+    await novaCategoria(modal)
+  } catch (err) {
+    NotifyError(err.message)
+  }
 }
 </script>
 

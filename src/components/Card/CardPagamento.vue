@@ -1,5 +1,5 @@
 <template>
-  <div class="card-pagamento border border-neutral-30">
+  <q-card class="card-pagamento " flat>
     <div class="card-pagamento-header border-b border-b-neutral-30 border-dashed ">
       <h3 class="text-neutral-100 text-title-6">Pagamento</h3>
     </div>
@@ -10,7 +10,7 @@
           <p class="text-neutral-100 text-paragraph-8 mt-2">{{numero_cartao}}</p>
       </div>
     </div>
-  </div>
+  </q-card>
 </template>
 
 <script setup>
@@ -33,6 +33,7 @@ const props = defineProps({
 .card-pagamento 
   background-color: rgba(var(--white), 1)
   border-radius: 6px
+  border: 1px solid rgba(var(--neutral-30), 1)
   .card-pagamento-header
     display: flex
     justify-content: space-between

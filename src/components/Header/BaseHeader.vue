@@ -30,12 +30,12 @@
           <q-avatar size="2rem" class="border">
             <q-badge rounded class="bg-primary-pure w-8 h-8" floating></q-badge>
             <img
-              src="https://cdn.quasar.dev/img/avatar.png"
-              alt=""
+              :src="userPlaceholder"
+              alt="Foto do usuário"
             />
           </q-avatar>
           <BaseHeaderMenu></BaseHeaderMenu>
-        </OButton>
+      </OButton>
       </div>
 
       <!-- Avatar -->
@@ -47,6 +47,7 @@
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import BaseHeaderMenu from './BaseHeaderMenu.vue'
+import userPlaceholder from 'src/assets/img/user-placeholder.png'
 import { useRouter } from 'vue-router'
 import { useMenuStore } from 'src/stores/menu/menu.store'
 import { storeToRefs } from 'pinia'

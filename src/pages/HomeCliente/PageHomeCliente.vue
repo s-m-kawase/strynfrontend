@@ -37,16 +37,19 @@
           <div class="titulo-categoria border-b border-neutral-30">
             <h1 class="text-headline-2 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
           </div>
-          <CardProduto
-            :id="produto.id"
-            :title="produto.nome"
-            :description="produto.descricao"
-            :price="produto.preco"
-            :image="produto.foto"
-            @click:open="handleClickModalProduto"
-            v-for="produto in produtos"
-            :key="produto.id"
-          />
+          <template v-for="produto in produtos" 
+            :key="produto.id">
+            <CardProduto
+              :id="produto.id"
+              :title="produto.nome"
+              :description="produto.descricao"
+              :price="produto.preco"
+              :image="produto.foto"
+              @click:open="handleClickModalProduto"
+              v-if="produto.status_venda === true"
+              />
+
+          </template>
         </div>
       </template>
     </section>
@@ -64,6 +67,7 @@ import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'

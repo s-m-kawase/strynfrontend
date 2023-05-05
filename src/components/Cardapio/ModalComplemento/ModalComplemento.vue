@@ -71,10 +71,8 @@ import OButton from 'src/components/Button/OButton.vue'
 import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplementoTabDetalhes.vue'
 import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
-const {
-  novoGrupoComplemento,
-  editarGrupoComplemento,
-} = useCardapioStore()
+import { NotifyError } from 'boot/Notify'
+const { novoGrupoComplemento, editarGrupoComplemento } = useCardapioStore()
 
 const { inputGrupoComplemento, complementos } = storeToRefs(useCardapioStore())
 const tab = ref('detalhes')
@@ -91,19 +89,25 @@ watch(
     console.log('INPUT FORM', inputGrupoComplemento.value)
     const detailsIsValid = Object.entries(inputGrupoComplemento.value).every(
       ([col, val]) => {
-        if (col === 'obrigatoriedade') {
+        console.log(col,val, 'zzzzzzzzzzzzzz')
+        if (col === 'obrigatoriedade' || col === 'opcao') {
+ 
           return true
         }
 
         if (val) {
+       
           return true
         }
+
+
         return false
       }
     )
     console.log('details', detailsIsValid)
 
     const complementosIsValid = complementos.value.every((complemento) => {
+
       return Object.entries(complemento).every(([col, val]) => {
         if (col === 'foto' || col === 'descricao') {
           // if (val)
@@ -113,10 +117,13 @@ watch(
         return false
       })
     })
-    console.log(complementos.value)
+
+    console.log(complementosIsValid, detailsIsValid, 'isvalid')
+
     if (detailsIsValid && complementosIsValid) {
       formIsValid.value = true
-    } else {
+    } 
+    else {
       formIsValid.value = false
     }
   },
@@ -126,13 +133,18 @@ watch(
 )
 
 provide('inputGrupoComplemento', inputGrupoComplemento.value)
+
 const handleRequest = () => {
-  if (!formIsValid.value) return
-  if (!inputGrupoComplemento.value.id) {
-    novoGrupoComplemento(modal.value)
-  } else {
-    console.log(modal.value, 'hgashdjgashjdghjds')
-    editarGrupoComplemento(modal.value)
+  try {
+    if (!formIsValid.value) return
+    if (!inputGrupoComplemento.value.id) {
+      novoGrupoComplemento(modal.value)
+    } else {
+      
+      editarGrupoComplemento(modal.value)
+    }
+  } catch (err) {
+    NotifyError(err.message)
   }
 }
 

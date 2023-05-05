@@ -1,17 +1,17 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-home">
-    <q-page-container class="cliente-page-container !pt-0">
+  <q-layout view="hHh Lpr fFf" class="layout-home lg:max-w-[350px] lg:mx-auto ">
       <router-view />
-    </q-page-container>
   </q-layout>
 
   <ModalSacola
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalSacola"
     :open="openModalSacola"
     :close="closeModalSacola"
   />
 
   <ModalProduto
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     v-if="stateModalProduto.id"
     :state="stateModalProduto"
     :open="openModalProduto"
@@ -19,16 +19,51 @@
   />
 
   <ModalCategoriaBusca
+  class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalCategoriaBusca"
     :open="openModalCategoriaBusca"
     :close="closeModalCategoriaBusca"
   />
 
+
+  <ModalPedidoCliente
+  class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    :state="stateModalPedidoCliente"
+    :open="openModalPedidoCliente"
+    :close="closeModalPedidoCliente"
+  />
+
   <ModalSelecaoMesa
+  class="!h-[calc(100vh_-_var(--q-footer-height))] "
     :state="stateModalSelecaoMesa"
     :open="openModalSelecaoMesa"
     :close="closeModalSelecaoMesa"
   />
+
+  <ModalNotificacoes
+  :state="stateModalNotificacoes"
+    :open="openModalNotificacoes"
+    :close="closeModalNotificacoes"
+  />
+
+  <ModalCartoes
+  :state="stateModalCartoes"
+    :open="openModalCartoes"
+    :close="closeModalCartoes"
+  />
+
+  <ModalTermos
+  :state="stateModalTermos"
+    :open="openModalTermos"
+    :close="closeModalTermos"
+  />
+
+  <ModalCartoes
+  :state="stateModalCartoes"
+    :open="openModalCartoes"
+    :close="closeModalCartoes"
+  />
+
 
 
 </template>
@@ -39,6 +74,10 @@ import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
+import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue';
+import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
+import ModalCartoes from 'components/Modal/ModalCartoes.vue'
+import ModalTermos from 'components/Modal/ModalTermos.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
@@ -47,10 +86,28 @@ import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 
 
 
+const mesas = ref([
+  {
+    id: 0,
+    nome: 'Mesa 1',
+    numero: 1,
+  },
+  {
+    id: 1,
+    nome: 'Mesa 2',
+    numero: 2,
+
+  },
+  {
+    id: 2,
+    nome: 'Mesa 3',
+    numero: 3,
+  },
+])
+
 const {produtos} = storeToRefs(useHomeClienteStore());
 
 const { sacola } = useSacolaStore()
-
 
 
 const {
@@ -82,25 +139,37 @@ const {
   setState: setStateModalSelecaoMesa,
 } = useModal()
 
+const {
+  state: stateModalPedidoCliente,
+  open: openModalPedidoCliente,
+  close: closeModalPedidoCliente,
+  setState: setStateModalPedidoCliente,
+} = useModal()
 
-const mesas = ref([
-  {
-    id: 0,
-    nome: 'Mesa 1',
-    numero: 1,
-  },
-  {
-    id: 1,
-    nome: 'Mesa 2',
-    numero: 2,
 
-  },
-  {
-    id: 2,
-    nome: 'Mesa 3',
-    numero: 3,
-  },
-])
+const {
+  state: stateModalNotificacoes,
+  open: openModalNotificacoes,
+  close: closeModalNotificacoes,
+  setState: setStateModalNotificacoes,
+} = useModal()
+
+
+const {
+  state: stateModalTermos,
+  open: openModalTermos,
+  close: closeModalTermos,
+  setState: setStateModalTermos,
+} = useModal()
+
+
+const {
+  state: stateModalCartoes,
+  open: openModalCartoes,
+  close: closeModalCartoes,
+  setState: setStateModalCartoes,
+} = useModal()
+
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
@@ -140,6 +209,44 @@ provide('modalSelecaoMesa', {
     open: openModalSelecaoMesa,
     close: closeModalSelecaoMesa,
     setState: setStateModalSelecaoMesa,
+  },
+})
+
+
+
+provide('modalPedidoCliente', {
+  modalPedidoCliente: {
+    state: stateModalPedidoCliente,
+    open: openModalPedidoCliente,
+    close: closeModalPedidoCliente,
+    setState: setStateModalPedidoCliente,
+  },
+})
+
+provide('modalNotificacoes', {
+  modalNotificacoes: {
+    state: stateModalNotificacoes,
+    open: openModalNotificacoes,
+    close: closeModalNotificacoes,
+    setState: setStateModalNotificacoes,
+  },
+})
+
+provide('modalTermos', {
+  modalTermos: {
+    state: stateModalTermos,
+    open: openModalTermos,
+    close: closeModalTermos,
+    setState: setStateModalTermos,
+  },
+})
+
+provide('modalCartoes', {
+  modalCartoes: {
+    state: stateModalCartoes,
+    open: openModalCartoes,
+    close: closeModalCartoes,
+    setState: setStateModalCartoes,
   },
 })
 

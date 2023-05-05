@@ -638,4 +638,79 @@
 </symbol>
 
 
+<symbol id="icon-sucess" viewBox="0 0 34 32">
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M15.579 19.789l-3.789-3.789"></path>
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M21.895 13.474l-6.316 6.316"></path>
+<path fill="none" stroke="#1cc066" style="stroke: var(--color1, #1cc066)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.6842" d="M16.842 31.158c-8.371 0-15.158-6.786-15.158-15.158v0c0-8.371 6.786-15.158 15.158-15.158v0c8.372 0 15.158 6.786 15.158 15.158v0c0 8.372-6.786 15.158-15.158 15.158v0z"></path>
+</symbol>
+
+
+<symbol id="icon-bag-shopping-cross-delete" viewBox="0 0 32 32">
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M17.334 27.922c-0.442 0.055-0.888 0.083-1.334 0.083-6.63 0-12.005-5.375-12.005-12.005s5.375-12.005 12.005-12.005c6.63 0 12.005 5.375 12.005 12.005 0 0.446-0.028 0.891-0.083 1.334"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M10.991 12.332h10.018c0.18 0 0.326 0.146 0.326 0.326v8.685c0 0.18-0.146 0.326-0.326 0.326h-10.018c-0.18 0-0.326-0.146-0.326-0.326v-8.685c0-0.18 0.146-0.326 0.326-0.326z"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M18.101 12.332v-1.234c0-1.16-0.941-2.101-2.101-2.101v0c-1.16 0-2.101 0.941-2.101 2.101v1.234"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M26.671 23.337l-3.335 3.335"></path>
+<path fill="none" stroke="#ced2da" style="stroke: var(--color1, #ced2da)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="0.3333" d="M23.337 23.337l3.335 3.335"></path>
+</symbol>
+
+
+<symbol id="icon-dots" viewBox="0 0 32 32">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1" d="M15.996 23.336c-0.367 0-0.667 0.3-0.663 0.667 0 0.367 0.3 0.667 0.667 0.667s0.667-0.3 0.667-0.667c0-0.367-0.3-0.667-0.671-0.667"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1" d="M15.996 15.332c-0.367 0-0.667 0.3-0.663 0.667 0 0.367 0.3 0.667 0.667 0.667s0.667-0.3 0.667-0.667c0-0.367-0.3-0.667-0.671-0.667"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1" d="M15.996 7.329c-0.367 0-0.667 0.3-0.663 0.667 0 0.367 0.3 0.667 0.667 0.667s0.667-0.3 0.667-0.667c0-0.367-0.3-0.667-0.671-0.667"></path>
+</symbol>
+
+<svg id="icon-mobile" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.49898 2.99609V4.79684C9.47401 5.09989 9.69661 5.367 9.99919 5.39709H14.0009C14.3034 5.367 14.526 5.09989 14.5011 4.79684V2.99609" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.99902 18.0041H14.0007" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linecap="round" stroke-linejoin="round"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M16.0022 21.0036H7.99888C6.89385 21.0036 5.99805 20.1078 5.99805 19.0028V4.99693C5.99805 3.8919 6.89385 2.99609 7.99888 2.99609H16.0022C17.1072 2.99609 18.003 3.8919 18.003 4.99693V19.0028C18.003 20.1078 17.1072 21.0036 16.0022 21.0036Z" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+<symbol id="icon-draggable" viewBox="0 0 18 32">
+<path d="M5.333 3.556c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+<path d="M17.778 3.556c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+<path d="M5.333 16c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+<path d="M17.778 16c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+<path d="M5.333 28.444c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+<path d="M17.778 28.444c0 1.473-1.194 2.667-2.667 2.667s-2.667-1.194-2.667-2.667c0-1.473 1.194-2.667 2.667-2.667s2.667 1.194 2.667 2.667z" fill="#9598A1"></path>
+</symbol>
+
+
+<symbol id="icon-bell-notifications" viewBox="0 0 32 32">
+  <path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M12.678 24.003v0.683c0 0.881 0.35 1.725 0.973 2.348s1.468 0.972 2.348 0.971v0c0.881 0 1.726-0.349 2.349-0.972s0.973-1.467 0.973-2.348v-0.682"></path>
+  <path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M23.933 24.003c1.512 0 2.738-1.226 2.738-2.738v0c-0.001-0.768-0.306-1.505-0.848-2.049l-1.819-1.818v-5.4c0-4.42-3.583-8.003-8.003-8.003v0c-4.42 0-8.003 3.583-8.003 8.003v5.4l-1.819 1.818c-0.543 0.544-0.848 1.281-0.848 2.049v0c0 0.726 0.289 1.423 0.802 1.936s1.21 0.802 1.936 0.802h15.865z"></path>
+</symbol>
+
+
+<symbol id="icon-credit-cards" viewBox="0 0 32 32">
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M8 21.333h-1.333c-1.841 0-3.333-1.492-3.333-3.333v-9.333c0-1.841 1.492-3.333 3.333-3.333h14.667c1.841 0 3.333 1.492 3.333 3.333v2"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M12 10.667h13.333c1.841 0 3.333 1.492 3.333 3.333v9.333c0 1.841-1.492 3.333-3.333 3.333h-13.333c-1.841 0-3.333-1.492-3.333-3.333v-9.333c0-1.841 1.492-3.333 3.333-3.333z"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M8.667 16h20"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M16 21.333h-2.667"></path>
+</symbol>
+
+<symbol id="icon-Documents" viewBox="0 0 32 32">
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M24.552 8.552l-3.771-3.771c-0.5-0.5-1.179-0.781-1.885-0.781h-9.563c-1.473 0-2.667 1.193-2.667 2.667v18.667c0 1.473 1.193 2.667 2.667 2.667h13.333c1.473 0 2.667-1.193 2.667-2.667v-14.896c0-0.707-0.281-1.385-0.781-1.885v0z"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M25.333 10.667h-5.333c-0.736 0-1.333-0.597-1.333-1.333v-5.333"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M20.26 24.001c-0.207-0.52-0.528-0.988-0.939-1.368v0c-0.696-0.644-1.608-1.003-2.556-1.003h-1.531c-0.948 0-1.861 0.359-2.556 1.003v0c-0.412 0.38-0.732 0.848-0.939 1.368"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M17.532 14.76c0.846 0.846 0.846 2.218 0 3.064s-2.218 0.846-3.064 0c-0.846-0.846-0.846-2.218 0-3.064s2.218-0.846 3.064 0"></path>
+</symbol>
+
+<symbol id="icon-documents-file-edit-pen" viewBox="0 0 32 32">
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M17.333 28h5.333c2.209 0 4-1.791 4-4v-12.654c0-1.061-0.421-2.078-1.172-2.828l-3.346-3.346c-0.75-0.75-1.768-1.172-2.828-1.172h-9.988c-2.209 0-4 1.791-4 4v5.333"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M26.667 11.333h-4.667c-1.473 0-2.667-1.194-2.667-2.667v-4.667"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M12.948 17.646l-1.261-1.261c-0.247-0.247-0.581-0.385-0.93-0.385s-0.683 0.139-0.93 0.385l-4.189 4.189c-0.195 0.195-0.305 0.459-0.305 0.735v2.357c0 0.184 0.149 0.333 0.333 0.333h2.357c0.276 0 0.541-0.11 0.736-0.305l4.189-4.189c0.247-0.247 0.385-0.581 0.385-0.93s-0.139-0.683-0.385-0.93v0z"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M12 28h-6.667"></path>
+</symbol>
+
+<symbol id="icon-document-ico" viewBox="0 0 32 32">
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M25.333 16v-5.563c0-0.707-0.281-1.385-0.781-1.885l-3.771-3.771c-0.5-0.5-1.179-0.781-1.885-0.781h-9.563c-1.473 0-2.667 1.193-2.667 2.667v18.667c0 1.473 1.193 2.667 2.667 2.667h5.333"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.667 12h10.667"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.667 16h10.667"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.667 20h2.667"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M25.165 23.833v-2.001c0-0.961-0.82-1.832-1.832-1.832s-1.832 0.82-1.832 1.832v2.001"></path>
+<path fill="none" stroke="#686c74" style="stroke: var(--color1, #686c74)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M25.917 28.001h-5.167c-0.415 0-0.751-0.336-0.751-0.749v-2.667c0-0.415 0.336-0.749 0.749-0.749h5.167c0.415 0 0.749 0.336 0.749 0.749v2.667c0.001 0.413-0.335 0.749-0.748 0.749z"></path>
+</symbol>
+
+
 </svg>

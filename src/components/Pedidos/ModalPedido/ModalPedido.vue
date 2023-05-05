@@ -209,7 +209,7 @@ const columns = [
     label: 'Valor Unit.',
     field: 'preco',
     sortable: true,
-    format: (val) => `R$ ${val.toFixed(2)}`,
+    format: (val) => `R$ ${val?.toFixed(2)}`,
   },
   {
     name: 'preco_promocao',
@@ -217,7 +217,7 @@ const columns = [
     label: 'Preço promoção',
     field: 'preco_promocao',
     sortable: true,
-    format: (val) => `R$ ${val.toFixed(2)}`,
+    format: (val) => `R$ ${val?.toFixed(2)}`,
   },
   {
     name: 'total',
@@ -225,7 +225,7 @@ const columns = [
     label: 'Total',
     field: 'total',
     sortable: true,
-    format: (val) => `R$ ${val.toFixed(2)}`,
+    format: (val) => `R$ ${val?.toFixed(2)}`,
   },
 ]
 

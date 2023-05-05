@@ -6,9 +6,9 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
 
-const { URLS } = api.defaults
 
 export const useHomeClienteStore = defineStore('homeClienteStore', () => {
+  const { URLS } = api.defaults
   const categorias = ref([])
 
   const isLoading = ref(false)

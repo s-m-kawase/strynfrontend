@@ -7,7 +7,7 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen">
+    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen lg:max-w-[350px] lg:mx-auto">
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
@@ -71,8 +71,8 @@
             ></o-input>
           </div>
 
-          <div class="pt-64">
-            <q-footer bordered class="bg-white text-primary px-20 pb-20">
+          <div class="pt-64 ">
+            <q-footer bordered class="bg-white text-primary px-20 pb-20 lg:max-w-[350px] lg:mx-auto">
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
                   @update:model-value="updateQuantityProduct"
@@ -102,7 +102,7 @@
 </template>
 
 <script setup>
-import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted} from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
@@ -130,43 +130,6 @@ const props = defineProps({
 const { FMoney } = GLOBAL
 
 
-const oi = {
-  id: 6,
-  categoria_read: [{ id: 6, nome: 'massas', status: true, em_promocao: false }],
-  grupo_complemento_read: [
-    {
-      id: 2,
-      complemento_read: [
-        {
-          id: 6,
-          nome: 'Cebolaaaaa',
-          codigo_complemento: '2',
-          descricao: 'cebola',
-          preco: '3.00',
-          foto: '/media/mukymushi_P0mDSyX.jpg',
-          status_venda: false,
-        },
-      ],
-      nome: 'saladas',
-      obrigatoriedade: false,
-      quantidade_minima: 1,
-      quantidade_maxima: 9,
-      complemento: [6],
-    },
-  ],
-  nome: 'chiclete',
-  descricao: 'chiclete',
-  preco: '10.00',
-  status_venda: false,
-  tamanho_fome: '1 pessoa',
-  foto: null,
-  opcao: true,
-  preco_promocao: '0.00',
-  categoria: [6],
-  grupo_complemento: [2],
-}
-
-
 
 const currentProduct = ref({
   nome: '',
@@ -190,7 +153,6 @@ const finalProductPrice = computed(() => {
 })
 
 function updateQuantityProduct(value) {
-  console.log('chegou aqui', value)
   quantityProduct.value = value
 }
 
@@ -210,7 +172,7 @@ const getProduto = async (id) => {
 
 
 function handleClickComplemento({qnt, complemento_read_ID}, grupoID){
-  console.log(complemento_read_ID)
+
 
   currentProduct.value.grupo_complemento_read = currentProduct.value.grupo_complemento_read
     .map(grupo => {
@@ -285,52 +247,3 @@ q-item
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
 </style>
 
-<!-- {
-  "id": 3,
-  "categoria_read": [
-      {
-          "id": 7,
-          "nome": "Pizza",
-          "status": false
-      }
-  ],
-  "grupo_complemento_read": [
-      {
-          "id": 2,
-          "complemento_read": [
-              {
-                  "id": 6,
-                  "nome": "Cebola",
-                  "codigo_complemento": "2",
-                  "descricao": "cebola",
-                  "preco": "3.00",
-                  "foto": "/media/mukymushi_P0mDSyX.jpg",
-                  "status_venda": false
-              }
-          ],
-          "nome": "saladas",
-          "obrigatoriedade": false,
-          "quantidade_minima": 1,
-          "quantidade_maxima": 10,
-          "complemento": [
-              6
-          ]
-      }
-  ],
-  "nome": "Pizza Strogonoff de Frango",
-  "descricao": "Pizza Strogonoff de Frango",
-  "preco": "28.00",
-  "status_venda": false,
-  "tamanho_fome": "3 pessoas",
-  "foto": null,
-  "categoria": [
-      7
-  ],
-  "grupo_complemento": [
-      2
-  ]
-} -->
-
-{ grupo_1:{ nome:acompanhamentos, obrigatorio:true, [{name:alface, max: 10},
-{name:bacon, max}] }, grupo_2:{ nome:acompanhamentos, obrigatorio:true,
-[{name:alface, max: 10}, {name:bacon, max}] } }

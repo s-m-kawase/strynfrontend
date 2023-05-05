@@ -83,11 +83,23 @@ module.exports = configure(function (ctx) {
 
       // extendViteConf (viteConf) {},dev
       extendViteConf(viteConf) {
-        console.log('.novadata 🟢 ')
-        viteConf.resolve.alias['quasar/dist/quasar.sass'] =
-          '../src/assets/empty.js'
-        viteConf.resolve.alias['quasar/dist/quasar.css'] =
-          '../src/assets/empty.js'
+        console.log('⚡ ⠂ DEV')
+        const empty = '../src/assets/empty.js'
+
+        viteConf.resolve.alias['quasar/dist/quasar.sass'] = empty
+        viteConf.resolve.alias['quasar/dist/quasar.css'] = empty
+
+        const url = (p) => path.resolve(__dirname, p)
+
+        viteConf.resolve.alias = {
+          ...viteConf.resolve.alias,
+          composables: url('./src/composables'),
+          utils: url('./src/utils'),
+          public: url('./public'),
+          css: url('./src/css'),
+          router: url('./src/router'),
+          stories: url('./src/stories'),
+        }
       },
       // viteVuePluginOptions: {},
 
