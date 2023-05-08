@@ -32,6 +32,7 @@
     <div class="mt-32">
       <div class="flex gap-24 items-center">
         <div class="select-box min-w-[320px] max-w-[320px] flex flex-nowrap">
+          
           <o-select
             v-model="categoriaSelecionada"
             :options="options"

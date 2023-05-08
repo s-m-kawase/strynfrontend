@@ -16,7 +16,7 @@
 
     <q-item-section side top>
       <q-item-label caption>
-        <o-badge  size="sm" text-color="white">
+        <o-badge  size="sm"  bg="--cor-status-pendente">
           <template v-slot:content>Em preparo</template>
 
         </o-badge>
