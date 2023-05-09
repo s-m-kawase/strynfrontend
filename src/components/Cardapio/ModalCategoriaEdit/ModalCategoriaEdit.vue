@@ -76,6 +76,7 @@
 import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import {useCategoriasStore} from 'src/stores/categorias/categorias.store'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
 import OModal from 'src/components/Modal/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OInput from 'src/components/Input/OInput.vue'
@@ -86,12 +87,16 @@ const modal = ref(null)
 
 
 const { novaCategoria,setCategoriaEditada } = useCategoriasStore()
+const {getCardapios} = useCardapioStore()
 const {itemCategoria} = storeToRefs(useCategoriasStore())
+const {ultimoCardapio} = storeToRefs(useCardapioStore());
 
 async function handleSubmitEdit(id) {
   console.log(id)
   if (!itemCategoria.value) return
-  await setCategoriaEditada(id, itemCategoria.value, modal)
+  await setCategoriaEditada(id, itemCategoria.value, ultimoCardapio.value, modal)
+  await getCardapios()
+
 }
 
 

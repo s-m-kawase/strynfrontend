@@ -1,17 +1,14 @@
-
 <template>
-  <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
   <BaseHeader></BaseHeader>
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
-      <div class="border border-neutral-30 rounded-md overflow-hidden">
+      <div class="border border-neutral-30 rounded-md overflow-hidden"           v-if="!isLoading">
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
           @search="searchTerm"
           :options="options"
         ></the-header-cardapio>
 
-         
         <draggable
           tag="ul"
           v-model="draggableList"
@@ -43,9 +40,10 @@
           </template>
         </draggable>
 
-        <q-inner-loading :showing="isLoading" color="primary">
-        </q-inner-loading>
       </div>
+      <q-inner-loading :showing="isLoading">
+        <q-spinner color="primary" size="5rem" :thickness="3" />
+      </q-inner-loading>
     </div>
     <router-view />
   </div>
@@ -94,8 +92,6 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
-import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
 import CategoriaProduto from 'src/components/Cardapio/CategoriaProduto.vue'
 import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
@@ -114,7 +110,7 @@ import draggable from 'vuedraggable'
 
 const $q = useQuasar()
 
-const draggableList = ref([]);
+const draggableList = ref([])
 const {
   changeStatusCategoria,
   removerCategoria,
@@ -159,7 +155,6 @@ const {
 const options = ref([])
 const termoBusca = ref('')
 
-
 const setInitialValues = () => {
   options.value = categorias.value
 }
@@ -185,26 +180,19 @@ async function handleClickEditCategory(id) {
   await openCategoriaEditModal(id)
 }
 
-
-
 function handleDraggableEnd(evt) {
   console.log(evt)
 
   const data = {
     id_cardapio: 0,
-    ids_categorias: []
+    ids_categorias: [],
   }
-console.log(draggableList.value)
+  console.log(draggableList.value)
 
-  data.id_cardapio = ultimoCardapio.value.id;
-  data.ids_categorias = draggableList.value.map(i => i.categoria.categoria)
-
-
-  // // formData.append('id_cardapio', ultimoCardapio.value.id)
-  sendActualOrderCategory('ordem_categoria_cardapio/alterar_ordem/',data);
+  data.id_cardapio = ultimoCardapio.value.id
+  data.ids_categorias = draggableList.value.map((i) => i.categoria.categoria)
+  sendActualOrderCategory('ordem_categoria_cardapio/alterar_ordem/', data)
 }
-
-
 
 function openModalConfirmation(id, nomeCategoria) {
   $q.dialog({
@@ -231,7 +219,6 @@ watch(
   }
 )
 
-
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
@@ -240,14 +227,13 @@ const listaCategoriasProdutos = computed(() => {
   }
   return categoriaComProdutos.value
 })
+
 watch(
- () =>  listaCategoriasProdutos.value,
- (v) => {
-  draggableList.value = v
- }
-
+  () => listaCategoriasProdutos.value,
+  (v) => {
+    draggableList.value = v
+  }
 )
-
 
 const dragOptions = computed(() => ({
   animation: 400,

@@ -29,15 +29,15 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     em_promocao: false,
   })
 
-  async function setCategoriaEditada(id, categoriaID, modal) {
+  async function setCategoriaEditada(id, categoriaID, ultimoCardapio, modal) {
     try {
       const { data } = await api.patch(
-        `${URLS.categoria_cardapio}${id}/`,
+        `${URLS.categoria_cardapio}${id}/?no_loading`,
         itemCategoria.value
       )
-      await getCategorias()
+      await getCategorias(ultimoCardapio.id)
+      await modal.value.dialogRef.hide()
       NotifySucess('Categoria editada com sucesso.')
-      modal.value.dialogRef.hide()
       return data.value
     } catch (err) {
       NotifyError('Erro ao editar categoria, tente novamente.')
@@ -56,7 +56,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    *
    */
   async function getCategorias(idCardapio) {
-    console.log(idCardapio)
     try {
       const { data } = await api.get(
         `${URLS.categoria_cardapio}?cardapio=${idCardapio}`,
@@ -64,6 +63,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
           method: 'GET',
         }
       )
+      console.log(data, 'jhdsajfgjdsgjhgf')
       await setCategorias(data.results)
       return data.value
     } catch (e) {
@@ -97,6 +97,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @param {*} obj
    */
   async function setItemCategoria(obj) {
+    console.log(obj, 'obj')
     itemCategoria.value = {
       id: obj.id,
       nome: obj.nome,

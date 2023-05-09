@@ -38,6 +38,12 @@ module.exports = {
       'alert-success': withOpacity('--alert-success'),
       'alert-green': withOpacity('--alert-green'),
 
+      'cor-status-preparo': withOpacity('--cor-status-preparo'),
+      'cor-status-entregue': withOpacity('--cor-status-entregue'),
+      'cor-status-cancelado': withOpacity('--cor-status-cancelado'),
+      'cor-status-pendente': withOpacity('--cor-status-pendente'),
+      'cor-status-concluido': withOpacity('--cor-status-concluido'),
+
       // DARK MODE -----------------------------------------------
       'd-neutral-40': withOpacity('--d-neutral-40'),
       'd-neutral-30': withOpacity('--d-neutral-30'),

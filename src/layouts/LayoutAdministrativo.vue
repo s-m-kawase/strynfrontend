@@ -24,9 +24,6 @@ const {ultimoCardapio} = storeToRefs(useCardapioStore());
 
 provide('ultimoCardapio', ultimoCardapio);
 
-// onMounted(async ()=>{
-//   await getCardapios();
-// })
 
 
 </script>

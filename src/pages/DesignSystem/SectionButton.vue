@@ -51,6 +51,34 @@
           </OButton>
         </div>
       </div>
+      <div>
+        <p>Tertiary</p>
+        <div class="flex gap-8">
+          <OButton size="sm" tertiary>Tertiary SM</OButton>
+          <OButton
+            size="sm"
+            tertiary
+            :loading="progress.loading"
+            @click="startComputing"
+            :percentage="progress.percentage"
+            >Click to Loading
+          </OButton>
+        </div>
+      </div>
+      <div>
+        <p>Cancel Button</p>
+        <div class="flex gap-8">
+          <OButton size="sm" cancel>Cancel Button</OButton>
+          <OButton
+            size="sm"
+           cancel
+            :loading="progress.loading"
+            @click="startComputing"
+            :percentage="progress.percentage"
+            >Click to Loading
+          </OButton>
+        </div>
+      </div>
 
       <syntax-highlight :code="code"></syntax-highlight>
 
