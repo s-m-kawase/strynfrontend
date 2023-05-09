@@ -12,6 +12,7 @@
 
     <section>
       <q-list class="Nv0-ul" tag="ul">
+        
         <MenuLi
           v-for="(Nv0, index) in props.menu"
           :key="Nv0.title + index"
