@@ -29,16 +29,15 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
     em_promocao: false,
   })
 
-  async function setCategoriaEditada(id, categoriaID, modal) {
-    console.log(itemCategoria.value, 'itemCategoria.value')
+  async function setCategoriaEditada(id, categoriaID, ultimoCardapio, modal) {
     try {
       const { data } = await api.patch(
         `${URLS.categoria_cardapio}${id}/?no_loading`,
         itemCategoria.value
       )
-      await getCategorias()
+      await getCategorias(ultimoCardapio.id)
+      await modal.value.dialogRef.hide()
       NotifySucess('Categoria editada com sucesso.')
-      modal.value.dialogRef.hide()
       return data.value
     } catch (err) {
       NotifyError('Erro ao editar categoria, tente novamente.')

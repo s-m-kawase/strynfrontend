@@ -107,7 +107,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
           method: 'GET',
         }
       )
-      setCardapios(data.results)
+      await setCardapios(data.results)
       return data
     } catch (err) {
       return err
@@ -135,7 +135,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
         method: 'GET',
       })
-      setProdutos(data.results, id)
+      await setProdutos(data.results, id)
       initialResult.value = data.results
       return data
     } catch (err) {

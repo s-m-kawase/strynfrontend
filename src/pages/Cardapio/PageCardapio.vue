@@ -1,5 +1,4 @@
 <template>
-  <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
   <BaseHeader></BaseHeader>
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
@@ -93,8 +92,6 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
-import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
 import CategoriaProduto from 'src/components/Cardapio/CategoriaProduto.vue'
 import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
@@ -230,6 +227,7 @@ const listaCategoriasProdutos = computed(() => {
   }
   return categoriaComProdutos.value
 })
+
 watch(
   () => listaCategoriasProdutos.value,
   (v) => {

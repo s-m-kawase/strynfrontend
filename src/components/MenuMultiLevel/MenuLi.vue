@@ -1,6 +1,7 @@
 <template>
+
   <!-- Nv0 li  -->
-  <q-item class="Nv0-li" tag="li" clickable @click="$emit('Nv0Click')">
+  <q-item class="Nv0-li" tag="li" clickable @click="$emit('Nv0Click')" v-if="data.show">
     <slot>
       <!-- Nv0 Slot onde entra  o conteudo da li  -->
     </slot>

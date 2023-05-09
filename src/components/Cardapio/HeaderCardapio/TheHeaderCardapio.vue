@@ -147,7 +147,6 @@ watch(
     if (!search.value) {
       produtos.value = initialResult.value
     }
-    console.log('CATEGORIAS', produtos.value)
   },
   { deep: true }
 )
