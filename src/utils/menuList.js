@@ -31,8 +31,15 @@ const menuList = [
   {
     title: 'Gestão de Pedidos',
     nivel: 0,
-    icon: 'svguse:/icons.svg#icon-menu-restaurant',
+    icon: 'svguse:/icons.svg#icon-gestor-pedidos',
     href: '/gestor-pedidos',
+    show: process.env.NODE_ENV === 'development',
+  },
+  {
+    title: 'Cozinha',
+    nivel: 0,
+    icon: 'svguse:/icons.svg#icon-cozinha',
+    href: '/cozinha',
     show: process.env.NODE_ENV === 'development',
   },
   {

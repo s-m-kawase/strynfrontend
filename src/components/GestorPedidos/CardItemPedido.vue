@@ -1,11 +1,11 @@
 <template>
   <q-item class="card-pedido transition-all" clickable :active="active" active-class="active">
     <q-item-section >
-      <q-item-label class="text-title-4 text-neutral-100">Leandro</q-item-label>
+      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">Leandro</q-item-label>
       <q-item-label caption
         >
         <div class="flex items-center flex-nowrap mt-10">
-          <p class="text-paragraph-1 text-neutral-100">Entregar até 12:49</p>
+          <p class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'">Entregar até 12:49</p>
         <span class="block ml-8 text-neutral-75 text-paragraph-3">#0005</span>
         </div>
 
@@ -41,6 +41,7 @@ const active = ref(false)
   border: 1px solid rgba(var(--neutral-30), 1)
   border-radius: 4px
   cursor: pointer
+  background: rgb(var(--white))
   &:not(:first-child)
     margin-top: .75rem
   &:hover
