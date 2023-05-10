@@ -1,11 +1,11 @@
 <template>
   <q-item class="card-pedido transition-all" clickable :active="active" active-class="active">
     <q-item-section >
-      <q-item-label class="text-title-4 text-neutral-100">Leandro</q-item-label>
+      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">{{pedido.cliente_read.cliente.nome_cliente}}</q-item-label>
       <q-item-label caption
         >
         <div class="flex items-center flex-nowrap mt-10">
-          <p class="text-paragraph-1 text-neutral-100">Entregar até 12:49</p>
+          <p class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'">Entregar até 12:49</p>
         <span class="block ml-8 text-neutral-75 text-paragraph-3">#0005</span>
         </div>
 
@@ -17,7 +17,7 @@
     <q-item-section side top>
       <q-item-label caption>
         <o-badge  size="sm"  bg="--cor-status-pendente">
-          <template v-slot:content>Em preparo</template>
+          <template v-slot:content>{{pedido.status_pedido}}</template>
 
         </o-badge>
       </q-item-label>
@@ -30,6 +30,13 @@ import {ref} from 'vue'
 import OBadge from "src/components/Badge/OBadge.vue";
 const active = ref(false)
 
+const props = defineProps({
+  pedido: {
+    type: Object,
+    required: true
+  }
+})
+
 
 
 </script>
@@ -41,6 +48,7 @@ const active = ref(false)
   border: 1px solid rgba(var(--neutral-30), 1)
   border-radius: 4px
   cursor: pointer
+  background: rgb(var(--white))
   &:not(:first-child)
     margin-top: .75rem
   &:hover

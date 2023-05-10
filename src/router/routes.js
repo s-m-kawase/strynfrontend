@@ -12,6 +12,7 @@ import PageBusca from 'src/pages/Busca/PageBusca.vue'
 import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
+import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 
 import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -71,6 +72,17 @@ const routes = [
           breadcrumbs: [
             { label: 'Home', name: 'home' },
             { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
+          ],
+        },
+      },
+      {
+        name: 'cozinha',
+        path: '/cozinha',
+        component: PageCozinha,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'home' },
+            { label: 'Cozinha', name: 'cozinha' },
           ],
         },
       },
