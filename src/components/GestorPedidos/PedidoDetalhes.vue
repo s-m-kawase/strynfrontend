@@ -1,5 +1,5 @@
 <template>
-  <q-card-actions class="mt-24 justify-end">
+  <q-card-actions class="mt-24 justify-end !px-0">
     <OButton size="lg" class="flex-1" cancel @click="closeModal"
       >Recusar pedido</OButton
     >

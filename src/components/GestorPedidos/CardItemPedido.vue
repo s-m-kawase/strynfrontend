@@ -1,7 +1,7 @@
 <template>
   <q-item class="card-pedido transition-all" clickable :active="active" active-class="active">
     <q-item-section >
-      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">Leandro</q-item-label>
+      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">{{pedido.cliente_read.cliente.nome_cliente}}</q-item-label>
       <q-item-label caption
         >
         <div class="flex items-center flex-nowrap mt-10">
@@ -17,7 +17,7 @@
     <q-item-section side top>
       <q-item-label caption>
         <o-badge  size="sm"  bg="--cor-status-pendente">
-          <template v-slot:content>Em preparo</template>
+          <template v-slot:content>{{pedido.status_pedido}}</template>
 
         </o-badge>
       </q-item-label>
@@ -29,6 +29,13 @@
 import {ref} from 'vue'
 import OBadge from "src/components/Badge/OBadge.vue";
 const active = ref(false)
+
+const props = defineProps({
+  pedido: {
+    type: Object,
+    required: true
+  }
+})
 
 
 

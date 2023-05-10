@@ -19,8 +19,10 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-actions class="!px-8">
-      <OButton size="lg" class="w-full" primary>Concluir pedido</OButton>
+    <q-card-actions class="!px-8" vertical>
+      <OButton size="lg" class="w-full mb-4" cancel primary v-if="pedido.status_pedido === 'Em preparo'">Cancelar pedido</OButton>
+      <OButton size="lg" class="w-full" primary v-if="pedido.status_pedido === 'Concluído' || pedido.status_pedido === 'Em preparo'">Concluir pedido</OButton>
+      <OButton size="lg" class="w-full" secondary v-if="pedido.status_pedido === 'Pendente'">Começar</OButton>
     </q-card-actions>
     <CardToDo v-for="item in pedido.itens_pedido" :key="item.id" :itens="item.itens" :status="item.status"/>
 

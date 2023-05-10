@@ -1,7 +1,7 @@
 <template>
   <div class="gestor-pedidos-page-container ">
     <div class="main-container">
-      <div class="gestor-pedidos-wrapper">
+      <div class="gestor-pedidos-wrapper" style="min-height: 80vh;">
         <section class="section-card col-1">
           <div class="section-card-titulo" v-show="$q.screen.gt.md">
             <q-icon
@@ -11,7 +11,7 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
-            <CardItemPedido v-for="n in 5" :key="n" />
+            <CardItemPedido v-for="pedido in pedidos" :pedido="pedido" :key="pedido.id" />
           </q-list>
         </section>
         <section class="section-card col-2" v-if="$q.screen.gt.sm">
@@ -30,13 +30,23 @@
 </template>
 
 <script setup>
+import { ref,onMounted,provide } from 'vue'
+import { storeToRefs } from 'pinia';
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
 import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue';
-import { ref } from 'vue'
+import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store';
+
+const { pedidos } = storeToRefs(useGestorPedidosStore())
+
+const {getPedidos} = useGestorPedidosStore();
+
+provide('pedidos', pedidos)
 
 
-
+onMounted(async () => {
+  await getPedidos();
+});
 </script>
 
 <style lang="sass" scoped>

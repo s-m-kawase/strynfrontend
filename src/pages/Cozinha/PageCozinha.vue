@@ -1,11 +1,18 @@
 <template>
   <div class="cozinha-page-container">
     <div class="main-container">
-      <Carousel v-bind="settings">
-        <Slide v-for="pedido in pedidos" :key="pedido.id">
-          <CardCozinha :pedido="pedido" class="w-full" />
-        </Slide>
-      </Carousel>
+      <div class="tabs flex items-center mt-20">
+        <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'fila'}" @click="handleClickTab('fila')">Na fila</OButton>
+        <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'concluidos'}" @click="handleClickTab('concluidos')">Concluídos</OButton>
+        <OButton class="btn-tab" size="md" :class="{ ativo: activeTab === 'cancelados'}" @click="handleClickTab('cancelados')">Cancelados</OButton>
+      </div>
+      <div class="mt-24">
+        <Carousel v-bind="settings">
+          <Slide v-for="pedido in pedidos" :key="pedido.id">
+            <CardCozinha :pedido="pedido" class="w-full" />
+          </Slide>
+        </Carousel>
+      </div>
     </div>
   </div>
 </template>
@@ -16,6 +23,7 @@ import CardCozinha from 'components/Cozinha/CardCozinha.vue'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
 
 import 'vue3-carousel/dist/carousel.css'
+import OButton from 'components/Button/OButton.vue'
 const settings = {
   itemsToShow: 1.2,
   snapAlign: 'center',
@@ -50,7 +58,7 @@ const pedidos = ref([
   {
     id: 0,
     num_mesa: 1,
-    status_pedido: 'Pendente',
+    status_pedido: 'Concluído',
     nome_cliente: 'João Vitor',
     numero_pedido: '#151',
     itens_pedido: [
@@ -91,7 +99,7 @@ const pedidos = ref([
   {
     id: 1,
     num_mesa: 3,
-    status_pedido: 'Pendente',
+    status_pedido: 'Em preparo',
     nome_cliente: 'Maria Silva',
     numero_pedido: '#152',
     itens_pedido: [
@@ -238,6 +246,13 @@ const pedidos = ref([
     ],
   },
 ])
+
+const activeTab = ref('fila');
+
+
+function handleClickTab(tab){
+  activeTab.value = tab;
+}
 </script>
 
 <style lang="sass">
@@ -262,9 +277,24 @@ body
   align-items: flex-start
 
 .carousel__slide
-  padding: 8px
+  &:not(:first-child)
+    padding-left: .5rem
 
 
 .carousel
   text-align: initial
+
+
+.btn-tab
+  border: 1px solid rgba(1, 7, 27, 0.1)
+  color: rgba(var(--neutral-70),1)
+  background: rgba(var(--white),1)
+  border-radius: 3px
+  transition: .3s cubic-bezier(.25, .8, .5, 1) 
+  &.ativo, &:hover
+    border-color: rgba(var(--primary-pure),1)
+    color: rgba(var(--primary-pure),1)
+    background: rgba(var(--primary-pure),.1)
+
+
 </style>
