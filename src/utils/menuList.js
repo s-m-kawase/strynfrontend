@@ -33,7 +33,7 @@ const menuList = [
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-gestor-pedidos',
     href: '/gestor-pedidos',
-    show: process.env.NODE_ENV === 'development',
+    show: true,
   },
   {
     title: 'Cozinha',

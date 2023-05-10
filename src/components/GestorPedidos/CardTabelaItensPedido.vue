@@ -15,16 +15,16 @@
           Valor
         </p>
       </div>
-      <div class="tabela-conteudo py-4" v-for="item in arrItens" :key="item.id">
+      <div class="tabela-conteudo py-4" v-for="item in itens_pedido" :key="item.id">
         <p class="tabela_conteudo_item text-paragraph-2 text-neutral-100">
-          {{item.qtd}}
+          {{item.quantidade}}x
         </p>
         <p class="tabela_conteudo_item text-paragraph-2 text-neutral-100">
-          {{item.nome}}
+          {{item.item}}
         </p>
         <p class="text-neutral-100 text-paragraph-2 ml-2">
           <span class="text-neutral-75 text-paragraph-4">R$</span>
-          {{ FMoney(item.valor) }}
+          {{ FMoney(item.preco * item.quantidade) }}
         </p>
       </div>
 
@@ -37,6 +37,14 @@ import { ref } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
 
 const { FMoney } = GLOBAL
+
+const props = defineProps({
+  itens_pedido:{
+    type: Array,
+    required: true
+  }
+
+})
 
 const arrItens = [
   {

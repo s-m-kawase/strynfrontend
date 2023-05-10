@@ -1,7 +1,7 @@
 <template>
-  <div class="gestor-pedidos-page-container ">
+  <div class="gestor-pedidos-page-container">
     <div class="main-container">
-      <div class="gestor-pedidos-wrapper" style="min-height: 80vh;">
+      <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
         <section class="section-card col-1">
           <div class="section-card-titulo" v-show="$q.screen.gt.md">
             <q-icon
@@ -11,18 +11,30 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
-            <CardItemPedido v-for="pedido in pedidos" :pedido="pedido" :key="pedido.id" />
+            <CardItemPedido
+              v-for="pedido in pedidos"
+              :pedido="pedido"
+              :key="pedido.id"
+              @cliquePedido="handleClickPedido"
+            />
           </q-list>
         </section>
         <section class="section-card col-2" v-if="$q.screen.gt.sm">
-          <div class="section-card-titulo">
+          <div class="section-card-titulo" v-if="pedidoDetalhe">
             <q-icon
               size="1.5rem"
               name="svguse:/icons.svg#icon-search-text-loupe"
             ></q-icon>
             <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
           </div>
-          <PedidoDetalhes />
+
+          <PedidoDetalhes v-if="pedidoDetalhe" :pedidoDetalhe="pedidoDetalhe" />
+          <div class="flex flex-col h-full justify-center items-center" v-else>
+            <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
+          </div>
+          <q-inner-loading :showing="isLoading">
+            <q-spinner color="primary" size="5rem" :thickness="3" />
+          </q-inner-loading>
         </section>
       </div>
     </div>
@@ -30,23 +42,30 @@
 </template>
 
 <script setup>
-import { ref,onMounted,provide } from 'vue'
-import { storeToRefs } from 'pinia';
+import { ref, onMounted, provide } from 'vue'
+import { storeToRefs } from 'pinia'
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
-import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue';
-import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store';
+import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue'
+import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
 
-const { pedidos } = storeToRefs(useGestorPedidosStore())
+const { pedidos, pedidoDetalhe, isLoading } = storeToRefs(
+  useGestorPedidosStore()
+)
 
-const {getPedidos} = useGestorPedidosStore();
+const { getPedidos, getDetalhesPedidos } = useGestorPedidosStore()
 
+const active = ref(false)
 provide('pedidos', pedidos)
 
+function handleClickPedido(id) {
+  active.value = !active.value
+  getDetalhesPedidos(id)
+}
 
 onMounted(async () => {
-  await getPedidos();
-});
+  await getPedidos()
+})
 </script>
 
 <style lang="sass" scoped>
@@ -86,11 +105,8 @@ body
         border: none
         box-shadow: none
         padding: 0
- 
+
     &-titulo
       display: flex
       align-items: center
-
-
-
 </style>
