@@ -6,8 +6,7 @@
     :model-value="state.open"
     @update:model-value="close()"
     :seamless="false"
-    :full-width="true"
-    :full-height="true"
+    :maximized="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -59,6 +58,13 @@
           </div>
         </q-page>
       </q-page-container>
+      <transition-group
+        appear
+        enter-active-class="animated fadeIn"
+        leave-active-class="animated fadeOut"
+      >
+        <FooterMobile @openModalSacola="handleClickModalSacola" />
+      </transition-group>
     </q-layout>
   </q-dialog>
 </template>

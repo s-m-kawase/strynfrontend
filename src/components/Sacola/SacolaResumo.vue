@@ -44,7 +44,7 @@
       </div>
     </q-list> -->
   
-    <q-footer bordered class="bg-white text-primary px-20 pt-12 pb-32">
+    <q-footer bordered class="bg-white text-primary px-20 pt-12 pb-32 lg:max-w-[350px] lg:mx-auto">
       <q-item clickable v-ripple class="flex flex-col !p-0">
         <q-item-section
           class="flex flex-row justify-between items-center text-neutral-100 mt-4"
@@ -55,11 +55,12 @@
   
         <q-item-section class="!ml-0">
           <OButton size="lg" primary type="submit" class="w-full mt-12 text">
-            <span class="text-paragraph-3 !font-normal">
-              Selecione a sua mesa
+            <span class="text-paragraph-3 !font-normal" @click="$emit('openModalPagamento')">
+              Ir para Pagamento
             </span>
           </OButton>
         </q-item-section>
+        
       </q-item>
     </q-footer>
   </template>
