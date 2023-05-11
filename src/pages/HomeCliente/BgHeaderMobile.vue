@@ -1,5 +1,5 @@
 <template>
-  <q-img :src="restaurante.logo ? restaurante.logo : BackgroundHeader" class="w-full h-full object-cover " />
+  <q-img :src="BackgroundHeader" class="w-full h-160 object-cover " />
 </template>
 
 <script setup>

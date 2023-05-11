@@ -1,0 +1,2 @@
+export const stripePublicKey =
+  'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'

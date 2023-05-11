@@ -14,7 +14,7 @@ import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 
-import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
+// import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
 
 const routes = [

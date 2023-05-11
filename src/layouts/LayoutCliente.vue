@@ -10,6 +10,13 @@
     :close="closeModalSacola"
   />
 
+  <ModalPagamento
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    :state="stateModalPagamento"
+    :open="openModalPagamento"
+    :close="closeModalPagamento"
+    />
+
   <ModalProduto
     class="!h-[calc(100vh_-_var(--q-footer-height))]"
     v-if="stateModalProduto.id"
@@ -72,6 +79,7 @@
 import { provide, ref } from 'vue'
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
+import ModalPagamento from 'components/Modal/ModalPagamento.vue'
 import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue';
@@ -125,6 +133,13 @@ const {
 } = useModal()
 
 const {
+  state: stateModalPagamento,
+  open: openModalPagamento,
+  close: closeModalPagamento,
+  setState: setStateModalPagamento,
+} = useModal()
+
+const {
   state: stateModalCategoriaBusca,
   open: openModalCategoriaBusca,
   close: closeModalCategoriaBusca,
@@ -173,6 +188,7 @@ const {
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola' })
+setStateModalPagamento({ name: 'modal_pagamento' })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
 setStateModalSelecaoMesa({  data: {mesas: mesas.value} })
 
@@ -250,6 +266,15 @@ provide('modalCartoes', {
   },
 })
 
+provide('modalPagamento', {
+  modalPagamento: {
+    state: stateModalPagamento,
+    open: openModalPagamento,
+    close: closeModalPagamento,
+    setState: setStateModalPagamento,
+  },
+})
+
 provide('sacola', { sacola })
 provide('produtos', produtos)
 
@@ -257,13 +282,11 @@ provide('produtos', produtos)
 
 </script>
 
-<!-- <style scoped>
-.cliente-page-container{
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
+<style scoped lang="sass">
 
-</style> -->
+
+.layout-home
+  @media (min-width: 599px)
+    box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f 
+
+</style>

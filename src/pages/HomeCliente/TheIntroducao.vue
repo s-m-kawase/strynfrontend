@@ -6,9 +6,12 @@
       </div>
       <h2 class="text-title-5 text-neutral-100">{{ restaurante.nome }}</h2>
     </div>
-    <p class="text-neutral-75 mt-12 text-paragraph-3">
-      {{ restaurante.descricao }}
-    </p>
+    <div class="py-12">
+      <p class="text-neutral-75 text-paragraph-3">
+        {{ restaurante.descricao }}
+      </p>
+
+    </div>
   </div>
 </template>
 

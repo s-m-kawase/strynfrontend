@@ -13,17 +13,21 @@
       class="w-full h-screen lg:max-w-[350px] lg:mx-auto"
       style="background-color: #f8f9fa"
     >
+    
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  />
 
-      <SacolaResumo></SacolaResumo>
+      <SacolaResumo @openModalPagamento="modalPagamento.open()"></SacolaResumo>
+
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
+
+
 
 const props = defineProps({
   /**
@@ -38,6 +42,10 @@ const props = defineProps({
 
 
 const { sacola } = inject('sacola')
+
+const { modalPagamento } = inject('modalPagamento')
+
+
 
 </script>
 
