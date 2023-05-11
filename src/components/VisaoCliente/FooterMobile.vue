@@ -1,6 +1,6 @@
 <template>
   <q-footer bordered class="bg-white text-primary lg:max-w-[350px] lg:mx-auto " ref="footer">
-    <q-list bordered separator v-if="sacolaShow">
+    <q-list bordered separator v-if="!sacolaShow">
       <q-item-section
         class="py-16 flex justify-center bg-primary-pure"
         @click="$emit('openModalSacola')"
@@ -50,6 +50,7 @@
 import { ref, computed, onMounted, watch, onUpdated } from 'vue'
 import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
+
 
 const footer = ref(null)
 const menuTab = ref('inicio')

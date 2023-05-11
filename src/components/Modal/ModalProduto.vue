@@ -49,6 +49,14 @@
             <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
           </div>
         </div>
+        <!-- <div id="card-element" ref="cardElement"></div> -->
+        <div class="product">
+        <img src="https://i.imgur.com/EHyR2nP.png" alt="The cover of Stubborn Attachments" />
+        <div class="description">
+          <h3>Stubborn Attachments</h3>
+          <h5>$20.00</h5>
+        </div>
+      </div>
         <q-form ref="form">
           <ListaComplementos
             v-for="grupo_complemento in currentProduct?.grupo_complemento_read"
@@ -96,6 +104,7 @@
             </q-footer>
           </div>
         </q-form>
+
       </div>
     </q-layout>
   </q-dialog>
@@ -112,11 +121,14 @@ import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import useStripePayment from 'composables/useStripePayment'
+
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
 const { produtos } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
+const { cardElement, setupStripeElements, createPaymentMethod } = useStripePayment()
 
 const props = defineProps({
   /**
@@ -191,8 +203,49 @@ function handleClickComplemento({qnt, complemento_read_ID}, grupoID){
     })
 
 }
+
+
+
+// async function submitPayment() {
+//   const { error, paymentMethod } = await createPaymentMethod()
+
+//   if (error) {
+//     console.error('Erro ao criar o método de pagamento:', error)
+//   } else {
+//     console.log('Método de pagamento criado:', paymentMethod)
+//     // Envie o token do pagamento para o seu servidor e processe o pagamento
+//   }
+// }
+function submitAForm(){
+  fetch("http://localhost:3000/create-checkout-session", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      items: [
+        { id: 1, quantity: 3 },
+        { id: 2, quantity: 1 },
+      ],
+    }),
+  })
+  .then((res) => res.json())
+    .then((data) => {
+      console.log(data)
+      // Redirecionar para a página de checkout do Stripe
+      window.location.href = data.url;
+    })
+  .catch(err => {
+    console.log(err)
+  })
+}
+
+
+
 onMounted(() => {
   getProduto(props.state.id)
+  setupStripeElements()
+
 })
 
 

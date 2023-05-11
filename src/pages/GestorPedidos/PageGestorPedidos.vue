@@ -1,9 +1,9 @@
 <template>
-  <div class="gestor-pedidos-page-container pt-48">
+  <div class="gestor-pedidos-page-container">
     <div class="main-container">
-      <div class="grid grid-cols-2 gap-16">
-        <base-card>
-          <div class="flex items-center">
+      <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
+        <section class="section-card col-1">
+          <div class="section-card-titulo" v-show="$q.screen.gt.md">
             <q-icon
               size="1.5rem"
               name="svguse:/icons.svg#icon-menu-restaurant"
@@ -11,32 +11,61 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
-            <CardItemPedido v-for="n in 5" :key="n" />
+            <CardItemPedido
+              v-for="pedido in pedidos"
+              :pedido="pedido"
+              :key="pedido.id"
+              @cliquePedido="handleClickPedido"
+            />
           </q-list>
-        </base-card>
-        <base-card>
-          <div class="flex items-center">
+        </section>
+        <section class="section-card col-2" v-if="$q.screen.gt.sm">
+          <div class="section-card-titulo" v-if="pedidoDetalhe">
             <q-icon
               size="1.5rem"
-              name="svguse:/icons.svg#icon-menu-restaurant"
+              name="svguse:/icons.svg#icon-search-text-loupe"
             ></q-icon>
             <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
           </div>
-          <PedidoDetalhes v-if="$q.screen.gt.xs"/>
-        </base-card>
+
+          <PedidoDetalhes v-if="pedidoDetalhe" :pedidoDetalhe="pedidoDetalhe" />
+          <div class="flex flex-col h-full justify-center items-center" v-else>
+            <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
+          </div>
+          <q-inner-loading :showing="isLoading">
+            <q-spinner color="primary" size="5rem" :thickness="3" />
+          </q-inner-loading>
+        </section>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { ref, onMounted, provide } from 'vue'
+import { storeToRefs } from 'pinia'
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
-import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue';
-import { ref } from 'vue'
+import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue'
+import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
 
+const { pedidos, pedidoDetalhe, isLoading } = storeToRefs(
+  useGestorPedidosStore()
+)
 
+const { getPedidos, getDetalhesPedidos } = useGestorPedidosStore()
 
+const active = ref(false)
+provide('pedidos', pedidos)
+
+function handleClickPedido(id) {
+  active.value = !active.value
+  getDetalhesPedidos(id)
+}
+
+onMounted(async () => {
+  await getPedidos()
+})
 </script>
 
 <style lang="sass" scoped>
@@ -49,7 +78,35 @@ body
   // margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
+  padding-top: 3rem
+  @media (max-width: 1023px)
+    padding-top: 1.25rem
   .titulo
     margin-left: .75rem
     color: rgb(var(--neutral-100))
+
+.gestor-pedidos-wrapper
+  display: grid
+  grid-template-columns: 1fr 1fr
+  grid-gap: 1rem
+  @media (max-width: 1023px)
+    grid-template-columns: 1fr
+    grid-gap: 0
+
+  .section-card
+    padding: 1.5rem
+    background: rgb(var(--white))
+    border: 1px solid rgba(var(--neutral-30))
+    border-radius: 6px
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.06)
+    &.col-1
+      @media (max-width: 1023px)
+        background: transparent
+        border: none
+        box-shadow: none
+        padding: 0
+
+    &-titulo
+      display: flex
+      align-items: center
 </style>

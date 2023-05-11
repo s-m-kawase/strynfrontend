@@ -1,59 +1,64 @@
 <template>
-  <div class="pt-[-160px]">
-    <q-header class="mobile-header static">
-      <BgHeaderMobile :restaurante="restaurante" />
-
-      <div class="-mt-48 bg-neutral-20">
-        <TheIntroducao :restaurante="restaurante" />
-        <div class="border-b border-neutral-30 pt-12">
-          <OTabs v-model="tab">
-            <template v-for="(categoria, index) in categorias" :key="categoria.id">
-              <q-tab
-                :name="'categoria' + index"
-                :label="categoria.nome"
-                @click="scrollToSection(`${categoria.id}`)"
-                v-if="categoriaComProdutos[index].produtos.length"
-              >
-              </q-tab>
-              
-            </template>
-          </OTabs>
-        </div>
-      </div>
-    </q-header>
-    <section class="produtos">
-      <template
-        v-for="({ produtos, categoria }, index) in categoriaComProdutos"
-        :key="categoria.id"
-      >
-        <div
-          :name="'categoria' + index"
-          @click="isModalOpen = true"
-          ref="sectionRef"
-          :id="categoria.id"
-          v-if="produtos.length"
-          class="bg-white"
-        >
-          <div class="titulo-categoria border-b border-neutral-30">
-            <h1 class="text-headline-2 text-neutral-100 capitalize">{{ categoria.nome }}</h1>
-          </div>
-          <template v-for="produto in produtos" 
-            :key="produto.id">
-            <CardProduto
-              :id="produto.id"
-              :title="produto.nome"
-              :description="produto.descricao"
-              :price="produto.preco"
-              :image="produto.foto"
-              @click:open="handleClickModalProduto"
-              v-if="produto.status_venda === true"
-              />
-
+  <q-header reveal class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto">
+    <BgHeaderMobile :restaurante="restaurante" />
+    <div class="-mt-48">
+      <TheIntroducao :restaurante="restaurante" />
+    </div>
+  </q-header>
+  <q-page-container>
+    <q-page :padding="false">
+      <q-page-sticky position="top" expand class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto">
+        <OTabs v-model="tab" class="w-full">
+          <template
+            v-for="(categoria, index) in categorias"
+            :key="categoria.id"
+          >
+            <q-tab
+              :name="'categoria' + index"
+              :label="categoria.nome"
+              @click="scrollToSection(`${categoria.id}`)"
+              v-if="categoriaComProdutos[index].produtos.length"
+            >
+            </q-tab>
           </template>
-        </div>
-      </template>
-    </section>
-  </div>
+        </OTabs>
+      </q-page-sticky>
+      <div class="mt-40">
+        <section class="produtos">
+          <template
+            v-for="({ produtos, categoria }, index) in categoriaComProdutos"
+            :key="categoria.id"
+          >
+            <div
+              :name="'categoria' + index"
+              @click="isModalOpen = true"
+              ref="sectionRef"
+              :id="categoria.id"
+              v-if="produtos.length"
+              class="bg-white"
+            >
+              <div class="titulo-categoria border-b border-neutral-30">
+                <h1 class="text-headline-2 text-neutral-100 capitalize">
+                  {{ categoria.nome }}
+                </h1>
+              </div>
+              <template v-for="produto in produtos" :key="produto.id">
+                <CardProduto
+                  :id="produto.id"
+                  :title="produto.nome"
+                  :description="produto.descricao"
+                  :price="produto.preco"
+                  :image="produto.foto"
+                  @click:open="handleClickModalProduto"
+                  v-if="produto.status_venda === true"
+                />
+              </template>
+            </div>
+          </template>
+        </section>
+      </div>
+    </q-page>
+  </q-page-container>
 
   <FooterMobile @openModalSacola="handleClickModalSacola" />
 </template>
@@ -74,13 +79,12 @@ import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
-const {modalSacola} = inject('modalSacola');
+const { modalSacola } = inject('modalSacola')
 
 const { categorias, categoriaComProdutos } = storeToRefs(useHomeClienteStore())
 const { restaurante } = storeToRefs(useRestauranteStore())
 const { getProdutos, getCategorias } = useHomeClienteStore()
-const { getRestaurante } = useRestauranteStore();
-
+const { getRestaurante } = useRestauranteStore()
 
 const sectionRef = ref(null)
 const tab = ref('categoria0')
@@ -91,7 +95,7 @@ function handleClickModalProduto(id) {
 }
 
 function handleClickModalSacola() {
-  modalSacola.open();
+  modalSacola.open()
 }
 
 function scrollToSection(sectionId) {
@@ -102,7 +106,7 @@ function scrollToSection(sectionId) {
 }
 
 onMounted(async () => {
-  await getRestaurante();
+  await getRestaurante()
   await getProdutos()
   await getCategorias()
   console.log('montou')

@@ -1,46 +1,45 @@
 <template>
-    <q-card class="card-dados_pedido card" flat>
-    <div class="card-dados_pedido-header border-b border-b-neutral-30 border-dashed ">
-      <h3 class="text-neutral-100 text-title-6">Pedido #{{num_pedido}}</h3>
-      
+  <q-card class="card-dados_pedido card" flat>
+    <div
+      class="card-dados_pedido-header border-b border-b-neutral-30 border-dashed"
+    >
+      <h3 class="text-neutral-100 text-title-6">Pedido #{{ num_pedido }}</h3>
+
       <o-badge size="sm" :badge="false" bg="--cor-status-pendente">
-          <template v-slot:content>Pendente</template>
-        </o-badge>
-
+        <template v-slot:content>{{ status_pedido }}</template>
+      </o-badge>
     </div>
-    <div class="card-dados_pedido-content">  
+    <div class="card-dados_pedido-content">
       <div class="flex items-center">
-        <h3 class="text-paragraph-2 text-neutral-100">Horário {{ horario_pedido }}</h3> 
+        <h3 class="text-paragraph-2 text-neutral-100">
+          Horário {{ horario_pedido }}
+        </h3>
       </div>
-
     </div>
   </q-card>
 </template>
 
-
 <script setup>
-import OBadge from "src/components/Badge/OBadge.vue";
+import OBadge from 'src/components/Badge/OBadge.vue'
 
 const props = defineProps({
-  num_pedido: {
-    type: String,
-    default: '1'
-  },
   horario_pedido: {
     type: String,
-    default: '12:00'
+    required: true,
   },
-
-
+  num_pedido: {
+    type: [String, Number],
+    required: true,
+  },
+  status_pedido: {
+    type: String,
+    required: true,
+  },
 })
-
-
 </script>
 
-
-
 <style lang="sass" scoped>
-.card-dados_pedido 
+.card-dados_pedido
   background-color: rgba(var(--white), 1)
   border-radius: 6px
   border: 1px solid rgba(var(--neutral-30), 1)
@@ -51,6 +50,4 @@ const props = defineProps({
     padding: .75rem
   &-content
     padding: .75rem
-
-
 </style>

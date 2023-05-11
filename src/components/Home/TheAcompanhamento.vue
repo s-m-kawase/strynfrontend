@@ -7,7 +7,7 @@
       ></q-icon>
       <h1 class="ml-12 titulo text-title-2">Acompanhamento</h1>
     </div>
-    <div class="grid grid-cols-2 gap-16 justify-between mt-32">
+    <div class="acompanhamento-wrapper">
       <div
         class="pedidos-hoje rounded-md grid grid-cols-2 border-b-4 border-primary-pure w-full"
       >
@@ -77,4 +77,18 @@ import OCard from 'src/components/Card/BaseCard.vue'
   margin-left: .75rem
   color: rgb(var(--neutral-100))
   font-weight: 300 !important
+
+.acompanhamento-wrapper
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 1rem
+  justify-content: space-between
+  margin-top: 2rem
+
+body.mobile
+  .acompanhamento-wrapper
+    grid-template-columns: 1fr
+    gap: 0
+
+
 </style>

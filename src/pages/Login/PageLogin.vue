@@ -199,8 +199,8 @@ const animationForm = () => {
   })
 }
 const data = ref({
-  login: dev ? 'emanuel_novadata' : '',
-  senha: dev ? 'papa1539' : '',
+  login: dev ? 'altamiro' : '',
+  senha: dev ? 'Novadata123' : '',
 })
 
 watch(formType, async () => {

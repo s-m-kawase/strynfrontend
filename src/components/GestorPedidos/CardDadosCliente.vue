@@ -5,15 +5,16 @@
     </div>
     <div class="card-cliente-content">
       <div class="flex items-center">
-        <h3 class="text-paragraph-1 text-neutral-100">{{ nome_cliente }}</h3>
+        <h3 class="text-paragraph-1 text-neutral-100">{{ cliente?.nome_cliente }}</h3>
         <span
           class="block text-primary-pure ml-12 text-paragraph-8"
-          v-if="novo_cliente"
+          v-if="false"
           >Cliente novo!</span
         >
+
       </div>
       <p class="text-paragraph-2 text-neutral-100 mt-8">
-        {{ celular_cliente }}
+        {{ cliente.celular }}
       </p>
     </div>
   </q-card>
@@ -21,20 +22,11 @@
 
 <script setup>
 const props = defineProps({
-  nome_cliente: {
-    type: String,
-    default: 'Leandro',
-  },
+  cliente:{
+    type: Object,
+    required: true
+  }
 
-  novo_cliente: {
-    type: Boolean,
-    default: true,
-  },
-
-  celular_cliente: {
-    type: String,
-    default: '(99) 99888 8748',
-  },
 })
 </script>
 

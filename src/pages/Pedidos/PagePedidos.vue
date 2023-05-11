@@ -19,7 +19,7 @@
     ref="modal"
     :position="position"
     v-model="modalPedidoViewIsOpen"
-    :id="idAtivo"
+  :id="idAtivo"
   />
   <!-- <router-link to="/"></router-link> -->
 </template>
