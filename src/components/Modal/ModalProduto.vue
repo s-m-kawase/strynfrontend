@@ -50,13 +50,13 @@
           </div>
         </div>
         <!-- <div id="card-element" ref="cardElement"></div> -->
-        <div class="product">
+        <!-- <div class="product">
         <img src="https://i.imgur.com/EHyR2nP.png" alt="The cover of Stubborn Attachments" />
         <div class="description">
           <h3>Stubborn Attachments</h3>
           <h5>$20.00</h5>
         </div>
-      </div>
+      </div> -->
         <q-form ref="form">
           <ListaComplementos
             v-for="grupo_complemento in currentProduct?.grupo_complemento_read"

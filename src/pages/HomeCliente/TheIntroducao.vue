@@ -16,7 +16,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref,inject } from 'vue'
 import Logo from 'src/assets/img/logo-stryn.png'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 

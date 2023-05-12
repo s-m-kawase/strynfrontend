@@ -3,29 +3,46 @@ import { ref, onMounted, computed } from 'vue'
 import { api } from 'src/boot/axios'
 import { data } from 'autoprefixer'
 import { useModalStore } from 'src/stores/modal/useModal.store'
+import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
 
-
 export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const { URLS } = api.defaults
-  const categorias = ref([])
+
+  const { categorias } = useCategoriasStore()
 
   const isLoading = ref(false)
   const produtos = ref([])
   const gruposComplementos = ref([])
-  const produtosPorCategoria = ref([])
-  const categoriaSelecionada = ref(null)
   const itemProduto = ref({})
+  const cardapios = ref([])
 
   const initialResult = ref('')
 
+  /**
+   * @summary Computed que retorna o ultimo cardapio
+   */
+  const ultimoCardapio = computed(() => {
+    const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
+    const ultimoCardapioId = Math.max(...cardapioIds)
+    const ultimoCardapio = cardapios.value.find(
+      (cardapio) => cardapio.id === ultimoCardapioId
+    )
+    return ultimoCardapio
+  })
+
+  /**
+   * @summary Computed que retorna os produtos filtrados por categoria
+   * @returns {Array} {categoria: Object, produtos: Array}
+   */
+
   const categoriaComProdutos = computed(() => {
-    const arrOrganizado = categorias.value.map((item) => {
+    const arrOrganizado = ultimoCardapio.value?.ordens.map((item) => {
       if (item.id !== 0) {
         const produtosDaCategoria = produtos.value.filter((produto) => {
           const categorias = produto.categoria_read.filter(
-            (categoria) => categoria.id === item.id
+            (categoria) => categoria.id === item.categoria_read.id
           )
           if (categorias.length) return produto
           else return null
@@ -45,6 +62,25 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
 
     return arrOrganizado
   })
+
+  async function getCardapios() {
+    try {
+      const { data } = await api.get(
+        `${URLS.cardapio_com_ordem}?page_size=999/?no_loading`,
+        {
+          method: 'GET',
+        }
+      )
+      await setCardapios(data.results)
+      return data
+    } catch (err) {
+      return err
+    }
+  }
+
+  async function setCardapios(value) {
+    cardapios.value = value
+  }
 
   /* Funções de get */
   let controller
@@ -122,32 +158,13 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   }
 
   /**
-   * @description Função que busca categorias
-   */
-
-  async function getCategorias() {
-    try {
-      const { data } = await api.get(
-        `${URLS.categoria_cardapio}?meus_cardapios=true`,
-        {
-          method: 'GET',
-        }
-      )
-      setCategorias(data.results)
-      return data.value
-    } catch (e) {
-      return e
-    }
-  }
-
-  /**
    * @description Função que seta os produtos dentro do estado a partir do resultado da requisição
    * @param {Array} value
    */
 
   async function setProdutos(value) {
     produtos.value = value
-    produtosPorCategoria.value = produtos.value
+    // produtosPorCategoria.value = produtos.value
   }
 
   /**
@@ -156,7 +173,6 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    */
 
   async function setGruposComplementos(value) {
-
     gruposComplementos.value = value
   }
 
@@ -182,24 +198,11 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     }
   }
 
-  /**
-   * @description Função que seta as categorias dentro do estado a partir do resultado da requisição
-   * @param {Array} value
-   */
-
-  async function setCategorias(value) {
-    categorias.value = value
-  }
-
   return {
-    categoriaSelecionada,
     produtos,
     isLoading,
     getProdutos,
     setProdutos,
-    getCategorias,
-    setCategorias,
-    categorias,
     getItemProduto,
     itemProduto,
     gruposComplementos,
@@ -207,5 +210,8 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     getGrupoComplementos,
     initialResult,
     categoriaComProdutos,
+    getCardapios,
+    cardapios,
+    ultimoCardapio,
   }
 })
