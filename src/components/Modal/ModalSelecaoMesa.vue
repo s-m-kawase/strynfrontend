@@ -64,7 +64,7 @@ const props = defineProps({
 
 const mesa_selecionada = ref(null)
 
-console.log(props.state)
+
 const emit = defineEmits(['update:mesa_selecionada'])
 
 function handlePan({ evt, ...newInfo }) {

@@ -9,9 +9,7 @@ import BackgroundHeader from 'src/assets/img/background-mobile.png'
 
 const emit = defineEmits(['tree-points-click'])
 
-const props = defineProps({
-  restaurante: Object,
-})
+
 
 const tab = ref('quadro')
 </script>
