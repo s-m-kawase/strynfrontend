@@ -1,6 +1,6 @@
 <template>
   <q-footer bordered class="bg-white text-primary lg:max-w-[350px] lg:mx-auto " ref="footer">
-    <q-list bordered separator v-if="!sacolaShow">
+    <q-list bordered separator v-if="sacolaShow">
       <q-item-section
         class="py-16 flex justify-center bg-primary-pure"
         @click="$emit('openModalSacola')"

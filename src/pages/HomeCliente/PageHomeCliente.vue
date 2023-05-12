@@ -1,22 +1,29 @@
 <template>
-  <q-header reveal class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto">
-    <BgHeaderMobile :restaurante="restaurante" />
+  <q-header
+    reveal
+    class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
+  >
+    <BgHeaderMobile />
     <div class="-mt-48">
       <TheIntroducao :restaurante="restaurante" />
     </div>
   </q-header>
   <q-page-container>
-    <q-page :padding="false">
-      <q-page-sticky position="top" expand class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto">
+    <q-page>
+      <q-page-sticky
+        position="top"
+        expand
+        class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto"
+      >
         <OTabs v-model="tab" class="w-full">
           <template
-            v-for="(categoria, index) in categorias"
+            v-for="(categoria, index) in ultimoCardapio?.ordens"
             :key="categoria.id"
           >
             <q-tab
               :name="'categoria' + index"
-              :label="categoria.nome"
-              @click="scrollToSection(`${categoria.id}`)"
+              :label="categoria.categoria_read.nome"
+              @click="scrollToSection(`${categoria.categoria_read.id}`)"
               v-if="categoriaComProdutos[index].produtos.length"
             >
             </q-tab>
@@ -27,19 +34,19 @@
         <section class="produtos">
           <template
             v-for="({ produtos, categoria }, index) in categoriaComProdutos"
-            :key="categoria.id"
+            :key="categoria.categoria_read.id"
           >
             <div
               :name="'categoria' + index"
               @click="isModalOpen = true"
               ref="sectionRef"
-              :id="categoria.id"
+              :id="categoria.categoria_read.id"
               v-if="produtos.length"
               class="bg-white"
             >
               <div class="titulo-categoria border-b border-neutral-30">
                 <h1 class="text-headline-2 text-neutral-100 capitalize">
-                  {{ categoria.nome }}
+                  {{ categoria.categoria_read.nome }}
                 </h1>
               </div>
               <template v-for="produto in produtos" :key="produto.id">
@@ -64,7 +71,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, inject } from 'vue'
+import { ref, onMounted, computed, inject, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'src/utils/GLOBAL'
 import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
@@ -75,16 +82,20 @@ import OTabs from 'src/components/Tabs/OTabs.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
-import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store'
+import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
 const { modalSacola } = inject('modalSacola')
 
-const { categorias, categoriaComProdutos } = storeToRefs(useHomeClienteStore())
-const { restaurante } = storeToRefs(useRestauranteStore())
-const { getProdutos, getCategorias } = useHomeClienteStore()
+const { categorias, categoriaComProdutos, ultimoCardapio } = storeToRefs(
+  useHomeClienteStore()
+)
+const { getCategorias } = useCategoriasStore()
+const { getProdutos, getCardapios } = useHomeClienteStore()
 const { getRestaurante } = useRestauranteStore()
+const { restaurante } = storeToRefs(useRestauranteStore())
 
 const sectionRef = ref(null)
 const tab = ref('categoria0')
@@ -105,10 +116,13 @@ function scrollToSection(sectionId) {
   }
 }
 
+provide('ultimoCardapio', ultimoCardapio.value)
+
 onMounted(async () => {
+  await getCardapios()
   await getRestaurante()
   await getProdutos()
-  await getCategorias()
+  await getCategorias(ultimoCardapio.value.id)
   console.log('montou')
   // await getItemProduto()
 
