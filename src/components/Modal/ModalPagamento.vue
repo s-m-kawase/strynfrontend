@@ -39,6 +39,7 @@
             buttonMessage="Selecione"
             :showIcon="false"
           />
+                  <div id="card-element" ref="cardElement"></div>
 
           <div clickable v-ripple class="item-sacola2 border border-neutral-30">
             <p
@@ -141,9 +142,9 @@ function submitAForm() {
     })
 }
 
-onMounted(() => {
-  setupStripeElements()
-})
+// onMounted(() => {
+//   setupStripeElements()
+// })
 </script>
 
 <style lang="sass" scoped>

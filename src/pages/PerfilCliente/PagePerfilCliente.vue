@@ -15,6 +15,7 @@
             icon="icon-credit-cards"
             nome_menu="Pagamento"
             descricao_menu="Meus cartões"
+            @click="handleClickModalCartoes"
           />
           <ItemMenuPerfil
             class="mt-6"
@@ -54,6 +55,8 @@ const {modalNotificacoes} = inject('modalNotificacoes');
 
 const {modalTermos} = inject('modalTermos');
 
+const {modalCartoes} = inject('modalCartoes');
+
 
 
 const handleNotificacoes = () => {
@@ -65,5 +68,10 @@ const handleNotificacoes = () => {
 const handleTermos = () => {
   console.log('Termos')
   modalTermos.open()
+}
+
+const handleClickModalCartoes = () => {
+  console.log('Cartões')
+  modalCartoes.open()
 }
 </script>

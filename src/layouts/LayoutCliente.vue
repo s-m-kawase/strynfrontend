@@ -191,6 +191,7 @@ setStateModalSacola({ name: 'modal_sacola' })
 setStateModalPagamento({ name: 'modal_pagamento' })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
 setStateModalSelecaoMesa({  data: {mesas: mesas.value} })
+setStateModalCartoes({ name: 'modal_cartoes' })
 
 provide('modalProduto', {
   modalProduto: {
