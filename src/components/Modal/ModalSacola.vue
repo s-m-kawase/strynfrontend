@@ -26,7 +26,7 @@
 import { inject, ref, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
-
+import OButton from 'components/Button/OButton.vue'
 
 
 const props = defineProps({

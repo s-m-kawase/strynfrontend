@@ -39,7 +39,7 @@
             buttonMessage="Selecione"
             :showIcon="false"
           />
-                  <div id="card-element" ref="cardElement"></div>
+
 
           <div clickable v-ripple class="item-sacola2 border border-neutral-30">
             <p
@@ -97,13 +97,23 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
+import { loadStripe } from '@stripe/stripe-js'
+import { api } from 'boot/axios'
+
+const sacola = inject('sacola')
+
+const stripePromise = loadStripe(
+  'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
+)
+
+const stripe = ref(null)
 
 const { cardElement, setupStripeElements, createPaymentMethod } =
   useStripePayment()
@@ -119,32 +129,23 @@ const props = defineProps({
 })
 
 function submitAForm() {
-  fetch('http://localhost:3000/create-checkout-session', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      items: [
-        { id: 1, quantity: 3 },
-        { id: 2, quantity: 1 },
-      ],
-    }),
-  })
-    .then((res) => res.json())
-    .then((data) => {
-      console.log(data)
-      // Redirecionar para a página de checkout do Stripe
-      window.location.href = data.url
-    })
-    .catch((err) => {
-      console.log(err)
+  api
+    .get('http://localhost:8000/create-checkout-session/', { params: sacola })
+    .then(function ({ data }) {
+      stripe.value
+        .redirectToCheckout({
+          sessionId: data.session_id,
+        })
+        .then(function (result) {
+          console.log(result)
+        })
     })
 }
 
-// onMounted(() => {
-//   setupStripeElements()
-// })
+
+onMounted(async () => {
+  stripe.value = await stripePromise
+})
 </script>
 
 <style lang="sass" scoped>

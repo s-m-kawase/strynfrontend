@@ -57,7 +57,7 @@
           <h5>$20.00</h5>
         </div>
       </div> -->
-        <q-form ref="form">
+        <q-form ref="form" @submit.prevent="enviarParaSacola">
           <ListaComplementos
             v-for="grupo_complemento in currentProduct?.grupo_complemento_read"
             :key="grupo_complemento.id"
@@ -122,6 +122,9 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import useStripePayment from 'composables/useStripePayment'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
+
+const {sacola} = storeToRefs(useSacolaStore())
 
 
 const emit = defineEmits(['click:close', 'update:model-value'])
@@ -202,6 +205,26 @@ function handleClickComplemento({qnt, complemento_read_ID}, grupoID){
 
     })
 
+}
+
+function enviarParaSacola() {
+
+  const produto = {
+    price_data:{
+      currency: 'brl',
+      product_data: {
+        name: currentProduct.value.nome,
+        image: currentProduct.value.foto,
+      },
+      unit_amount: finalProductPrice.value,
+    },
+    quantity: quantityProduct.value,
+
+  }
+  sacola.value.push(produto)
+
+  emit('update:model-value', produto)
+  emit('click:close')
 }
 
 

@@ -187,7 +187,7 @@ const {
 
 
 setStateModalProduto({ name: 'modal_produto' })
-setStateModalSacola({ name: 'modal_sacola' })
+setStateModalSacola({ name: 'modal_sacola', data:{sacola} })
 setStateModalPagamento({ name: 'modal_pagamento' })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
 setStateModalSelecaoMesa({  data: {mesas: mesas.value} })

@@ -79,11 +79,11 @@ import OInput from 'components/Input/OInput.vue'
 import axios, { api } from 'boot/axios'
 import { loadStripe } from '@stripe/stripe-js'
 
-const stripePromise = loadStripe(
-  'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
-)
-// const cardElement = ref(null)
-const stripe = ref(null)
+// const stripePromise = loadStripe(
+//   'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
+// )
+// // const cardElement = ref(null)
+// const stripe = ref(null)
 const props = defineProps({
   /**
    * @summary Estado que vem do composable
@@ -93,51 +93,51 @@ const props = defineProps({
   close: { type: Function, required: true },
 })
 
-const cardElement = ref(null)
-let card = null
+// const cardElement = ref(null)
+// let card = null
 
 
 
-onMounted(() => {
-  setupStripeElements()
-})
+// onMounted(() => {
+//   setupStripeElements()
+// })
 
-const setupStripeElements = async () => {
-  const stripe = await stripePromise
-  const elements = stripe.elements()
-  card = elements.create('card')
-  card.mount(cardElement.value)
-}
+// const setupStripeElements = async () => {
+//   const stripe = await stripePromise
+//   const elements = stripe.elements()
+//   card = elements.create('card')
+//   card.mount(cardElement.value)
+// }
 
-const submitPayment = async () => {
-  const stripe = await stripePromise
-  const { error, paymentMethod } = await stripe.createPaymentMethod({
-    type: 'card',
-    card,
-  })
+// const submitPayment = async () => {
+//   const stripe = await stripePromise
+//   const { error, paymentMethod } = await stripe.createPaymentMethod({
+//     type: 'card',
+//     card,
+//   })
 
-  if (error) {
-    console.error(error)
-  } else {
-    const payload = {
-      paymentMethodId: paymentMethod.id,
-    }
+//   if (error) {
+//     console.error(error)
+//   } else {
+//     const payload = {
+//       paymentMethodId: paymentMethod.id,
+//     }
 
-    // Envie o paymentMethod para o seu servidor para salvar o pagamento
-    savePayment(payload)
-  }
-}
+//     // Envie o paymentMethod para o seu servidor para salvar o pagamento
+//     savePayment(payload)
+//   }
+// }
 
-const savePayment = (paymentMethod) => {
-  console.log(paymentMethod)
-  api.post('http://localhost:3000/api/salvar-pagamento', { paymentMethod })
-    .then((response) => {
-      console.log('Pagamento salvo com sucesso!')
-    })
-    .catch((error) => {
-      console.error('Erro ao salvar o pagamento:', error)
-    })
-}
+// const savePayment = (paymentMethod) => {
+//   console.log(paymentMethod)
+//   api.post('http://localhost:3000/api/salvar-pagamento', { paymentMethod })
+//     .then((response) => {
+//       console.log('Pagamento salvo com sucesso!')
+//     })
+//     .catch((error) => {
+//       console.error('Erro ao salvar o pagamento:', error)
+//     })
+// }
 </script>
 
 <style scoped lang="sass">
