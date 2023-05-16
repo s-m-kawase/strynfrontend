@@ -1,5 +1,5 @@
 <template>
-  <div clickable v-ripple class="card-pedido border border-neutral-30 rounded-md" @click="handleClickCard">
+  <q-card clickable v-ripple class="card-pedido border border-neutral-30 rounded-md" @click="handleClickCard" flat>
     <div class="p-12 border-b border-b-neutral-30 border-dashed">
       <div class="flex justify-between">
         <div class="col-1">
@@ -45,7 +45,7 @@
         </OButton>
       </q-item-section>
     </q-item>
-  </div>
+  </q-card>
 </template>
 
 <script setup>

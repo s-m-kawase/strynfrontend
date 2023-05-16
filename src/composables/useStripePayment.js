@@ -13,7 +13,7 @@ export default function useStripePayment() {
 
   async function setupStripeElements() {
     stripe.value = await stripePromise
-    const elements = stripe?.value.elements()
+    const elements = stripe.value?.elements()
     const card = elements?.create('card')
     if (!cardElement.value) return
     card.mount(cardElement.value)

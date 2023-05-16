@@ -27,7 +27,7 @@
 
 <script setup>
 import OButton from 'src/components/Button/OButton.vue'
-
+import IconSquare from 'components/IconSquare/IconSquare.vue'
 import strogonoff from 'src/assets/img/strogonofff.png'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import GLOBAL from 'src/utils/GLOBAL'
