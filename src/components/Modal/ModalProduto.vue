@@ -7,7 +7,10 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout view="hHh lpr lFf" class="bg-white w-full h-screen lg:max-w-[350px] lg:mx-auto">
+    <q-layout
+      view="hHh lpr lFf"
+      class="bg-white w-full h-screen lg:max-w-[350px] lg:mx-auto"
+    >
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
@@ -35,9 +38,6 @@
                 currentProduct?.preco && FMoney(currentProduct.preco)
               }}</span>
             </p>
-            <!-- <p v-if="discount" class="inline text-paragraph-3 line-through">
-              R$ <span>{{ FMoney(discount) }}</span>
-            </p> -->
           </div>
 
           <div class="time border border-neutral-30 rounded-md">
@@ -49,21 +49,20 @@
             <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
           </div>
         </div>
-        <!-- <div id="card-element" ref="cardElement"></div> -->
-        <!-- <div class="product">
-        <img src="https://i.imgur.com/EHyR2nP.png" alt="The cover of Stubborn Attachments" />
-        <div class="description">
-          <h3>Stubborn Attachments</h3>
-          <h5>$20.00</h5>
-        </div>
-      </div> -->
-        <q-form ref="form">
+
+        <q-form ref="form" @submit.prevent="handleSubmitProduto">
           <ListaComplementos
             v-for="grupo_complemento in currentProduct?.grupo_complemento_read"
             :key="grupo_complemento.id"
             :grupo_complemento="grupo_complemento"
             :form="form"
-            @update:model-value="({qnt, complemento_read_ID}) => handleClickComplemento({qnt, complemento_read_ID}, grupo_complemento.id)"
+            @update:model-value="
+              ({ qnt, complemento_read_ID }) =>
+                handleClickComplemento(
+                  { qnt, complemento_read_ID },
+                  grupo_complemento.id
+                )
+            "
           />
 
           <div class="mx-20 my-24">
@@ -79,8 +78,11 @@
             ></o-input>
           </div>
 
-          <div class="pt-64 ">
-            <q-footer bordered class="bg-white text-primary px-20 pb-20 lg:max-w-[350px] lg:mx-auto">
+          <div class="pt-64">
+            <q-footer
+              bordered
+              class="bg-white text-primary px-20 pb-20 lg:max-w-[350px] lg:mx-auto"
+            >
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
                   @update:model-value="updateQuantityProduct"
@@ -104,14 +106,13 @@
             </q-footer>
           </div>
         </q-form>
-
       </div>
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
-import { ref, computed, onMounted} from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
@@ -122,13 +123,15 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import useStripePayment from 'composables/useStripePayment'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 
+const { itemSacola } = storeToRefs(useSacolaStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
 const { produtos } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
-const { cardElement, setupStripeElements, createPaymentMethod } = useStripePayment()
+const { setSacola } = useSacolaStore()
 
 const props = defineProps({
   /**
@@ -140,8 +143,6 @@ const props = defineProps({
 })
 
 const { FMoney } = GLOBAL
-
-
 
 const currentProduct = ref({
   nome: '',
@@ -182,73 +183,39 @@ const getProduto = async (id) => {
   }
 }
 
-
-function handleClickComplemento({qnt, complemento_read_ID}, grupoID){
-
-
-  currentProduct.value.grupo_complemento_read = currentProduct.value.grupo_complemento_read
-    .map(grupo => {
-      if(grupo.id === grupoID){
-
-        grupo.complemento_read.forEach(complemento => {
-           if(complemento.id === complemento_read_ID){
+function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
+  currentProduct.value.grupo_complemento_read =
+    currentProduct.value.grupo_complemento_read.map((grupo) => {
+      if (grupo.id === grupoID) {
+        grupo.complemento_read.forEach((complemento) => {
+          if (complemento.id === complemento_read_ID) {
             complemento.qnt = qnt
-           }
+          }
         })
-
       }
 
       return grupo
-
     })
-
 }
 
-
-
-// async function submitPayment() {
-//   const { error, paymentMethod } = await createPaymentMethod()
-
-//   if (error) {
-//     console.error('Erro ao criar o método de pagamento:', error)
-//   } else {
-//     console.log('Método de pagamento criado:', paymentMethod)
-//     // Envie o token do pagamento para o seu servidor e processe o pagamento
-//   }
-// }
-function submitAForm(){
-  fetch("http://localhost:3000/create-checkout-session", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      items: [
-        { id: 1, quantity: 3 },
-        { id: 2, quantity: 1 },
-      ],
-    }),
-  })
-  .then((res) => res.json())
-    .then((data) => {
-      console.log(data)
-      // Redirecionar para a página de checkout do Stripe
-      window.location.href = data.url;
-    })
-  .catch(err => {
-    console.log(err)
-  })
+function handleSubmitProduto() {
+  itemSacola.value.id = currentProduct.value.id
+  itemSacola.value.price_data.currency = 'brl'
+  itemSacola.value.price_data.product_data.name = currentProduct.value.nome
+  itemSacola.value.price_data.product_data.image = currentProduct.value.foto
+  itemSacola.value.price_data.unit_amount = finalProductPrice.value
+  itemSacola.value.observacao = observacao.value
+  itemSacola.value.quantity = quantityProduct.value
+  setSacola(itemSacola.value)
+  quantityProduct.value = 1
+  // fechar modal
+  props.close()
 }
-
 
 
 onMounted(() => {
   getProduto(props.state.id)
-  setupStripeElements()
-
 })
-
-
 </script>
 
 <style lang="sass" scoped>
@@ -299,4 +266,3 @@ q-item
 .bg-foto
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
 </style>
-

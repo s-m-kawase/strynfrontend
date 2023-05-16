@@ -11,30 +11,31 @@
   >
     <q-layout
       view="hHh lpr lFf"
-      class="w-full "
+      class="w-full"
       style="background-color: #f8f9fa"
     >
-      <HeaderMobile
-        title="Termos de uso"
-        @click:close="close()"
-        
-      />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-    
-
+      <HeaderMobile title="Histórico de transação" @click:close="close()" />
+      <q-page-container class="lg:max-w-[350px] lg:mx-auto mt-12 px-20">
+        <q-page>
+          
+        </q-page>
       </q-page-container>
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
+import MasterCardLogo from 'src/assets/img/mastercard.png'
+import OButton from 'components/Button/OButton.vue'
+import OInput from 'components/Input/OInput.vue'
+import axios, { api } from 'boot/axios'
 
 const props = defineProps({
   /**
-   * @summary Estado que vem do composable
+   *  Estado que vem do composable
    */
   state: { type: Object, required: true },
   open: { type: Function, required: true },
@@ -42,8 +43,12 @@ const props = defineProps({
 })
 
 
-
-const slide = 'snap-start'
-
-
 </script>
+
+<style scoped lang="sass">
+
+.grid-pagamento
+  display: grid
+  grid-template-columns: minmax(5rem, 6.5rem) 1fr
+  gap: .75rem
+</style>

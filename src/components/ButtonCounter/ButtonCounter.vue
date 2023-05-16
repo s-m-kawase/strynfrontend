@@ -19,6 +19,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import OButton from 'components/Button/OButton.vue'
 
 const props = defineProps({
   shadow: {

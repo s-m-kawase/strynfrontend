@@ -84,7 +84,7 @@
             <q-item-section class="!ml-0">
               <OButton size="lg" primary type="submit" class="w-full">
                 <span class="text-paragraph-3 !font-normal">
-                  Selecione a sua mesa</span
+                  Finalizar pagamento</span
                 >
               </OButton>
             </q-item-section>
@@ -96,13 +96,21 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
+import { loadStripe } from '@stripe/stripe-js'
+import { api } from 'boot/axios'
+
+const stripePromise = loadStripe(
+  'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
+)
+
+const stripe = ref(null)
 
 const { cardElement, setupStripeElements, createPaymentMethod } =
   useStripePayment()
@@ -117,32 +125,23 @@ const props = defineProps({
   heightFooter: { type: Boolean, default: true },
 })
 
-function submitAForm() {
-  fetch('http://localhost:3000/create-checkout-session', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      items: [
-        { id: 1, quantity: 3 },
-        { id: 2, quantity: 1 },
-      ],
-    }),
-  })
-    .then((res) => res.json())
-    .then((data) => {
-      console.log(data)
-      // Redirecionar para a página de checkout do Stripe
-      window.location.href = data.url
+async function submitAForm() {
+  try {
+    const { data } = await api.post(
+      'http://localhost:8000/create-checkout-session/',
+      props.state.data.sacola
+    )
+    console.log(data)
+    stripe.value.redirectToCheckout({
+      sessionId: data.session_id,
     })
-    .catch((err) => {
-      console.log(err)
-    })
+  } catch (error) {
+    console.log(error)
+  }
 }
 
-onMounted(() => {
-  setupStripeElements()
+onMounted(async () => {
+  stripe.value = await stripePromise
 })
 </script>
 

@@ -13,8 +13,9 @@
           <ItemMenuPerfil
             class="mt-6"
             icon="icon-credit-cards"
-            nome_menu="Pagamento"
-            descricao_menu="Meus cartões"
+            nome_menu="Histórico de transação"
+            descricao_menu="Meu histórico de compras"
+            @click="handleClickModalHistorico"
           />
           <ItemMenuPerfil
             class="mt-6"
@@ -54,6 +55,8 @@ const {modalNotificacoes} = inject('modalNotificacoes');
 
 const {modalTermos} = inject('modalTermos');
 
+const {ModalHistorico} = inject('ModalHistorico');
+
 
 
 const handleNotificacoes = () => {
@@ -65,5 +68,10 @@ const handleNotificacoes = () => {
 const handleTermos = () => {
   console.log('Termos')
   modalTermos.open()
+}
+
+const handleClickModalHistorico = () => {
+  console.log('Cartões')
+  ModalHistorico.open()
 }
 </script>

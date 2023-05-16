@@ -747,5 +747,12 @@
 </symbol>
 
 
+<symbol id="icon-shopping" viewBox="0 0 32 32">
+<path fill="none" stroke="#fff" style="stroke: var(--color1, #fff)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.2308" d="M11.691 13.537c0 2.38 1.929 4.31 4.309 4.31v0c2.38 0 4.309-1.929 4.309-4.31"></path>
+<path fill="none" stroke="#fff" style="stroke: var(--color1, #fff)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.2308" d="M11.691 9.843v-0.616c0-2.38 1.929-4.309 4.309-4.309v0c2.38 0 4.309 1.929 4.309 4.309v0.616"></path>
+<path fill="none" stroke="#fff" style="stroke: var(--color1, #fff)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.2308" d="M9.184 9.844c-1.3 0-2.377 1.011-2.458 2.309l-0.565 9.043c-0.095 1.527 0.444 3.025 1.492 4.139s2.509 1.747 4.038 1.747h8.619c1.529 0 2.991-0.632 4.038-1.747s1.587-2.613 1.492-4.139l-0.565-9.043c-0.081-1.298-1.157-2.309-2.458-2.309h-13.633z"></path>
+</symbol>
+
+
 
 </svg>

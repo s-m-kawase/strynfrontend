@@ -66,8 +66,6 @@
 
 <script setup>
 import { ref } from 'vue'
-import IconSquare from 'src/components/IconSquare/IconSquare.vue'
-import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import OButton from 'src/components/Button/OButton.vue'
 
 import coca from 'src/assets/img/coca.png'
