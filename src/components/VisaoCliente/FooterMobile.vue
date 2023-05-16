@@ -1,14 +1,32 @@
 <template>
-  <q-footer bordered class="bg-white text-primary lg:max-w-[350px] lg:mx-auto " ref="footer">
-    <q-list bordered separator v-if="!sacolaShow">
-      <q-item-section
-        class="py-16 flex justify-center bg-primary-pure"
-        @click="$emit('openModalSacola')"
-      >
-        <p class="text-white text-paragraph-3 !font-normal text-center">
-          Ver sacola
-        </p>
-      </q-item-section>
+  <q-footer
+    bordered
+    class="bg-white text-primary lg:max-w-[350px] lg:mx-auto"
+    ref="footer"
+  >
+    <q-list bordered separator v-if="temItensNaSacola">
+      <q-item clickable v-ripple :active="active" class="bg-primary-pure py-12">
+        <q-item-section class="qtd_itens" side>
+          <div class="circle">
+            <p class="text-caps-4">{{ sacola.length }}</p>
+          </div>
+
+          <q-icon size="1.5rem" name="svguse:/icons.svg#icon-shopping"></q-icon>
+        </q-item-section>
+        <q-item-section
+          class="flex justify-center"
+          @click="$emit('openModalSacola')"
+        >
+          <p class="text-white text-paragraph-3 !font-normal text-center">
+            Ver sacola
+          </p>
+        </q-item-section>
+        <q-item-section class="!text-white" side>
+          <p class="valor_final text-paragraph-8">
+            <span class="text-paragraph-4">R$ </span>{{ FMoney(valor_final) }}
+          </p>
+        </q-item-section>
+      </q-item>
     </q-list>
     <q-tabs
       no-caps
@@ -50,7 +68,14 @@
 import { ref, computed, onMounted, watch, onUpdated } from 'vue'
 import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
+import { storeToRefs } from 'pinia'
+import GLOBAL from 'utils/GLOBAL'
 
+const { FMoney } = GLOBAL
+
+const { temItensNaSacola, sacola } = storeToRefs(useSacolaStore())
+const { valor_final } = storeToRefs(useSacolaStore())
 
 const footer = ref(null)
 const menuTab = ref('inicio')
@@ -73,4 +98,29 @@ onUpdated(() => {
 })
 </script>
 
-<style lang="sass"></style>
+<style lang="sass" scoped>
+
+.qtd_itens
+  position: relative
+  padding-right: 0 !important
+  .circle
+    z-index: 2
+    background: rgba(var(--white), 1)
+    width: 14px
+    height: 14px
+    border-radius: 50%
+    position: absolute
+    right: 0
+    top: 0
+    display: grid
+    place-items: center
+    p
+      color: rgba(var(--primary-pure), 1)
+
+
+
+.valor_final
+  color: rgba(var(--white), 1)
+  span
+    color: rgba(var(--white), .8)
+</style>

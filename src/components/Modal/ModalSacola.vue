@@ -7,7 +7,7 @@
     :model-value="state.open"
     @update:model-value="close()"
     :class="{'height-footer':heightFooter}"
-  >
+>
     <q-layout
       view="hHh lpr lFf"
       class="w-full h-screen lg:max-w-[350px] lg:mx-auto"
@@ -29,6 +29,7 @@ import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
 import OButton from 'components/Button/OButton.vue'
 
 
+
 const props = defineProps({
   /**
    *  Estado que vem do composable
@@ -38,10 +39,6 @@ const props = defineProps({
   close: { type: Function, required: true },
   heightFooter: { type: Boolean, default:true},
 })
-
-
-
-const { sacola } = inject('sacola')
 
 const { modalPagamento } = inject('modalPagamento')
 

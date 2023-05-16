@@ -53,10 +53,10 @@
     :close="closeModalNotificacoes"
   />
 
-  <ModalCartoes
-  :state="stateModalCartoes"
-    :open="openModalCartoes"
-    :close="closeModalCartoes"
+  <ModalHistorico
+  :state="stateModalHistorico"
+    :open="openModalHistorico"
+    :close="closeModalHistorico"
   />
 
   <ModalTermos
@@ -65,10 +65,10 @@
     :close="closeModalTermos"
   />
 
-  <ModalCartoes
-  :state="stateModalCartoes"
-    :open="openModalCartoes"
-    :close="closeModalCartoes"
+  <ModalHistorico
+  :state="stateModalHistorico"
+    :open="openModalHistorico"
+    :close="closeModalHistorico"
   />
 
 
@@ -84,7 +84,7 @@ import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
 import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue';
 import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
-import ModalCartoes from 'components/Modal/ModalCartoes.vue'
+import ModalHistorico from 'components/Modal/ModalHistorico.vue'
 import ModalTermos from 'components/Modal/ModalTermos.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
@@ -179,19 +179,19 @@ const {
 
 
 const {
-  state: stateModalCartoes,
-  open: openModalCartoes,
-  close: closeModalCartoes,
-  setState: setStateModalCartoes,
+  state: stateModalHistorico,
+  open: openModalHistorico,
+  close: closeModalHistorico,
+  setState: setStateModalHistorico,
 } = useModal()
 
 
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola', data:{sacola} })
-setStateModalPagamento({ name: 'modal_pagamento' })
+setStateModalPagamento({data:{sacola}})
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
 setStateModalSelecaoMesa({  data: {mesas: mesas.value} })
-setStateModalCartoes({ name: 'modal_cartoes' })
+setStateModalHistorico({ name: 'modal_historico' })
 
 provide('modalProduto', {
   modalProduto: {
@@ -258,12 +258,12 @@ provide('modalTermos', {
   },
 })
 
-provide('modalCartoes', {
-  modalCartoes: {
-    state: stateModalCartoes,
-    open: openModalCartoes,
-    close: closeModalCartoes,
-    setState: setStateModalCartoes,
+provide('ModalHistorico', {
+  ModalHistorico: {
+    state: stateModalHistorico,
+    open: openModalHistorico,
+    close: closeModalHistorico,
+    setState: setStateModalHistorico,
   },
 })
 

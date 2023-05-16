@@ -40,7 +40,6 @@
             :showIcon="false"
           />
 
-
           <div clickable v-ripple class="item-sacola2 border border-neutral-30">
             <p
               class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
@@ -85,7 +84,7 @@
             <q-item-section class="!ml-0">
               <OButton size="lg" primary type="submit" class="w-full">
                 <span class="text-paragraph-3 !font-normal">
-                  Selecione a sua mesa</span
+                  Finalizar pagamento</span
                 >
               </OButton>
             </q-item-section>
@@ -107,8 +106,6 @@ import useStripePayment from 'composables/useStripePayment'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
 
-const sacola = inject('sacola')
-
 const stripePromise = loadStripe(
   'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
 )
@@ -128,20 +125,20 @@ const props = defineProps({
   heightFooter: { type: Boolean, default: true },
 })
 
-function submitAForm() {
-  api
-    .get('http://localhost:8000/create-checkout-session/', { params: sacola })
-    .then(function ({ data }) {
-      stripe.value
-        .redirectToCheckout({
-          sessionId: data.session_id,
-        })
-        .then(function (result) {
-          console.log(result)
-        })
+async function submitAForm() {
+  try {
+    const { data } = await api.post(
+      'http://localhost:8000/create-checkout-session/',
+      props.state.data.sacola
+    )
+    console.log(data)
+    stripe.value.redirectToCheckout({
+      sessionId: data.session_id,
     })
+  } catch (error) {
+    console.log(error)
+  }
 }
-
 
 onMounted(async () => {
   stripe.value = await stripePromise
