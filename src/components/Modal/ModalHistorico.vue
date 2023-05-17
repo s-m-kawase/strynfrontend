@@ -17,7 +17,7 @@
       <HeaderMobile title="Histórico de transação" @click:close="close()" />
       <q-page-container class="lg:max-w-[350px] lg:mx-auto mt-12 px-20">
         <q-page>
-          
+    
         </q-page>
       </q-page-container>
     </q-layout>
@@ -27,6 +27,7 @@
 <script setup>
 import { inject, ref, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
+import ItemPagamento from 'src/components/VisaoCliente/ItemPagamento.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import MasterCardLogo from 'src/assets/img/mastercard.png'
 import OButton from 'components/Button/OButton.vue'
@@ -41,8 +42,6 @@ const props = defineProps({
   open: { type: Function, required: true },
   close: { type: Function, required: true },
 })
-
-
 </script>
 
 <style scoped lang="sass">

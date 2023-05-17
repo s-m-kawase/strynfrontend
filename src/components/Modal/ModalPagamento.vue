@@ -25,56 +25,21 @@
             :showIcon="false"
             @click="handleClickModalMesa"
           />
-
           <ItemSacola
             subtitle="Tempo estimado"
             title="15 - 20 min"
             :showIcon="true"
           />
-
           <CardResumoValores />
 
           <ItemSacola
             title="Formas de pagamento"
             buttonMessage="Selecione"
             :showIcon="false"
+            @click="handleClickFormaPagamento"
           />
-
-          <div clickable v-ripple class="item-sacola2 border border-neutral-30">
-            <p
-              class="text-neutral-100 text-title-6 p-12 border-b border-b-neutral-30 border-dashed"
-            >
-              Resumo de valores
-            </p>
-
-            <div class="flex flex-col gap-6 p-12">
-              <div class="flex justify-between items-center">
-                <p class="text-neutral-75 text-title-9">Subtotal</p>
-                <p class="text-neutral-100 text-title-9 ml-2">
-                  <span class="text-neutral-75 text-paragraph-4">R$</span>
-                  140,50
-                </p>
-              </div>
-
-              <div class="flex justify-between items-center">
-                <p class="text-neutral-75 text-paragraph-3">
-                  10% - Taxa de atendimento
-                </p>
-                <p class="text-neutral-100 text-title-9 ml-2">
-                  <span class="text-neutral-75 text-paragraph-4">R$</span>
-                  40,00
-                </p>
-              </div>
-
-              <div class="flex justify-between items-center text-neutral-100">
-                <p class="text-title-9">Total</p>
-                <p class="text-title-9 ml-2">
-                  <span class="text-paragraph-4">R$</span>
-                  177,50
-                </p>
-              </div>
-            </div>
-          </div>
+           {{ formaPagamento }}
+          
         </q-list>
         <q-footer
           bordered
@@ -93,10 +58,16 @@
       </q-form>
     </q-layout>
   </q-dialog>
+  <ModalFormaPagamento
+    :state="stateModalFormaPagamento"
+    :open="openModalFormaPagamento"
+    :close="closeModalFormaPagamento"
+  />
+  
 </template>
 
 <script setup>
-import { ref, onMounted, inject } from 'vue'
+import { ref, onMounted, inject, provide } from 'vue'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
@@ -105,12 +76,21 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
+import useModal from 'src/composables/useModal'
+import ModalFormaPagamento from 'components/Modal/ModalFormaPagamento.vue'
 
 const stripePromise = loadStripe(
   'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT'
 )
 
 const stripe = ref(null)
+
+const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+
+const formaPagamento = ref(null);
+
+provide('formaPagamento', formaPagamento);
+
 
 const { cardElement, setupStripeElements, createPaymentMethod } =
   useStripePayment()
@@ -138,6 +118,33 @@ async function submitAForm() {
   } catch (error) {
     console.log(error)
   }
+}
+
+
+const {
+  state: stateModalFormaPagamento,
+  open: openModalFormaPagamento,
+  close: closeModalFormaPagamento,
+  setState: setStateModalFormaPagamento,
+} = useModal()
+
+
+
+provide('modalFormaPagamento', {
+  modalFormaPagamento: {
+    state: stateModalFormaPagamento,
+    open: openModalFormaPagamento,
+    close: closeModalFormaPagamento,
+    setState: setStateModalFormaPagamento,
+  },
+})
+
+function handleClickModalMesa() {
+  modalSelecaoMesa.open()
+}
+
+function handleClickFormaPagamento() {
+  openModalFormaPagamento()
 }
 
 onMounted(async () => {

@@ -41,17 +41,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
-const dialogRef = ref(Element)
+
 
 const info = ref(null)
 const panning = ref(false)
 
-defineExpose({
-  dialogRef,
-})
+
 
 const props = defineProps({
   /**
