@@ -3,7 +3,7 @@
     <q-item-section avatar top>
       <q-icon
         color="primary"
-        :name="`svguse:/icons.svg#${icon}`"
+        :name="`svguse:/icons.svg#${icone_notificacao}`"
         size="1.5rem"
       />
     </q-item-section>
@@ -26,10 +26,7 @@
 <script setup>
 
 const props = defineProps({
-  icon: {
-    default: 'icon-bell-notifications',
-    required: false
-  },
+
   tipo_notificacao:{
     type: String,
     required: true
@@ -39,6 +36,10 @@ const props = defineProps({
     required: false
   },
   tempo_notificacao:{
+    type: String,
+    required: true
+  },
+  icone_notificacao:{
     type: String,
     required: true
   },

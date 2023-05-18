@@ -18,39 +18,23 @@
       <q-page-container class="lg:max-w-[350px] lg:mx-auto mt-12 px-20">
         <q-page>
           <q-card class="wrapper" flat>
-            <div class="item-historico">
+            <div class="item-historico" v-for="transacao in transacoes" :key="transacao.id">
               <h3 class="text-neutral-100 text-paragraph-8">
-                Débito - MASTERCARD
+                {{transacao.tipo}} - {{transacao.bandeira}}
               </h3>
-              <p class="text-neutral-75 text-paragraph-6 mt-6">Pedido nº 4248</p>
+              <p class="text-neutral-75 text-paragraph-6 mt-6">Pedido nº {{ transacao.pedido }}</p>
               <p class="text-neutral-75 text-paragraph-6 mt-6">
-                Segunda-feira, 12 Set - 20:04
+                {{ transacao.data }}
               </p>
               <div class="flex items-center justify-between mt-6">
                 <p>Total</p>
                 <p class="text-title-9 ml-2">
                   <span class="text-paragraph-4 text-neutral-75">R$</span>
-                  {{ FMoney(10.67) }}
+                  {{ FMoney(transacao.total) }}
                 </p>
               </div>
             </div>
 
-            <div class="item-historico">
-              <h3 class="text-neutral-100 text-paragraph-8">
-                Débito - MASTERCARD
-              </h3>
-              <p class="text-neutral-75 text-paragraph-6 mt-6">Pedido nº 4248</p>
-              <p class="text-neutral-75 text-paragraph-6 mt-6">
-                Segunda-feira, 12 Set - 20:04
-              </p>
-              <div class="flex items-center justify-between mt-6">
-                <p>Total</p>
-                <p class="text-title-9 ml-2">
-                  <span class="text-paragraph-4 text-neutral-75">R$</span>
-                  {{ FMoney(10.67) }}
-                </p>
-              </div>
-            </div>
           </q-card>
         </q-page>
       </q-page-container>
@@ -81,6 +65,34 @@ const sacola = inject('sacola')
 const handleClickModalSacola = () => {
   sacola.open()
 }
+
+const transacoes = ref([
+  {
+    id: 0,
+    tipo: 'Débito',
+    bandeira: 'MASTERCARD',
+    pedido: 'Pedido nº 4248',
+    data: 'Segunda-feira, 12 Set - 20:04',
+    total: 10.67,
+  },
+  {
+    id: 1,
+    tipo: 'Débito',
+    bandeira: 'MASTERCARD',
+    pedido: 'Pedido nº 4249',
+    data: 'Terça-feira, 13 Set - 20:04',
+    total:20.50,
+  },
+  {
+    id: 2,
+    tipo: 'Débito',
+    bandeira: 'MASTERCARD',
+    pedido: 'Pedido nº 4250',
+    data: 'Terça-feira, 13 Set - 21:04',
+    total: 15.20,
+  },
+
+])
 </script>
 
 <style scoped lang="sass">

@@ -29,6 +29,7 @@
               :descricao_notificacao="notificacao.descricao_notificacao"
               :icone_notificacao="notificacao.icone_notificacao"
               :tempo_notificacao="notificacao.tempo_notificacao"
+              
             />
           </q-list>
         </q-page>

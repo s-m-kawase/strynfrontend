@@ -9,14 +9,14 @@ export const useNotificacoesStore = defineStore('notificacoesStore', () => {
       id: 1,
       tipo_notificacao: 'Cupom de desconto',
       descricao_notificacao: 'Cupom disponível com 30% de desconto à vista.',
-      icone_notificacao: 'mdi-cash',
+      icone_notificacao: 'icon-shopping-bag-percent',
       tempo_notificacao: '1 min',
     },
     {
       id: 2,
       tipo_notificacao: 'Cupom de desconto',
       descricao_notificacao: 'Cupom disponível com 20% de desconto à vista.',
-      icone_notificacao: 'mdi-cash',
+      icone_notificacao: 'icon-shopping-bag-percent',
       tempo_notificacao: '5s',
     },
   ])
