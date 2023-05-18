@@ -47,27 +47,32 @@
   />
 
   <ModalNotificacoes
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalNotificacoes"
     :open="openModalNotificacoes"
     :close="closeModalNotificacoes"
   />
 
   <ModalHistorico
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalHistorico"
     :open="openModalHistorico"
     :close="closeModalHistorico"
   />
 
   <ModalTermos
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalTermos"
     :open="openModalTermos"
     :close="closeModalTermos"
   />
 
-  <ModalHistorico
-    :state="stateModalHistorico"
-    :open="openModalHistorico"
-    :close="closeModalHistorico"
+
+  <ModalMeusDados
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    :state="stateModalMeusDados"
+    :open="openModalMeusDados"
+    :close="closeModalMeusDados"
   />
 </template>
 
@@ -82,6 +87,7 @@ import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue'
 import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
 import ModalHistorico from 'components/Modal/ModalHistorico.vue'
 import ModalTermos from 'components/Modal/ModalTermos.vue'
+import ModalMeusDados from 'components/Modal/ModalMeusDados.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
@@ -173,6 +179,13 @@ const {
   setState: setStateModalHistorico,
 } = useModal()
 
+const {
+  state: stateModalMeusDados,
+  open: openModalMeusDados,
+  close: closeModalMeusDados,
+  setState: setStateModalMeusDados,
+} = useModal()
+
 setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola', data: { sacola } })
 setStateModalPagamento({ data: { sacola } })
@@ -258,6 +271,16 @@ provide('modalPagamento', {
     open: openModalPagamento,
     close: closeModalPagamento,
     setState: setStateModalPagamento,
+  },
+})
+
+
+provide('modalMeusDados', {
+  modalMeusDados: {
+    state: stateModalMeusDados,
+    open: openModalMeusDados,
+    close: closeModalMeusDados,
+    setState: setStateModalMeusDados,
   },
 })
 

@@ -17,6 +17,7 @@
     <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>
       <div class="titulo pt-24">
         <h3 class="text-title-5">Selecione a mesa</h3>
+        {{ mesa_selecionada }}
       </div>
       <div class="mt-12">
         <q-item

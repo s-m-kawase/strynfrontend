@@ -74,6 +74,8 @@ module.exports = configure(function (ctx) {
           : 'https://stryn.dokku.outboxsistemas.com/api/',
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
+        STRIPE_PUBLIC_KEY:
+          'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT',
       },
       // rawDefine: {}
       // ignorePublicFolder: true,

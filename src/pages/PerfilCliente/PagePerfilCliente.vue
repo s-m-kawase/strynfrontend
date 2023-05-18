@@ -22,6 +22,7 @@
             icon="icon-Documents"
             nome_menu="Meus dados"
             descricao_menu="Minhas informações da conta"
+            @click="handleClickModalMeusDados"
             
           />
           <div class="mt-20">
@@ -57,6 +58,10 @@ const {modalTermos} = inject('modalTermos');
 
 const {ModalHistorico} = inject('ModalHistorico');
 
+const {modalMeusDados} = inject('modalMeusDados');
+
+console.log(modalMeusDados)
+
 
 
 const handleNotificacoes = () => {
@@ -71,7 +76,12 @@ const handleTermos = () => {
 }
 
 const handleClickModalHistorico = () => {
-  console.log('Cartões')
+  console.log('historico')
   ModalHistorico.open()
+}
+
+const handleClickModalMeusDados = () => {
+  console.log('Meus dados')
+  modalMeusDados.open()
 }
 </script>

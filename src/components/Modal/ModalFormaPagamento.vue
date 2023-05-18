@@ -24,15 +24,16 @@
               <ItemPagamento
                 title="Pagar na mesa"
                 icon="svguse:/icons.svg#icon-payment"
-                @click="handleClick('Na mesa')"
+                @click="handleClick('Pagamento na mesa')"
     
               />
               <q-separator spaced />
               <p class="text-paragraph-2 mb-6">Pagamento online</p>
+              
               <ItemPagamento
                 title="Pagar no Cartão crédito / débito"
                 icon="svguse:/icons.svg#icon-payment"
-                @click="handleClick('Cartão crédito/débito')"
+                @click="handleClick('Pagamento online')"
               />
             </q-list>
  
