@@ -29,9 +29,6 @@
                 val.length >= 25 || 'Por favor digite mais de 25 caracteres',
             ]"
           >
-            <template #prepend>
-              <q-icon name="sym_r_mail_outline"></q-icon>
-            </template>
           </o-input>
           <OButton
             class="w-full mt-auto"

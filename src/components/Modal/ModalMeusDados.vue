@@ -22,16 +22,19 @@
               class="mt-6"
               nome_menu="Nome"
               @click="handleClickNome"
+              icon="icon-single-user"
             />
             <ItemMenuPerfil
               class="mt-6"
               nome_menu="E-mail"
               @click="handleClickEmail "
+              icon="icon-email-letter-mail-medium"
             />
             <ItemMenuPerfil
               class="mt-6"
               nome_menu="Senha"
               @click="handleClickSenha"
+              icon="icon-lock-password-input"
             />
           </q-list>
         </q-page>

@@ -22,9 +22,6 @@
             required
             name="nome"
           >
-            <template #prepend>
-              <q-icon name="sym_r_mail_outline"></q-icon>
-            </template>
           </o-input>
           <OButton
             class="w-full mt-auto"
