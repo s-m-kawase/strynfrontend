@@ -13,7 +13,7 @@
         @submit="onSubmit"
         class="mx-auto my-auto form-login"
       >
-        <q-card class="!p-32 w-[27.75rem] flex flex-col xs:m-8">
+        <q-card class="!p-32 lg:w-[27.75rem] flex flex-col xs:m-8">
           <h3 class="text-title-2 text-primary-pure !font-medium">
             Fazer login
           </h3>
