@@ -11,7 +11,6 @@
       />
 
     </template>
-
     <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
       <q-item-section>
         <p class="text-primary-pure text-paragraph-3 !font-normal">
@@ -45,26 +44,32 @@
 </template>
 
 <script setup>
-import { ref,inject,computed } from 'vue'
+import { ref,inject,computed, onMounted,watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import coca from 'src/assets/img/coca.png'
 import strogonoff from 'src/assets/img/strogonofff.png'
 import ProductItemLandscape from 'src/components/Product/ProductItemLandscape.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 import { storeToRefs } from 'pinia'
-import GLOBAL from 'utils/GLOBAL'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import GLOBAL from 'utils/GLOBAL'
 
 
+const { retrieveFromLocalStorage } = useSacolaStore();
 const {valor_final} = storeToRefs(useSacolaStore());
 
 const sacola = inject('sacola')
+
 const { FMoney } = GLOBAL
 function handleClick(id) {
-  console.log(id)
+
 }
 
 
+// onMounted(() => {
+//   retrieveFromLocalStorage();
+  
+// })
 
 const slide = 'snap-start'
 </script>

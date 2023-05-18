@@ -13,6 +13,7 @@ import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
+import PageSucesso from 'src/pages/Sucesso/PageSucesso.vue'
 
 // import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
 import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
@@ -144,6 +145,16 @@ const routes = [
           breadcrumbs: [{ label: '', name: 'Perfil' }],
 
           title: 'Perfil',
+        },
+      },
+      {
+        path: '/cliente/sucesso',
+        name: 'sucesso',
+        component: PageSucesso,
+        meta: {
+          breadcrumbs: [{ label: '', name: 'Perfil' }],
+
+          title: 'Sucesso',
         },
       },
       // {

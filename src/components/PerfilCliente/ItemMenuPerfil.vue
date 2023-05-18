@@ -1,5 +1,5 @@
 <template>
-  <q-item clickable v-ripple class="bg-white px-24 py-12 border border-neutral-30 rounded-md">
+  <q-item clickable v-ripple class="bg-white px-24 py-12 border border-neutral-30 rounded-md min-h-[4rem]">
     <q-item-section avatar>
       <q-icon
         color="primary"
@@ -17,7 +17,7 @@
       >
     </q-item-section>
     <q-item-section side>
-      <q-item-label caption>></q-item-label>
+      <q-icon size="12px" name="arrow_forward_ios"></q-icon>
     </q-item-section>
   </q-item>
 </template>
