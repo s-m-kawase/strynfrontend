@@ -25,7 +25,7 @@
             </template>
 
             <q-card class="!px-0">
-              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-75">
+              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-80">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                 Quidem, eius reprehenderit eos corrupti commodi magni quaerat ex
                 numquam, dolorum officiis modi facere maiores architecto
@@ -41,7 +41,7 @@
             </template>
 
             <q-card class="!px-0">
-              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-75">
+              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-80">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                 Quidem, eius reprehenderit eos corrupti commodi magni quaerat ex
                 numquam, dolorum officiis modi facere maiores architecto
@@ -57,7 +57,7 @@
             </template>
 
             <q-card class="!px-0">
-              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-75">
+              <q-card-section class="!px-0 !py-12 text-paragraph-6 text-neutral-80">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit.
                 Quidem, eius reprehenderit eos corrupti commodi magni quaerat ex
                 numquam, dolorum officiis modi facere maiores architecto
