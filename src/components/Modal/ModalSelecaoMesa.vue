@@ -17,6 +17,7 @@
     <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>
       <div class="titulo pt-24">
         <h3 class="text-title-5">Selecione a mesa</h3>
+        {{ mesa_selecionada }}
       </div>
       <div class="mt-12">
         <q-item
@@ -41,17 +42,15 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
-const dialogRef = ref(Element)
+
 
 const info = ref(null)
 const panning = ref(false)
 
-defineExpose({
-  dialogRef,
-})
+
 
 const props = defineProps({
   /**

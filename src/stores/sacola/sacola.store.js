@@ -30,6 +30,19 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     return false
   })
 
+  const saveinLocalStorage = (sacolaArr) => {
+    localStorage.setItem('sacola', JSON.stringify(sacolaArr))
+  }
+
+  const retrieveFromLocalStorage = () => {
+    const sacolaArr = localStorage.getItem('sacola')
+    console.log(sacolaArr, 'sacolaArr')
+    if (sacolaArr) {
+      sacola.value = JSON.parse(sacolaArr)
+      console.log(sacola.value, 'sacola')
+    }
+  }
+
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
    * @description se tiver o item na sacola, soma a quantidade
@@ -40,8 +53,10 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     const existingItem = sacola.value.find((item) => item.id === produto.id)
     if (existingItem) {
       existingItem.quantity += produto.quantity
+      saveinLocalStorage(sacola.value)
     } else {
       sacola.value.push(produto)
+      saveinLocalStorage(sacola.value)
     }
     resetItemSacola()
   }
@@ -81,5 +96,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     itemSacola,
     temItensNaSacola,
     valor_final,
+    retrieveFromLocalStorage,
   }
 })

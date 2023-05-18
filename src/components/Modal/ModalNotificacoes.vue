@@ -20,8 +20,19 @@
         
       />
       <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-    
-
+        <q-page>
+          <q-list>
+            <ItemNotificacao
+              v-for="notificacao in notificacoes"
+              :key="notificacao.id"
+              :tipo_notificacao="notificacao.tipo_notificacao"
+              :descricao_notificacao="notificacao.descricao_notificacao"
+              :icone_notificacao="notificacao.icone_notificacao"
+              :tempo_notificacao="notificacao.tempo_notificacao"
+              
+            />
+          </q-list>
+        </q-page>
       </q-page-container>
     </q-layout>
   </q-dialog>
@@ -29,8 +40,14 @@
 
 <script setup>
 import { inject, ref } from 'vue'
+import { useNotificacoesStore } from 'src/stores/notificacoes/notificacoes.store'
+import { storeToRefs } from 'pinia'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
+import ItemNotificacao from 'components/Notificacoes/ItemNotificacao.vue'
+
+
+const {notificacoes} = storeToRefs(useNotificacoesStore());
 
 const props = defineProps({
   /**
