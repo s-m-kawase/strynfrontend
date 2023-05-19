@@ -5,7 +5,7 @@
     transition-duration="250"
     :seamless="true"
     :maximized="true"
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
   >
@@ -107,6 +107,7 @@
           </template>
         </section>
       </q-page-container>
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 </template>
@@ -131,10 +132,15 @@ const props = defineProps({
 })
 
 const { modalProduto } = inject('modalProduto')
+const { modalSacola } = inject('modalSacola')
 
 const slide = 'snap-start'
 
 function handleClickModalProduto(id) {
   modalProduto.open({ id })
+}
+
+function handleClickModalSacola() {
+  modalSacola.open()
 }
 </script>

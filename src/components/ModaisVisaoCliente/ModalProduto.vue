@@ -3,7 +3,7 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :seamless="false"
     :maximized="true"
     :model-value="state.open"
@@ -266,4 +266,7 @@ q-item
 
 .bg-foto
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
+
+
+  
 </style>

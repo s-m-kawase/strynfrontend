@@ -3,7 +3,7 @@
     <o-card class="modal-content q-dialog-plugin">
       <div class="px-24">
         <div class="header-modal">
-          <h1 class="text-title-3">{{ itemProduto.nome }}</h1>
+          <h1 class="text-title-3">Complementos para {{ itemProduto.nome }}</h1>
           <button
             type="button"
             class="cursor-pointer"
@@ -13,23 +13,23 @@
           </button>
         </div>
       </div>
+
       <q-form
         ref="form"
         class="flex flex-col h-full flex-nowrap"
-        @submit.prevent="
-          handleSubmitEdit(itemProduto.id, itemProduto.categoria)
-        "
+        @submit.prevent="handleSubmitEdit(itemProduto.id, itemProduto.categoria.id)"
       >
-        <div class="h-full">
-          <ModalProdutoEditInputs
-            v-model:categoria="itemProduto.categoria"
-            v-model:nome="itemProduto.nome"
-            v-model:descricao="itemProduto.descricao"
-            v-model:preco="itemProduto.preco"
-            v-model:foto="itemProduto.foto"
-            v-model:tamanho_fome="itemProduto.tamanho_fome"
-          />
-        </div>
+    
+        <ModalGrupoComplementoInputs
+          v-model:opcao="itemProduto.opcao"
+          v-model:grupo_complemento="itemProduto.grupo_complemento"
+        />
+     
+      <CurrentGroupComplements
+        :grupos="itemProduto?.grupo_read"
+        v-if="itemProduto.opcao && itemProduto?.grupo_read.length > 0 "
+      />
+
 
         <q-card-actions class="mt-auto px-24 justify-end">
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
@@ -46,18 +46,17 @@
 import { ref, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 
-import OModal from 'src/components/Modal/OModal.vue'
+import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import CurrentGroupComplements from 'src/components/ModaisVisaoAdm/CurrentGroupComplements.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
-import { useCategoriasStore } from 'stores/categorias/categorias.store'
-import ModalProdutoEditInputs from './ModalProdutoEditInputs.vue'
+import ModalGrupoComplementoInputs from 'components/ModaisVisaoAdm/ModalGrupoComplementoInputs.vue';
 import { NotifyError } from 'boot/Notify'
-const { itemProduto } = storeToRefs(useCardapioStore())
-const { categoriaSelecionada } = storeToRefs(useCategoriasStore())
+const { itemProduto} = storeToRefs(useCardapioStore())
 
 const setProdutoEditado = inject('setProdutoEditado')
-const tab = ref('detalhes')
+
 
 watch(
   () => itemProduto.value,
@@ -69,8 +68,12 @@ watch(
 const modal = ref(null)
 
 function handleSubmitEdit(id, categoria) {
-  setProdutoEditado(id, categoria.id, modal)
-
+  try{
+    setProdutoEditado(id, categoria, modal)
+  }
+  catch(err){
+    NotifyError(err.message)
+  }
 }
 </script>
 

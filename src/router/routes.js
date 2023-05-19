@@ -18,8 +18,8 @@ import { inject } from 'vue'
 
 const modalMeusDados = inject('modalMeusDados')
 
-// import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
-import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
+// import PageSelecioneMesa from 'src/components/ModaisVisaoCliente/ModalSacolaPagamento.vue'
+import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
 
 const routes = [
   {

@@ -37,7 +37,7 @@
 <script setup>
 import { ref} from 'vue'
 import { storeToRefs } from 'pinia'
-import OModal from 'src/components/Modal/OModal.vue'
+import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'

@@ -4,10 +4,10 @@
     transition-hide="slide-right"
     transition-duration="250"
     :seamless="true"
+    :maximized="true"
+    class="modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"

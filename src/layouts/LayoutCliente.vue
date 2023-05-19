@@ -69,16 +69,16 @@
 
 <script setup>
 import { provide, ref, inject } from 'vue'
-import ModalProduto from 'src/components/Modal/ModalProduto.vue'
-import ModalSacola from 'src/components/Modal/ModalSacola.vue'
-import ModalPagamento from 'components/Modal/ModalPagamento.vue'
-import ModalCategoriaBusca from 'src/components/Modal/ModalCategoriaBusca.vue'
-import ModalSelecaoMesa from 'src/components/Modal/ModalSelecaoMesa.vue'
-import ModalPedidoCliente from 'src/components/Modal/ModalPedidoCliente.vue'
-import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
-import ModalHistorico from 'components/Modal/ModalHistorico.vue'
-import ModalTermos from 'components/Modal/ModalTermos.vue'
-import ModalMeusDados from 'components/Modal/ModalMeusDados.vue'
+import ModalProduto from 'src/components/ModaisVisaoCliente/ModalProduto.vue'
+import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
+import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
+import ModalCategoriaBusca from 'src/components/ModaisVisaoCliente/ModalCategoriaBusca.vue'
+import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
+import ModalPedidoCliente from 'src/components/ModaisVisaoCliente/ModalPedidoCliente.vue'
+import ModalNotificacoes from 'components/ModaisVisaoCliente/ModalNotificacoes.vue'
+import ModalHistorico from 'components/ModaisVisaoCliente/ModalHistorico.vue';
+import ModalTermos from 'components/ModaisVisaoCliente/ModalTermos.vue'
+import ModalMeusDados from 'components/ModaisVisaoCliente/ModalMeusDados.vue'
 import FooterMobile from 'components/VisaoCliente/FooterMobile.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
@@ -292,15 +292,16 @@ function handleClickModalSacola() {
 }
 </script>
 
-<style lang="sass">
+<style lang="sass" >
 
 
 .layout-home_cliente
   @media (min-width: 599px)
     box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f
-
-.q-dialog__inner,.q-dialog__backdrop
-  @media (min-width: 599px)
-    max-width: 350px
-    margin: 0 auto
+    
+.q-dialog.modal-mobile
+  .q-dialog__inner,.q-dialog__backdrop
+    @media (min-width: 599px)
+      max-width: 350px
+      margin: 0 auto
 </style>

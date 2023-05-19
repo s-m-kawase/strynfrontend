@@ -2,7 +2,7 @@
   <BaseHeader></BaseHeader>
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
-      <div class="border border-neutral-30 rounded-md overflow-hidden"           v-if="!isLoading">
+      <div class="border border-neutral-30 rounded-md overflow-hidden" v-if="!isLoading">
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
           @search="searchTerm"
@@ -66,7 +66,7 @@
     v-model="modalGrupoComplementoIsOpen"
   />
 
-  <ModalCategoria
+  <ModalCategoriaCreate
     ref="modal"
     :position="position"
     v-model="modalCategoriaCreateIsOpen"
@@ -94,13 +94,13 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import TheHeaderCardapio from 'src/components/Cardapio/HeaderCardapio/TheHeaderCardapio.vue'
 import CategoriaProduto from 'src/components/Cardapio/CategoriaProduto.vue'
-import ModalProdutoCreate from 'src/components/Cardapio/ModalProdutoCreate/ModalProdutoCreate.vue'
-import ModalProdutoEdit from 'src/components/Cardapio/ModalProdutoEdit/ModalProdutoEdit.vue'
-import ModalCategoria from 'src/components/Cardapio/ModalCategoria/ModalCategoria.vue'
-import ModalCategoriaEdit from 'src/components/Cardapio/ModalCategoriaEdit/ModalCategoriaEdit.vue'
-import ModalComplemento from 'src/components/Cardapio/ModalComplemento/ModalComplemento.vue'
-import ModalGrupoComplemento from 'src/components/Cardapio/ModalGrupoComplemento/ModalGrupoComplemento.vue'
-import ModalConfirm from 'components/Modal/ModalConfirm.vue'
+import ModalProdutoCreate from 'src/components/ModaisVisaoAdm/ModalProdutoCreate.vue'
+import ModalProdutoEdit from 'src/components/ModaisVisaoAdm/ModalProdutoEdit.vue'
+import ModalCategoriaCreate from 'src/components/ModaisVisaoAdm/ModalCategoriaCreate.vue'
+import ModalCategoriaEdit from 'src/components/ModaisVisaoAdm/ModalCategoriaEdit.vue'
+import ModalComplemento from 'src/components/ModaisVisaoAdm/ModalComplemento.vue'
+import ModalGrupoComplemento from 'src/components/ModaisVisaoAdm/ModalGrupoComplemento.vue'
+import ModalConfirm from 'components/ModaisVisaoCliente/ModalConfirm.vue'
 import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import { api } from 'boot/axios'

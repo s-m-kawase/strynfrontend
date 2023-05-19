@@ -4,7 +4,7 @@
     Aqui você encontra o total de vendas concluídas no período e o total de
     repasses de crédito para sua loja, descorrentes dos pedidos recebidos.
   </p>
-  <div class="grid grid-cols-3 mt-16">
+  <div class="wrapper mt-16">
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Total de vendas</h3>
       <div class="info">
@@ -58,3 +58,15 @@ import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
 const temRepasse = inject('temRepasse')
 </script>
+
+
+<style scoped lang="sass">
+
+.wrapper
+  display: grid
+  grid-template-columns: repeat(3, 1fr)
+  @media (max-width: 599px)
+    grid-template-columns: 1fr
+ 
+
+</style>

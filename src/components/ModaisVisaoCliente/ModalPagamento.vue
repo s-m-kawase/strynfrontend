@@ -6,7 +6,7 @@
     :seamless="true"
     :maximized="true"
     :class="{ 'height-footer': heightFooter }"
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
   >
@@ -93,7 +93,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
-import ModalFormaPagamento from 'components/Modal/ModalFormaPagamento.vue'
+import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 
