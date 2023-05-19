@@ -7,6 +7,7 @@
     :seamless="false"
     :full-width="true"
     position="bottom"
+    
     class="h-full"
     @update:model-value="close()"
   >

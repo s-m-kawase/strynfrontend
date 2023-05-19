@@ -14,7 +14,7 @@
           poder pedir pelo Stryn.
         </p>
       </div>
-      <div class="md:flex-1">
+      <div class="xs:flex-1">
         <OButton
           size="md"
           class="md:!w-full"
@@ -29,9 +29,10 @@
         >
       </div>
     </div>
+
     <div class="mt-32">
-      <div class="flex gap-24 items-center">
-        <div class="select-box min-w-[320px] max-w-[320px] flex flex-nowrap">
+      <div class="flex sm:flex-col gap-24 items-center">
+        <div class="select-box ">
           
           <o-select
             v-model="categoriaSelecionada"
@@ -51,14 +52,14 @@
             size="lg"
             primary
             icon="svguse:/icons.svg#icon-Plus"
-            class="h-full w-48 botao-adicionar"
+            class="h-full w-48 botao-adiciona xs:w-full"
             @click="openCategoriaCreateModal"
           >
           </OButton>
         </div>
 
         <o-input
-          class="flex-1"
+          class="flex-1 w-full"
           size="lg"
           debounce="300"
           v-model="search"
@@ -152,7 +153,7 @@ watch(
 )
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 .q-table__bottom
   justify-content: center
   font-size: .75rem
@@ -160,4 +161,19 @@ watch(
 .botao-adicionar
   .q-btn__content
     font-size: 1.5rem
+
+
+.select-box
+  display: flex
+  min-width: 320px
+  max-width: 320px
+  flex-wrap: nowrap
+  @media (max-width: 599px)
+    display: grid
+    min-width: auto
+    max-width: auto
+    width: 100%
+    grid-template-columns: 1fr 48px
+    gap: .375rem
+
 </style>

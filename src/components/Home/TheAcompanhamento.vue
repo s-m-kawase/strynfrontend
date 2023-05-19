@@ -9,7 +9,7 @@
     </div>
     <div class="acompanhamento-wrapper">
       <div
-        class="pedidos-hoje rounded-md grid grid-cols-2 border-b-4 border-primary-pure w-full"
+        class="pedidos-hoje rounded-md grid lg:grid-cols-2 border-b-4 border-primary-pure w-full"
       >
         <div
           class="card rounded-tl-md flex flex-col border border-neutral-30 p-24"
@@ -37,7 +37,7 @@
         </div>
       </div>
       <div
-        class="pedidos-mes rounded-md grid grid-cols-2 border-b-4 border-primary-pure w-full"
+        class="pedidos-mes rounded-md grid lg:grid-cols-2 border-b-4 border-primary-pure w-full sm:mt-16"
       >
         <div
           class="card rounded-tl-md flex flex-col border border-neutral-30 p-24"

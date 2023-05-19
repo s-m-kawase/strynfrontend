@@ -29,7 +29,7 @@ import { ref, onMounted, watch, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import TheHeaderPedidos from 'src/components/Pedidos/HeaderPedidos/TheHeaderPedidos.vue'
 import TabelaPedidos from 'src/components/Pedidos/TabelaPedidos/TabelaPedidos.vue'
-import ModalPedido from 'src/components/Pedidos/ModalPedido/ModalPedido.vue'
+import ModalPedido from 'src/components/ModaisVisaoAdm/ModalPedido.vue'
 
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
