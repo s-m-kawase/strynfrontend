@@ -67,7 +67,7 @@
     </q-page>
   </q-page-container>
 
-  <FooterMobile @openModalSacola="handleClickModalSacola" />
+  <!-- <FooterMobile @openModalSacola="handleClickModalSacola" /> -->
 </template>
 
 <script setup>
@@ -87,7 +87,7 @@ import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
-const { modalSacola } = inject('modalSacola')
+
 
 const { categorias, categoriaComProdutos, ultimoCardapio } = storeToRefs(
   useHomeClienteStore()
@@ -105,9 +105,7 @@ function handleClickModalProduto(id) {
   modalProduto.open({ id })
 }
 
-function handleClickModalSacola() {
-  modalSacola.open()
-}
+
 
 function scrollToSection(sectionId) {
   const section = sectionRef.value.filter((el) => el.id === sectionId)[0]

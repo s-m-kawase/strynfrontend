@@ -1,7 +1,7 @@
 <template>
   <q-footer
     bordered
-    class="bg-white text-primary lg:max-w-[350px] lg:mx-auto"
+    class="bg-white text-primary lg:max-w-[350px] lg:mx-auto "
     ref="footer"
   >
     <q-list bordered separator v-if="temItensNaSacola">

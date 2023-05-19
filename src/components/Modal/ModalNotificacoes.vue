@@ -3,11 +3,12 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
+
   >
     <q-layout
       view="hHh lpr lFf"
@@ -19,8 +20,8 @@
         @click:close="close()"
         
       />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-        <q-page>
+      <q-page-container >
+
           <q-list>
             <ItemNotificacao
               v-for="notificacao in notificacoes"
@@ -32,8 +33,9 @@
               
             />
           </q-list>
-        </q-page>
+
       </q-page-container>
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 </template>
@@ -62,5 +64,10 @@ const props = defineProps({
 
 const slide = 'snap-start'
 
+const sacola = inject('sacola')
+
+const handleClickModalSacola = () => {
+  sacola.open()
+}
 
 </script>

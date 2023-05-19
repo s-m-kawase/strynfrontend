@@ -1,5 +1,5 @@
 <template>
-  <HeaderMobile title="Perfil" :showButton="false" />
+  <HeaderMobile title="Perfil" :showButton="false" :showArrow="false" />
   <q-page-container>
     <q-page :padding="false">
       <div class="p-20">
@@ -40,17 +40,14 @@
       </div>
     </q-page>
   </q-page-container>
-  <FooterMobile @openModalSacola="modalSacola.open()" />
 </template>
 
 <script setup>
 import { ref, inject } from 'vue'
-import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import PerfilCard from 'src/components/PerfilCliente/PerfilCard.vue'
 import ItemMenuPerfil from 'src/components/PerfilCliente/ItemMenuPerfil.vue'
 
-const { modalSacola } = inject('modalSacola')
 
 const {modalNotificacoes} = inject('modalNotificacoes');
 

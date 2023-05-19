@@ -15,8 +15,8 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Formas de Pagamento" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto mt-12 px-20">
-        <q-page>
+      <q-page-container class=" mt-12 px-20">
+
           <div class="mt-20">
             <p class="text-paragraph-2 mb-6">Pagamento na mesa</p>
        
@@ -38,7 +38,7 @@
             </q-list>
  
           </div>
-        </q-page>
+
       </q-page-container>
     </q-layout>
   </q-dialog>

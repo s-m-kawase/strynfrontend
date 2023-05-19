@@ -3,10 +3,11 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :model-value="state.open"
-    @update:model-value="close()"
     :seamless="false"
     :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    :model-value="state.open"
+    @update:model-value="close()"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -14,8 +15,7 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Detalhes do pedido" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-        <q-page class="p-20">
+      <q-page-container class="p-20 mt-20">
           <div class="time">
             <div class="time-header">
               <div class="col-1">
@@ -56,15 +56,14 @@
               </span>
             </OButton>
           </div>
-        </q-page>
       </q-page-container>
-      <transition-group
+      <!-- <transition-group
         appear
         enter-active-class="animated fadeIn"
         leave-active-class="animated fadeOut"
       >
-        <FooterMobile @openModalSacola="handleClickModalSacola" />
-      </transition-group>
+    </transition-group> -->
+    <FooterMobile @openModalSacola="handleClickModalSacola"  />
     </q-layout>
   </q-dialog>
 </template>

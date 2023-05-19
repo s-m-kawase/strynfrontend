@@ -3,11 +3,11 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -15,48 +15,43 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Meus Dados" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-        <q-page>
-          <q-list class="p-20">
-            <ItemMenuPerfil
-              class="mt-6"
-              nome_menu="Nome"
-              @click="handleClickNome"
-              icon="icon-single-user"
-            />
-            <ItemMenuPerfil
-              class="mt-6"
-              nome_menu="E-mail"
-              @click="handleClickEmail "
-              icon="icon-email-letter-mail-medium"
-            />
-            <ItemMenuPerfil
-              class="mt-6"
-              nome_menu="Senha"
-              @click="handleClickSenha"
-              icon="icon-lock-password-input"
-            />
-          </q-list>
-        </q-page>
+      <q-page-container >
+        <q-list class="p-20">
+          <ItemMenuPerfil
+            class="mt-6"
+            nome_menu="Nome"
+            @click="handleClickNome"
+            icon="icon-single-user"
+          />
+          <ItemMenuPerfil
+            class="mt-6"
+            nome_menu="E-mail"
+            @click="handleClickEmail"
+            icon="icon-email-letter-mail-medium"
+          />
+          <ItemMenuPerfil
+            class="mt-6"
+            nome_menu="Senha"
+            @click="handleClickSenha"
+            icon="icon-lock-password-input"
+          />
+        </q-list>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 
   <ModalAlterarNome
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalAlterarNome"
     :open="openModalAlterarNome"
     :close="closeModalAlterarNome"
   />
   <ModalAlterarEmail
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalAlterarEmail"
     :open="openModalAlterarEmail"
     :close="closeModalAlterarEmail"
   />
   <ModalModalAlterarSenha
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :state="stateModalAlterarSenha"
     :open="openModalAlterarSenha"
     :close="closeModalAlterarSenha"
@@ -72,7 +67,6 @@ import ItemMenuPerfil from 'components/PerfilCliente/ItemMenuPerfil.vue'
 import ModalAlterarNome from 'components/MeusDados/ModalAlterarNome.vue'
 import ModalAlterarEmail from 'components/MeusDados/ModalAlterarEmail.vue'
 import ModalModalAlterarSenha from 'components/MeusDados/ModalAlterarSenha.vue'
-
 
 const props = defineProps({
   /**
@@ -146,7 +140,6 @@ const handleClickSenha = () => {
 const handleClickModalSacola = () => {
   modalSacola.open()
 }
-
 
 const slide = 'snap-start'
 </script>

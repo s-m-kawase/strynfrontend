@@ -4,13 +4,14 @@
     transition-hide="slide-right"
     transition-duration="250"
     :seamless="true"
+    :maximized="true"
+    :class="{ 'height-footer': heightFooter }"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :class="{ 'height-footer': heightFooter }"
   >
     <q-layout
       view="hHh lpr lFf"
-      class="w-full h-screen lg:max-w-[350px] lg:mx-auto"
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()" />

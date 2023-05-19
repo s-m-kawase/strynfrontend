@@ -1,83 +1,74 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-home lg:max-w-[350px] lg:mx-auto">
+  <q-layout view="hHh Lpr fFf" class="layout-home_cliente lg:max-w-[350px] lg:mx-auto">
     <router-view />
+
+    
+      <ModalSacola
+        :state="stateModalSacola"
+        :open="openModalSacola"
+        :close="closeModalSacola"
+      />
+    
+      <ModalPagamento
+        :state="stateModalPagamento"
+        :open="openModalPagamento"
+        :close="closeModalPagamento"
+      />
+    
+      <ModalProduto
+        v-if="stateModalProduto.id"
+        :state="stateModalProduto"
+        :open="openModalProduto"
+        :close="closeModalProduto"
+      />
+    
+      <ModalCategoriaBusca
+        :state="stateModalCategoriaBusca"
+        :open="openModalCategoriaBusca"
+        :close="closeModalCategoriaBusca"
+      />
+    
+      <ModalPedidoCliente
+        :state="stateModalPedidoCliente"
+        :open="openModalPedidoCliente"
+        :close="closeModalPedidoCliente"
+      />
+    
+      <ModalSelecaoMesa
+        :state="stateModalSelecaoMesa"
+        :open="openModalSelecaoMesa"
+        :close="closeModalSelecaoMesa"
+      />
+    
+      <ModalNotificacoes
+        :state="stateModalNotificacoes"
+        :open="openModalNotificacoes"
+        :close="closeModalNotificacoes"
+      />
+    
+      <ModalHistorico
+        :state="stateModalHistorico"
+        :open="openModalHistorico"
+        :close="closeModalHistorico"
+      />
+    
+      <ModalTermos
+        :state="stateModalTermos"
+        :open="openModalTermos"
+        :close="closeModalTermos"
+      />
+    
+      <ModalMeusDados
+        :state="stateModalMeusDados"
+        :open="openModalMeusDados"
+        :close="closeModalMeusDados"
+      />
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
   </q-layout>
-
-  <ModalSacola
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalSacola"
-    :open="openModalSacola"
-    :close="closeModalSacola"
-  />
-
-  <ModalPagamento
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalPagamento"
-    :open="openModalPagamento"
-    :close="closeModalPagamento"
-  />
-
-  <ModalProduto
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    v-if="stateModalProduto.id"
-    :state="stateModalProduto"
-    :open="openModalProduto"
-    :close="closeModalProduto"
-  />
-
-  <ModalCategoriaBusca
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalCategoriaBusca"
-    :open="openModalCategoriaBusca"
-    :close="closeModalCategoriaBusca"
-  />
-
-  <ModalPedidoCliente
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalPedidoCliente"
-    :open="openModalPedidoCliente"
-    :close="closeModalPedidoCliente"
-  />
-
-  <ModalSelecaoMesa
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalSelecaoMesa"
-    :open="openModalSelecaoMesa"
-    :close="closeModalSelecaoMesa"
-  />
-
-  <ModalNotificacoes
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalNotificacoes"
-    :open="openModalNotificacoes"
-    :close="closeModalNotificacoes"
-  />
-
-  <ModalHistorico
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalHistorico"
-    :open="openModalHistorico"
-    :close="closeModalHistorico"
-  />
-
-  <ModalTermos
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalTermos"
-    :open="openModalTermos"
-    :close="closeModalTermos"
-  />
-
-
-  <ModalMeusDados
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
-    :state="stateModalMeusDados"
-    :open="openModalMeusDados"
-    :close="closeModalMeusDados"
-  />
 </template>
 
 <script setup>
-import { provide, ref } from 'vue'
+import { provide, ref, inject } from 'vue'
 import ModalProduto from 'src/components/Modal/ModalProduto.vue'
 import ModalSacola from 'src/components/Modal/ModalSacola.vue'
 import ModalPagamento from 'components/Modal/ModalPagamento.vue'
@@ -88,11 +79,20 @@ import ModalNotificacoes from 'components/Modal/ModalNotificacoes.vue'
 import ModalHistorico from 'components/Modal/ModalHistorico.vue'
 import ModalTermos from 'components/Modal/ModalTermos.vue'
 import ModalMeusDados from 'components/Modal/ModalMeusDados.vue'
+import FooterMobile from 'components/VisaoCliente/FooterMobile.vue'
 import useModal from 'src/composables/useModal'
 import { useSacolaStore } from 'src/stores/sacola/sacola.store'
+
 import { storeToRefs } from 'pinia'
 
+import { useRoute, useRouter } from 'vue-router'
+
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
+
+// const route = useRoute();
+// const router = useRouter();
+
+// console.log(router.currentRoute.value);
 
 const mesas = ref([
   {
@@ -193,6 +193,7 @@ setModalCategoriaBusca({ name: 'modal_categoria_busca' })
 setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
 setStateModalHistorico({ name: 'modal_historico' })
 
+
 provide('modalProduto', {
   modalProduto: {
     state: stateModalProduto,
@@ -274,7 +275,6 @@ provide('modalPagamento', {
   },
 })
 
-
 provide('modalMeusDados', {
   modalMeusDados: {
     state: stateModalMeusDados,
@@ -286,12 +286,21 @@ provide('modalMeusDados', {
 
 provide('sacola', { sacola })
 provide('produtos', produtos)
+
+function handleClickModalSacola() {
+  openModalSacola()
+}
 </script>
 
-<style scoped lang="sass">
+<style lang="sass">
 
 
-.layout-home
+.layout-home_cliente
   @media (min-width: 599px)
     box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f
+
+.q-dialog__inner,.q-dialog__backdrop
+  @media (min-width: 599px)
+    max-width: 350px
+    margin: 0 auto
 </style>

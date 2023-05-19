@@ -4,10 +4,10 @@
     transition-hide="slide-right"
     transition-duration="250"
     :seamless="true"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -18,7 +18,7 @@
         :title="state.data.categoria?.nome"
         @click:close="close()"
       />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
+      <q-page-container>
     
         <section v-if="state.data.tipo === '1'">
           <q-list bordered class="px-20 pb-20 pt-[84px] mt-12 bg-white">
