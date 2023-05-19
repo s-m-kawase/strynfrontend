@@ -3,13 +3,15 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
+    :seamless="false"
+    :maximized="true"
     :model-value="state.open"
     @update:model-value="close()"
   >
     <q-layout
       view="hHh lpr lFf"
-      class="bg-white w-full h-screen lg:max-w-[350px] lg:mx-auto"
+      class="bg-white "
     >
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
@@ -212,7 +214,6 @@ function handleSubmitProduto() {
   props.close()
 }
 
-
 onMounted(() => {
   getProduto(props.state.id)
 })
@@ -265,4 +266,7 @@ q-item
 
 .bg-foto
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
+
+
+  
 </style>

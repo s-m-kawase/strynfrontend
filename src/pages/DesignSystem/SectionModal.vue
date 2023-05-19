@@ -59,7 +59,7 @@ import { ref, onMounted } from 'vue'
 import oButton from 'src/components/Button/OButton.vue'
 import SyntaxHighlight from 'src/components/DesignSystem/SyntaxHighlight.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
-import OModal from 'src/components/Modal/OModal.vue'
+import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 
 const props = defineProps(['title', 'code'])
 

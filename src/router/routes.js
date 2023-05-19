@@ -14,9 +14,12 @@ import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 import PageSucesso from 'src/pages/Sucesso/PageSucesso.vue'
+import { inject } from 'vue'
 
-// import PageSelecioneMesa from 'src/components/Modal/ModalSacolaPagamento.vue'
-import ModalSacolaResumoItem from 'src/components/Modal/ModalSacolaResumoItem.vue'
+const modalMeusDados = inject('modalMeusDados')
+
+// import PageSelecioneMesa from 'src/components/ModaisVisaoCliente/ModalSacolaPagamento.vue'
+import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
 
 const routes = [
   {
@@ -146,7 +149,18 @@ const routes = [
 
           title: 'Perfil',
         },
+        children: [
+          {
+            path: '/cliente/perfil/meus-dados',
+            name: 'meus-dados',
+            component: PagePerfilCliente,
+            meta: {
+              title: 'Meus Dados',
+            },
+          },
+        ],
       },
+
       {
         path: '/cliente/sucesso',
         name: 'sucesso',
@@ -157,38 +171,6 @@ const routes = [
           title: 'Sucesso',
         },
       },
-      // {
-      //   path: '/cliente/resumo',
-      //   name: 'resumo',
-      //   component: PageResumoDeItens,
-      //   meta: {
-      //     breadcrumbs: [{ label: 'Resumo de itens', name: 'resumo' }],
-
-      //     title: 'Produto',
-      //   },
-      // },
-
-      /*   {
-        path: '/sacola/resumo/:id',
-        name: 'resumo',
-        component: ModalSacolaResumoItem,
-
-        meta: {
-          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
-
-          title: 'Produto',
-        },
-      }, */
-      /* {
-        path: '/sacola/pagamento/:id',
-        name: 'sacola',
-        component: ModalSacolaResumoItem,
-        meta: {
-          breadcrumbs: [{ label: 'Selecione a mesa', name: 'mesa' }],
-
-          title: 'Produto',
-        },
-      }, */
     ],
   },
 

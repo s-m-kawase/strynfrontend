@@ -4,10 +4,11 @@
     transition-hide="slide-right"
     transition-duration="250"
     :seamless="true"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
+
   >
     <q-layout
       view="hHh lpr lFf"
@@ -15,8 +16,7 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Histórico de transação" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto mt-12 px-20">
-        <q-page>
+      <q-page-container class="mt-12 px-20">
           <q-card class="wrapper" flat>
             <div class="item-historico" v-for="transacao in transacoes" :key="transacao.id">
               <h3 class="text-neutral-100 text-paragraph-8">
@@ -36,7 +36,6 @@
             </div>
 
           </q-card>
-        </q-page>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>

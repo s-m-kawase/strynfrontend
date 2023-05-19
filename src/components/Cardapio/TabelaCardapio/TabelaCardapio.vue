@@ -137,7 +137,7 @@ import OTable from 'src/components/Table/OTable.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
-import ModalConfirm from 'src/components/Modal/ModalConfirm.vue'
+import ModalConfirm from 'src/components/ModaisVisaoCliente/ModalConfirm.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()

@@ -65,11 +65,11 @@
 <script setup>
 import { ref, watch, provide, onUpdated } from 'vue'
 import { storeToRefs } from 'pinia'
-import OModal from 'src/components/Modal/OModal.vue'
+import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import ModalComplementoTabDetalhes from './ModalComplementosTabs/ModalComplementoTabDetalhes.vue'
-import ModalComplementoTabComplementos from './ModalComplementosTabs/ModalComplementoTabComplementos.vue'
+import ModalComplementoTabDetalhes from 'components/ModaisVisaoAdm/ModalComplementoTabDetalhes.vue'
+import ModalComplementoTabComplementos from 'components/ModaisVisaoAdm/ModalComplementoTabComplementos.vue'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { NotifyError } from 'boot/Notify'
 const { novoGrupoComplemento, editarGrupoComplemento } = useCardapioStore()

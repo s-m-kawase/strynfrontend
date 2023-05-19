@@ -4,10 +4,10 @@
     transition-hide="slide-right"
     transition-duration="250"
     :seamless="true"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -18,7 +18,7 @@
         :title="state.data.categoria?.nome"
         @click:close="close()"
       />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
+      <q-page-container>
     
         <section v-if="state.data.tipo === '1'">
           <q-list bordered class="px-20 pb-20 pt-[84px] mt-12 bg-white">
@@ -107,6 +107,7 @@
           </template>
         </section>
       </q-page-container>
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 </template>
@@ -131,10 +132,15 @@ const props = defineProps({
 })
 
 const { modalProduto } = inject('modalProduto')
+const { modalSacola } = inject('modalSacola')
 
 const slide = 'snap-start'
 
 function handleClickModalProduto(id) {
   modalProduto.open({ id })
+}
+
+function handleClickModalSacola() {
+  modalSacola.open()
 }
 </script>

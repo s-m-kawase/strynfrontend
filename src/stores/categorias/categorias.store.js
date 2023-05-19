@@ -63,7 +63,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
           method: 'GET',
         }
       )
-      console.log(data, 'jhdsajfgjdsgjhgf')
       await setCategorias(data.results)
       return data.value
     } catch (e) {

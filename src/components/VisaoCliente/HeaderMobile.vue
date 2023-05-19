@@ -7,6 +7,7 @@
       @click="$emit('click:close')"
     >
       <q-icon
+        v-if="showArrow"
         size="1.20rem"
         name="svguse:/icons.svg#icon-arrow-left"
         class="block m-auto"
@@ -37,6 +38,10 @@ import OButton from 'src/components/Button/OButton.vue'
 const props = defineProps({
   title: String,
   showButton: Boolean,
+  showArrow:{
+    type: Boolean,
+    default: true
+  }
 })
 
 const emit = defineEmits(['click:close', "click:limpar"])

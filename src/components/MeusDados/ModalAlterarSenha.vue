@@ -3,11 +3,11 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout
       view="hHh lpr lFf"
@@ -15,8 +15,8 @@
       style="background-color: #ffff"
     >
       <HeaderMobile title="Senha" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-        <q-page class="p-20 flex flex-col">
+      <q-page-container class="p-20 flex flex-col" >
+  
 
           <OInput
             v-model="senhaAtual"
@@ -90,7 +90,6 @@
           >
           Continuar
           </OButton>
-        </q-page>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>

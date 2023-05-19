@@ -3,43 +3,40 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
+    :maximized="true"
+    class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    :full-width="true"
-    :full-height="true"
   >
     <q-layout view="hHh lpr lFf" class="w-full" style="background-color: #fff">
       <HeaderMobile title="E-mail" @click:close="close()" />
-      <q-page-container class="lg:max-w-[350px] lg:mx-auto">
-        <q-page class="p-20 flex flex-col" >
-   
-          <o-input
-            class="w-full"
-            label="E-mail"
-            size="lg"
-            v-model="email"
-            type="email"
-            required
-            name="email"
-            :lazy-rules="true"
-            :rules="[
-              (val, rules) => rules.email(val) || 'Preencha um email valido',
-              (val) =>
-                val.length >= 25 || 'Por favor digite mais de 25 caracteres',
-            ]"
-          >
-          </o-input>
-          <OButton
-            class="w-full mt-auto"
-            secondary
-            size="lg"
-            :loading="loading"
-            :disabled="loading"
-          >
-            Atualizar
-          </OButton>
-        </q-page>
+      <q-page-container class="p-20 flex flex-col">
+        <o-input
+          class="w-full"
+          label="E-mail"
+          size="lg"
+          v-model="email"
+          type="email"
+          required
+          name="email"
+          :lazy-rules="true"
+          :rules="[
+            (val, rules) => rules.email(val) || 'Preencha um email valido',
+            (val) =>
+              val.length >= 25 || 'Por favor digite mais de 25 caracteres',
+          ]"
+        >
+        </o-input>
+        <OButton
+          class="w-full mt-auto"
+          secondary
+          size="lg"
+          :loading="loading"
+          :disabled="loading"
+        >
+          Atualizar
+        </OButton>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
@@ -53,7 +50,6 @@ import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import ItemMenuPerfil from 'components/PerfilCliente/ItemMenuPerfil.vue'
 import OInput from 'components/Input/OInput.vue'
 import OButton from 'components/Button/OButton.vue'
-
 
 const sacola = inject('sacola')
 
@@ -74,5 +70,4 @@ const slide = 'snap-start'
 const handleClickModalSacola = () => {
   sacola.open()
 }
-
 </script>

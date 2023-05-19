@@ -16,17 +16,14 @@
       </q-tab-panels>
     </q-page>
   </q-page-container>
-  <FooterMobile @openModalSacola="modalSacola.open()" />
 </template>
 
 <script setup>
 import { ref, onMounted, provide, inject } from 'vue'
-import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import HeaderMobilePedidosCliente from 'src/components/PedidosCliente/HeaderMobilePedidosCliente.vue'
 import TabAndamento from 'src/components/PedidosCliente/TabAndamento.vue'
 import TabHistorico from 'src/components/PedidosCliente/TabHistorico.vue'
 
-const { modalSacola } = inject('modalSacola')
 
 
 const tab = ref('historico')
