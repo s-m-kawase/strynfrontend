@@ -31,7 +31,7 @@
             title="15 - 20 min"
             :showIcon="true"
           />
-          <CardResumoValores />
+          <CardResumoValores :subtotal="pedidoAtual?.subtotal" :total="pedidoAtual.total" />
 
           <q-card class="card-pagamento" flat>
             <div
@@ -94,12 +94,18 @@ import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { storeToRefs } from 'pinia'
 
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 
 const stripe = ref(null)
 
 const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+
+const {idPedido, pedidoAtual} = storeToRefs(usePedidosClientesStore());
+
+const {getPedidoAtual} = usePedidosClientesStore();
 
 const formaPagamento = ref(null)
 provide('formaPagamento', formaPagamento)

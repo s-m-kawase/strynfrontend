@@ -24,6 +24,8 @@ const api = axios.create({
     pedidos: 'pedido/',
     restaurante: 'restaurante/',
     cardapios: 'cardapio/',
+    item_pedido: 'item_pedido/',
+    cliente: 'cliente/',
   },
 })
 

@@ -62,7 +62,7 @@
 </template>
 
 <script setup>
-import { provide, ref, inject } from 'vue'
+import { provide, ref, inject, onMounted } from 'vue'
 import ModalProduto from 'src/components/ModaisVisaoCliente/ModalProduto.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
@@ -82,12 +82,13 @@ import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
-
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 // const route = useRoute();
 // const router = useRouter();
 
 // console.log(router.currentRoute.value);
-
+const {getCliente} = useUsuarioStore();
+const { cliente } = storeToRefs(useUsuarioStore())
 const mesas = ref([
   {
     id: 0,
@@ -272,6 +273,11 @@ provide('produtos', produtos)
 function handleClickModalSacola() {
   openModalSacola()
 }
+
+
+onMounted(async () => {
+  await getCliente();
+})
 </script>
 
 <style lang="sass" >

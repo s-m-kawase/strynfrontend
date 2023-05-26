@@ -1,10 +1,16 @@
-import { defineStore } from 'pinia'
 import { api } from 'src/boot/axios'
 import { ref, computed } from 'vue'
+import { defineStore, storeToRefs } from 'pinia'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 
 export const useSacolaStore = defineStore('sacolaStore', () => {
   const { URLS } = api.defaults
   const sacola = ref([])
+  const isLoading = ref(false)
+  const { idPedido } = storeToRefs(usePedidosClientesStore())
+  const { novoPedido, novoItemPedido, getPedidoAtual, editarItemPedido } =
+    usePedidosClientesStore()
+
   const itemSacola = ref({
     id: null,
     price_data: {
@@ -49,14 +55,20 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
    * @param {Object} produto
    */
 
-  const setSacola = (produto) => {
+  const setSacola = async (produto) => {
     const existingItem = sacola.value.find((item) => item.id === produto.id)
     if (existingItem) {
       existingItem.quantity += produto.quantity
-      saveinLocalStorage(sacola.value)
+      await editarItemPedido(produto)
+      await getPedidoAtual(idPedido.value)
     } else {
+      const isFirstItem = sacola.value.length === 0
       sacola.value.push(produto)
-      saveinLocalStorage(sacola.value)
+      if (isFirstItem) {
+        await novoPedido()
+      }
+      await novoItemPedido(produto)
+      await getPedidoAtual(idPedido.value)
     }
     resetItemSacola()
   }
