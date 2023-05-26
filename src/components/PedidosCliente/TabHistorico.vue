@@ -1,19 +1,24 @@
 <template>
-  <ItemPedidoCliente
-    v-for="pedido in pedidos"
-    :key="pedido.id"
-    :mes_ano="pedido.mes_ano"
-    :quantidade_pedidos="pedido.pedidos_mes.length"
-    :pedidos_mes="pedido.pedidos_mes"
-    @openModalPedidoCliente="handleModalPedidoCliente"
-  />
+
+  <template v-if="pedidosCliente?.length">
+    <ItemPedidoCliente
+      v-for="(pedidos, mes) in pedidosPorMes"
+      :key="mes"
+      :mes_ano="obterNomeMes(mes)"
+      :pedidos_mes="pedidos"
+      :quantidade_pedidos="pedidos.length"
+      @openModalPedidoCliente="handleModalPedidoCliente"
+    />
+  </template>
+
   <NaoEncontrado
-    v-if="!pedidos.length"
+    v-else
     :icon="'icon-bag-shopping-cross-delete'"
     text="Nenhum pedido disponível"
   >
+  
     <div class="btn-container mt-32 flex justify-center">
-      <OButton size="md" secondary type="button" >
+      <OButton size="md" secondary type="button">
         <span class="text-paragraph-3 !font-normal">
           Adicionar à sacola novamente
         </span>
@@ -23,19 +28,48 @@
 </template>
 
 <script setup>
-import { ref, inject } from 'vue'
+import { ref, inject, computed, onMounted } from 'vue'
 import ItemPedidoCliente from 'src/components/PedidosCliente/ItemPedidoCliente.vue'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
-import OButton from 'src/components/Button/OButton.vue';
+import OButton from 'src/components/Button/OButton.vue'
+
+import { format } from 'date-fns'
+import ptBR from 'date-fns/locale/pt-BR'
+import { storeToRefs } from 'pinia'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+
 
 const { modalPedidoCliente } = inject('modalPedidoCliente')
 
-const pedidos = inject('pedidos')
 
-function handleModalPedidoCliente(id) {
-  console.log(id)
-  modalPedidoCliente.open()
+const props = defineProps({
+  pedidosCliente: {
+    type: Array,
+    default: () => [],
+  },
+  pedidosPorMes: {
+    type: Object,
+    default: () => {},
+  },
+  
+})
+
+const obterNomeMes = (mes) => {
+  const dataAtual = new Date()
+  const dataMes = new Date(dataAtual.getFullYear(), mes, 1)
+  const nomeMes = format(dataMes, 'LLLL', { locale: ptBR })
+
+  return nomeMes
 }
+
+ function handleModalPedidoCliente(id) {
+  console.log(id)
+  if(!id) return
+   modalPedidoCliente.open({id})
+
+}
+
+
 </script>
 
 <style lang="scss" scoped></style>

@@ -6,8 +6,8 @@
     <div class="card-pagamento-content">
       <q-icon size="1.5rem" name="svguse:/icons.svg#icon-card"></q-icon>
       <div class="flex flex-col ml-16">
-          <p class="text-neutral-75 text-paragraph-7">{{forma_pagamento}}</p>
-          <p class="text-neutral-100 text-paragraph-8 mt-2">{{numero_cartao}}</p>
+          <p class="text-neutral-75 paragraph-8">{{forma_pagamento}}</p>
+          <!-- <p class="text-neutral-100 text-paragraph-8 mt-2">{{numero_cartao}}</p> -->
       </div>
     </div>
   </q-card>
@@ -21,10 +21,10 @@ const props = defineProps({
     type: String,
     default: 'Cartão de crédito'
   },
-  numero_cartao: {
-    type: String,
-    default: '5487 4567 1579 ****'
-  }
+  // numero_cartao: {
+  //   type: String,
+  //   default: '5487 4567 1579 ****'
+  // }
 })
 
 </script>

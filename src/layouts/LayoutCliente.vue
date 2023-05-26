@@ -1,8 +1,6 @@
 <template>
   <q-layout view="hHh Lpr fFf" class="layout-home_cliente lg:max-w-[350px] lg:mx-auto">
     <router-view />
-
-    
       <ModalSacola
         :state="stateModalSacola"
         :open="openModalSacola"
@@ -28,11 +26,7 @@
         :close="closeModalCategoriaBusca"
       />
     
-      <ModalPedidoCliente
-        :state="stateModalPedidoCliente"
-        :open="openModalPedidoCliente"
-        :close="closeModalPedidoCliente"
-      />
+
     
       <ModalSelecaoMesa
         :state="stateModalSelecaoMesa"
@@ -151,12 +145,7 @@ const {
   setState: setStateModalSelecaoMesa,
 } = useModal()
 
-const {
-  state: stateModalPedidoCliente,
-  open: openModalPedidoCliente,
-  close: closeModalPedidoCliente,
-  setState: setStateModalPedidoCliente,
-} = useModal()
+
 
 const {
   state: stateModalNotificacoes,
@@ -230,14 +219,7 @@ provide('modalSelecaoMesa', {
   },
 })
 
-provide('modalPedidoCliente', {
-  modalPedidoCliente: {
-    state: stateModalPedidoCliente,
-    open: openModalPedidoCliente,
-    close: closeModalPedidoCliente,
-    setState: setStateModalPedidoCliente,
-  },
-})
+
 
 provide('modalNotificacoes', {
   modalNotificacoes: {

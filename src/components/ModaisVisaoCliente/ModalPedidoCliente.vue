@@ -16,60 +16,68 @@
     >
       <HeaderMobile title="Detalhes do pedido" @click:close="close()" />
       <q-page-container class="p-20 mt-20">
-          <div class="time">
-            <div class="time-header">
-              <div class="col-1">
-                <p class="text-neutral-100 text-title-6">Tempo estimado</p>
-                <p class="text-neutral-75 text-paragraph-3">
-                  Pedido nº <span>6184</span> - <span>12 de Set | 20:04</span>
-                </p>
-              </div>
-              <div class="col-2">
-                <q-icon
-                  size="1.5rem"
-                  name="svguse:/icons.svg#icon-sucess"
-                ></q-icon>
-              </div>
+        <div class="time">
+          <div class="time-header">
+            <div class="col-1">
+              <p class="text-neutral-100 text-title-6">Tempo estimado</p>
+              <p class="text-neutral-75 text-paragraph-3">
+                Pedido nº <span>{{ singlePedidoCliente.id }}</span> -
+                <span>{{ data }} | {{ horario }}</span>
+              </p>
             </div>
-            <div class="time-content mt-12">
-              <OButton
-                size="md"
-                secondary
-                type="button"
-                class="w-full"
-                to="/cliente/visao-geral"
-                @click="close()"
-              >
-                <span class="text-paragraph-3 !font-normal">
-                  Ver cardápio completo
-                </span>
-              </OButton>
+            <div class="col-2">
+              <q-icon
+                size="1.5rem"
+                name="svguse:/icons.svg#icon-sucess"
+              ></q-icon>
             </div>
           </div>
-          <CardDetalhesPedido class="mt-12" />
-          <CardResumoValores class="mt-6" />
-          <CardPagamento class="mt-6" />
-          <div class="btn-container mt-12 flex justify-center">
-            <OButton size="md" tertiary type="button">
-              <span class="text-paragraph-3 !font-normal text-alert-error">
-                Cancelar Pedido
+          <div class="time-content mt-12">
+            <OButton
+              size="md"
+              secondary
+              type="button"
+              class="w-full"
+              to="/cliente/visao-geral"
+              @click="close()"
+            >
+              <span class="text-paragraph-3 !font-normal">
+                Ver cardápio completo
               </span>
             </OButton>
           </div>
+        </div>
+        <CardDetalhesPedido
+          class="mt-12"
+          :item_pedidos="singlePedidoCliente?.itens_read"
+          :num_pedido="singlePedidoCliente?.id"
+        />
+        <CardResumoValores
+          class="mt-6"
+          :subtotal="singlePedidoCliente?.subtotal"
+          :total="singlePedidoCliente?.total"
+        />
+
+        <CardPagamento
+          class="mt-6"
+          :forma_pagamento="singlePedidoCliente?.pagamentos_read[0]?.pagamento"
+          v-if="singlePedidoCliente?.pagamentos_read?.length"
+        />
+        <div class="btn-container mt-12 flex justify-center">
+          <OButton size="md" tertiary type="button">
+            <span class="text-paragraph-3 !font-normal text-alert-error">
+              Cancelar Pedido
+            </span>
+          </OButton>
+        </div>
       </q-page-container>
-      <!-- <transition-group
-        appear
-        enter-active-class="animated fadeIn"
-        leave-active-class="animated fadeOut"
-      >
-    </transition-group> -->
-    <FooterMobile @openModalSacola="handleClickModalSacola"  />
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, onMounted, computed } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OButton from 'src/components/Button/OButton.vue'
@@ -78,8 +86,14 @@ import CardDetalhesPedido from 'src/components/PedidosCliente/CardDetalhesPedido
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import coca from 'src/assets/img/coca.png'
 import strogonoff from 'src/assets/img/strogonofff.png'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { storeToRefs } from 'pinia'
 
 const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+
+const { getSinglePedidoCliente } = usePedidosClientesStore()
+
+const { singlePedidoCliente } = storeToRefs(usePedidosClientesStore())
 
 const progress = ref(0.5)
 const props = defineProps({
@@ -91,6 +105,35 @@ const props = defineProps({
   close: { type: Function, required: true },
 })
 const slide = 'snap-start'
+
+function handleClickModalSacola() {
+  modalSelecaoMesa.open()
+}
+
+const data = computed(() => {
+  if (!singlePedidoCliente.value) return
+  const data = new Date(singlePedidoCliente.value.data_criacao)
+  const data_formatada = data.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+  return data_formatada
+})
+
+const horario = computed(() => {
+  if (!singlePedidoCliente.value) return
+  const data = new Date(singlePedidoCliente.value.data_criacao)
+  const horario = data.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  return horario
+})
+
+onMounted(async () => {
+  await getSinglePedidoCliente(props.state.id)
+})
 </script>
 
 <style lang="sass" scoped>
