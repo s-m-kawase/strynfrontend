@@ -9,10 +9,7 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout
-      view="hHh lpr lFf"
-      class="bg-white "
-    >
+    <q-layout view="hHh lpr lFf" class="bg-white">
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
@@ -59,9 +56,9 @@
             :grupo_complemento="grupo_complemento"
             :form="form"
             @update:model-value="
-              ({ qnt, complemento_read_ID }) =>
+              ({ qnt, complemento_read_ID, preco }) =>
                 handleClickComplemento(
-                  { qnt, complemento_read_ID },
+                  { qnt, complemento_read_ID, preco },
                   grupo_complemento.id
                 )
             "
@@ -118,6 +115,7 @@ import { ref, computed, onMounted } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import OInput from 'src/components/Input/OInput.vue'
@@ -128,6 +126,7 @@ import useStripePayment from 'composables/useStripePayment'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 
 const { itemSacola } = storeToRefs(useSacolaStore())
+const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
@@ -185,7 +184,7 @@ const getProduto = async (id) => {
   }
 }
 
-function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
+function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
   currentProduct.value.grupo_complemento_read =
     currentProduct.value.grupo_complemento_read.map((grupo) => {
       if (grupo.id === grupoID) {
@@ -198,21 +197,27 @@ function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
 
       return grupo
     })
+
+  const exists = itensComplementosArr.value.find(
+    (item) => item.complemento === complemento_read_ID
+  )
+  if (exists) {
+    exists.quantidade = qnt
+    console.log('itensComplementosArr existe', itensComplementosArr.value)
+  } else {
+    const newItem = { quantidade: qnt, complemento: complemento_read_ID, preco }
+    console.log(newItem, 'newItem')
+    itensComplementosArr.value.push(newItem)
+    console.log('itensComplementosArr', itensComplementosArr.value)
+  }
 }
 
 function handleSubmitProduto() {
-  itemSacola.value.item_id = currentProduct.value.id
-  itemSacola.value.item_quantidade = quantityProduct.value
-
-  itemSacola.value.price_data.currency = 'brl'
-  itemSacola.value.price_data.product_data.name = currentProduct.value.nome
-  itemSacola.value.price_data.product_data.image = currentProduct.value.foto
-  itemSacola.value.price_data.unit_amount = finalProductPrice.value
-  itemSacola.value.observacao = observacao.value
-  itemSacola.value.quantity = quantityProduct.value
-  setSacola(itemSacola.value)
-  quantityProduct.value = 1
-  // fechar modal
+  setSacola(
+    currentProduct?.value,
+    quantityProduct?.value,
+    itensComplementosArr?.value
+  )
   props.close()
 }
 
@@ -268,7 +273,4 @@ q-item
 
 .bg-foto
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
-
-
-  
 </style>

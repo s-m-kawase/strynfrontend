@@ -11,7 +11,11 @@
         </h4>
         <IconSquare />
       </div>
-      <p class="text-paragraph-3 text-neutral-75">{{ ingredients }}</p>
+      <template v-if="complementos">
+        <p class="text-paragraph-3 text-neutral-75" v-for="{complemento, quantidade} in complementos" :key="complemento">{{quantidade}}x {{ complemento }}</p>
+      </template>
+
+
 
       <div class="flex justify-between items-end mt-12">
         <p class="text-paragraph-2 text-neutral-100 flex flex-nowrap items-end">
@@ -38,7 +42,7 @@ const props = defineProps({
   id: [Number, String],
   image: String,
   title: String,
-  ingredients: String,
+  complementos: Array,
   price: [Number, String],
 })
 </script>

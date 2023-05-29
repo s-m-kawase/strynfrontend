@@ -83,6 +83,11 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+
+
+const {getPedidoAtual} = usePedidosClientesStore();
+
 // const route = useRoute();
 // const router = useRouter();
 
@@ -277,6 +282,9 @@ function handleClickModalSacola() {
 
 onMounted(async () => {
   await getCliente();
+  const id = localStorage.getItem('idPedido')
+  if(!id) return
+  await getPedidoAtual(id)
 })
 </script>
 

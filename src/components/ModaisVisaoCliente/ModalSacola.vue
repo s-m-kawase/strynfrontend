@@ -9,23 +9,37 @@
     class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
+
   >
     <q-layout
       view="hHh lpr lFf"
       style="background-color: #f8f9fa"
     >
-      <HeaderMobile title="Sacola" :showButton="true" @click:close="close()" />
+      <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  
+      @click:limpar="handleClickRemoverTodosPedidos"
+      
+      />
 
-      <SacolaResumo @openModalPagamento="modalPagamento.open()"></SacolaResumo>
+      <SacolaResumo @openModalPagamento="modalPagamento.open()" :isLoading="isLoading"></SacolaResumo>
     </q-layout>
   </q-dialog>
 </template>
 
 <script setup>
-import { inject, ref, onMounted } from 'vue'
+import { inject, ref, onMounted, provide } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
 import OButton from 'components/Button/OButton.vue'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { storeToRefs } from 'pinia'
+
+const {removerTodosPedidos} = usePedidosClientesStore()
+const {pedidoAtual, isLoading} = storeToRefs(usePedidosClientesStore());
+
+provide('pedidoAtual', pedidoAtual)
+provide('isLoading', isLoading)
+
+
 
 const props = defineProps({
   /**
@@ -38,6 +52,12 @@ const props = defineProps({
 })
 
 const { modalPagamento } = inject('modalPagamento')
+
+
+
+function handleClickRemoverTodosPedidos() {
+  removerTodosPedidos(pedidoAtual.value.id)
+}
 </script>
 
 <style lang="sass" scoped>

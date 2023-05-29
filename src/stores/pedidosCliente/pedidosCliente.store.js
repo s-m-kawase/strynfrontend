@@ -21,6 +21,9 @@ export const usePedidosClientesStore = defineStore(
       preco: null,
     })
 
+
+    const itensComplementosArr = ref([])
+
     const { cliente } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
 
@@ -62,22 +65,51 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
-    async function novoItemPedido(produto) {
-      console.log(produto)
+    async function novoItemPedido(
+      produto,
+      quantidadeProduto,
+      listaComplementos
+    ) {
       try {
         isLoading.value = true
         const { data } = await api.post(URLS.item_pedido, {
           item: produto.id,
-          quantidade: produto.quantity,
+          quantidade: quantidadeProduto,
           pedido: idPedido.value,
-          preco: produto.price_data.unit_amount,
+          preco: produto.preco,
         })
-        console.log(data)
+        const id = data.id
+        if (!data.id) return
+        await novoItemComplementoDoItemPedido(listaComplementos, id)
+        NotifySucess('Item adicionado à sacola.')
       } catch (err) {
         return err
       } finally {
         isLoading.value = false
       }
+    }
+
+    async function novoItemComplementoDoItemPedido(
+      listaComplementos,
+      idItemPedido
+    ) {
+      listaComplementos.forEach(async (complemento) => {
+        try {
+          isLoading.value = true
+          const { data } = await api.post(URLS.item_complemento, {
+            complemento: Number(complemento.complemento),
+            item_pedido: Number(idItemPedido),
+            quantidade: Number(complemento.quantidade),
+            preco: Number(complemento.preco),
+          })
+          NotifySucess('Certo')
+        } catch (err) {
+          console.log(err)
+          return err
+        } finally {
+          isLoading.value = false
+        }
+      })
     }
 
     async function novoPedido() {
@@ -89,8 +121,7 @@ export const usePedidosClientesStore = defineStore(
           status_pedido: 'Solicitado',
         })
         idPedido.value = data.id
-
-        NotifySucess('Pedido criado.')
+        if (idPedido.value) localStorage.setItem('idPedido', idPedido.value)
       } catch (err) {
         console.log(err)
         return err
@@ -110,6 +141,20 @@ export const usePedidosClientesStore = defineStore(
         )
         console.log(data, 'data-edição')
         NotifySucess('Pedido editado.')
+      } catch (err) {
+        console.log(err)
+        return err
+      } finally {
+        isLoading.value = false
+      }
+    }
+
+    async function removerTodosPedidos(id) {
+      try {
+        isLoading.value = true
+        const { data } = await api.delete(`${URLS.pedidos}${id}/`)
+        localStorage.removeItem('idPedido')
+        NotifySucess('Pedido removido.')
       } catch (err) {
         console.log(err)
         return err
@@ -157,12 +202,15 @@ export const usePedidosClientesStore = defineStore(
       editarItemPedido,
       novoPedido,
       novoItemPedido,
+      novoItemComplementoDoItemPedido,
       isLoading,
       pedidosCliente,
       pedidosPorMes,
       singlePedidoCliente,
       idPedido,
       pedidoAtual,
+      itensComplementosArr,
+      removerTodosPedidos,
     }
   }
 )

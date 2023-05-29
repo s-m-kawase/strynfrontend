@@ -4,11 +4,11 @@
     class="bg-white text-primary lg:max-w-[350px] lg:mx-auto "
     ref="footer"
   >
-    <q-list bordered separator v-if="temItensNaSacola">
+    <q-list bordered separator v-if="!temItensNaSacola">
       <q-item clickable v-ripple :active="active" class="bg-primary-pure py-12">
         <q-item-section class="qtd_itens" side>
           <div class="circle">
-            <p class="text-caps-4">{{ sacola.length }}</p>
+            <p class="text-caps-4">{{ pedidoAtual?.itens_read.length }}</p>
           </div>
 
           <q-icon size="1.5rem" name="svguse:/icons.svg#icon-shopping"></q-icon>
@@ -23,7 +23,7 @@
         </q-item-section>
         <q-item-section class="!text-white" side>
           <p class="valor_final text-paragraph-8">
-            <span class="text-paragraph-4">R$ </span>{{ FMoney(valor_final) }}
+            <span class="text-paragraph-4">R$ </span>{{ FMoney(pedidoAtual?.subtotal) }}
           </p>
         </q-item-section>
       </q-item>
@@ -69,13 +69,14 @@ import { ref, computed, onMounted, watch, onUpdated } from 'vue'
 import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import {usePedidosClientesStore} from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'utils/GLOBAL'
 
 const { FMoney } = GLOBAL
 
 const { temItensNaSacola, sacola } = storeToRefs(useSacolaStore())
-const { valor_final } = storeToRefs(useSacolaStore())
+const { pedidoAtual } = storeToRefs(usePedidosClientesStore());
 
 const footer = ref(null)
 const menuTab = ref('inicio')

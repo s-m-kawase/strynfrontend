@@ -15,7 +15,7 @@
       :img="complemento.foto"
       :price="complemento.preco"
       type="multiple"
-      @update:model-value="(qnt) => handleClickItem({qnt, complemento_read_ID: complemento.id})"
+      @update:model-value="(qnt) => handleClickItem({qnt, complemento_read_ID: complemento.id, preco: complemento.preco})"
       :quantidade-maxima="qntMaxima"
     />
   </section>
@@ -52,8 +52,8 @@ const qntMaxima = computed(() => {
 })
 
 
-function handleClickItem({qnt, complemento_read_ID}) {
-  emit('update:model-value', {qnt, complemento_read_ID})
+function handleClickItem({qnt, complemento_read_ID,preco}) {
+  emit('update:model-value', {qnt, complemento_read_ID, preco})
   
 }
 

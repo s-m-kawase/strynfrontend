@@ -11,11 +11,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   const { novoPedido, novoItemPedido, getPedidoAtual, editarItemPedido } =
     usePedidosClientesStore()
 
-  const itemSacola = ref({
-    item_id: null,
-    item_quantidade: null,
-  })
-
   /**
    * @description checa se tem itens na sacola
    */
@@ -26,10 +21,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     }
     return false
   })
-
-  const saveinLocalStorage = (sacolaArr) => {
-    localStorage.setItem('sacola', JSON.stringify(sacolaArr))
-  }
 
   const retrieveFromLocalStorage = () => {
     const sacolaArr = localStorage.getItem('sacola')
@@ -46,7 +37,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
    * @param {Object} produto
    */
 
-  const setSacola = async (produto) => {
+  const setSacola = async (produto, quantidadProduto, listaComplementos) => {
     const existingItem = sacola.value.find((item) => item.id === produto.id)
     if (existingItem) {
       existingItem.quantity += produto.quantity
@@ -54,44 +45,22 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       await getPedidoAtual(idPedido.value)
     } else {
       const isFirstItem = sacola.value.length === 0
-      sacola.value.push(produto)
-      if (isFirstItem) {
+
+      if (idPedido.value === null) {
+        console.log(idPedido.value, 'idPedido.value')
         await novoPedido()
       }
-
-      saveinLocalStorage(sacola.value)
-      await novoItemPedido(produto)
+      await novoItemPedido(produto, quantidadProduto, listaComplementos)
       await getPedidoAtual(idPedido.value)
     }
-    resetItemSacola()
   }
-
-  /**
-   * @description reseta o item da sacola
-   */
-  function resetItemSacola() {
-    itemSacola.value = {
-      item_id: null,
-      item_quantidade: null,
-    }
-  }
-
-  /**
-   * @description calcula o valor final da sacola
-   */
-
-  const valor_final = computed(() => {
-    return sacola.value.reduce((acc, item) => {
-      return acc + item.price_data.unit_amount
-    }, 0)
-  })
 
   return {
     sacola,
     setSacola,
-    itemSacola,
+    // itemSacola,
     temItensNaSacola,
-    valor_final,
+
     retrieveFromLocalStorage,
   }
 })
