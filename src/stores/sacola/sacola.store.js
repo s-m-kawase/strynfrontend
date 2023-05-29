@@ -46,8 +46,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     } else {
       const isFirstItem = sacola.value.length === 0
 
-      if (idPedido.value === null) {
-        console.log(idPedido.value, 'idPedido.value')
+      if (!idPedido.value && isFirstItem) {
         await novoPedido()
       }
       await novoItemPedido(produto, quantidadProduto, listaComplementos)

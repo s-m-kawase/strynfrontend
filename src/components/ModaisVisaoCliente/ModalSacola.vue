@@ -55,8 +55,11 @@ const { modalPagamento } = inject('modalPagamento')
 
 
 
-function handleClickRemoverTodosPedidos() {
-  removerTodosPedidos(pedidoAtual.value.id)
+async function handleClickRemoverTodosPedidos() {
+  console.log('removeu')
+  // if(!pedidoAtual.value) return
+  // await removerTodosPedidos(pedidoAtual.value.id)
+  // await props.close();
 }
 </script>
 

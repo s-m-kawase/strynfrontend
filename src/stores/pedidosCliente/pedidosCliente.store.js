@@ -4,7 +4,6 @@ import { api } from 'src/boot/axios'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
-
 export const usePedidosClientesStore = defineStore(
   'pedidosClientesStore',
   () => {
@@ -21,7 +20,6 @@ export const usePedidosClientesStore = defineStore(
       preco: null,
     })
 
-
     const itensComplementosArr = ref([])
 
     const { cliente } = storeToRefs(useUsuarioStore())
@@ -30,7 +28,7 @@ export const usePedidosClientesStore = defineStore(
     async function getPedidosCliente() {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}`)
+        const { data } = await api.get(`${URLS.pedidos}?no_loading`)
         setPedidosCliente(data.results)
       } catch (err) {
         return err
@@ -72,7 +70,7 @@ export const usePedidosClientesStore = defineStore(
     ) {
       try {
         isLoading.value = true
-        const { data } = await api.post(URLS.item_pedido, {
+        const { data } = await api.post(`${URLS.item_pedido}?no_loading`, {
           item: produto.id,
           quantidade: quantidadeProduto,
           pedido: idPedido.value,
@@ -104,6 +102,7 @@ export const usePedidosClientesStore = defineStore(
           })
           NotifySucess('Certo')
         } catch (err) {
+          NotifyError('Erro ao adicionar complemento.', err)
           console.log(err)
           return err
         } finally {
@@ -152,9 +151,9 @@ export const usePedidosClientesStore = defineStore(
     async function removerTodosPedidos(id) {
       try {
         isLoading.value = true
-        const { data } = await api.delete(`${URLS.pedidos}${id}/`)
-        localStorage.removeItem('idPedido')
+        const { data } = await api.delete(`${URLS.pedidos}${id}`)
         NotifySucess('Pedido removido.')
+        getPedidoAtual(id)
       } catch (err) {
         console.log(err)
         return err
