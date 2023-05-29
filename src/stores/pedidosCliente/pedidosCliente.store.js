@@ -136,7 +136,7 @@ export const usePedidosClientesStore = defineStore(
       // Iterar sobre os pedidos
       pedidosCliente.value.forEach((pedido) => {
         const dataCriacao = new Date(pedido.data_criacao)
-        const mes = dataCriacao.getMonth() + 1 // +1 porque os meses são indexados a partir de zero
+        const mes = dataCriacao.getMonth() // +1 porque os meses são indexados a partir de zero
 
         // Verificar se o mês já existe no objeto pedidosPorMes
         if (!pedidosPorMes[mes]) {

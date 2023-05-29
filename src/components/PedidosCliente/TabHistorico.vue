@@ -12,7 +12,7 @@
   </template>
 
   <NaoEncontrado
-    v-else
+    v-else-if="!pedidosCliente.length && !isLoading"
     :icon="'icon-bag-shopping-cross-delete'"
     text="Nenhum pedido disponível"
   >
@@ -50,6 +50,10 @@ const props = defineProps({
   pedidosPorMes: {
     type: Object,
     default: () => {},
+  },
+  isLoading: {
+    type: Boolean,
+    default: false,
   },
   
 })

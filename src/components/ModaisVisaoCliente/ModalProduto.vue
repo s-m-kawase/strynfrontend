@@ -201,7 +201,9 @@ function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
 }
 
 function handleSubmitProduto() {
-  itemSacola.value.id = currentProduct.value.id
+  itemSacola.value.item_id = currentProduct.value.id
+  itemSacola.value.item_quantidade = quantityProduct.value
+
   itemSacola.value.price_data.currency = 'brl'
   itemSacola.value.price_data.product_data.name = currentProduct.value.nome
   itemSacola.value.price_data.product_data.image = currentProduct.value.foto

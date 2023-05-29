@@ -8,13 +8,20 @@
     <q-page :padding="false">
       <q-tab-panels v-model="tab" animated class="bg-transparent">
         <q-tab-panel name="historico">
-          <TabHistorico :pedidosCliente="pedidosCliente" :pedidosPorMes="pedidosPorMes" />
+          <TabHistorico
+            :pedidosCliente="pedidosCliente"
+            :pedidosPorMes="pedidosPorMes"
+            :isLoading="isLoading"
+          />
         </q-tab-panel>
         <q-tab-panel name="andamento">
           <TabAndamento />
         </q-tab-panel>
       </q-tab-panels>
     </q-page>
+    <q-inner-loading :showing="isLoading">
+      <q-spinner color="primary" size="5rem" :thickness="3" />
+    </q-inner-loading>
   </q-page-container>
   <ModalPedidoCliente
     v-if="stateModalPedidoCliente.id"
@@ -36,7 +43,9 @@ import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import { storeToRefs } from 'pinia'
 
 const { getPedidosCliente } = usePedidosClientesStore()
-const { pedidosPorMes, pedidosCliente } = storeToRefs(usePedidosClientesStore())
+const { pedidosPorMes, pedidosCliente, isLoading } = storeToRefs(
+  usePedidosClientesStore()
+)
 
 const tab = ref('historico')
 
@@ -59,9 +68,6 @@ provide('modalPedidoCliente', {
 onMounted(async () => {
   await getPedidosCliente()
 })
-
-
-
 </script>
 
 <style lang="sass" scoped>

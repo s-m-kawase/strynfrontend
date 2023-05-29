@@ -12,17 +12,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     usePedidosClientesStore()
 
   const itemSacola = ref({
-    id: null,
-    price_data: {
-      currency: 'brl',
-      product_data: {
-        name: '',
-        image: null,
-      },
-      unit_amount: null,
-    },
-    observacao: '',
-    quantity: 1,
+    item_id: null,
+    item_quantidade: null,
   })
 
   /**
@@ -67,6 +58,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       if (isFirstItem) {
         await novoPedido()
       }
+
+      saveinLocalStorage(sacola.value)
       await novoItemPedido(produto)
       await getPedidoAtual(idPedido.value)
     }
@@ -78,17 +71,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
    */
   function resetItemSacola() {
     itemSacola.value = {
-      id: null,
-      price_data: {
-        currency: 'brl',
-        product_data: {
-          name: '',
-          image: null,
-        },
-        unit_amount: null,
-      },
-      observacao: '',
-      quantity: 1,
+      item_id: null,
+      item_quantidade: null,
     }
   }
 
