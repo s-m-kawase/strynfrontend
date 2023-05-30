@@ -5,7 +5,7 @@
         src="https://cdn.quasar.dev/img/parallax2.jpg"
         class="rounded-md object-cover w-64 h-56 flex-shrink-0 mr-8"
       ></q-img>
-      <p class="text-paragraph-8 text-neutral-100">{{ titulo_produto }}</p>
+      <p class="text-paragraph-8 text-neutral-100">{{quantidade_produto}}x {{ titulo_produto }}</p>
     </div>
     <div class="col-2">
       <span class="text-paragraph-4 text-neutral-70 inline-block mr-2">
@@ -29,11 +29,12 @@ const props = defineProps({
   },
   titulo_produto: {
     type: String,
-    default: '3x Estrogonoff de frango com arroz e batata a dorê!',
   },
   valor_produto: {
     type: Number,
-    default: 128.5,
+  },
+  quantidade_produto: {
+    type: Number,
   },
 })
 </script>

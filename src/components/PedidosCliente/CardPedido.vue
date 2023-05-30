@@ -3,11 +3,11 @@
     <div class="p-12 border-b border-b-neutral-30 border-dashed">
       <div class="flex justify-between">
         <div class="col-1">
-          <p class="text-neutral-100 text-title-6">{{dia_semana}}</p>
+          <p class="text-neutral-100 text-title-6 capitalize">{{dia_semana}}</p>
           <span class="text-neutral-75 text-paragraph-3">{{data}} | {{horario}}</span>
         </div>
         <div class="col-2">
-            <p class="text-neutral-75 text-paragraph-3">Pedido n° <span>{{num_pedido}}</span></p>
+            <p class="text-neutral-75 text-paragraph-3">Pedido n° <span>{{pedido_mes.id}}</span></p>
         </div>
       </div>
       
@@ -34,7 +34,8 @@
       >
         <p class="text-neutral-75">Total</p>
         <p class="text-neutral-100">
-          <span class="text-neutral-75 text-paragraph-4">R$</span> 136,50
+          <span class="text-neutral-75 text-paragraph-4">R$</span>
+           {{FMoney(pedido_mes.total)}}
         </p>
       </q-item-section>
       <q-item-section class="!ml-0">
@@ -49,30 +50,45 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import OButton from 'src/components/Button/OButton.vue';
+import GLOBAL from 'utils/GLOBAL';
+
+const {FMoney} = GLOBAL
 const slide = 'snap-start'
 const emit = defineEmits(['openModalPedidoCliente'])
 
 const props = defineProps({
+  pedido_mes: {
+    type: Object,
+    default: () => {},
+  },
   
-  dia_semana: {
-    type: String,
-    default: 'Segunda-feira'
-  },
-  data: {
-    type: String,
-    default: '01/01/2021'
-  },
-  horario: {
-    type: String,
-    default: '12:00'
-  },
-  num_pedido: {
-    type: String,
-    default: '000000'
-  }
 })
+
+
+const dia_semana = computed(() => {
+  if(!props.pedido_mes) return
+  const data = new Date(props.pedido_mes.data_criacao)
+  const dia_semana = data.toLocaleDateString('pt-BR', { weekday: 'long' })
+  return dia_semana
+})
+
+const data = computed(() => {
+  if(!props.pedido_mes) return
+  const data = new Date(props.pedido_mes.data_criacao)
+  const data_formatada = data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  return data_formatada
+})
+
+const horario = computed(() => {
+  if(!props.pedido_mes) return
+  const data = new Date(props.pedido_mes.data_criacao)
+  const horario = data.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+  return horario
+})
+
+
 
 function handleClickCard(event) {
   if (!event.target.closest('.q-btn')) {

@@ -306,7 +306,6 @@ const beforeshow = (e) =>
 const beforehide = (e) => document.body.classList.remove('kanban-modal-show')
 
 const changeTask = () => {
-  console.log(taskActive.value)
   taskActive.value =
     taskActive.value === 'andamento' ? 'concluidas' : 'andamento'
 }

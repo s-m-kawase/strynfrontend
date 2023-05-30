@@ -122,7 +122,6 @@ watch(
 watch(
   () => search,
   () => {
-    console.log('mudou search')
     const newResult = initialResult.value.filter((produto) => {
       if (
         produto.nome

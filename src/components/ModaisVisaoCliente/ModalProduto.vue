@@ -9,10 +9,7 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout
-      view="hHh lpr lFf"
-      class="bg-white "
-    >
+    <q-layout view="hHh lpr lFf" class="bg-white">
       <HeaderMobile :title="currentProduct?.nome" @click:close="close()" />
 
       <div class="pt-64">
@@ -59,9 +56,9 @@
             :grupo_complemento="grupo_complemento"
             :form="form"
             @update:model-value="
-              ({ qnt, complemento_read_ID }) =>
+              ({ qnt, complemento_read_ID, preco }) =>
                 handleClickComplemento(
-                  { qnt, complemento_read_ID },
+                  { qnt, complemento_read_ID, preco },
                   grupo_complemento.id
                 )
             "
@@ -92,6 +89,7 @@
                 />
                 <OButton
                   primary
+                  :disabled="disabled"
                   type="submit"
                   align="between"
                   class="flex-1 h-40 p-12"
@@ -101,7 +99,7 @@
                     <span class="text-paragraph-4 mr-8 text-neutral-30"
                       >R$</span
                     >
-                    {{ FMoney(finalProductPrice) }}
+                    {{ FMoney(valorFinal) }}
                   </p>
                 </OButton>
               </div>
@@ -114,10 +112,11 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import OInput from 'src/components/Input/OInput.vue'
@@ -128,6 +127,7 @@ import useStripePayment from 'composables/useStripePayment'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 
 const { itemSacola } = storeToRefs(useSacolaStore())
+const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
@@ -158,14 +158,66 @@ const currentProduct = ref({
   },
 })
 
+const finalProductPrice = ref(0)
+const totalComplementos = ref(0)
+
 const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 
-const finalProductPrice = computed(() => {
-  if (quantityProduct.value === 0) return currentProduct.value.preco
-  return Number(currentProduct.value.preco * quantityProduct.value)
+watch(
+  () => itensComplementosArr.value,
+  (v) => {
+    const reduceComplementos = v.reduce((acc, item) => {
+      return acc + item.precoComplemento * item.quantidade
+    }, 0)
+    console.log(reduceComplementos, 'reduceComplementos')
+
+    totalComplementos.value = reduceComplementos
+  },
+  { deep: true }
+)
+
+watch(
+  () => currentProduct.value,
+  (v) => {
+    if (!v) return
+    finalProductPrice.value = Number(
+      currentProduct.value.preco * quantityProduct.value
+    )
+  },
+  { deep: true, immediate: true }
+)
+
+watch(
+  () => quantityProduct.value,
+  (v) => {
+    finalProductPrice.value = Number(
+      currentProduct.value.preco * quantityProduct.value
+    )
+  },
+  { deep: true, immediate: true }
+)
+
+const valorFinal = computed(() => {
+  const calculoComplementos = Number(
+    totalComplementos.value * quantityProduct.value
+  )
+  const calculoTotalProduto = Number(
+    finalProductPrice.value + calculoComplementos
+  )
+  return calculoTotalProduto
 })
+
+const disabled = computed(() => {
+  if (quantityProduct.value === 0) return true
+  return false
+})
+
+/**
+ * @description função que atualiza a quantidade do produto
+ * @param {Number} value
+ */
 
 function updateQuantityProduct(value) {
   quantityProduct.value = value
@@ -185,7 +237,38 @@ const getProduto = async (id) => {
   }
 }
 
-function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
+/**
+ * @description função que verifica se o complemento já existe no array de complementos
+ * @param {*} quantidade
+ * @param {*} complementoID
+ * @param {*} precoComplemento
+ */
+function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
+  const exists = itensComplementosArr.value.find(
+    (item) => item.complemento === complementoID
+  )
+  if (exists) {
+    exists.quantidade = quantidade
+  } else {
+    const newItem = {
+      quantidade,
+      complemento: complementoID,
+      precoComplemento: Number(precoComplemento),
+    }
+    console.log(newItem, 'newItem')
+    itensComplementosArr.value.push(newItem)
+  }
+}
+
+/**
+ * @description função que atualiza o item do pedido ao clicar em adicionar um complemento
+ *
+ * @param {*} qtn quantidade do complemento
+ * @param {*} complemento_read_ID id do complemento que está sendo adicionado
+ * @param {*} preco preço do complemento que está sendo adicionado
+ * @param {*} grupoID id do grupo do complemento que está sendo adicionado
+ */
+function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
   currentProduct.value.grupo_complemento_read =
     currentProduct.value.grupo_complemento_read.map((grupo) => {
       if (grupo.id === grupoID) {
@@ -195,27 +278,26 @@ function handleClickComplemento({ qnt, complemento_read_ID }, grupoID) {
           }
         })
       }
-
       return grupo
     })
+  checkIfComplementExists(qnt, complemento_read_ID, preco)
 }
 
+/**
+ * @description função que insere os produtos na sacola
+ */
 function handleSubmitProduto() {
-  itemSacola.value.id = currentProduct.value.id
-  itemSacola.value.price_data.currency = 'brl'
-  itemSacola.value.price_data.product_data.name = currentProduct.value.nome
-  itemSacola.value.price_data.product_data.image = currentProduct.value.foto
-  itemSacola.value.price_data.unit_amount = finalProductPrice.value
-  itemSacola.value.observacao = observacao.value
-  itemSacola.value.quantity = quantityProduct.value
-  setSacola(itemSacola.value)
-  quantityProduct.value = 1
-  // fechar modal
+  setSacola(
+    currentProduct?.value,
+    quantityProduct?.value,
+    itensComplementosArr?.value
+  )
   props.close()
 }
 
 onMounted(() => {
   getProduto(props.state.id)
+  console.log(currentProduct.value, 'currentProduct')
 })
 </script>
 
@@ -266,7 +348,4 @@ q-item
 
 .bg-foto
   background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2))
-
-
-  
 </style>

@@ -1,7 +1,7 @@
 <template>
   <div class="item-pedido">
     <div class="flex justify-between">
-      <p class="text-neutral-100 text-title-6">{{ mes_ano }}</p>
+      <p class="text-neutral-100 text-title-6 capitalize">{{ mes_ano }}</p>
       <p class="text-neutral-100 text-paragraph-3">
         {{ quantidade_pedidos }} {{ pedidosTexto }}
       </p>
@@ -11,11 +11,8 @@
       v-for="pedido_mes in pedidos_mes"
       :key="pedido_mes.id"
       :id="pedido_mes.id"
-      :dia_semana="pedido_mes.dia_semana"
-      :data="pedido_mes.data"
-      :horario="pedido_mes.horario"
-      :num_pedido="pedido_mes.num_pedido"
-      @openModalPedidoCliente="$emit('openModalPedidoCliente')"
+      :pedido_mes="pedido_mes"
+      @openModalPedidoCliente="$emit('openModalPedidoCliente', pedido_mes.id)"
     />
   </div>
 </template>

@@ -3,15 +3,12 @@
     class="counter-wrapper border border-neutral-30"
     :class="{ 'shadow-lg': shadow }"
   >
-    <OButton size="sm" tertiary class="!p-0" @click.stop="decrementItem">
+    <OButton size="sm" tertiary class="!py-0 px-20" @click.stop="$emit('decrement')">
       <q-icon size="20px" name="remove"> </q-icon>
     </OButton>
-    <input
-      @click.stop=""
-      v-model.number="quantidadeItems"
-      class="input-quantidade text-neutral-100"
-    />
-    <OButton size="sm" tertiary class="!p-0" @click.stop="incrementItem">
+    <p class="input-quantidade text-neutral-100 flex justify-center items-center w-full">{{ quantidade }}</p>
+
+    <OButton size="sm" tertiary class="!py-0 px-20" @click.stop="$emit('increment')">
       <q-icon size="20px" name="add"> </q-icon>
     </OButton>
   </div>
@@ -21,21 +18,28 @@
 import { ref } from 'vue'
 import OButton from 'components/Button/OButton.vue'
 
+
 const props = defineProps({
   shadow: {
     type: Boolean,
     default: false,
   },
+  quantidade: {
+    type: Number,
+    default: 1,
+  },
 })
 
-const quantidadeItems = ref(1)
-const incrementItem = () => {
-  if (quantidadeItems.value < 100) quantidadeItems.value++
-}
+const emit = defineEmits(['increment', 'decrement'])
 
-const decrementItem = () => {
-  if (quantidadeItems.value > 1) quantidadeItems.value--
-}
+// // const quantidadeItems = ref(1)
+// const incrementItem = () => {
+//   if (quantidadeItems.value < 100) quantidadeItems.value++
+// }
+
+// const decrementItem = () => {
+//   if (quantidadeItems.value > 1) quantidadeItems.value--
+// }
 </script>
 
 <style lang="sass" scoped>
