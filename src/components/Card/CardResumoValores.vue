@@ -11,11 +11,11 @@
           <p class="text-neutral-75 text-title-9">Subtotal</p>
           <p class="text-neutral-100 text-title-9 ml-2">
             <span class="text-neutral-75 text-paragraph-4">R$</span>
-            140,50
+            {{ FMoney(subtotal) }}
           </p>
         </div>
 
-        <div class="flex justify-between items-center mt-6">
+        <!-- <div class="flex justify-between items-center mt-6">
           <p class="text-neutral-75 text-paragraph-3">
             {{item_resumo}}
           </p>
@@ -23,14 +23,14 @@
             <span class="text-neutral-75 text-paragraph-4">R$</span>
             {{ FMoney(item_resumo_valor) }}
           </p>
-        </div>
+        </div> -->
 
 
         <div class="flex justify-between items-center text-neutral-100 mt-14">
           <p class="text-title-9">Total</p>
           <p class="text-title-9 ml-2">
             <span class="text-paragraph-4">R$</span>
-            {{ FMoney(10.67) }}
+            {{ FMoney(total) }}
           </p>
         </div>
       </div>
@@ -46,13 +46,22 @@ const { FMoney } = GLOBAL
 
 
 const props = defineProps({
-  item_resumo: {
-    type: String,
-    default: '10% - Taxa de atendimento'
-  },
-  item_resumo_valor: {
+  // item_resumo: {
+  //   type: String,
+  //   default: '10% - Taxa de atendimento'
+  // },
+  // item_resumo_valor: {
+  //   type: Number,
+  //   required: true
+  // },
+  
+  subtotal: {
     type: Number,
-    default: 40.00
+  
+  },
+  total:{
+    type: Number,
+  
   }
   
 })

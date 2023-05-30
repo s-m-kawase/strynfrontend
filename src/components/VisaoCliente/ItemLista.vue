@@ -1,7 +1,7 @@
 <template>
   <q-item clickable v-ripple class="item-container border-b border-neutral-30">
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
-      <img :src="image" class="w-full h-full object-cover" />
+      <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>
 
     <q-item-section>
@@ -9,9 +9,19 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <IconSquare />
+        <q-btn class="border border-neutral-30 rounded-md p-6" @click="$emit('remover_item')">
+          <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
+        </q-btn>
       </div>
-      <p class="text-paragraph-3 text-neutral-75">{{ ingredients }}</p>
+      <template v-if="complementos">
+        <p
+          class="text-paragraph-3 text-neutral-75"
+          v-for="{ complemento, quantidade } in complementos"
+          :key="complemento"
+        >
+          {{ quantidade }}x {{ complemento }}
+        </p>
+      </template>
 
       <div class="flex justify-between items-end mt-12">
         <p class="text-paragraph-2 text-neutral-100 flex flex-nowrap items-end">
@@ -19,28 +29,33 @@
             >R$</span
           >{{ FMoney(price) }}
         </p>
-        <ButtonCounter />
+        <ButtonCounter
+          :quantidade="quantidade"
+          @increment="$emit('increment')"
+          @decrement="$emit('decrement')"
+        />
       </div>
     </q-item-section>
   </q-item>
 </template>
 
 <script setup>
-import OButton from 'src/components/Button/OButton.vue'
-import IconSquare from 'components/IconSquare/IconSquare.vue'
-import strogonoff from 'src/assets/img/strogonofff.png'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import GLOBAL from 'src/utils/GLOBAL'
-
+import { ref } from 'vue'
 const { FMoney } = GLOBAL
 
 const props = defineProps({
   id: [Number, String],
   image: String,
   title: String,
-  ingredients: String,
+  complementos: Array,
+  foto: String,
   price: [Number, String],
+  quantidade: [Number, String],
 })
+
+const emit = defineEmits(['increment', 'decrement', 'remover_item'])
 </script>
 
 <style lang="sass" scoped>

@@ -8,6 +8,7 @@ const { URLS } = api.defaults
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
+  const cliente = ref({})
 
   async function getUsuarios() {
     try {
@@ -24,6 +25,21 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
+  async function getCliente() {
+    try {
+      const { data } = await api.get(URLS.cliente + '?no_loading')
+      setCliente(data.results[0])
+      return usuarios
+    } catch (e) {
+      console.log(e)
+      return e
+    }
+  }
+
+  function setCliente(value) {
+    cliente.value = value
+  }
+
   function setUsuarios(value) {
     usuarios.value = value
   }
@@ -32,9 +48,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     usuarios.value = []
   }
   return {
+    getCliente,
     getUsuarios,
     setUsuarios,
     usuarios,
+    cliente,
     $reset,
   }
 })

@@ -51,13 +51,13 @@
               </div>
               <template v-for="produto in produtos" :key="produto.id">
                 <CardProduto
+                  v-if="produto.status_venda === true"
                   :id="produto.id"
                   :title="produto.nome"
                   :description="produto.descricao"
                   :price="produto.preco"
                   :image="produto.foto"
                   @click:open="handleClickModalProduto"
-                  v-if="produto.status_venda === true"
                 />
               </template>
             </div>

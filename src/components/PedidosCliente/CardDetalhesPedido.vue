@@ -9,8 +9,8 @@
       </p>
     </div>
     <div class="card-detalhes-pedido-content">
-      <ItemDetalhesPedido v-for="item in itemPedidos " :key="item.id" :titulo_produto="item.titulo_produto"  
-      :valor_produto="item.valor_produto" :id="item.id"
+      <ItemDetalhesPedido v-for="item in item_pedidos " :key="item.id" :titulo_produto="item.item"  
+      :valor_produto="item.preco_total" :id="item.id" :quantidade_produto="item.quantidade"
       />
     </div>
   </div>
@@ -21,26 +21,19 @@ import { ref } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import ItemDetalhesPedido from 'src/components/PedidosCliente/ItemDetalhePedido.vue'
 
-const num_pedido = ref(123456789)
 
-const itemPedidos = ref([
-  {
-    id: 0,
-    titulo_produto: '3x Estrogonoff de frango com arroz e batata a dorê!',
-    valor_produto: 128.5,
-  },
-  {
-    id: 1,
-    titulo_produto: '3x Estrogonoff de frango com arroz e batata a dorê!',
-    valor_produto: 128.5,
-  },
-  {
-    id: 2,
-    titulo_produto: '3x Estrogonoff de frango com arroz e batata a dorê!',
-    valor_produto: 128.5,
-  }
-])
 
+const props = defineProps({
+  item_pedidos: {
+    type: Array,
+    default: () => [],
+    required: true
+  },
+  num_pedido: {
+    type: [String, Number],
+
+  },
+})
 
 
 </script>

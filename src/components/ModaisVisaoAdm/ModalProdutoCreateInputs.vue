@@ -190,6 +190,22 @@ function ruleSelect(val) {
 //     categoriaSelecionada.value = categorias[0]
 //   }
 // )
+
+
+ const carrinho = [
+  {
+    id: 1,
+    nome_produto: 'Pizza',
+    preco: 50.00,
+    quantidade: 2,
+  },
+  {
+    id: 2,
+    nome_produto: 'Refrigerante',
+    preco: 10.00,
+    quantidade: 1,
+  }
+ ]
 </script>
 
 <style lang="sass" scoped>

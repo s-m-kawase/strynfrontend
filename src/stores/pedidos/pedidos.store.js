@@ -25,7 +25,6 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
 
   async function getPedidos() {
     const filter = pedidosFilter.value
-
     dataInicial.value = filter.data_inicial
     dataFinal.value = filter.data_final
     try {

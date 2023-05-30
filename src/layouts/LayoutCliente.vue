@@ -1,8 +1,6 @@
 <template>
   <q-layout view="hHh Lpr fFf" class="layout-home_cliente lg:max-w-[350px] lg:mx-auto">
     <router-view />
-
-    
       <ModalSacola
         :state="stateModalSacola"
         :open="openModalSacola"
@@ -28,11 +26,7 @@
         :close="closeModalCategoriaBusca"
       />
     
-      <ModalPedidoCliente
-        :state="stateModalPedidoCliente"
-        :open="openModalPedidoCliente"
-        :close="closeModalPedidoCliente"
-      />
+
     
       <ModalSelecaoMesa
         :state="stateModalSelecaoMesa"
@@ -68,7 +62,7 @@
 </template>
 
 <script setup>
-import { provide, ref, inject } from 'vue'
+import { provide, ref, inject, onMounted } from 'vue'
 import ModalProduto from 'src/components/ModaisVisaoCliente/ModalProduto.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
@@ -88,12 +82,19 @@ import { storeToRefs } from 'pinia'
 import { useRoute, useRouter } from 'vue-router'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+
+
+const {getPedidoAtual} = usePedidosClientesStore();
+const {idPedido} = storeToRefs(usePedidosClientesStore());
 
 // const route = useRoute();
 // const router = useRouter();
 
 // console.log(router.currentRoute.value);
-
+const {getCliente} = useUsuarioStore();
+const { cliente } = storeToRefs(useUsuarioStore())
 const mesas = ref([
   {
     id: 0,
@@ -151,12 +152,7 @@ const {
   setState: setStateModalSelecaoMesa,
 } = useModal()
 
-const {
-  state: stateModalPedidoCliente,
-  open: openModalPedidoCliente,
-  close: closeModalPedidoCliente,
-  setState: setStateModalPedidoCliente,
-} = useModal()
+
 
 const {
   state: stateModalNotificacoes,
@@ -230,14 +226,7 @@ provide('modalSelecaoMesa', {
   },
 })
 
-provide('modalPedidoCliente', {
-  modalPedidoCliente: {
-    state: stateModalPedidoCliente,
-    open: openModalPedidoCliente,
-    close: closeModalPedidoCliente,
-    setState: setStateModalPedidoCliente,
-  },
-})
+
 
 provide('modalNotificacoes', {
   modalNotificacoes: {
@@ -290,6 +279,15 @@ provide('produtos', produtos)
 function handleClickModalSacola() {
   openModalSacola()
 }
+
+
+onMounted(async () => {
+  await getCliente();
+  const id =Number(localStorage.getItem('idPedido'));
+  if(!id) return
+  idPedido.value = id;
+  await getPedidoAtual(id)
+})
 </script>
 
 <style lang="sass" >

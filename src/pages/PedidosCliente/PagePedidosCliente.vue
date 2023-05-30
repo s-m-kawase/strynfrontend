@@ -8,74 +8,66 @@
     <q-page :padding="false">
       <q-tab-panels v-model="tab" animated class="bg-transparent">
         <q-tab-panel name="historico">
-          <TabHistorico  />
+          <TabHistorico
+            :pedidosCliente="pedidosCliente"
+            :pedidosPorMes="pedidosPorMes"
+            :isLoading="isLoading"
+          />
         </q-tab-panel>
         <q-tab-panel name="andamento">
           <TabAndamento />
         </q-tab-panel>
       </q-tab-panels>
     </q-page>
+    <q-inner-loading :showing="isLoading">
+      <q-spinner color="primary" size="5rem" :thickness="3" />
+    </q-inner-loading>
   </q-page-container>
+  <ModalPedidoCliente
+    v-if="stateModalPedidoCliente.id"
+    :state="stateModalPedidoCliente"
+    :open="openModalPedidoCliente"
+    :close="closeModalPedidoCliente"
+  />
 </template>
 
 <script setup>
-import { ref, onMounted, provide, inject } from 'vue'
+import { ref, onMounted, provide, inject, computed, watchEffect } from 'vue'
 import HeaderMobilePedidosCliente from 'src/components/PedidosCliente/HeaderMobilePedidosCliente.vue'
 import TabAndamento from 'src/components/PedidosCliente/TabAndamento.vue'
 import TabHistorico from 'src/components/PedidosCliente/TabHistorico.vue'
+import ModalPedidoCliente from 'components/ModaisVisaoCliente/ModalPedidoCliente.vue'
+import useModal from 'src/composables/useModal'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { usePedidosStore } from 'stores/pedidos/pedidos.store'
+import { storeToRefs } from 'pinia'
 
-
+const { getPedidosCliente } = usePedidosClientesStore()
+const { pedidosPorMes, pedidosCliente, isLoading } = storeToRefs(
+  usePedidosClientesStore()
+)
 
 const tab = ref('historico')
 
-const pedidos = ref([
-  {
-    id: 0,
-    mes_ano: 'Janeiro',
-    pedidos_mes: [
-      {
-        id: 0,
-        dia_semana: 'Segunda-feira',
-        data: '01/01/2021',
-        horario: '12:00',
-        num_pedido: '000000',
-      },
-    ],
+const {
+  state: stateModalPedidoCliente,
+  open: openModalPedidoCliente,
+  close: closeModalPedidoCliente,
+  setState: setStateModalPedidoCliente,
+} = useModal()
+
+provide('modalPedidoCliente', {
+  modalPedidoCliente: {
+    state: stateModalPedidoCliente,
+    open: openModalPedidoCliente,
+    close: closeModalPedidoCliente,
+    setState: setStateModalPedidoCliente,
   },
-  {
-    id: 1,
-    mes_ano: 'Fevereiro',
-    pedidos_mes: [
-      {
-        id: 0,
-        dia_semana: 'Segunda-feira',
-        data: '01/01/2021',
-        horario: '12:00',
-        num_pedido: '000000',
-      },
-      {
-        id: 1,
-        dia_semana: 'Quinta-feira',
-        data: '20/04/2023',
-        horario: '12:00',
-        num_pedido: '000000',
-      },
-      {
-        id: 2,
-        dia_semana: 'Segunda-feira',
-        data: '17/04/2023',
-        horario: '12:00',
-        num_pedido: '000000',
-      },
-    ],
-  },
-])
+})
 
-
-
-provide('pedidos', pedidos)
-
-
+onMounted(async () => {
+  await getPedidosCliente()
+})
 </script>
 
 <style lang="sass" scoped>
