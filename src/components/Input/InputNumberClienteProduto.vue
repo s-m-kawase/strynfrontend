@@ -20,6 +20,7 @@
       <q-input
         :model-value="modelValue"
         @update:model-value="handleInputChange"
+        readonly
         class="text-neutral-100 w-32"
       ></q-input>
       <button
@@ -44,7 +45,6 @@ const props = defineProps({
 const emit = defineEmits(['update:model-value'])
 
 function handleClick(e) {
-  console.log('click', 1)
   handleInputChange(1)
 }
 

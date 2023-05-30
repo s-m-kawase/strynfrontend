@@ -50,6 +50,11 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
+    /**
+     * @summary Busca o pedido atual do cliente
+     * @param {*} id
+     * @returns
+     */
     async function getPedidoAtual(id) {
       try {
         isLoading.value = true
@@ -57,11 +62,22 @@ export const usePedidosClientesStore = defineStore(
         console.log(data)
         setPedidoAtual(data)
       } catch (err) {
+        NotifyError('Erro ao carregar pedido.', err)
+        localStorage.removeItem('idPedido')
+        idPedido.value = null
         return err
       } finally {
         isLoading.value = false
       }
     }
+
+    /**
+     *
+     * @param {*} produto
+     * @param {*} quantidadeProduto
+     * @param {*} listaComplementos
+     * @returns
+     */
 
     async function novoItemPedido(
       produto,

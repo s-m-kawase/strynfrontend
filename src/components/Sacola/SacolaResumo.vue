@@ -1,28 +1,36 @@
 <template>
-  <q-list class="bg-white border-b border-b-neutral-30 mt-64">
-    <template v-if="pedidoAtual?.itens_read">
-      <ItemLista
-        v-for="item in pedidoAtual?.itens_read"
-        :key="item.id"
-        :id="item.id"
-        :title="item?.item"
-        :price="item?.preco_total"
-        :complementos="item?.complementos"
-      />
+  <q-list
+    class="bg-white border-b border-b-neutral-30 mt-64"
+    v-if="pedidoAtual?.itens_read"
+  >
+    <ItemLista
+      v-for="item in pedidoAtual?.itens_read"
+      :key="item.id"
+      :id="item.id"
+      :title="item?.item"
+      :foto="setFoto(item?.foto_item)"
+      :price="item?.preco_total"
+      :complementos="item?.complementos"
+    />
 
-      <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
-        <q-item-section>
-          <p class="text-primary-pure text-paragraph-3 !font-normal">
-            Adicionar mais itens
-          </p>
-        </q-item-section>
-      </q-item>
-    </template>
-
-    <q-inner-loading :showing="!pedidoAtual?.itens_read.length && isLoading">
-      <q-spinner color="primary" size="5rem" :thickness="3" />
-    </q-inner-loading>
+    <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
+      <q-item-section>
+        <p class="text-primary-pure text-paragraph-3 !font-normal">
+          Adicionar mais itens
+        </p>
+      </q-item-section>
+    </q-item>
   </q-list>
+
+  <NaoEncontrado
+    v-else
+    titulo="Sua sacola está vazia"
+    subtitulo="Adicione itens para continuar"
+  />
+
+  <q-inner-loading :showing="!pedidoAtual?.itens_read.length && isLoading">
+    <q-spinner color="primary" size="5rem" :thickness="3" />
+  </q-inner-loading>
 
   <q-footer
     bordered
@@ -55,28 +63,28 @@
 import { ref, inject, computed, onMounted, watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 import GLOBAL from 'utils/GLOBAL'
 
-const { retrieveFromLocalStorage } = useSacolaStore()
-const { valor_final } = storeToRefs(useSacolaStore())
-
 const pedidoAtual = inject('pedidoAtual')
 const isLoading = inject('isLoading')
-
-
 
 const { FMoney } = GLOBAL
 function handleClick(id) {}
 
+const emit = defineEmits(['openModalPagamento'])
 
-
-// onMounted(() => {
-//   retrieveFromLocalStorage();
-
-// })
+const setFoto = (imgPath) => {
+  const urlBackend = process.env.API_URL.replace('/api/', '')
+  if (imgPath) {
+    return urlBackend + imgPath
+  } else {
+    return imgPlaceholder
+  }
+}
 
 const slide = 'snap-start'
 </script>

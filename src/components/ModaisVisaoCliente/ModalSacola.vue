@@ -20,7 +20,7 @@
       
       />
 
-      <SacolaResumo @openModalPagamento="modalPagamento.open()" :isLoading="isLoading"></SacolaResumo>
+      <SacolaResumo @openModalPagamento="handleClickModalPagamento" :isLoading="isLoading"></SacolaResumo>
     </q-layout>
   </q-dialog>
 </template>
@@ -60,6 +60,10 @@ async function handleClickRemoverTodosPedidos() {
   // if(!pedidoAtual.value) return
   // await removerTodosPedidos(pedidoAtual.value.id)
   // await props.close();
+}
+
+function handleClickModalPagamento() {
+  modalPagamento.value.open()
 }
 </script>
 

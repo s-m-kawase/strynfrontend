@@ -73,7 +73,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    */
 
   const categoriaComProdutos = computed(() => {
-  
     const arrOrganizado = ultimoCardapio.value?.ordens.map((item) => {
       if (item.id !== 0) {
         const produtosDaCategoria = produtos.value.filter((produto) => {

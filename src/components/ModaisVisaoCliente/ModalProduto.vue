@@ -89,6 +89,7 @@
                 />
                 <OButton
                   primary
+                  :disabled="disabled"
                   type="submit"
                   align="between"
                   class="flex-1 h-40 p-12"
@@ -98,7 +99,7 @@
                     <span class="text-paragraph-4 mr-8 text-neutral-30"
                       >R$</span
                     >
-                    {{ FMoney(finalProductPrice) }}
+                    {{ FMoney(valorFinal) }}
                   </p>
                 </OButton>
               </div>
@@ -111,7 +112,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
@@ -157,14 +158,66 @@ const currentProduct = ref({
   },
 })
 
+const finalProductPrice = ref(0)
+const totalComplementos = ref(0)
+
 const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 
-const finalProductPrice = computed(() => {
-  if (quantityProduct.value === 0) return currentProduct.value.preco
-  return Number(currentProduct.value.preco * quantityProduct.value)
+watch(
+  () => itensComplementosArr.value,
+  (v) => {
+    const reduceComplementos = v.reduce((acc, item) => {
+      return acc + item.precoComplemento * item.quantidade
+    }, 0)
+    console.log(reduceComplementos, 'reduceComplementos')
+
+    totalComplementos.value = reduceComplementos
+  },
+  { deep: true }
+)
+
+watch(
+  () => currentProduct.value,
+  (v) => {
+    if (!v) return
+    finalProductPrice.value = Number(
+      currentProduct.value.preco * quantityProduct.value
+    )
+  },
+  { deep: true, immediate: true }
+)
+
+watch(
+  () => quantityProduct.value,
+  (v) => {
+    finalProductPrice.value = Number(
+      currentProduct.value.preco * quantityProduct.value
+    )
+  },
+  { deep: true, immediate: true }
+)
+
+const valorFinal = computed(() => {
+  const calculoComplementos = Number(
+    totalComplementos.value * quantityProduct.value
+  )
+  const calculoTotalProduto = Number(
+    finalProductPrice.value + calculoComplementos
+  )
+  return calculoTotalProduto
 })
+
+const disabled = computed(() => {
+  if (quantityProduct.value === 0) return true
+  return false
+})
+
+/**
+ * @description função que atualiza a quantidade do produto
+ * @param {Number} value
+ */
 
 function updateQuantityProduct(value) {
   quantityProduct.value = value
@@ -184,6 +237,37 @@ const getProduto = async (id) => {
   }
 }
 
+/**
+ * @description função que verifica se o complemento já existe no array de complementos
+ * @param {*} quantidade
+ * @param {*} complementoID
+ * @param {*} precoComplemento
+ */
+function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
+  const exists = itensComplementosArr.value.find(
+    (item) => item.complemento === complementoID
+  )
+  if (exists) {
+    exists.quantidade = quantidade
+  } else {
+    const newItem = {
+      quantidade,
+      complemento: complementoID,
+      precoComplemento: Number(precoComplemento),
+    }
+    console.log(newItem, 'newItem')
+    itensComplementosArr.value.push(newItem)
+  }
+}
+
+/**
+ * @description função que atualiza o item do pedido ao clicar em adicionar um complemento
+ *
+ * @param {*} qtn quantidade do complemento
+ * @param {*} complemento_read_ID id do complemento que está sendo adicionado
+ * @param {*} preco preço do complemento que está sendo adicionado
+ * @param {*} grupoID id do grupo do complemento que está sendo adicionado
+ */
 function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
   currentProduct.value.grupo_complemento_read =
     currentProduct.value.grupo_complemento_read.map((grupo) => {
@@ -194,24 +278,14 @@ function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
           }
         })
       }
-
       return grupo
     })
-
-  const exists = itensComplementosArr.value.find(
-    (item) => item.complemento === complemento_read_ID
-  )
-  if (exists) {
-    exists.quantidade = qnt
-    console.log('itensComplementosArr existe', itensComplementosArr.value)
-  } else {
-    const newItem = { quantidade: qnt, complemento: complemento_read_ID, preco }
-    console.log(newItem, 'newItem')
-    itensComplementosArr.value.push(newItem)
-    console.log('itensComplementosArr', itensComplementosArr.value)
-  }
+  checkIfComplementExists(qnt, complemento_read_ID, preco)
 }
 
+/**
+ * @description função que insere os produtos na sacola
+ */
 function handleSubmitProduto() {
   setSacola(
     currentProduct?.value,
@@ -223,6 +297,7 @@ function handleSubmitProduto() {
 
 onMounted(() => {
   getProduto(props.state.id)
+  console.log(currentProduct.value, 'currentProduct')
 })
 </script>
 

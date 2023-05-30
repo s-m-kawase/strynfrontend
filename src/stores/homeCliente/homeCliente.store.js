@@ -17,7 +17,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const gruposComplementos = ref([])
   const itemProduto = ref({})
   const cardapios = ref([])
-
+  const produtosPorCategoria = ref([])
   const initialResult = ref('')
 
   /**
@@ -163,8 +163,15 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    */
 
   async function setProdutos(value) {
-    produtos.value = value
-    // produtosPorCategoria.value = produtos.value
+    const produtoPorCardapio = value.filter((produto) => {
+      if (ultimoCardapio.value) {
+        return ultimoCardapio.value.categorias.includes(produto.categoria[0])
+      } else {
+        return produto
+      }
+    })
+    produtos.value = produtoPorCardapio
+    produtosPorCategoria.value = produtoPorCardapio
   }
 
   /**

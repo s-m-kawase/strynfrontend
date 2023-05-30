@@ -66,7 +66,6 @@ const props = defineProps({
 const emit = defineEmits(['update:model-value'])
 
 function handleClick(e) {
-  console.log('click', 1)
   handleInputChange(1)
 }
 

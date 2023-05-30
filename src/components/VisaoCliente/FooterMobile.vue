@@ -4,7 +4,7 @@
     class="bg-white text-primary lg:max-w-[350px] lg:mx-auto "
     ref="footer"
   >
-    <q-list bordered separator v-if="!temItensNaSacola">
+    <q-list bordered separator v-if="true">
       <q-item clickable v-ripple :active="active" class="bg-primary-pure py-12">
         <q-item-section class="qtd_itens" side>
           <div class="circle">
@@ -75,7 +75,6 @@ import GLOBAL from 'utils/GLOBAL'
 
 const { FMoney } = GLOBAL
 
-const { temItensNaSacola, sacola } = storeToRefs(useSacolaStore())
 const { pedidoAtual } = storeToRefs(usePedidosClientesStore());
 
 const footer = ref(null)

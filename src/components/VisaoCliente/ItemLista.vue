@@ -1,7 +1,7 @@
 <template>
   <q-item clickable v-ripple class="item-container border-b border-neutral-30">
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
-      <img :src="image" class="w-full h-full object-cover" />
+      <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>
 
     <q-item-section>
@@ -43,6 +43,7 @@ const props = defineProps({
   image: String,
   title: String,
   complementos: Array,
+  foto: String,
   price: [Number, String],
 })
 </script>
