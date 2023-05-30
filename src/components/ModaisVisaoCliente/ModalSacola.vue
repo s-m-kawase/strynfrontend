@@ -23,6 +23,7 @@
         :isLoading="isLoading"
         @increment="handleClickIncrement"
         @decrement="handleClickDecrement"
+        @remover_item="handleClickRemoverItemPedido"
       ></SacolaResumo>
     </q-layout>
   </q-dialog>
@@ -41,7 +42,9 @@ const {
   decrementQuantidadeItemPedido,
   incrementQuantidadeItemPedido,
 } = usePedidosClientesStore()
-const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
+
+const {removerItemPedido} = usePedidosClientesStore();
+const { pedidoAtual, isLoading} = storeToRefs(usePedidosClientesStore())
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
@@ -60,9 +63,8 @@ const { modalPagamento } = inject('modalPagamento')
 
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
-  // if(!pedidoAtual.value) return
-  // await removerTodosPedidos(pedidoAtual.value.id)
-  // await props.close();
+
+ 
 }
 
 function handleClickModalPagamento() {
@@ -75,6 +77,10 @@ function handleClickIncrement(id) {
 
 function handleClickDecrement(id) {
   decrementQuantidadeItemPedido(id)
+}
+
+function handleClickRemoverItemPedido(id) {
+  removerItemPedido(id)
 }
 </script>
 

@@ -14,6 +14,7 @@
       :quantidade="item?.quantidade"
       @increment="$emit('increment', item.id)"
       @decrement="$emit('decrement', item.id)"
+      @remover_item="$emit('remover_item', item.id)"
 
     />
 
@@ -78,7 +79,7 @@ const isLoading = inject('isLoading')
 const { FMoney } = GLOBAL
 function handleClick(id) {}
 
-const emit = defineEmits(['openModalPagamento', 'increment', 'decrement'])
+const emit = defineEmits(['openModalPagamento', 'increment', 'decrement', 'remover_item'])
 
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')

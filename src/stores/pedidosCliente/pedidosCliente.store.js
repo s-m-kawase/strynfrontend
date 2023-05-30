@@ -190,6 +190,18 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual.value = value
     }
 
+    async function removerItemPedido(id) {
+      try {
+        isLoading.value = true
+        const { data } = await api.delete(`${URLS.item_pedido}${id}`)
+        NotifySucess('Item removido.')
+        getPedidoAtual(idPedido.value)
+      } catch (err) {
+        NotifyError('Erro ao remover item.', err)
+        console.log(err)
+      }
+    }
+
     async function incrementQuantidadeItemPedido(idProduto) {
       if (!pedidoAtual.value) return
       const item = pedidoAtual.value.itens_read.find(
@@ -268,6 +280,7 @@ export const usePedidosClientesStore = defineStore(
       removerTodosPedidos,
       incrementQuantidadeItemPedido,
       decrementQuantidadeItemPedido,
+      removerItemPedido,
     }
   }
 )

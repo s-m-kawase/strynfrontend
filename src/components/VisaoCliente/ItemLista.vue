@@ -9,13 +9,19 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <IconSquare />
+        <q-btn class="border border-neutral-30 rounded-md p-6" @click="$emit('remover_item')">
+          <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
+        </q-btn>
       </div>
       <template v-if="complementos">
-        <p class="text-paragraph-3 text-neutral-75" v-for="{complemento, quantidade} in complementos" :key="complemento">{{quantidade}}x {{ complemento }}</p>
+        <p
+          class="text-paragraph-3 text-neutral-75"
+          v-for="{ complemento, quantidade } in complementos"
+          :key="complemento"
+        >
+          {{ quantidade }}x {{ complemento }}
+        </p>
       </template>
-
-
 
       <div class="flex justify-between items-end mt-12">
         <p class="text-paragraph-2 text-neutral-100 flex flex-nowrap items-end">
@@ -23,19 +29,20 @@
             >R$</span
           >{{ FMoney(price) }}
         </p>
-        <ButtonCounter :quantidade="quantidade" @increment="$emit('increment')" @decrement="$emit('decrement')" />
+        <ButtonCounter
+          :quantidade="quantidade"
+          @increment="$emit('increment')"
+          @decrement="$emit('decrement')"
+        />
       </div>
     </q-item-section>
   </q-item>
 </template>
 
 <script setup>
-import OButton from 'src/components/Button/OButton.vue'
-import IconSquare from 'components/IconSquare/IconSquare.vue'
-import strogonoff from 'src/assets/img/strogonofff.png'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import GLOBAL from 'src/utils/GLOBAL'
-import {ref} from 'vue'
+import { ref } from 'vue'
 const { FMoney } = GLOBAL
 
 const props = defineProps({
@@ -48,8 +55,7 @@ const props = defineProps({
   quantidade: [Number, String],
 })
 
-
-const emit = defineEmits(['increment', 'decrement'])
+const emit = defineEmits(['increment', 'decrement', 'remover_item'])
 </script>
 
 <style lang="sass" scoped>
