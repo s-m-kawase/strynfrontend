@@ -9,18 +9,21 @@
     class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
-
   >
-    <q-layout
-      view="hHh lpr lFf"
-      style="background-color: #f8f9fa"
-    >
-      <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"  
-      @click:limpar="handleClickRemoverTodosPedidos"
-      
+    <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
+      <HeaderMobile
+        title="Sacola"
+        :showButton="true"
+        @click:close="close()"
+        @click:limpar="handleClickRemoverTodosPedidos"
       />
 
-      <SacolaResumo @openModalPagamento="handleClickModalPagamento" :isLoading="isLoading"></SacolaResumo>
+      <SacolaResumo
+        @openModalPagamento="handleClickModalPagamento"
+        :isLoading="isLoading"
+        @increment="handleClickIncrement"
+        @decrement="handleClickDecrement"
+      ></SacolaResumo>
     </q-layout>
   </q-dialog>
 </template>
@@ -33,13 +36,15 @@ import OButton from 'components/Button/OButton.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 
-const {removerTodosPedidos} = usePedidosClientesStore()
-const {pedidoAtual, isLoading} = storeToRefs(usePedidosClientesStore());
+const {
+  removerTodosPedidos,
+  decrementQuantidadeItemPedido,
+  incrementQuantidadeItemPedido,
+} = usePedidosClientesStore()
+const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
-
-
 
 const props = defineProps({
   /**
@@ -53,8 +58,6 @@ const props = defineProps({
 
 const { modalPagamento } = inject('modalPagamento')
 
-
-
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
   // if(!pedidoAtual.value) return
@@ -64,6 +67,14 @@ async function handleClickRemoverTodosPedidos() {
 
 function handleClickModalPagamento() {
   modalPagamento.value.open()
+}
+
+function handleClickIncrement(id) {
+  incrementQuantidadeItemPedido(id)
+}
+
+function handleClickDecrement(id) {
+  decrementQuantidadeItemPedido(id)
 }
 </script>
 

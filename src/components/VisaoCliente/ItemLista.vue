@@ -23,7 +23,7 @@
             >R$</span
           >{{ FMoney(price) }}
         </p>
-        <ButtonCounter />
+        <ButtonCounter :quantidade="quantidade" @increment="$emit('increment')" @decrement="$emit('decrement')" />
       </div>
     </q-item-section>
   </q-item>
@@ -35,7 +35,7 @@ import IconSquare from 'components/IconSquare/IconSquare.vue'
 import strogonoff from 'src/assets/img/strogonofff.png'
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import GLOBAL from 'src/utils/GLOBAL'
-
+import {ref} from 'vue'
 const { FMoney } = GLOBAL
 
 const props = defineProps({
@@ -45,7 +45,11 @@ const props = defineProps({
   complementos: Array,
   foto: String,
   price: [Number, String],
+  quantidade: [Number, String],
 })
+
+
+const emit = defineEmits(['increment', 'decrement'])
 </script>
 
 <style lang="sass" scoped>

@@ -11,6 +11,10 @@
       :foto="setFoto(item?.foto_item)"
       :price="item?.preco_total"
       :complementos="item?.complementos"
+      :quantidade="item?.quantidade"
+      @increment="$emit('increment', item.id)"
+      @decrement="$emit('decrement', item.id)"
+
     />
 
     <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
@@ -64,9 +68,8 @@ import { ref, inject, computed, onMounted, watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
-import { storeToRefs } from 'pinia'
-import { useSacolaStore } from 'stores/sacola/sacola.store'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
+
 import GLOBAL from 'utils/GLOBAL'
 
 const pedidoAtual = inject('pedidoAtual')
@@ -75,7 +78,7 @@ const isLoading = inject('isLoading')
 const { FMoney } = GLOBAL
 function handleClick(id) {}
 
-const emit = defineEmits(['openModalPagamento'])
+const emit = defineEmits(['openModalPagamento', 'increment', 'decrement'])
 
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')
@@ -87,6 +90,8 @@ const setFoto = (imgPath) => {
 }
 
 const slide = 'snap-start'
+
+
 </script>
 
 <style lang="sass">

@@ -190,6 +190,46 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual.value = value
     }
 
+    async function incrementQuantidadeItemPedido(idProduto) {
+      if (!pedidoAtual.value) return
+      const item = pedidoAtual.value.itens_read.find(
+        (item) => item.id === idProduto
+      )
+      try {
+        if (item.quantidade >= 10) {
+          NotifyError('Quantidade máxima atingida.')
+          return
+        }
+        const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
+          quantidade: item.quantidade + 1,
+        })
+        NotifySucess('Quantidade alterada com sucesso!')
+        getPedidoAtual(idPedido.value)
+      } catch (err) {
+        NotifyError('Erro ao incrementar quantidade.', err)
+      }
+    }
+
+    async function decrementQuantidadeItemPedido(idProduto) {
+      if (!pedidoAtual.value) return
+      const item = pedidoAtual.value.itens_read.find(
+        (item) => item.id === idProduto
+      )
+      try {
+        if (item.quantidade <= 1) {
+          NotifyError('Quantidade mínima atingida.')
+          return
+        }
+        const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
+          quantidade: item.quantidade - 1,
+        })
+        NotifySucess('Quantidade alterada com sucesso!')
+        getPedidoAtual(idPedido.value)
+      } catch (err) {
+        NotifyError('Erro ao decrementar quantidade.', err)
+      }
+    }
+
     const pedidosPorMes = computed(() => {
       if (!pedidosCliente.value) return
       const pedidosPorMes = {}
@@ -226,6 +266,8 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual,
       itensComplementosArr,
       removerTodosPedidos,
+      incrementQuantidadeItemPedido,
+      decrementQuantidadeItemPedido,
     }
   }
 )
