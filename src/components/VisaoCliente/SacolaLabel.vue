@@ -1,6 +1,6 @@
 <template>
   <div>
-    Ver sacola
+    Ver pedidoAtual
   </div>
 </template>
 

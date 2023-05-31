@@ -20,6 +20,8 @@ export const usePedidosClientesStore = defineStore(
       preco: null,
     })
 
+    const sacola = ref({})
+
     const itensComplementosArr = ref([])
 
     const { cliente } = storeToRefs(useUsuarioStore())
@@ -91,6 +93,12 @@ export const usePedidosClientesStore = defineStore(
           pedido: idPedido.value,
           preco: produto.preco,
         })
+
+        if (idPedido.value) {
+          sacola.value.itens_read.push(data)
+          console.log(sacola.value)
+        }
+
         const id = data.id
         if (!data.id) return
         await novoItemComplementoDoItemPedido(listaComplementos, id)
@@ -133,6 +141,7 @@ export const usePedidosClientesStore = defineStore(
           cliente: cliente.value?.id,
           status_pedido: 'Sacola',
         })
+        sacola.value = { ...data }
         idPedido.value = data.id
         if (idPedido.value) localStorage.setItem('idPedido', idPedido.value)
       } catch (err) {
@@ -278,6 +287,7 @@ export const usePedidosClientesStore = defineStore(
       incrementQuantidadeItemPedido,
       decrementQuantidadeItemPedido,
       removerItemPedido,
+      sacola,
     }
   }
 )

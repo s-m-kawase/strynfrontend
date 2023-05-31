@@ -2,7 +2,7 @@
   <q-header
     reveal
     class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
-    v-if="!isLoading"
+    v-if="restaurante"
   >
     <BgHeaderMobile />
 
@@ -99,9 +99,9 @@ const sectionRef = ref(null)
 const tab = ref('categoria0')
 const isModalOpen = ref(false)
 
-function handleClickModalProduto(id) {
+async function handleClickModalProduto(id) {
   if(!id) return
-  modalProduto.open({ id })
+  await modalProduto.open({ id })
 }
 
 function scrollToSection(sectionId) {

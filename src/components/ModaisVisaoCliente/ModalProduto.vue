@@ -108,6 +108,7 @@
         </q-form>
       </div>
     </q-layout>
+    <OLoading :showing="isLoading" />
   </q-dialog>
 </template>
 
@@ -125,13 +126,14 @@ import InputNumberClienteProduto from 'src/components/Input/InputNumberClientePr
 import OButton from 'src/components/Button/OButton.vue'
 import useStripePayment from 'composables/useStripePayment'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import OLoading from 'components/OLoading/OLoading.vue'
 
 const { itemSacola } = storeToRefs(useSacolaStore())
 const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
-const { produtos } = storeToRefs(useCardapioStore())
+const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
 const { setSacola } = useSacolaStore()
 
@@ -227,7 +229,7 @@ const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
 const getProduto = async (id) => {
-  console.log("abriu aqui mlkão", produtos.value)
+  console.log('abriu aqui mlkão', produtos.value)
   if (produtos.value.length) {
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)
