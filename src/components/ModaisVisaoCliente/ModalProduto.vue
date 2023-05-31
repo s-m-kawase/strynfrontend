@@ -296,8 +296,8 @@ function handleSubmitProduto() {
   props.close()
 }
 
-onMounted(() => {
-  getProduto(props.state.id)
+onMounted(async () => {
+  await getProduto(props.state.id)
   console.log(currentProduct.value, 'currentProduct')
 })
 </script>
