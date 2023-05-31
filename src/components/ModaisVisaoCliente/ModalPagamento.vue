@@ -123,7 +123,7 @@ async function submitAForm() {
 
   try {
     const { data } = await api.get(
-      `http://localhost:8000/api/pedido/${pedidoAtual.value.id}/create_checkout_session/`,
+      `${process.env.API_URL}pedido/${pedidoAtual.value.id}/create_checkout_session/`,
     )
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,
