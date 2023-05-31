@@ -1,5 +1,5 @@
 <template>
-  <q-item clickable v-ripple class="item-container border-b border-neutral-30">
+  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="$emit('click:open', id)">
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
       <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>
@@ -55,7 +55,8 @@ const props = defineProps({
   quantidade: [Number, String],
 })
 
-const emit = defineEmits(['increment', 'decrement', 'remover_item'])
+const emit = defineEmits(['increment', 'decrement', 'remover_item', 'click:open'])
+
 </script>
 
 <style lang="sass" scoped>

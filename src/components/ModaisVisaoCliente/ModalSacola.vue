@@ -20,7 +20,6 @@
 
       <SacolaResumo
         @openModalPagamento="handleClickModalPagamento"
-        :isLoading="isLoading"
         @increment="handleClickIncrement"
         @decrement="handleClickDecrement"
         @remover_item="handleClickRemoverItemPedido"
@@ -61,6 +60,8 @@ const props = defineProps({
 
 const { modalPagamento } = inject('modalPagamento')
 
+
+
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
 
@@ -68,7 +69,7 @@ async function handleClickRemoverTodosPedidos() {
 }
 
 function handleClickModalPagamento() {
-  modalPagamento.value.open()
+  modalPagamento.open()
 }
 
 function handleClickIncrement(id) {

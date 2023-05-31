@@ -1,7 +1,7 @@
 <template>
   <q-list
     class="bg-white border-b border-b-neutral-30 mt-64"
-    v-if="pedidoAtual?.itens_read"
+    v-if="pedidoAtual?.itens_read.length"
   >
     <ItemLista
       v-for="item in pedidoAtual?.itens_read"
@@ -15,9 +15,8 @@
       @increment="$emit('increment', item.id)"
       @decrement="$emit('decrement', item.id)"
       @remover_item="$emit('remover_item', item.id)"
-
+      @click:open="handleClickModalProduto"
     />
-
     <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
       <q-item-section>
         <p class="text-primary-pure text-paragraph-3 !font-normal">
@@ -27,8 +26,9 @@
     </q-item>
   </q-list>
 
+  
   <NaoEncontrado
-    v-else
+    v-else-if="!pedidoAtual?.itens_read.length && !isLoading"
     titulo="Sua sacola está vazia"
     subtitulo="Adicione itens para continuar"
   />
@@ -38,6 +38,7 @@
   </q-inner-loading>
 
   <q-footer
+    v-if="pedidoAtual?.itens_read.length"
     bordered
     class="bg-white text-primary px-20 pt-12 pb-32 lg:max-w-[350px] lg:mx-auto"
   >
@@ -77,9 +78,15 @@ const pedidoAtual = inject('pedidoAtual')
 const isLoading = inject('isLoading')
 
 const { FMoney } = GLOBAL
-function handleClick(id) {}
 
-const emit = defineEmits(['openModalPagamento', 'increment', 'decrement', 'remover_item'])
+const { modalProduto } = inject('modalProduto')
+
+const emit = defineEmits([
+  'openModalPagamento',
+  'increment',
+  'decrement',
+  'remover_item',
+])
 
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')
@@ -90,9 +97,12 @@ const setFoto = (imgPath) => {
   }
 }
 
+
+function handleClickModalProduto(id) {
+  modalProduto.open({ id })
+}
+
 const slide = 'snap-start'
-
-
 </script>
 
 <style lang="sass">
