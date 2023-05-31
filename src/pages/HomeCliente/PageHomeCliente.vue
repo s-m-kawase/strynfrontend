@@ -2,12 +2,15 @@
   <q-header
     reveal
     class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
+    v-if="!isLoading"
   >
     <BgHeaderMobile />
+
     <div class="-mt-48">
       <TheIntroducao :restaurante="restaurante" />
     </div>
   </q-header>
+
   <q-page-container>
     <q-page>
       <q-page-sticky
@@ -30,7 +33,6 @@
           </template>
         </OTabs>
       </q-page-sticky>
-
       <section class="produtos pt-40">
         <template
           v-for="({ produtos, categoria }, index) in categoriaComProdutos"
@@ -65,6 +67,10 @@
       </section>
     </q-page>
   </q-page-container>
+
+  <q-inner-loading :showing="isLoading">
+    <q-spinner color="primary" size="5rem" :thickness="3" />
+  </q-inner-loading>
 </template>
 
 <script setup>
@@ -82,9 +88,8 @@ import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
-const { categorias, categoriaComProdutos, ultimoCardapio } = storeToRefs(
-  useHomeClienteStore()
-)
+const { categorias, categoriaComProdutos, ultimoCardapio, isLoading } =
+  storeToRefs(useHomeClienteStore())
 const { getCategorias } = useCategoriasStore()
 const { getProdutos, getCardapios } = useHomeClienteStore()
 const { getRestaurante } = useRestauranteStore()
@@ -95,6 +100,7 @@ const tab = ref('categoria0')
 const isModalOpen = ref(false)
 
 function handleClickModalProduto(id) {
+  if(!id) return
   modalProduto.open({ id })
 }
 
