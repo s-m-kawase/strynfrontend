@@ -120,11 +120,11 @@ const props = defineProps({
 })
 
 async function submitAForm() {
+
   try {
-    const { data } = await api.post(
-      `https://stryn.dokku.outboxsistemas.com/api/pedido/${pedidoAtual.value.id}/create_checkout_session/`,
+    const { data } = await api.get(
+      `http://localhost:8000/api/pedido/${pedidoAtual.value.id}/create_checkout_session/`,
     )
-    console.log(data)
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,
     })

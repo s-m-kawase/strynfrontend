@@ -67,10 +67,10 @@ module.exports = configure(function (ctx) {
       // analyze: true,
       env: {
         API_URL: ctx.dev
-          ? 'https://stryn.dokku.outboxsistemas.com/api/'
+          ? 'http://localhost:8000/api/'
           : 'https://stryn.dokku.outboxsistemas.com/api/',
         BACKEND_URL: ctx.dev
-          ? 'https://stryn.dokku.outboxsistemas.com/api/'
+          ? 'http://localhost:8000/api/'
           : 'https://stryn.dokku.outboxsistemas.com/api/',
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
