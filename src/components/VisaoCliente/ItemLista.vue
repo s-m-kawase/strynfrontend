@@ -1,5 +1,5 @@
 <template>
-  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="$emit('click:open', id)">
+  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="(e) => $emit('click:open', id,e)">
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
       <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>

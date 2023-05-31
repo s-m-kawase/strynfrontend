@@ -131,7 +131,7 @@ export const usePedidosClientesStore = defineStore(
         const { data } = await api.post(URLS.pedidos, {
           restaurante: restaurante.value?.id,
           cliente: cliente.value?.id,
-          status_pedido: 'Solicitado',
+          status_pedido: 'Sacola',
         })
         idPedido.value = data.id
         if (idPedido.value) localStorage.setItem('idPedido', idPedido.value)

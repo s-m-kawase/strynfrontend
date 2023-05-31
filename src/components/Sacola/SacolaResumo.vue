@@ -98,8 +98,15 @@ const setFoto = (imgPath) => {
 }
 
 
-function handleClickModalProduto(id) {
-  modalProduto.open({ id })
+function handleClickModalProduto(id,event) {
+  console.log(id,event)
+
+  if (!event.target.closest('.q-btn')) {
+    modalProduto.open({ id })
+    } else {
+      event.stopPropagation(); 
+    }
+
 }
 
 const slide = 'snap-start'
