@@ -41,7 +41,7 @@
       <q-item-section class="!ml-0">
         <OButton size="md" secondary type="button" class="w-full mt-12 text" @click.prevent>
           <span class="text-paragraph-3 !font-normal pointer-events-none">
-            Adicionar à sacola novamente
+            Adicionar à pedidoAtual novamente
           </span>
         </OButton>
       </q-item-section>

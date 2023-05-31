@@ -42,7 +42,7 @@
     <div class="btn-container mt-12 flex justify-center">
       <OButton size="md" tertiary type="button"  >
         <span class="text-paragraph-3 !font-normal">
-          Adicionar à sacola novamente
+          Adicionar à pedidoAtual novamente
             </span>
         </OButton>
 
