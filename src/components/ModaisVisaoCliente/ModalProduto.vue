@@ -227,6 +227,7 @@ const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
 const getProduto = async (id) => {
+  console.log("abriu aqui mlkão", produtos.value)
   if (produtos.value.length) {
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)

@@ -10,10 +10,7 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout
-      view="hHh lpr lFf"
-      style="background-color: #f8f9fa"
-    >
+    <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()" />
       <q-form ref="form" @submit.prevent="submitAForm">
         <q-list
@@ -31,7 +28,10 @@
             title="15 - 20 min"
             :showIcon="true"
           />
-          <CardResumoValores :subtotal="pedidoAtual?.subtotal" :total="pedidoAtual.total" />
+          <CardResumoValores
+            :subtotal="pedidoAtual?.subtotal"
+            :total="pedidoAtual.total"
+          />
 
           <q-card class="card-pagamento" flat>
             <div
@@ -98,16 +98,12 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { storeToRefs } from 'pinia'
 
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
-
 const stripe = ref(null)
+const formaPagamento = ref(null)
 
 const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
 
-const {idPedido, pedidoAtual} = storeToRefs(usePedidosClientesStore());
-
-const {getPedidoAtual} = usePedidosClientesStore();
-
-const formaPagamento = ref(null)
 provide('formaPagamento', formaPagamento)
 
 const { cardElement, setupStripeElements, createPaymentMethod } =
@@ -126,8 +122,7 @@ const props = defineProps({
 async function submitAForm() {
   try {
     const { data } = await api.post(
-      'http://localhost:8000/create-checkout-session/',
-      props.state.data.sacola
+      `https://stryn.dokku.outboxsistemas.com/api/pedido/${pedidoAtual.value.id}/create_checkout_session/`,
     )
     console.log(data)
     stripe.value.redirectToCheckout({
@@ -164,6 +159,7 @@ function handleClickFormaPagamento() {
 
 onMounted(async () => {
   stripe.value = await stripePromise
+  console.log(stripe.value)
 })
 </script>
 

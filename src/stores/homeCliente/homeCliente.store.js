@@ -102,6 +102,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
       const { data } = await api.get(`${URLS.itens_cardapio}?page_size=999`, {
         method: 'GET',
       })
+
       setProdutos(data.results, id)
       initialResult.value = data.results
       return data

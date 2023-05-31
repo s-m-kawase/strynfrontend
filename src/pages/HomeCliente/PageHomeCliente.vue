@@ -30,44 +30,41 @@
           </template>
         </OTabs>
       </q-page-sticky>
-      <div class="mt-40">
-        <section class="produtos">
-          <template
-            v-for="({ produtos, categoria }, index) in categoriaComProdutos"
-            :key="categoria.categoria_read.id"
+
+      <section class="produtos pt-40">
+        <template
+          v-for="({ produtos, categoria }, index) in categoriaComProdutos"
+          :key="categoria.categoria_read.id"
+        >
+          <div
+            :name="'categoria' + index"
+            @click="isModalOpen = true"
+            ref="sectionRef"
+            :id="categoria.categoria_read.id"
+            v-if="produtos.length"
+            class="bg-white"
           >
-            <div
-              :name="'categoria' + index"
-              @click="isModalOpen = true"
-              ref="sectionRef"
-              :id="categoria.categoria_read.id"
-              v-if="produtos.length"
-              class="bg-white"
-            >
-              <div class="titulo-categoria border-b border-neutral-30">
-                <h1 class="text-headline-2 text-neutral-100 capitalize">
-                  {{ categoria.categoria_read.nome }}
-                </h1>
-              </div>
-              <template v-for="produto in produtos" :key="produto.id">
-                <CardProduto
-                  v-if="produto.status_venda === true"
-                  :id="produto.id"
-                  :title="produto.nome"
-                  :description="produto.descricao"
-                  :price="produto.preco"
-                  :image="produto.foto"
-                  @click:open="handleClickModalProduto"
-                />
-              </template>
+            <div class="titulo-categoria border-b border-neutral-30">
+              <h1 class="text-headline-2 text-neutral-100 capitalize">
+                {{ categoria.categoria_read.nome }}
+              </h1>
             </div>
-          </template>
-        </section>
-      </div>
+            <template v-for="produto in produtos" :key="produto.id">
+              <CardProduto
+                v-if="produto.status_venda === true"
+                :id="produto.id"
+                :title="produto.nome"
+                :description="produto.descricao"
+                :price="produto.preco"
+                :image="produto.foto"
+                @click:open="handleClickModalProduto"
+              />
+            </template>
+          </div>
+        </template>
+      </section>
     </q-page>
   </q-page-container>
-
-  <!-- <FooterMobile @openModalSacola="handleClickModalSacola" /> -->
 </template>
 
 <script setup>
@@ -77,17 +74,13 @@ import GLOBAL from 'src/utils/GLOBAL'
 import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
 import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
-import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
-import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
-
-
 
 const { categorias, categoriaComProdutos, ultimoCardapio } = storeToRefs(
   useHomeClienteStore()
@@ -105,8 +98,6 @@ function handleClickModalProduto(id) {
   modalProduto.open({ id })
 }
 
-
-
 function scrollToSection(sectionId) {
   const section = sectionRef.value.filter((el) => el.id === sectionId)[0]
   if (section) {
@@ -121,10 +112,6 @@ onMounted(async () => {
   await getRestaurante()
   await getProdutos()
   await getCategorias(ultimoCardapio.value.id)
-  console.log('montou')
-  // await getItemProduto()
-
-  console.log(categoriaComProdutos.value)
 })
 
 const removeEventsWrapper = ref(false)
