@@ -276,8 +276,8 @@ provide('modalMeusDados', {
 provide('sacola', { sacola })
 provide('produtos', produtos)
 
-function handleClickModalSacola() {
-  openModalSacola()
+function handleClickModalSacola(id) {
+  openModalSacola({id})
 }
 
 

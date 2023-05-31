@@ -252,7 +252,7 @@ provide('setProdutoEditado', setProdutoEditado)
 
 onMounted(async () => {
   await getCardapios()
-  await getCategorias(ultimoCardapio.value.id)
+  await getCategorias(ultimoCardapio.value?.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()

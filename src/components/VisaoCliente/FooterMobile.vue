@@ -15,7 +15,7 @@
         </q-item-section>
         <q-item-section
           class="flex justify-center"
-          @click="$emit('openModalSacola')"
+          @click="$emit('openModalSacola', pedidoAtual.id)"
         >
           <p class="text-white text-paragraph-3 !font-normal text-center">
             Ver sacola
@@ -68,7 +68,6 @@
 import { ref, computed, onMounted, watch, onUpdated } from 'vue'
 import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
-import { useSacolaStore } from 'stores/sacola/sacola.store'
 import {usePedidosClientesStore} from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'utils/GLOBAL'

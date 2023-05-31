@@ -67,15 +67,15 @@ module.exports = configure(function (ctx) {
       // analyze: true,
       env: {
         API_URL: ctx.dev
-          ? 'http://localhost:8000/api/'
+          ? 'https://stryn.dokku.outboxsistemas.com/api/'
           : 'https://stryn.dokku.outboxsistemas.com/api/',
         BACKEND_URL: ctx.dev
-          ? 'http://localhost:8000/api/'
+          ? 'https://stryn.dokku.outboxsistemas.com/api/'
           : 'https://stryn.dokku.outboxsistemas.com/api/',
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
         STRIPE_PUBLIC_KEY:
-          'pk_test_51MPlr3BEkVZTqnMriC79cnxE25S3mGd0233mmiGhX24PjQmEiKdLhdZ9161aIXBKboI9GoOm8fmf4Rf3ClYRIRpU009QkhzrPT',
+          'pk_test_51KPvN8GDTWYeXfjOHtw2KoRVyFsjlDZef2gDWhp39meCZqN6C6rhHucpugTq4qtxw2PkA0vK0MTzuDGezYIQOT0c00MgMgIEai',
       },
       // rawDefine: {}
       // ignorePublicFolder: true,

@@ -40,8 +40,7 @@ export const usePedidosClientesStore = defineStore(
     async function getSinglePedidoCliente(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}`)
-        console.log(data)
+        const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
         setSinglePedidoCliente(data)
       } catch (err) {
         return err
@@ -58,7 +57,7 @@ export const usePedidosClientesStore = defineStore(
     async function getPedidoAtual(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}`)
+        const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
         console.log(data)
         setPedidoAtual(data)
       } catch (err) {
@@ -116,7 +115,6 @@ export const usePedidosClientesStore = defineStore(
             quantidade: Number(complemento.quantidade),
             preco: Number(complemento.preco),
           })
-          NotifySucess('Certo')
         } catch (err) {
           NotifyError('Erro ao adicionar complemento.', err)
           console.log(err)
@@ -154,7 +152,6 @@ export const usePedidosClientesStore = defineStore(
             quantidade: produtoExistente.quantity,
           }
         )
-        console.log(data, 'data-edição')
         NotifySucess('Pedido editado.')
       } catch (err) {
         console.log(err)
