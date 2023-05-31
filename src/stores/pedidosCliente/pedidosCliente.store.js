@@ -72,6 +72,26 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
+    async function novoPedido() {
+      try {
+        isLoading.value = true
+        const { data } = await api.post(URLS.pedidos, {
+          restaurante: restaurante.value?.id,
+          cliente: cliente.value?.id,
+          status_pedido: 'Sacola',
+        })
+        if (data) {
+          idPedido.value = data.id
+          localStorage.setItem('idPedido', idPedido.value)
+        }
+      } catch (err) {
+        console.log(err)
+        return err
+      } finally {
+        isLoading.value = false
+      }
+    }
+
     /**
      *
      * @param {*} produto
@@ -123,6 +143,15 @@ export const usePedidosClientesStore = defineStore(
             quantidade: Number(complemento.quantidade),
             preco: Number(complemento.preco),
           })
+
+          if (data) {
+            const sacolaStorage = JSON.parse(localStorage.getItem('sacola'))
+            const itemPedido = sacolaStorage.itens_read.find(
+              (item) => item.id === idItemPedido
+            )
+            itemPedido.complementos.push(data)
+            localStorage.setItem('sacola', JSON.stringify(sacolaStorage))
+          }
         } catch (err) {
           NotifyError('Erro ao adicionar complemento.', err)
           console.log(err)
@@ -131,25 +160,6 @@ export const usePedidosClientesStore = defineStore(
           isLoading.value = false
         }
       })
-    }
-
-    async function novoPedido() {
-      try {
-        isLoading.value = true
-        const { data } = await api.post(URLS.pedidos, {
-          restaurante: restaurante.value?.id,
-          cliente: cliente.value?.id,
-          status_pedido: 'Sacola',
-        })
-        sacola.value = { ...data }
-        idPedido.value = data.id
-        if (idPedido.value) localStorage.setItem('idPedido', idPedido.value)
-      } catch (err) {
-        console.log(err)
-        return err
-      } finally {
-        isLoading.value = false
-      }
     }
 
     async function editarItemPedido(produtoExistente) {
@@ -194,6 +204,10 @@ export const usePedidosClientesStore = defineStore(
 
     function setPedidoAtual(value) {
       pedidoAtual.value = value
+      if (pedidoAtual.value) {
+        sacola.value = pedidoAtual.value
+        localStorage.setItem('sacola', JSON.stringify(sacola.value))
+      }
     }
 
     async function removerItemPedido(id) {

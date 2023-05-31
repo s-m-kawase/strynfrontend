@@ -87,7 +87,7 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 
 const {getPedidoAtual} = usePedidosClientesStore();
-const {idPedido} = storeToRefs(usePedidosClientesStore());
+const {idPedido, sacola} = storeToRefs(usePedidosClientesStore());
 
 // const route = useRoute();
 // const router = useRouter();
@@ -115,7 +115,6 @@ const mesas = ref([
 
 const { produtos } = storeToRefs(useHomeClienteStore())
 
-const { sacola } = useSacolaStore()
 
 const {
   state: stateModalProduto,
@@ -283,10 +282,14 @@ function handleClickModalSacola(id) {
 
 onMounted(async () => {
   await getCliente();
-  const id =Number(localStorage.getItem('idPedido'));
+  const id = Number(localStorage.getItem('idPedido'));
+  const sacolaObj= JSON.parse(localStorage.getItem('sacola'));
   if(!id) return
   idPedido.value = id;
   await getPedidoAtual(id)
+  if(!sacolaObj) return
+  sacola.value = sacolaObj;
+  
 })
 </script>
 

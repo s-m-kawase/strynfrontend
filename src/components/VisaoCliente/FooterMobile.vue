@@ -4,11 +4,11 @@
     class="bg-white text-primary lg:max-w-[350px] lg:mx-auto "
     ref="footer"
   >
-    <q-list bordered separator v-if="true">
+    <q-list bordered separator v-if="pedidoAtual?.itens_read.length">
       <q-item clickable v-ripple :active="active" class="bg-primary-pure py-12">
         <q-item-section class="qtd_itens" side>
           <div class="circle">
-            <p class="text-caps-4">{{ pedidoAtual?.itens_read.length }}</p>
+            <p class="text-caps-4">{{ pedidoAtual.itens_read.length }}</p>
           </div>
 
           <q-icon size="1.5rem" name="svguse:/icons.svg#icon-shopping"></q-icon>
@@ -23,7 +23,7 @@
         </q-item-section>
         <q-item-section class="!text-white" side>
           <p class="valor_final text-paragraph-8">
-            <span class="text-paragraph-4">R$ </span>{{ FMoney(pedidoAtual?.subtotal) }}
+            <span class="text-paragraph-4">R$ </span>{{ FMoney(pedidoAtual.subtotal) }}
           </p>
         </q-item-section>
       </q-item>
@@ -74,7 +74,7 @@ import GLOBAL from 'utils/GLOBAL'
 
 const { FMoney } = GLOBAL
 
-const { pedidoAtual } = storeToRefs(usePedidosClientesStore());
+const { pedidoAtual, sacola } = storeToRefs(usePedidosClientesStore());
 
 const footer = ref(null)
 const menuTab = ref('inicio')

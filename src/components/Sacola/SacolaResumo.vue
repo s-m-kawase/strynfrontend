@@ -4,7 +4,7 @@
     v-if="pedidoAtual?.itens_read.length"
   >
     <ItemLista
-      v-for="item in pedidoAtual?.itens_read"
+      v-for="item in sacola?.itens_read"
       :key="item.id"
       :id="item.id"
       :title="item?.item"
@@ -26,9 +26,11 @@
     </q-item>
   </q-list>
 
+
   
   <NaoEncontrado
     v-else-if="!pedidoAtual?.itens_read.length && !isLoading"
+    class="h-screen"
     titulo="Sua sacola está vazia"
     subtitulo="Adicione itens para continuar"
   />
@@ -80,6 +82,14 @@ const isLoading = inject('isLoading')
 const { FMoney } = GLOBAL
 
 const { modalProduto } = inject('modalProduto')
+
+
+const props = defineProps({
+  sacola: {
+    type: Object,
+    default: () => {},
+  },
+})
 
 const emit = defineEmits([
   'openModalPagamento',
