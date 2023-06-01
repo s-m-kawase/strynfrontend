@@ -9,7 +9,7 @@ Notify.registerType('error', {
   progress: true,
   classes: 'notify-error',
   timeout: 2500,
-  position: 'top-left',
+  position: 'top',
 })
 
 Notify.registerType('sucess', {
@@ -17,7 +17,7 @@ Notify.registerType('sucess', {
   progress: true,
   classes: 'notify-sucess',
   timeout: 2500,
-  position: 'top-left',
+  position: 'top',
 })
 
 Notify.registerType('alert', {
@@ -25,7 +25,7 @@ Notify.registerType('alert', {
   progress: true,
   classes: 'notify-alert',
   timeout: 2500,
-  position: 'top-left',
+  position: 'top',
 })
 
 const NotifyError = (text, opts) =>

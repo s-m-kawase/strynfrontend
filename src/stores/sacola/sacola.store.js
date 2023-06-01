@@ -5,11 +5,12 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 export const useSacolaStore = defineStore('sacolaStore', () => {
   const { URLS } = api.defaults
-  const sacola = ref([])
+
   const isLoading = ref(false)
   const { idPedido } = storeToRefs(usePedidosClientesStore())
   const { novoPedido, novoItemPedido, getPedidoAtual, editarItemPedido } =
     usePedidosClientesStore()
+  const sacola = ref([])
 
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
@@ -25,8 +26,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     //   await getPedidoAtual(idPedido.value)
     // } else {
     //   const isFirstItem = sacola.value.length === 0
-
-    if (!idPedido.value) {
+    if (!idPedido?.value) {
       await novoPedido()
     }
     await novoItemPedido(produto, quantidadProduto, listaComplementos)

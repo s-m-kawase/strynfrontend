@@ -1,12 +1,13 @@
 <template>
   <q-list
     class="bg-white border-b border-b-neutral-30 mt-64"
-    v-if="pedidoAtual?.itens_read.length"
+    v-if="sacola?.itens_read?.length"
   >
     <ItemLista
-      v-for="item in pedidoAtual?.itens_read"
+      v-for="item in sacola?.itens_read"
       :key="item.id"
       :id="item.id"
+      :id_item_cardapio="item?.id_item_cardapio"
       :title="item?.item"
       :foto="setFoto(item?.foto_item)"
       :price="item?.preco_total"
@@ -26,19 +27,21 @@
     </q-item>
   </q-list>
 
+
   
   <NaoEncontrado
-    v-else-if="!pedidoAtual?.itens_read.length && !isLoading"
+    v-else-if="!sacola?.itens_read?.length && !isLoading"
+    class="h-screen"
     titulo="Sua sacola está vazia"
     subtitulo="Adicione itens para continuar"
   />
 
-  <q-inner-loading :showing="!pedidoAtual?.itens_read.length && isLoading">
+  <q-inner-loading :showing="!sacola?.itens_read?.length && isLoading">
     <q-spinner color="primary" size="5rem" :thickness="3" />
   </q-inner-loading>
 
   <q-footer
-    v-if="pedidoAtual?.itens_read.length"
+    v-if="sacola?.itens_read?.length"
     bordered
     class="bg-white text-primary px-20 pt-12 pb-32 lg:max-w-[350px] lg:mx-auto"
   >
@@ -49,7 +52,7 @@
         <p>Total</p>
         <p>
           <span class="text-neutral-75 text-paragraph-4">R$</span>
-          {{ FMoney(pedidoAtual?.subtotal) }}
+          {{ FMoney(sacola?.subtotal) }}
         </p>
       </q-item-section>
       <OButton
@@ -79,7 +82,15 @@ const isLoading = inject('isLoading')
 
 const { FMoney } = GLOBAL
 
-const { modalProduto } = inject('modalProduto')
+const { modalProdutoClienteView } = inject('modalProdutoClienteView')
+
+
+const props = defineProps({
+  sacola: {
+    type: Object,
+    default: () => {},
+  },
+})
 
 const emit = defineEmits([
   'openModalPagamento',
@@ -98,11 +109,10 @@ const setFoto = (imgPath) => {
 }
 
 
-function handleClickModalProduto(id,event) {
-  console.log(id,event)
-
+function handleClickModalProduto(id,id_item_cardapio, event) {
+  const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id_item_cardapio === id_item_cardapio)
   if (!event.target.closest('.q-btn')) {
-    modalProduto.open({ id })
+    modalProdutoClienteView.open({ id: id_item_cardapio, data: { id_item_pedido: id, id_produto: id_item_cardapio, itemPedido} })
     } else {
       event.stopPropagation(); 
     }

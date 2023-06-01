@@ -29,8 +29,8 @@
             :showIcon="true"
           />
           <CardResumoValores
-            :subtotal="pedidoAtual?.subtotal"
-            :total="pedidoAtual.total"
+            :subtotal="sacola?.subtotal"
+            :total="sacola.total"
           />
 
           <q-card class="card-pagamento" flat>
@@ -102,7 +102,7 @@ const stripe = ref(null)
 const formaPagamento = ref(null)
 
 const { modalSelecaoMesa } = inject('modalSelecaoMesa')
-const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
+const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 
 provide('formaPagamento', formaPagamento)
 
@@ -123,7 +123,7 @@ async function submitAForm() {
 
   try {
     const { data } = await api.get(
-      `${process.env.API_URL}pedido/${pedidoAtual.value.id}/create_checkout_session/`,
+      `${process.env.API_URL}pedido/${sacola.value.id}/create_checkout_session/`,
     )
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,

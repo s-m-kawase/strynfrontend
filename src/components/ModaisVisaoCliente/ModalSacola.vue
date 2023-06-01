@@ -19,6 +19,7 @@
       />
 
       <SacolaResumo
+        :sacola="sacola"
         @openModalPagamento="handleClickModalPagamento"
         @increment="handleClickIncrement"
         @decrement="handleClickDecrement"
@@ -26,15 +27,33 @@
       ></SacolaResumo>
     </q-layout>
   </q-dialog>
+  <ModalProdutoClienteView
+    :state="stateModalProdutoClienteView"
+    :open="openModalProdutoClienteView"
+    :close="closeModalProdutoClienteView"
+    :heightFooter="false"
+  
+  />
 </template>
 
 <script setup>
 import { inject, ref, onMounted, provide } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
-import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
+import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
 import OButton from 'components/Button/OButton.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
+import ModalProdutoClienteView from 'src/components/ModaisVisaoCliente/ModalProdutoClienteView.vue';
+import useModal from 'composables/useModal';
+
+const {
+  state: stateModalProdutoClienteView,
+  open: openModalProdutoClienteView,
+  close: closeModalProdutoClienteView,
+  setState: setStateModalProdutoClienteView,
+} = useModal()
+
+
 
 const {
   removerTodosPedidos,
@@ -43,10 +62,19 @@ const {
 } = usePedidosClientesStore()
 
 const {removerItemPedido} = usePedidosClientesStore();
-const { pedidoAtual, isLoading} = storeToRefs(usePedidosClientesStore())
+const { pedidoAtual,sacola, isLoading} = storeToRefs(usePedidosClientesStore())
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
+
+provide('modalProdutoClienteView', {
+  modalProdutoClienteView: {
+    state: stateModalProdutoClienteView,
+    open: openModalProdutoClienteView,
+    close: closeModalProdutoClienteView,
+    setState: setStateModalProdutoClienteView,
+  },
+})
 
 const props = defineProps({
   /**
@@ -59,11 +87,12 @@ const props = defineProps({
 })
 
 const { modalPagamento } = inject('modalPagamento')
-
+console.log(props.state, 'state')
 
 
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
+  
 
  
 }

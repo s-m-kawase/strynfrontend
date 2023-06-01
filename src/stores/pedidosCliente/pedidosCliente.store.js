@@ -1,5 +1,5 @@
 import { defineStore, storeToRefs } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { api } from 'src/boot/axios'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
@@ -19,6 +19,8 @@ export const usePedidosClientesStore = defineStore(
       pedido: null,
       preco: null,
     })
+
+    const sacola = ref({})
 
     const itensComplementosArr = ref([])
 
@@ -43,6 +45,7 @@ export const usePedidosClientesStore = defineStore(
         const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
         setSinglePedidoCliente(data)
       } catch (err) {
+        NotifyError('Erro ao carregar pedido.', err)
         return err
       } finally {
         isLoading.value = false
@@ -58,12 +61,32 @@ export const usePedidosClientesStore = defineStore(
       try {
         isLoading.value = true
         const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
-        console.log(data)
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
         localStorage.removeItem('idPedido')
         idPedido.value = null
+        return err
+      } finally {
+        isLoading.value = false
+      }
+    }
+
+    async function novoPedido() {
+      try {
+        isLoading.value = true
+        const { data } = await api.post(URLS.pedidos, {
+          restaurante: restaurante.value?.id,
+          cliente: cliente.value?.id,
+          status_pedido: 'Sacola',
+        })
+        if (data) {
+          idPedido.value = data.id
+          localStorage.setItem('idPedido', idPedido.value)
+        }
+      } catch (err) {
+        NotifyError('Erro ao criar pedido.', err)
+        console.log(err)
         return err
       } finally {
         isLoading.value = false
@@ -91,8 +114,13 @@ export const usePedidosClientesStore = defineStore(
           pedido: idPedido.value,
           preco: produto.preco,
         })
+        if (!data) return
+        getPedidoAtual(idPedido.value)
+
+        const existingItem = sacola.value.itens_read.find(
+          (item) => item.id_item_cardapio === data.item
+        )
         const id = data.id
-        if (!data.id) return
         await novoItemComplementoDoItemPedido(listaComplementos, id)
         NotifySucess('Item adicionado à sacola.')
       } catch (err) {
@@ -101,6 +129,115 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = false
       }
     }
+
+    watch(
+      () => pedidoAtual.value,
+      (v) => {
+        sacola.value = v
+      }
+    )
+
+    async function editarItemPedido(
+      idItemPedido,
+      produto,
+      quantidadeProduto,
+      listaComplementos
+    ) {
+      try {
+        isLoading.value = true
+        const { data } = await api.patch(
+          `${URLS.item_pedido}${idItemPedido}/`,
+          {
+            item: produto.id,
+            quantidade: quantidadeProduto,
+            pedido: idPedido.value,
+            preco: produto.preco,
+          }
+        )
+        console.log(data, ' data')
+        NotifySucess('Quantidade alterada com sucesso!')
+        getPedidoAtual(idPedido.value)
+        const id = data.id
+        await novoItemComplementoDoItemPedido(listaComplementos, id)
+
+        // // Verifica se complemento já existe no pedido atual
+        // listaComplementos.forEach(async (complemento) => {
+        //   const complementoExistente = itemPedido.value.complementos.find(
+        //     (item) => item.id === complemento.id
+        //   )
+
+        //   if (complementoExistente) {
+        //     // Se complemento já existe, soma a quantidade
+        //     const novaQuantidade =
+        //       complementoExistente.quantidade + complemento.quantidade
+        //     await api.patch(
+        //       `${URLS.complemento_pedido}${complementoExistente.id}/`,
+        //       {
+        //         quantidade: novaQuantidade,
+        //       }
+        //     )
+        //   } else {
+        //     // Se complemento não existe, cria um novo
+        //     await api.post(`${URLS.complemento_pedido}`, {
+        //       item_pedido: idItemPedido,
+        //       complemento: complemento.id,
+        //       quantidade: complemento.quantidade,
+        //     })
+        //   }
+        // })
+      } catch (err) {
+        NotifyError('Erro ao alterar quantidade.', err)
+      } finally {
+        isLoading.value = false
+      }
+    }
+
+    // async function editarItemPedido(
+    //   idItemPedido,
+    //   produto,
+    //   quantidadeProduto,
+    //   listaComplementos
+    // ) {
+    //   try {
+    //     isLoading.value = true
+    //     const { data } = await api.patch(
+    //       `${URLS.item_pedido}${idItemPedido}/`,
+    //       {
+    //         item: produto.id,
+    //         quantidade: quantidadeProduto,
+    //         pedido: idPedido.value,
+    //         preco: produto.preco,
+    //       }
+    //     )
+    //     console.log(data, ' data')
+    //     NotifySucess('Quantidade alterada com sucesso!')
+    //     getPedidoAtual(idPedido.value)
+    //     const id = data.id
+    //     await NovoItemComplementoDoItemPedido(listaComplementos, id)
+    //   } catch (err) {
+    //     NotifyError('Erro ao alterar quantidade.', err)
+    //   } finally {
+    //     isLoading.value = false
+    //   }
+    // }
+
+    // async function editarItemPedido(produtoExistente) {
+    //   try {
+    //     isLoading.value = true
+    //     const { data } = await api.patch(
+    //       `${URLS.item_pedido}${produtoExistente.id}/`,
+    //       {
+    //         quantidade: produtoExistente.quantity,
+    //       }
+    //     )
+    //     NotifySucess('Pedido editado.')
+    //   } catch (err) {
+    //     console.log(err)
+    //     return err
+    //   } finally {
+    //     isLoading.value = false
+    //   }
+    // }
 
     async function novoItemComplementoDoItemPedido(
       listaComplementos,
@@ -115,6 +252,15 @@ export const usePedidosClientesStore = defineStore(
             quantidade: Number(complemento.quantidade),
             preco: Number(complemento.preco),
           })
+
+          if (data) {
+            const sacolaStorage = JSON.parse(localStorage.getItem('sacola'))
+            const itemPedido = sacolaStorage.itens_read.find(
+              (item) => item.id === idItemPedido
+            )
+            itemPedido.complementos.push(data)
+            localStorage.setItem('sacola', JSON.stringify(sacolaStorage))
+          }
         } catch (err) {
           NotifyError('Erro ao adicionar complemento.', err)
           console.log(err)
@@ -125,41 +271,41 @@ export const usePedidosClientesStore = defineStore(
       })
     }
 
-    async function novoPedido() {
-      try {
-        isLoading.value = true
-        const { data } = await api.post(URLS.pedidos, {
-          restaurante: restaurante.value?.id,
-          cliente: cliente.value?.id,
-          status_pedido: 'Sacola',
-        })
-        idPedido.value = data.id
-        if (idPedido.value) localStorage.setItem('idPedido', idPedido.value)
-      } catch (err) {
-        console.log(err)
-        return err
-      } finally {
-        isLoading.value = false
-      }
-    }
-
-    async function editarItemPedido(produtoExistente) {
-      try {
-        isLoading.value = true
-        const { data } = await api.patch(
-          `${URLS.item_pedido}${produtoExistente.id}/`,
-          {
-            quantidade: produtoExistente.quantity,
-          }
-        )
-        NotifySucess('Pedido editado.')
-      } catch (err) {
-        console.log(err)
-        return err
-      } finally {
-        isLoading.value = false
-      }
-    }
+    // async function editarComplementosDoItemPedido(
+    //   listaComplementos,
+    //   idItemPedido
+    // ) {
+    //   listaComplementos.forEach(async (complemento) => {
+    //     try {
+    //       isLoading.value = true
+    //       const { data } = await api.patch(
+    //         `${URLS.item_complemento}${complemento.id}/`,
+    //         {
+    //           complemento: Number(complemento.complemento),
+    //           item_pedido: Number(idItemPedido),
+    //           quantidade: Number(complemento.quantidade),
+    //           preco: Number(complemento.preco),
+    //         }
+    //       )
+    //       if (data) {
+    //         const sacolaStorage = JSON.parse(localStorage.getItem('sacola'))
+    //         const itemPedido = sacolaStorage.itens_read.find(
+    //           (item) => item.id === idItemPedido
+    //         )
+    //         const complementoIndex = itemPedido.complementos.findIndex(
+    //           (item) => item.id === complemento.id
+    //         )
+    //         itemPedido.complementos[complementoIndex] = data
+    //         localStorage.setItem('sacola', JSON.stringify(sacolaStorage))
+    //       }
+    //     } catch (err) {
+    //       NotifyError('Erro ao editar complemento.', err)
+    //       console.log(err)
+    //     } finally {
+    //       isLoading.value = false
+    //     }
+    //   })
+    // }
 
     async function removerTodosPedidos(id) {
       try {
@@ -278,6 +424,7 @@ export const usePedidosClientesStore = defineStore(
       incrementQuantidadeItemPedido,
       decrementQuantidadeItemPedido,
       removerItemPedido,
+      sacola,
     }
   }
 )
