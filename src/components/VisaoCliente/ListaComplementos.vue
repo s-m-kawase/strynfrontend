@@ -14,6 +14,7 @@
       :title="complemento.nome"
       :img="complemento.foto"
       :price="complemento.preco"
+      :model="complemento.model"
       type="multiple"
       @update:model-value="(qnt) => handleClickItem({qnt, complemento_read_ID: complemento.id, preco: complemento.preco})"
       :quantidade-maxima="qntMaxima"

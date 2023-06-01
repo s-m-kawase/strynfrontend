@@ -1,5 +1,5 @@
 <template>
-  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="(e) => $emit('click:open', id,e)">
+  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="(e) => $emit('click:open', id, id_item_cardapio,e)">
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
       <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>
@@ -47,6 +47,7 @@ const { FMoney } = GLOBAL
 
 const props = defineProps({
   id: [Number, String],
+  id_item_cardapio: [Number, String],
   image: String,
   title: String,
   complementos: Array,

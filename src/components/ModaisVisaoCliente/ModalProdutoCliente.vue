@@ -113,7 +113,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, watch, provide } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
@@ -128,7 +128,6 @@ import useStripePayment from 'composables/useStripePayment'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OLoading from 'components/OLoading/OLoading.vue'
 
-const { itemSacola } = storeToRefs(useSacolaStore())
 const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
@@ -155,10 +154,13 @@ const currentProduct = ref({
   tamanho_fome: '',
   preco: 0,
   grupo_complemento_read: [],
+  qnt: 0,
   model: {
     qnt: 0,
   },
 })
+
+const quantidade = ref(1)
 
 const finalProductPrice = ref(0)
 const totalComplementos = ref(0)
@@ -170,6 +172,7 @@ const quantityProduct = ref(1)
 watch(
   () => itensComplementosArr.value,
   (v) => {
+    console.log(v)
     const reduceComplementos = v.reduce((acc, item) => {
       return acc + item.precoComplemento * item.quantidade
     }, 0)
@@ -185,7 +188,7 @@ watch(
   (v) => {
     if (!v) return
     finalProductPrice.value = Number(
-      currentProduct.value.preco * quantityProduct.value
+      currentProduct.value?.preco * quantityProduct.value
     )
   },
   { deep: true, immediate: true }
@@ -228,8 +231,8 @@ function updateQuantityProduct(value) {
 const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
+
 const getProduto = async (id) => {
-  console.log('abriu aqui mlkão', produtos.value)
   if (produtos.value.length) {
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)
@@ -247,11 +250,13 @@ const getProduto = async (id) => {
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
-  const exists = itensComplementosArr.value.find(
+  console.log(quantidade, 'quantidade')
+
+  const complementExists = itensComplementosArr.value.find(
     (item) => item.complemento === complementoID
   )
-  if (exists) {
-    exists.quantidade = quantidade
+  if (complementExists) {
+    complementExists.quantidade = quantidade
   } else {
     const newItem = {
       quantidade,

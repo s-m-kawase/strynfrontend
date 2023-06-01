@@ -13,7 +13,7 @@
         :close="closeModalPagamento"
       />
     
-      <ModalProduto
+      <ModalProdutoCliente
         v-if="stateModalProduto.id"
         :state="stateModalProduto"
         :open="openModalProduto"
@@ -63,7 +63,7 @@
 
 <script setup>
 import { provide, ref, inject, onMounted } from 'vue'
-import ModalProduto from 'src/components/ModaisVisaoCliente/ModalProduto.vue'
+import ModalProdutoCliente from 'src/components/ModaisVisaoCliente/ModalProdutoCliente.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
 import ModalCategoriaBusca from 'src/components/ModaisVisaoCliente/ModalCategoriaBusca.vue'
@@ -87,7 +87,7 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 
 const {getPedidoAtual} = usePedidosClientesStore();
-const {idPedido, sacola} = storeToRefs(usePedidosClientesStore());
+const {idPedido, sacola, pedidoAtual} = storeToRefs(usePedidosClientesStore());
 
 // const route = useRoute();
 // const router = useRouter();
@@ -282,15 +282,17 @@ function handleClickModalSacola(id) {
 
 onMounted(async () => {
   await getCliente();
+
   const id = Number(localStorage.getItem('idPedido'));
-  const sacolaObj= JSON.parse(localStorage.getItem('sacola'));
-  if(!id) return
+  if (!id) return;
+
   idPedido.value = id;
-  await getPedidoAtual(id)
-  if(!sacolaObj) return
-  sacola.value = sacolaObj;
-  
-})
+
+  await getPedidoAtual(id);
+  console.log(pedidoAtual.value, 'pedido atual');
+
+
+});
 </script>
 
 <style lang="sass" >

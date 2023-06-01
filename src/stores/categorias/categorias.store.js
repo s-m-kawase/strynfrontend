@@ -227,7 +227,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       const { data } = await api.patch(`${URLS.ordem_cardapio}${id}/`, {
         ordem: novaOrdem,
       })
-      console.log(data)
       return data
     } catch (e) {
       console.log(e)
@@ -237,7 +236,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   async function sendActualOrderCategory(url, dataObj) {
     try {
       const { data } = await api.post(`${url}`, dataObj)
-      console.log(data)
     } catch (err) {
       NotifyError(`Erro ao enviar a ordem das categorias: ${err}`)
     }
