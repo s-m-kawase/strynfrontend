@@ -46,6 +46,8 @@
 </template>
 
 <script setup>
+import {inject, watch} from 'vue';
+
 const props = defineProps({
   modelValue: {
     type: Number,
@@ -64,6 +66,7 @@ const props = defineProps({
 
 })
 const emit = defineEmits(['update:model-value'])
+
 
 function handleClick(e) {
   handleInputChange(1)

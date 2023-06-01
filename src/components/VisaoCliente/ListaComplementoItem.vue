@@ -54,6 +54,7 @@
       <InputNumberClienteComplemento
         class="absolute right-0 top-2/4 -translate-y-2/4"
         @update:model-value="handleClickInput"
+        :model="model"
         :model-value="modelValue"
         :disableAdd="qntMaxima"
       />
@@ -81,6 +82,10 @@ const props = defineProps({
   type: String,
   img: String,
   price: String,
+  model: {
+    type: Number,
+    default: 0,
+  },
   quantidadeMaxima: {
     required:true,
     type:Number,

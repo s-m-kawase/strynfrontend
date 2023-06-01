@@ -71,7 +71,7 @@
           </OButton>
         </div>
       </q-page-container>
-      <FooterMobile @openModalpedidoAtual="handleClickModalpedidoAtual" />
+      <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
   </q-dialog>
 </template>
@@ -106,7 +106,7 @@ const props = defineProps({
 })
 const slide = 'snap-start'
 
-function handleClickModalpedidoAtual() {
+function handleClickModalSacola() {
   modalSelecaoMesa.open()
 }
 
