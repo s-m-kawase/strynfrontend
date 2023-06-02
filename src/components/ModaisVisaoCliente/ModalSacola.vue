@@ -27,13 +27,7 @@
       ></SacolaResumo>
     </q-layout>
   </q-dialog>
-  <ModalProdutoClienteView
-    :state="stateModalProdutoClienteView"
-    :open="openModalProdutoClienteView"
-    :close="closeModalProdutoClienteView"
-    :heightFooter="false"
-  
-  />
+
 </template>
 
 <script setup>
@@ -43,16 +37,6 @@ import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
 import OButton from 'components/Button/OButton.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
-import ModalProdutoClienteView from 'src/components/ModaisVisaoCliente/ModalProdutoClienteView.vue';
-import useModal from 'composables/useModal';
-
-const {
-  state: stateModalProdutoClienteView,
-  open: openModalProdutoClienteView,
-  close: closeModalProdutoClienteView,
-  setState: setStateModalProdutoClienteView,
-} = useModal()
-
 
 
 const {
@@ -67,14 +51,7 @@ const { pedidoAtual,sacola, isLoading} = storeToRefs(usePedidosClientesStore())
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
 
-provide('modalProdutoClienteView', {
-  modalProdutoClienteView: {
-    state: stateModalProdutoClienteView,
-    open: openModalProdutoClienteView,
-    close: closeModalProdutoClienteView,
-    setState: setStateModalProdutoClienteView,
-  },
-})
+
 
 const props = defineProps({
   /**
@@ -87,14 +64,11 @@ const props = defineProps({
 })
 
 const { modalPagamento } = inject('modalPagamento')
-console.log(props.state, 'state')
+
 
 
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
-  
-
- 
 }
 
 function handleClickModalPagamento() {
