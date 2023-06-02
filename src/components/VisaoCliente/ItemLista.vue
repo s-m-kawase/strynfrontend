@@ -9,14 +9,14 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <q-btn class="border border-neutral-30 rounded-md p-6" @click="$emit('remover_item')">
+        <q-btn class="border border-neutral-30 rounded-md p-6"  >
           <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
         </q-btn>
       </div>
       <template v-if="complementos">
         <p
           class="text-paragraph-3 text-neutral-75"
-          v-for="{ complemento, quantidade } in complementos"
+          v-for="{ complemento, quantidade } in complementosFiltrados"
           :key="complemento"
         >
           {{ quantidade }}x {{ complemento }}
@@ -33,6 +33,7 @@
           :quantidade="quantidade"
           @increment="$emit('increment')"
           @decrement="$emit('decrement')"
+          @remover_item="$emit('remover_item')"
         />
       </div>
     </q-item-section>
@@ -42,7 +43,7 @@
 <script setup>
 import ButtonCounter from 'src/components/ButtonCounter/ButtonCounter.vue'
 import GLOBAL from 'src/utils/GLOBAL'
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 const { FMoney } = GLOBAL
 
 const props = defineProps({
@@ -57,6 +58,17 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['increment', 'decrement', 'remover_item', 'click:open'])
+
+const complementosFiltrados = computed(() => {
+  const complementosPorId = props.complementos.reduce((acc, complemento) => {
+    acc[complemento.id] = complemento;
+    return acc;
+  }, {});
+;
+  return Object.values(complementosPorId);
+});
+
+
 
 </script>
 
