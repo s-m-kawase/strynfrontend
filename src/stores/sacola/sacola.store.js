@@ -31,6 +31,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     }
     await novoItemPedido(produto, quantidadProduto, listaComplementos)
     await getPedidoAtual(idPedido.value)
+    listaComplementos = []
+
   }
 
   return {

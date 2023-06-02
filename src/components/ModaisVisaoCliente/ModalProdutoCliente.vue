@@ -160,8 +160,6 @@ const currentProduct = ref({
   },
 })
 
-const quantidade = ref(1)
-
 const finalProductPrice = ref(0)
 const totalComplementos = ref(0)
 
@@ -231,16 +229,18 @@ function updateQuantityProduct(value) {
 const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
-
 const getProduto = async (id) => {
-  if (produtos.value.length) {
-    const current = getCurrentProduct(id)
-    current && (currentProduct.value = current)
-  } else {
+  // if (produtos.value.length) {
+  //   const current = getCurrentProduct(id)
+  //   current && (currentProduct.value = current)
+  //   console.log("oi1")
+  // } else {
     await getProdutos()
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)
-  }
+    console.log("oi2")
+  
+
 }
 
 /**
@@ -250,8 +250,7 @@ const getProduto = async (id) => {
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
-  console.log(quantidade, 'quantidade')
-
+  console.log(quantidade, complementoID, precoComplemento, 'params')
   const complementExists = itensComplementosArr.value.find(
     (item) => item.complemento === complementoID
   )
@@ -295,16 +294,19 @@ function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
  * @description função que insere os produtos na sacola
  */
 function handleSubmitProduto() {
+  console.log(itensComplementosArr.value, 'itensComplementosArr')
   setSacola(
     currentProduct?.value,
     quantityProduct?.value,
     itensComplementosArr?.value
   )
   props.close()
+  itensComplementosArr.value = []
 }
 
 onMounted(async () => {
   await getProduto(props.state.id)
+  itensComplementosArr.value = []
   console.log(currentProduct.value, 'currentProduct')
 })
 </script>

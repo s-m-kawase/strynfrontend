@@ -128,7 +128,7 @@ import useStripePayment from 'composables/useStripePayment'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OLoading from 'components/OLoading/OLoading.vue'
 
-const {editarItemPedido} = usePedidosClientesStore()
+const { editarItemPedido } = usePedidosClientesStore()
 const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
 
 const emit = defineEmits(['click:close', 'update:model-value'])
@@ -175,11 +175,9 @@ const quantityProduct = ref(1)
 watch(
   () => itensComplementosArr.value,
   (v) => {
-    console.log(v)
     const reduceComplementos = v.reduce((acc, item) => {
       return acc + item.precoComplemento * item.quantidade
     }, 0)
-    console.log(reduceComplementos, 'reduceComplementos')
 
     totalComplementos.value = reduceComplementos
   },
@@ -234,45 +232,49 @@ function updateQuantityProduct(value) {
 const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
-const getCurrentProductOnCart = (id) =>
-  produtos.value.find((produto) => Number(produto.id) === Number(id))
+const setQuantidadeJaExistente = (qnt) => {
+  quantityProduct.value = qnt
+}
+
+const setQuantidadeComplementosJaExistente = (itemPedido) => {
+  currentProduct.value?.grupo_complemento_read.forEach((grupo) => {
+    grupo.complemento_read.forEach((complemento) => {
+      itemPedido.complementos.forEach((item) => {
+        console.log(item, 'item2222')
+      })
+      if (!itemPedido.complementos.length) return
+      const complementoDoCarrinho = itemPedido.complementos.find(
+        (item) => item.id === complemento.id
+      )
+
+      if (!complementoDoCarrinho) return
+
+      complemento.qnt = complementoDoCarrinho.quantidade
+    })
+  })
+}
 
 watch(
   () => props.state.data.id_item_pedido,
   (v) => {
     if (v) {
       const { id_item_pedido, id_produto, itemPedido } = props.state.data
-      const produtoDoCarrinho = getCurrentProductOnCart(id_produto)
-      quantityProduct.value = itemPedido.quantidade
+      const produtoDoCarrinho = getCurrentProduct(id_produto)
+
       currentProduct.value = produtoDoCarrinho
       currentProduct.value?.grupo_complemento_read.forEach((grupo) => {
-        grupo.complemento_read.forEach((complemento) => {
-          itemPedido.complementos.forEach((item) => {})
-          const complementoDoCarrinho = itemPedido.complementos.find(
-            (item) => item.id === complemento.id
-          )
-          if (!complementoDoCarrinho) return
-          complemento.qnt = complementoDoCarrinho.quantidade
-        })
+        grupo.complemento_read.forEach((complemento) => (complemento.qnt = 0))
       })
+      setQuantidadeJaExistente(itemPedido.quantidade)
+      if (!itemPedido.complementos.length) return
+      setQuantidadeComplementosJaExistente(itemPedido)
     } else {
-      quantityProduct.value = 1
-      currentProduct.value = getCurrentProduct(props.state.id)
+      currentProduct.value = ''
     }
   },
-  {immediate: true }
+  { immediate: true }
 )
 
-const getProduto = async (id) => {
-  if (produtos.value.length) {
-    const current = getCurrentProduct(id)
-    current && (currentProduct.value = current)
-  } else {
-    await getProdutos()
-    const current = getCurrentProduct(id)
-    current && (currentProduct.value = current)
-  }
-}
 
 /**
  * @description função que verifica se o complemento já existe no array de complementos
@@ -330,15 +332,24 @@ function handleSubmitProduto() {
     props.state.data.id_item_pedido,
     currentProduct.value.id,
     quantityProduct.value,
-    itensComplementosArr.value,
+    itensComplementosArr.value
   )
 
   props.close()
 }
 
+// watch(
+//   () => props.state.id,
+//   async (v) => {
+//     console.log('abriu o modal de produto cliente')
+//     await getProduto(props.state.id)
+//   }
+// )
+
 onMounted(async () => {
-  await getProduto(props.state.id)
-  console.log(currentProduct.value, 'currentProduct')
+  await getProdutos()
+  // await getProduto(props.state.id)
+  // console.log(currentProduct.value, 'currentProduct')
 })
 </script>
 

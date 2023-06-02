@@ -3,7 +3,7 @@
     clickable
     v-ripple
     href="#"
-    class="item-pedidoAtual border border-neutral-30"
+    class="item-sacola border border-neutral-30"
   >
     <q-item-section>
       <p class="text-neutral-75 text-paragraph-4">{{ subtitle }}</p>

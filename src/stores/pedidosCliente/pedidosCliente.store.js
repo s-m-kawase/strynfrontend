@@ -101,6 +101,38 @@ export const usePedidosClientesStore = defineStore(
      * @returns
      */
 
+    // async function novoItemPedido(
+    //   produto,
+    //   quantidadeProduto,
+    //   listaComplementos
+    // ) {
+    //   try {
+    //     isLoading.value = true
+    //     const { data } = await api.post(`${URLS.item_pedido}?no_loading`, {
+    //       item: produto.id,
+    //       quantidade: quantidadeProduto,
+    //       pedido: idPedido.value,
+    //       preco: produto.preco,
+    //     })
+    //     if (!data) return
+
+    //     // const existingItem = sacola.value.itens_read.find(
+    //     //   (item) => item.id_item_cardapio === data.item
+    //     // )
+    //     const id = data.id
+    //     console.log(listaComplementos, ' listaComplementos aqui em cima')
+    //     console.log(data, 'DATA')
+    //     if (listaComplementos.length > 0) {
+    //       await novoItemComplementoDoItemPedido(listaComplementos, id)
+    //     }
+    //     // await getPedidoAtual(idPedido.value)
+    //     NotifySucess('Item adicionado à sacola.')
+    //   } catch (err) {
+    //     return err
+    //   } finally {
+    //     isLoading.value = false
+    //   }
+    // }
     async function novoItemPedido(
       produto,
       quantidadeProduto,
@@ -115,13 +147,13 @@ export const usePedidosClientesStore = defineStore(
           preco: produto.preco,
         })
         if (!data) return
-        getPedidoAtual(idPedido.value)
 
-        const existingItem = sacola.value.itens_read.find(
-          (item) => item.id_item_cardapio === data.item
-        )
         const id = data.id
-        await novoItemComplementoDoItemPedido(listaComplementos, id)
+        if (listaComplementos.length > 0) {
+          for (const complemento of listaComplementos) {
+            await novoItemComplementoDoItemPedido(complemento, id)
+          }
+        }
         NotifySucess('Item adicionado à sacola.')
       } catch (err) {
         return err
@@ -133,6 +165,7 @@ export const usePedidosClientesStore = defineStore(
     watch(
       () => pedidoAtual.value,
       (v) => {
+        console.log('mudou')
         sacola.value = v
       }
     )
@@ -155,36 +188,16 @@ export const usePedidosClientesStore = defineStore(
           }
         )
         console.log(data, ' data')
-        NotifySucess('Quantidade alterada com sucesso!')
-        getPedidoAtual(idPedido.value)
+        console.log(listaComplementos, ' listaComplementos aqui em cima')
         const id = data.id
-        await novoItemComplementoDoItemPedido(listaComplementos, id)
+        if (listaComplementos.length > 0) {
+          for (const complemento of listaComplementos) {
+            await novoItemComplementoDoItemPedido(complemento, id)
+          }
+        }
+        getPedidoAtual(idPedido.value)
 
-        // // Verifica se complemento já existe no pedido atual
-        // listaComplementos.forEach(async (complemento) => {
-        //   const complementoExistente = itemPedido.value.complementos.find(
-        //     (item) => item.id === complemento.id
-        //   )
-
-        //   if (complementoExistente) {
-        //     // Se complemento já existe, soma a quantidade
-        //     const novaQuantidade =
-        //       complementoExistente.quantidade + complemento.quantidade
-        //     await api.patch(
-        //       `${URLS.complemento_pedido}${complementoExistente.id}/`,
-        //       {
-        //         quantidade: novaQuantidade,
-        //       }
-        //     )
-        //   } else {
-        //     // Se complemento não existe, cria um novo
-        //     await api.post(`${URLS.complemento_pedido}`, {
-        //       item_pedido: idItemPedido,
-        //       complemento: complemento.id,
-        //       quantidade: complemento.quantidade,
-        //     })
-        //   }
-        // })
+        NotifySucess('Item da sacola editado com sucesso!')
       } catch (err) {
         NotifyError('Erro ao alterar quantidade.', err)
       } finally {
@@ -192,120 +205,42 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
-    // async function editarItemPedido(
-    //   idItemPedido,
-    //   produto,
-    //   quantidadeProduto,
-    //   listaComplementos
-    // ) {
+    // async function editarComplementoDoItemPedido(complemento) {
     //   try {
     //     isLoading.value = true
     //     const { data } = await api.patch(
-    //       `${URLS.item_pedido}${idItemPedido}/`,
+    //       `${URLS.item_complemento}${complemento.id}/`,
     //       {
-    //         item: produto.id,
-    //         quantidade: quantidadeProduto,
-    //         pedido: idPedido.value,
-    //         preco: produto.preco,
+    //         quantidade: complemento.quantidade,
     //       }
     //     )
-    //     console.log(data, ' data')
-    //     NotifySucess('Quantidade alterada com sucesso!')
+    //     NotifySucess('Complemento do item atualizado com sucesso!')
     //     getPedidoAtual(idPedido.value)
-    //     const id = data.id
-    //     await NovoItemComplementoDoItemPedido(listaComplementos, id)
     //   } catch (err) {
-    //     NotifyError('Erro ao alterar quantidade.', err)
+    //     NotifyError('Erro ao editar complemento do item.', err)
     //   } finally {
     //     isLoading.value = false
     //   }
     // }
 
-    // async function editarItemPedido(produtoExistente) {
-    //   try {
-    //     isLoading.value = true
-    //     const { data } = await api.patch(
-    //       `${URLS.item_pedido}${produtoExistente.id}/`,
-    //       {
-    //         quantidade: produtoExistente.quantity,
-    //       }
-    //     )
-    //     NotifySucess('Pedido editado.')
-    //   } catch (err) {
-    //     console.log(err)
-    //     return err
-    //   } finally {
-    //     isLoading.value = false
-    //   }
-    // }
-
-    async function novoItemComplementoDoItemPedido(
-      listaComplementos,
-      idItemPedido
-    ) {
-      listaComplementos.forEach(async (complemento) => {
-        try {
-          isLoading.value = true
-          const { data } = await api.post(URLS.item_complemento, {
-            complemento: Number(complemento.complemento),
-            item_pedido: Number(idItemPedido),
-            quantidade: Number(complemento.quantidade),
-            preco: Number(complemento.preco),
-          })
-
-          if (data) {
-            const sacolaStorage = JSON.parse(localStorage.getItem('sacola'))
-            const itemPedido = sacolaStorage.itens_read.find(
-              (item) => item.id === idItemPedido
-            )
-            itemPedido.complementos.push(data)
-            localStorage.setItem('sacola', JSON.stringify(sacolaStorage))
-          }
-        } catch (err) {
-          NotifyError('Erro ao adicionar complemento.', err)
-          console.log(err)
-          return err
-        } finally {
-          isLoading.value = false
-        }
-      })
+    async function novoItemComplementoDoItemPedido(complemento, idItemPedido) {
+      if (!complemento) return
+      try {
+        isLoading.value = true
+        const { data } = await api.post(URLS.item_complemento, {
+          complemento: Number(complemento.complemento),
+          item_pedido: Number(idItemPedido),
+          quantidade: Number(complemento.quantidade),
+          preco: Number(complemento.preco),
+        })
+      } catch (err) {
+        NotifyError('Erro ao adicionar complemento.', err)
+        console.log(err)
+        return err
+      } finally {
+        isLoading.value = false
+      }
     }
-
-    // async function editarComplementosDoItemPedido(
-    //   listaComplementos,
-    //   idItemPedido
-    // ) {
-    //   listaComplementos.forEach(async (complemento) => {
-    //     try {
-    //       isLoading.value = true
-    //       const { data } = await api.patch(
-    //         `${URLS.item_complemento}${complemento.id}/`,
-    //         {
-    //           complemento: Number(complemento.complemento),
-    //           item_pedido: Number(idItemPedido),
-    //           quantidade: Number(complemento.quantidade),
-    //           preco: Number(complemento.preco),
-    //         }
-    //       )
-    //       if (data) {
-    //         const sacolaStorage = JSON.parse(localStorage.getItem('sacola'))
-    //         const itemPedido = sacolaStorage.itens_read.find(
-    //           (item) => item.id === idItemPedido
-    //         )
-    //         const complementoIndex = itemPedido.complementos.findIndex(
-    //           (item) => item.id === complemento.id
-    //         )
-    //         itemPedido.complementos[complementoIndex] = data
-    //         localStorage.setItem('sacola', JSON.stringify(sacolaStorage))
-    //       }
-    //     } catch (err) {
-    //       NotifyError('Erro ao editar complemento.', err)
-    //       console.log(err)
-    //     } finally {
-    //       isLoading.value = false
-    //     }
-    //   })
-    // }
 
     async function removerTodosPedidos(id) {
       try {
@@ -352,13 +287,15 @@ export const usePedidosClientesStore = defineStore(
       )
       try {
         if (item.quantidade >= 10) {
-          NotifyError('Quantidade máxima atingida.')
+          // NotifyError('Quantidade máxima atingida.')
           return
         }
-        const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
-          quantidade: item.quantidade + 1,
-        })
-        NotifySucess('Quantidade alterada com sucesso!')
+        const { data } = await api.patch(
+          `${URLS.item_pedido}${item.id}/?no_loading`,
+          {
+            quantidade: item.quantidade + 1,
+          }
+        )
         getPedidoAtual(idPedido.value)
       } catch (err) {
         NotifyError('Erro ao incrementar quantidade.', err)
@@ -372,13 +309,15 @@ export const usePedidosClientesStore = defineStore(
       )
       try {
         if (item.quantidade <= 1) {
-          NotifyError('Quantidade mínima atingida.')
+          // NotifyError('Quantidade mínima atingida.')
           return
         }
-        const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
-          quantidade: item.quantidade - 1,
-        })
-        NotifySucess('Quantidade alterada com sucesso!')
+        const { data } = await api.patch(
+          `${URLS.item_pedido}${item.id}/?no_loading`,
+          {
+            quantidade: item.quantidade - 1,
+          }
+        )
         getPedidoAtual(idPedido.value)
       } catch (err) {
         NotifyError('Erro ao decrementar quantidade.', err)

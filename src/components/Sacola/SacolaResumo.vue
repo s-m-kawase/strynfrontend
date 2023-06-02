@@ -75,14 +75,13 @@ import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 
+
 import GLOBAL from 'utils/GLOBAL'
 
 const pedidoAtual = inject('pedidoAtual')
 const isLoading = inject('isLoading')
-
-const { FMoney } = GLOBAL
-
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
+const { FMoney } = GLOBAL
 
 
 const props = defineProps({
@@ -110,9 +109,14 @@ const setFoto = (imgPath) => {
 
 
 function handleClickModalProduto(id,id_item_cardapio, event) {
-  const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id_item_cardapio === id_item_cardapio)
+  console.log(id, id_item_cardapio, 'AQUI ESTÁ')
+
+  const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id === id)
+
+  console.log(itemPedido, 'AQUI ESTÁ O ITEM PEDIDO')
   if (!event.target.closest('.q-btn')) {
-    modalProdutoClienteView.open({ id: id_item_cardapio, data: { id_item_pedido: id, id_produto: id_item_cardapio, itemPedido} })
+
+    modalProdutoClienteView.open({data: { id_item_pedido: itemPedido.id, id_produto: id_item_cardapio, itemPedido} })
     } else {
       event.stopPropagation(); 
     }
