@@ -1,5 +1,7 @@
 <template>
   <div class="cozinha-page-container">
+    {{ pedidosCliente.itens_read }}
+    {{ statusPedido }}
     <div class="main-container">
       <div class="tabs flex items-center mt-20">
         <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'fila'}" @click="handleClickTab('fila')">Na fila</OButton>
@@ -8,7 +10,7 @@
       </div>
       <div class="mt-24">
         <Carousel v-bind="settings">
-          <Slide v-for="pedido in pedidos" :key="pedido.id">
+          <Slide v-for="pedido in pedidosCliente" :key="pedido.id">
             <CardCozinha :pedido="pedido" class="w-full" />
           </Slide>
         </Carousel>
@@ -18,12 +20,21 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
-
+import { useCozinhaStore } from 'stores/cozinha/cozinha.store'
 import 'vue3-carousel/dist/carousel.css'
 import OButton from 'components/Button/OButton.vue'
+import { storeToRefs } from 'pinia'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+
+
+const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore());
+
+const {getPedidosCliente} = usePedidosClientesStore();
+
+
 const settings = {
   itemsToShow: 1.2,
   snapAlign: 'center',
@@ -252,7 +263,14 @@ const activeTab = ref('fila');
 
 function handleClickTab(tab){
   activeTab.value = tab;
+  statusPedido.value = tab;
 }
+
+
+onMounted(()=>{
+  getPedidosCliente();
+  statusPedido.value = activeTab.value;
+})
 </script>
 
 <style lang="sass">

@@ -3,9 +3,10 @@
     <div
       class="titulo  "
     >
-      <h3 class="text-caps-3">{{status}}</h3>
+      <h3 class="text-caps-3">A Preparar</h3>
     </div>
-    <ItemToDo v-for="item in itens" :key="item.id" :item="item" />
+    {{ itens }}
+    <ItemToDo :item="item" />
   </q-list>
 </template>
 
@@ -15,7 +16,7 @@ import {ref} from 'vue';
 import ItemToDo from './ItemToDo.vue';
 
 const props = defineProps({
-  itens: {
+  item: {
     type: Array,
     required: true
   },

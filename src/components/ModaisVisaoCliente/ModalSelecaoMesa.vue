@@ -7,7 +7,6 @@
     :seamless="false"
     :full-width="true"
     position="bottom"
-    
     class="h-full"
     @update:model-value="close()"
   >
@@ -35,6 +34,7 @@
             v-model="mesa_selecionada"
             :label="mesa.nome"
             class="justify-between w-full"
+            @update:model-value="emit('update:mesa_selecionada', mesa_selecionada)"
           ></o-radio>
         </q-item>
       </div>

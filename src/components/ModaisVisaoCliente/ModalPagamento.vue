@@ -14,12 +14,13 @@
       <HeaderMobile title="Sacola" :showButton="true" @click:close="close()" />
       <q-form ref="form" @submit.prevent="submitAForm">
         <q-list
+          v-if="sacola"
           class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
         >
           <ItemSacola
             subtitle="Nº da sua mesa"
-            title="-"
-            buttonMessage="Selecione"
+            :title="sacola.numero_mesa"
+            :buttonMessage="sacola.numero_mesa ? 'Alterar':'Selecione'"
             :showIcon="false"
             @click="handleClickModalMesa"
           />
@@ -29,7 +30,7 @@
             :showIcon="true"
           />
           <CardResumoValores
-            :subtotal="sacola?.subtotal"
+            :subtotal="sacola.subtotal"
             :total="sacola.total"
           />
 
@@ -81,6 +82,13 @@
     :open="openModalFormaPagamento"
     :close="closeModalFormaPagamento"
   />
+
+  <ModalSelecaoMesa
+    :state="stateModalSelecaoMesa"
+    :open="openModalSelecaoMesa"
+    :close="closeModalSelecaoMesa"
+    @update:mesa_selecionada="handleMesaSelecionada"
+  />
 </template>
 
 <script setup>
@@ -94,15 +102,20 @@ import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
+import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
 const formaPagamento = ref(null)
 
-const { modalSelecaoMesa } = inject('modalSelecaoMesa')
-const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
+// const mesaSelecionada = inject('mesaSelecionada')
+
+const { editarMesaPedido } = usePedidosClientesStore()
+const { idPedido } = storeToRefs(usePedidosClientesStore())
+const { sacola } = storeToRefs(useSacolaStore())
 
 provide('formaPagamento', formaPagamento)
 
@@ -118,12 +131,30 @@ const props = defineProps({
   close: { type: Function, required: true },
   heightFooter: { type: Boolean, default: true },
 })
+const mesaSelecionada = ref(null)
+
+const mesas = ref([
+  {
+    id: 0,
+    nome: 'Mesa 1',
+    numero: 1,
+  },
+  {
+    id: 1,
+    nome: 'Mesa 2',
+    numero: 2,
+  },
+  {
+    id: 2,
+    nome: 'Mesa 3',
+    numero: 3,
+  },
+])
 
 async function submitAForm() {
-
   try {
     const { data } = await api.get(
-      `${process.env.API_URL}pedido/${sacola.value.id}/create_checkout_session/`,
+      `${process.env.API_URL}pedido/${sacola.value.id}/create_checkout_session/`
     )
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,
@@ -140,6 +171,13 @@ const {
   setState: setStateModalFormaPagamento,
 } = useModal()
 
+const {
+  state: stateModalSelecaoMesa,
+  open: openModalSelecaoMesa,
+  close: closeModalSelecaoMesa,
+  setState: setStateModalSelecaoMesa,
+} = useModal()
+
 provide('modalFormaPagamento', {
   modalFormaPagamento: {
     state: stateModalFormaPagamento,
@@ -149,12 +187,28 @@ provide('modalFormaPagamento', {
   },
 })
 
+provide('modalSelecaoMesa', {
+  modalSelecaoMesa: {
+    state: stateModalSelecaoMesa,
+    open: openModalSelecaoMesa,
+    close: closeModalSelecaoMesa,
+    setState: setStateModalSelecaoMesa,
+  },
+})
+
+setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
+
 function handleClickModalMesa() {
-  modalSelecaoMesa.open()
+  openModalSelecaoMesa()
 }
 
 function handleClickFormaPagamento() {
   openModalFormaPagamento()
+}
+
+async function handleMesaSelecionada(value) {
+  mesaSelecionada.value = value
+  await editarMesaPedido(idPedido.value, mesaSelecionada.value)
 }
 
 onMounted(async () => {

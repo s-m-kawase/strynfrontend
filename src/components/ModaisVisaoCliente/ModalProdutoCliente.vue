@@ -117,24 +117,23 @@ import { ref, computed, onMounted, watch, provide } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
-import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import useStripePayment from 'composables/useStripePayment'
-import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OLoading from 'components/OLoading/OLoading.vue'
 
-const { itensComplementosArr } = storeToRefs(usePedidosClientesStore())
+
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
 const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
 const { setSacola } = useSacolaStore()
+const { itensComplementosArr } = storeToRefs(useSacolaStore())
 
 const props = defineProps({
   /**

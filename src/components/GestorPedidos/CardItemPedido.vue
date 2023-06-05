@@ -1,7 +1,7 @@
 <template>
   <q-item class="card-pedido transition-all" clickable :active="active" active-class="active" @click="$emit('cliquePedido', pedido.id)">
     <q-item-section >
-      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">{{pedido.cliente_read.cliente.nome_cliente}}</q-item-label>
+      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">{{pedido?.cliente_read.cliente?.nome_cliente}}</q-item-label>
       <q-item-label caption
         >
         <div class="flex items-center flex-nowrap mt-10">

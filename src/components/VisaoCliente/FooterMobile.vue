@@ -1,29 +1,33 @@
 <template>
   <q-footer
     bordered
-    class="bg-white text-primary lg:max-w-[350px] lg:mx-auto "
+    class="bg-white text-primary lg:max-w-[350px] lg:mx-auto"
     ref="footer"
   >
     <q-list bordered separator v-if="sacola?.itens_read?.length">
-      <q-item clickable v-ripple :active="active" class="bg-primary-pure py-12">
-        <q-item-section class="qtd_itens" side>
+      <q-item
+        clickable
+        v-ripple
+        :active="active"
+        class="bg-primary-pure py-12"
+        @click="$emit('openModalSacola', sacola.id)"
+      >
+        <q-item-section class="qtd_itens mr-16" side>
           <div class="circle">
             <p class="text-caps-4">{{ sacola.itens_read.length }}</p>
           </div>
 
           <q-icon size="1.5rem" name="svguse:/icons.svg#icon-shopping"></q-icon>
         </q-item-section>
-        <q-item-section
-          class="flex justify-center"
-          @click="$emit('openModalSacola', sacola.id)"
-        >
+        <q-item-section class="flex justify-center">
           <p class="text-white text-paragraph-3 !font-normal text-center">
             Ver sacola
           </p>
         </q-item-section>
         <q-item-section class="!text-white" side>
           <p class="valor_final text-paragraph-8">
-            <span class="text-paragraph-4">R$ </span>{{ FMoney(sacola.subtotal) }}
+            <span class="text-paragraph-4">R$ </span
+            >{{ FMoney(sacola.subtotal) }}
           </p>
         </q-item-section>
       </q-item>
@@ -42,7 +46,7 @@
         icon="svguse:/icons.svg#icon-home"
         to="/cliente/visao-geral"
       />
-      <ItemMenu
+      <!-- <ItemMenu
         title="Buscar"
         name="buscar"
         icon="svguse:/icons.svg#icon-search"
@@ -59,7 +63,7 @@
         name="perfil"
         icon="svguse:/icons.svg#icon-user"
         to="/cliente/perfil"
-      />
+      /> -->
     </q-tabs>
   </q-footer>
 </template>
@@ -68,13 +72,15 @@
 import { ref, computed, onMounted, watch, onUpdated } from 'vue'
 import { setCssVar } from 'quasar'
 import ItemMenu from 'src/components/VisaoCliente/ItemMenu.vue'
-import {usePedidosClientesStore} from 'stores/pedidosCliente/pedidosCliente.store'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'utils/GLOBAL'
 
 const { FMoney } = GLOBAL
 
-const { pedidoAtual, sacola } = storeToRefs(usePedidosClientesStore());
+const { pedidoAtual } = storeToRefs(usePedidosClientesStore())
+const { sacola } = storeToRefs(useSacolaStore())
 
 const footer = ref(null)
 const menuTab = ref('inicio')

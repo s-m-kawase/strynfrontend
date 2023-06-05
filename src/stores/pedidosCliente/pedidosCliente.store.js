@@ -20,12 +20,12 @@ export const usePedidosClientesStore = defineStore(
       preco: null,
     })
 
-    const sacola = ref({})
-
-    const itensComplementosArr = ref([])
-
     const { cliente } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
+
+    /**
+     * @summary Busca todos os pedidos do cliente
+     */
 
     async function getPedidosCliente() {
       try {
@@ -39,6 +39,10 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
+    /**
+     * @summary Busca um pedido do cliente
+     * @param {*} id
+     */
     async function getSinglePedidoCliente(id) {
       try {
         isLoading.value = true
@@ -72,6 +76,10 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
+    /**
+     * @summary Cria um novo pedido
+     */
+
     async function novoPedido() {
       try {
         isLoading.value = true
@@ -93,164 +101,20 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
-    /**
-     *
-     * @param {*} produto
-     * @param {*} quantidadeProduto
-     * @param {*} listaComplementos
-     * @returns
-     */
-
-    // async function novoItemPedido(
-    //   produto,
-    //   quantidadeProduto,
-    //   listaComplementos
-    // ) {
-    //   try {
-    //     isLoading.value = true
-    //     const { data } = await api.post(`${URLS.item_pedido}?no_loading`, {
-    //       item: produto.id,
-    //       quantidade: quantidadeProduto,
-    //       pedido: idPedido.value,
-    //       preco: produto.preco,
-    //     })
-    //     if (!data) return
-
-    //     // const existingItem = sacola.value.itens_read.find(
-    //     //   (item) => item.id_item_cardapio === data.item
-    //     // )
-    //     const id = data.id
-    //     console.log(listaComplementos, ' listaComplementos aqui em cima')
-    //     console.log(data, 'DATA')
-    //     if (listaComplementos.length > 0) {
-    //       await novoItemComplementoDoItemPedido(listaComplementos, id)
-    //     }
-    //     // await getPedidoAtual(idPedido.value)
-    //     NotifySucess('Item adicionado à sacola.')
-    //   } catch (err) {
-    //     return err
-    //   } finally {
-    //     isLoading.value = false
-    //   }
-    // }
-    async function novoItemPedido(
-      produto,
-      quantidadeProduto,
-      listaComplementos
-    ) {
+    async function editarMesaPedido(id, mesa) {
+      console.log(id, 'id', mesa, 'mesa')
       try {
         isLoading.value = true
-        const { data } = await api.post(`${URLS.item_pedido}?no_loading`, {
-          item: produto.id,
-          quantidade: quantidadeProduto,
-          pedido: idPedido.value,
-          preco: produto.preco,
+        const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
+          numero_mesa: mesa,
         })
-        if (!data) return
-
-        const id = data.id
-        if (listaComplementos.length > 0) {
-          for (const complemento of listaComplementos) {
-            await novoItemComplementoDoItemPedido(complemento, id)
-          }
+        if (data) {
+          NotifySucess('Mesa alterada com sucesso.')
+          getPedidoAtual(id)
         }
-        NotifySucess('Item adicionado à sacola.')
       } catch (err) {
-        return err
-      } finally {
-        isLoading.value = false
-      }
-    }
-
-    watch(
-      () => pedidoAtual.value,
-      (v) => {
-        console.log('mudou')
-        sacola.value = v
-      }
-    )
-
-    async function editarItemPedido(
-      idItemPedido,
-      produto,
-      quantidadeProduto,
-      listaComplementos
-    ) {
-      try {
-        isLoading.value = true
-        const { data } = await api.patch(
-          `${URLS.item_pedido}${idItemPedido}/`,
-          {
-            item: produto.id,
-            quantidade: quantidadeProduto,
-            pedido: idPedido.value,
-            preco: produto.preco,
-          }
-        )
-        console.log(data, ' data')
-        console.log(listaComplementos, ' listaComplementos aqui em cima')
-        const id = data.id
-        if (listaComplementos.length > 0) {
-          for (const complemento of listaComplementos) {
-            await novoItemComplementoDoItemPedido(complemento, id)
-          }
-        }
-        getPedidoAtual(idPedido.value)
-
-        NotifySucess('Item da sacola editado com sucesso!')
-      } catch (err) {
-        NotifyError('Erro ao alterar quantidade.', err)
-      } finally {
-        isLoading.value = false
-      }
-    }
-
-    // async function editarComplementoDoItemPedido(complemento) {
-    //   try {
-    //     isLoading.value = true
-    //     const { data } = await api.patch(
-    //       `${URLS.item_complemento}${complemento.id}/`,
-    //       {
-    //         quantidade: complemento.quantidade,
-    //       }
-    //     )
-    //     NotifySucess('Complemento do item atualizado com sucesso!')
-    //     getPedidoAtual(idPedido.value)
-    //   } catch (err) {
-    //     NotifyError('Erro ao editar complemento do item.', err)
-    //   } finally {
-    //     isLoading.value = false
-    //   }
-    // }
-
-    async function novoItemComplementoDoItemPedido(complemento, idItemPedido) {
-      if (!complemento) return
-      try {
-        isLoading.value = true
-        const { data } = await api.post(URLS.item_complemento, {
-          complemento: Number(complemento.complemento),
-          item_pedido: Number(idItemPedido),
-          quantidade: Number(complemento.quantidade),
-          preco: Number(complemento.preco),
-        })
-      } catch (err) {
-        NotifyError('Erro ao adicionar complemento.', err)
+        NotifyError('Erro ao alterar mesa.', err)
         console.log(err)
-        return err
-      } finally {
-        isLoading.value = false
-      }
-    }
-
-    async function removerTodosPedidos(id) {
-      try {
-        isLoading.value = true
-        const { data } = await api.delete(`${URLS.pedidos}${id}`)
-        NotifySucess('Pedido removido.')
-        getPedidoAtual(id)
-      } catch (err) {
-        console.log(err)
-        return err
       } finally {
         isLoading.value = false
       }
@@ -268,61 +132,9 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual.value = value
     }
 
-    async function removerItemPedido(id) {
-      try {
-        isLoading.value = true
-        const { data } = await api.delete(`${URLS.item_pedido}${id}`)
-        NotifySucess('Item removido.')
-        getPedidoAtual(idPedido.value)
-      } catch (err) {
-        NotifyError('Erro ao remover item.', err)
-        console.log(err)
-      }
-    }
-
-    async function incrementQuantidadeItemPedido(idProduto) {
-      if (!pedidoAtual.value) return
-      const item = pedidoAtual.value.itens_read.find(
-        (item) => item.id === idProduto
-      )
-      try {
-        if (item.quantidade >= 10) {
-          // NotifyError('Quantidade máxima atingida.')
-          return
-        }
-        const { data } = await api.patch(
-          `${URLS.item_pedido}${item.id}/?no_loading`,
-          {
-            quantidade: item.quantidade + 1,
-          }
-        )
-        getPedidoAtual(idPedido.value)
-      } catch (err) {
-        NotifyError('Erro ao incrementar quantidade.', err)
-      }
-    }
-
-    async function decrementQuantidadeItemPedido(idProduto) {
-      if (!pedidoAtual.value) return
-      const item = pedidoAtual.value.itens_read.find(
-        (item) => item.id === idProduto
-      )
-      try {
-        if (item.quantidade <= 1) {
-          // NotifyError('Quantidade mínima atingida.')
-          return
-        }
-        const { data } = await api.patch(
-          `${URLS.item_pedido}${item.id}/?no_loading`,
-          {
-            quantidade: item.quantidade - 1,
-          }
-        )
-        getPedidoAtual(idPedido.value)
-      } catch (err) {
-        NotifyError('Erro ao decrementar quantidade.', err)
-      }
-    }
+    /**
+     * @summary Separar os pedidos por mês
+     */
 
     const pedidosPorMes = computed(() => {
       if (!pedidosCliente.value) return
@@ -330,7 +142,7 @@ export const usePedidosClientesStore = defineStore(
       // Iterar sobre os pedidos
       pedidosCliente.value.forEach((pedido) => {
         const dataCriacao = new Date(pedido.data_criacao)
-        const mes = dataCriacao.getMonth() // +1 porque os meses são indexados a partir de zero
+        const mes = dataCriacao.getMonth()
 
         // Verificar se o mês já existe no objeto pedidosPorMes
         if (!pedidosPorMes[mes]) {
@@ -348,22 +160,14 @@ export const usePedidosClientesStore = defineStore(
       getPedidosCliente,
       getPedidoAtual,
       getSinglePedidoCliente,
-      editarItemPedido,
       novoPedido,
-      novoItemPedido,
-      novoItemComplementoDoItemPedido,
       isLoading,
       pedidosCliente,
       pedidosPorMes,
       singlePedidoCliente,
       idPedido,
       pedidoAtual,
-      itensComplementosArr,
-      removerTodosPedidos,
-      incrementQuantidadeItemPedido,
-      decrementQuantidadeItemPedido,
-      removerItemPedido,
-      sacola,
+      editarMesaPedido,
     }
   }
 )

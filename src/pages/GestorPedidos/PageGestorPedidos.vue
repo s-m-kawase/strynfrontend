@@ -11,6 +11,7 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
+
             <CardItemPedido
               v-for="pedido in pedidos"
               :pedido="pedido"
