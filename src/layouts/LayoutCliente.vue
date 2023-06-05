@@ -27,13 +27,9 @@
       :state="stateModalCategoriaBusca"
       :open="openModalCategoriaBusca"
       :close="closeModalCategoriaBusca"
+
     />
 
-    <ModalSelecaoMesa
-      :state="stateModalSelecaoMesa"
-      :open="openModalSelecaoMesa"
-      :close="closeModalSelecaoMesa"
-    />
 
     <ModalNotificacoes
       :state="stateModalNotificacoes"
@@ -41,11 +37,7 @@
       :close="closeModalNotificacoes"
     />
 
-    <ModalHistorico
-      :state="stateModalHistorico"
-      :open="openModalHistorico"
-      :close="closeModalHistorico"
-    />
+
 
     <ModalTermos
       :state="stateModalTermos"
@@ -65,6 +57,12 @@
       :heightFooter="false"
     />
 
+    <ModalHistorico
+    :state="stateModalHistorico"
+    :open="openModalHistorico"
+    :close="closeModalHistorico"
+  />
+
     <FooterMobile @openModalSacola="handleClickModalSacola" />
   </q-layout>
 </template>
@@ -75,7 +73,6 @@ import ModalProdutoCliente from 'src/components/ModaisVisaoCliente/ModalProdutoC
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
 import ModalCategoriaBusca from 'src/components/ModaisVisaoCliente/ModalCategoriaBusca.vue'
-import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import ModalPedidoCliente from 'src/components/ModaisVisaoCliente/ModalPedidoCliente.vue'
 import ModalNotificacoes from 'components/ModaisVisaoCliente/ModalNotificacoes.vue'
 import ModalHistorico from 'components/ModaisVisaoCliente/ModalHistorico.vue'
@@ -92,32 +89,13 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola, pedidoAtual } = storeToRefs(usePedidosClientesStore())
-
-// const route = useRoute();
-// const router = useRouter();
-
-// console.log(router.currentRoute.value);
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
-const mesas = ref([
-  {
-    id: 0,
-    nome: 'Mesa 1',
-    numero: 1,
-  },
-  {
-    id: 1,
-    nome: 'Mesa 2',
-    numero: 2,
-  },
-  {
-    id: 2,
-    nome: 'Mesa 3',
-    numero: 3,
-  },
-])
+
 
 const { produtos } = storeToRefs(useHomeClienteStore())
+
+
 
 const {
   state: stateModalProduto,
@@ -147,12 +125,7 @@ const {
   setState: setModalCategoriaBusca,
 } = useModal()
 
-const {
-  state: stateModalSelecaoMesa,
-  open: openModalSelecaoMesa,
-  close: closeModalSelecaoMesa,
-  setState: setStateModalSelecaoMesa,
-} = useModal()
+
 
 const {
   state: stateModalNotificacoes,
@@ -195,7 +168,7 @@ setStateModalProduto({ name: 'modal_produto' })
 setStateModalSacola({ name: 'modal_sacola', data: { sacola } })
 setStateModalPagamento({ data: { sacola } })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
-setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
+
 setStateModalHistorico({ name: 'modal_historico' })
 
 provide('modalProduto', {
@@ -225,14 +198,7 @@ provide('modalCategoriaBusca', {
   },
 })
 
-provide('modalSelecaoMesa', {
-  modalSelecaoMesa: {
-    state: stateModalSelecaoMesa,
-    open: openModalSelecaoMesa,
-    close: closeModalSelecaoMesa,
-    setState: setStateModalSelecaoMesa,
-  },
-})
+
 
 provide('modalNotificacoes', {
   modalNotificacoes: {
@@ -295,6 +261,7 @@ provide('produtos', produtos)
 function handleClickModalSacola(id) {
   openModalSacola({ id })
 }
+
 
 onMounted(async () => {
   await getCliente()

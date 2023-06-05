@@ -3,7 +3,7 @@
     clickable
     v-ripple
     href="#"
-    class="item-sacola border border-neutral-30"
+    class="item-sacola border border-neutral-30 bg-white" 
   >
     <q-item-section>
       <p class="text-neutral-75 text-paragraph-4">{{ subtitle }}</p>
@@ -29,7 +29,7 @@ import OButton from 'src/components/Button/OButton.vue'
 const props = defineProps({
   id: [Number, String],
   subtitle: String,
-  title: String,
+  title: [String, Number],
   buttonMessage: String,
   showIcon: Boolean,
 })

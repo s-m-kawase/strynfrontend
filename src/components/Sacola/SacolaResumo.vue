@@ -79,17 +79,19 @@ import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 import GLOBAL from 'utils/GLOBAL'
 
 const pedidoAtual = inject('pedidoAtual')
+const sacola = inject('sacola');
 const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
 const { FMoney } = GLOBAL
 
 
-const props = defineProps({
-  sacola: {
-    type: Object,
-    default: () => {},
-  },
-})
+
+// const props = defineProps({
+//   sacola: {
+//     type: Object,
+//     default: () => {},
+//   },
+// })
 
 const emit = defineEmits([
   'openModalPagamento',

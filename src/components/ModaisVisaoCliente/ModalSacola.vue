@@ -19,7 +19,6 @@
       />
 
       <SacolaResumo
-        :sacola="sacola"
         @openModalPagamento="handleClickModalPagamento"
         @increment="handleClickIncrement"
         @decrement="handleClickDecrement"
@@ -31,25 +30,30 @@
 </template>
 
 <script setup>
+import { storeToRefs } from 'pinia'
 import { inject, ref, onMounted, provide } from 'vue'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import {useSacolaStore} from 'stores/sacola/sacola.store'
+import OButton from 'components/Button/OButton.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
-import OButton from 'components/Button/OButton.vue'
-import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { storeToRefs } from 'pinia'
 
 
 const {
   removerTodosPedidos,
   decrementQuantidadeItemPedido,
   incrementQuantidadeItemPedido,
-} = usePedidosClientesStore()
+} = useSacolaStore()
 
-const {removerItemPedido} = usePedidosClientesStore();
-const { pedidoAtual,sacola, isLoading} = storeToRefs(usePedidosClientesStore())
+const {removerItemPedido } = useSacolaStore();
+const { pedidoAtual,isLoading} = storeToRefs(usePedidosClientesStore())
+
+const {sacola} = storeToRefs(useSacolaStore())
+
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
+provide('sacola', sacola)
 
 
 
