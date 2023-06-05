@@ -7,7 +7,7 @@
     </q-item-section>
     <q-item-section>
       <q-item-label class="item-todo_title text-paragraph-2 text-neutral-100"
-        >{{item.nome}}</q-item-label
+        >{{item.item}}</q-item-label
       >
     </q-item-section>
   </q-item>

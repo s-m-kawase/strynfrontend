@@ -11,7 +11,7 @@
     </div>
   </q-header>
 
-  <q-page-container>
+  <q-page-container class="mt-40">
     <q-page>
       <q-page-sticky
         position="top"
@@ -33,7 +33,7 @@
           </template>
         </OTabs>
       </q-page-sticky>
-      <section class="produtos pt-40">
+      <section class="produtos ">
         <template
           v-for="({ produtos, categoria }, index) in categoriaComProdutos"
           :key="categoria.categoria_read.id"
