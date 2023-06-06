@@ -30,6 +30,7 @@
         cancel
         primary
         v-if="pedido.status_pedido === 'Em preparo'"
+        @click="$emit('atualizar-status', pedido.id, 'Cancelado')"
         >Cancelar pedido</OButton
       >
       <OButton
@@ -40,6 +41,7 @@
           pedido.status_pedido === 'Concluído' ||
           pedido.status_pedido === 'Em preparo'
         "
+        @click="$emit('atualizar-status', pedido.id, 'Concluído')"
         >Concluir pedido</OButton
       >
       <OButton
@@ -47,15 +49,12 @@
         class="w-full"
         secondary
         v-if="pedido.status_pedido === 'Pago'"
+        @click="$emit('atualizar-status', pedido.id, 'Em preparo')"
         >Começar</OButton
       >
     </q-card-actions>
     <template v-if="pedido.itens_read">
-      <CardToDo
-        v-for="item in pedido.itens_read"
-        :key="item.id"
-        :item="item"
-      />
+      <CardToDo v-for="item in pedido.itens_read" :key="item.id" :item="item" />
     </template>
   </q-card>
 </template>
@@ -72,6 +71,8 @@ const props = defineProps({
     required: true,
   },
 })
+
+const emit = defineEmits(['atualizar-status'])
 </script>
 
 <style lang="sass" scoped>

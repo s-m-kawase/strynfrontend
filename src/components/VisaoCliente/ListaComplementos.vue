@@ -30,13 +30,13 @@
     />
   </section>
 
-  <!-- <ItemListaCompĺemento
+  <ItemListaCompĺemento
       :model-value="model"
       @update:model-value="(value) => (model = value)"
     value="2"
       title="1° Mal passada"
       type="single"
-    /> -->
+    />
 </template>
 
 <script setup>

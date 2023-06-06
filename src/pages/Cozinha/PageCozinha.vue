@@ -11,7 +11,7 @@
       <div class="mt-24">
         <Carousel v-bind="settings">
           <Slide v-for="pedido in pedidosCliente" :key="pedido.id">
-            <CardCozinha :pedido="pedido" class="w-full" />
+            <CardCozinha :pedido="pedido" class="w-full" @atualizar-status="handleClickButtonPedido" />
           </Slide>
         </Carousel>
       </div>
@@ -31,6 +31,8 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore());
+
+const {atualizarStatusPedido} = useCozinhaStore();
 
 const {getPedidosCliente} = usePedidosClientesStore();
 
@@ -264,6 +266,11 @@ const activeTab = ref('fila');
 function handleClickTab(tab){
   activeTab.value = tab;
   statusPedido.value = tab;
+}
+
+function handleClickButtonPedido(id, val){
+  console.log(id,val)
+  atualizarStatusPedido(id, val);
 }
 
 
