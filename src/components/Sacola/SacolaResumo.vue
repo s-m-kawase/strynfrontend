@@ -27,8 +27,6 @@
     </q-item>
   </q-list>
 
-
-  
   <NaoEncontrado
     v-else-if="!sacola?.itens_read?.length && !isLoading"
     class="h-screen"
@@ -75,16 +73,13 @@ import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 
-
 import GLOBAL from 'utils/GLOBAL'
 
 const pedidoAtual = inject('pedidoAtual')
-const sacola = inject('sacola');
+const sacola = inject('sacola')
 const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
 const { FMoney } = GLOBAL
-
-
 
 // const props = defineProps({
 //   sacola: {
@@ -109,20 +104,23 @@ const setFoto = (imgPath) => {
   }
 }
 
-
-function handleClickModalProduto(id,id_item_cardapio, event) {
+function handleClickModalProduto(id, id_item_cardapio, event) {
   console.log(id, id_item_cardapio, 'AQUI ESTÁ')
 
   const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id === id)
 
   console.log(itemPedido, 'AQUI ESTÁ O ITEM PEDIDO')
   if (!event.target.closest('.q-btn')) {
-
-    modalProdutoClienteView.open({data: { id_item_pedido: itemPedido.id, id_produto: id_item_cardapio, itemPedido} })
-    } else {
-      event.stopPropagation(); 
-    }
-
+    modalProdutoClienteView.open({
+      data: {
+        id_item_pedido: itemPedido.id,
+        id_produto: id_item_cardapio,
+        itemPedido,
+      },
+    })
+  } else {
+    event.stopPropagation()
+  }
 }
 
 const slide = 'snap-start'

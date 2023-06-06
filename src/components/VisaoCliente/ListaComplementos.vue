@@ -15,19 +15,28 @@
       :img="complemento.foto"
       :price="complemento.preco"
       :model="complemento.model"
+      :qntMaxima="qntMaxima"
+      :quantidadeTotalAdicionada="quantidadeTotalAdicionada"
       type="multiple"
-      @update:model-value="(qnt) => handleClickItem({qnt, complemento_read_ID: complemento.id, preco: complemento.preco})"
+      @update:model-value="
+        (qnt) =>
+          handleClickItem({
+            qnt,
+            complemento_read_ID: complemento.id,
+            preco: complemento.preco,
+          })
+      "
       :quantidade-maxima="qntMaxima"
     />
   </section>
 
-  <!-- <ItemListaCompĺemento
+  <ItemListaCompĺemento
       :model-value="model"
       @update:model-value="(value) => (model = value)"
     value="2"
       title="1° Mal passada"
       type="single"
-    /> -->
+    />
 </template>
 
 <script setup>
@@ -41,23 +50,32 @@ const emit = defineEmits(['update:model-value'])
 
 const props = defineProps({ grupo_complemento: Object, form: undefined })
 
+const complementos = ref(props.grupo_complemento.complemento_read)
+
+const quantidadeTotalAdicionada = computed(() => {
+  return complementos.value.reduce((acc, complemento) => {
+    return acc + (complemento.qnt || 0);
+  }, 0);
+});
+
+
+
 const qntMaxima = computed(() => {
-  return props.grupo_complemento.quantidade_maxima 
-  // subtraçao
-  // da quantidade adicionada 
-  // com a quantidade maxima do complemento 
-  // com quantidade maxima  do grupo 
-  // com quantidade total adicionada
-
-
+  return (
+    props.grupo_complemento.quantidade_maxima 
+  )
 })
 
+function handleClickItem({ qnt, complemento_read_ID, preco }) {
+  const valores = []
+  const complementoAtual = complementos.value.find(
+    (complemento) => complemento.id === complemento_read_ID
+  )
 
-function handleClickItem({qnt, complemento_read_ID,preco}) {
-  emit('update:model-value', {qnt, complemento_read_ID, preco})
-  
+
+
+  emit('update:model-value', { qnt, complemento_read_ID, preco })
 }
-
 </script>
 
 <style lang="sass" scoped></style>
