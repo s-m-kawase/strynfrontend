@@ -67,7 +67,7 @@ export default { inheritAttrs: false }
 </script>
 
 <script setup>
-import { ref , computed } from 'vue'
+import { ref, computed } from 'vue'
 import InputNumberClienteComplemento from 'src/components/Input/InputNumberClienteComplemento.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
@@ -87,13 +87,17 @@ const props = defineProps({
     default: 0,
   },
   quantidadeMaxima: {
-    required:true,
-    type:Number,
-
-  }
+    required: true,
+    type: Number,
+  },
+  quantidadeTotalAdicionada: {
+    required: true,
+    type: Number,
+  },
 })
+
 const qntMaxima = computed(() => {
-  return props.modelValue + 1  >=  props.quantidadeMaxima
+  return props.quantidadeTotalAdicionada >= props.quantidadeMaxima
 })
 
 const emit = defineEmits(['update:model-value'])
@@ -103,7 +107,7 @@ function handleClick() {
 }
 
 function handleClickInput(value) {
-  if(value  >=  props.quantidadeMaxima) return 
+  if (value > props.quantidadeMaxima) return
   emit('update:model-value', value)
 }
 </script>
