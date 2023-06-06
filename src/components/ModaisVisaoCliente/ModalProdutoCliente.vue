@@ -272,7 +272,6 @@ function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
     currentProduct.value.grupo_complemento_read.map((grupo) => {
       if (grupo.id === grupoID) {
         grupo.complemento_read.forEach((complemento) => {
-          console.log(qnt, 'qnt')
           if (complemento.id === complemento_read_ID) {
             complemento.qnt = qnt
           }

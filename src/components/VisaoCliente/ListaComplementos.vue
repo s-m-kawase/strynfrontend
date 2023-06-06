@@ -6,8 +6,6 @@
   />
 
   <section class="flex flex-col divide-y">
-    {{ qntMaxima }}
-    {{ quantidadeTotalAdicionada }}
     <ListaComplementoItem
       v-for="complemento in grupo_complemento.complemento_read"
       :model-value="complemento.qnt"
