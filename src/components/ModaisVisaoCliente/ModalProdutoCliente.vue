@@ -173,7 +173,7 @@ watch(
     const reduceComplementos = v.reduce((acc, item) => {
       return acc + item.precoComplemento * item.quantidade
     }, 0)
-    console.log(reduceComplementos, 'reduceComplementos')
+
 
     totalComplementos.value = reduceComplementos
   },
@@ -229,17 +229,10 @@ const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
 const getProduto = async (id) => {
-  // if (produtos.value.length) {
-  //   const current = getCurrentProduct(id)
-  //   current && (currentProduct.value = current)
-  //   console.log("oi1")
-  // } else {
     await getProdutos()
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)
     console.log("oi2")
-  
-
 }
 
 /**
@@ -248,7 +241,7 @@ const getProduto = async (id) => {
  * @param {*} complementoID
  * @param {*} precoComplemento
  */
-function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
+function checkIfComplementExists(quantidade, complementoID, precoComplemento, grupoID) {
   console.log(quantidade, complementoID, precoComplemento, 'params')
   const complementExists = itensComplementosArr.value.find(
     (item) => item.complemento === complementoID
@@ -260,8 +253,8 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
       quantidade,
       complemento: complementoID,
       precoComplemento: Number(precoComplemento),
+      grupo_id: grupoID,
     }
-    console.log(newItem, 'newItem')
     itensComplementosArr.value.push(newItem)
   }
 }
@@ -286,7 +279,7 @@ function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
       }
       return grupo
     })
-  checkIfComplementExists(qnt, complemento_read_ID, preco)
+  checkIfComplementExists(qnt, complemento_read_ID, preco, grupoID)
 }
 
 /**

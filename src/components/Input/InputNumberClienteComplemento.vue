@@ -5,7 +5,7 @@
       class="counter-wrapper border border-neutral-30 top-0 right-0 bg-white"
     >
       <button
-        :class="{'pointer-events-none opacity-20':disableDecrement}"
+        :class="{ 'pointer-events-none opacity-20': disableDecrement }"
         type="button"
         class="w-32 h-32 p-0 grid place-items-center"
         @click.prevent.stop="
@@ -26,7 +26,7 @@
         class="text-neutral-100 w-32"
       ></q-input>
       <button
-        :class="{'pointer-events-none opacity-20':disableAdd}"
+        :class="{ 'pointer-events-none opacity-20': disableAdd }"
         type="button"
         class="w-32 h-32 p-0 grid place-items-center"
         @click.prevent.stop="() => $emit('update:model-value', modelValue + 1)"
@@ -37,16 +37,17 @@
 
     <div
       v-else
-      @click.prevent.stop="(e) => handleClick(e)"
+      @click.prevent.stop="(e) => handleClick(e)" 
       class="w-32 h-32 p-0 grid place-items-center ml-auto"
-    >
+      :class="{ 'pointer-events-none opacity-20': disableAdd }"
+    > 
       <q-icon size="20px" name="add"></q-icon>
     </div>
   </Transition>
 </template>
 
 <script setup>
-import {inject, watch} from 'vue';
+import { inject, watch } from 'vue'
 
 const props = defineProps({
   modelValue: {
@@ -55,24 +56,23 @@ const props = defineProps({
   },
   value: [Number, String],
 
-  disableAdd:{
-    type:Boolean,
-    default:false
+  disableAdd: {
+    type: Boolean,
+    default: false,
   },
   disableDecrement: {
-    type:Boolean,
-    default:false
-  }
-
+    type: Boolean,
+    default: false,
+  },
 })
 const emit = defineEmits(['update:model-value'])
-
 
 function handleClick(e) {
   handleInputChange(1)
 }
 
 function handleInputChange(value) {
+  if (props.disableAdd) return
   emit('update:model-value', value)
 }
 </script>
