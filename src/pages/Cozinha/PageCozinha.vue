@@ -4,14 +4,36 @@
     {{ statusPedido }}
     <div class="main-container">
       <div class="tabs flex items-center mt-20">
-        <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'fila'}" @click="handleClickTab('fila')">Na fila</OButton>
-        <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'concluidos'}" @click="handleClickTab('concluidos')">Concluídos</OButton>
-        <OButton class="btn-tab" size="md" :class="{ ativo: activeTab === 'cancelados'}" @click="handleClickTab('cancelados')">Cancelados</OButton>
+        <OButton
+          class="btn-tab mr-8"
+          size="md"
+          :class="{ ativo: activeTab === 'Na fila' }"
+          @click="handleClickTab('Na fila')"
+          >Na fila</OButton
+        >
+        <OButton
+          class="btn-tab mr-8"
+          size="md"
+          :class="{ ativo: activeTab === 'Concluído' }"
+          @click="handleClickTab('Concluído')"
+          >Concluídos</OButton
+        >
+        <OButton
+          class="btn-tab"
+          size="md"
+          :class="{ ativo: activeTab === 'Cancelado' }"
+          @click="handleClickTab('Cancelado')"
+          >Cancelados</OButton
+        >
       </div>
       <div class="mt-24">
         <Carousel v-bind="settings">
-          <Slide v-for="pedido in pedidosCliente" :key="pedido.id">
-            <CardCozinha :pedido="pedido" class="w-full" @atualizar-status="handleClickButtonPedido" />
+          <Slide v-for="pedido in pedidos" :key="pedido.id">
+            <CardCozinha
+              :pedido="pedido"
+              class="w-full"
+              @atualizar-status="handleClickButtonPedido"
+            />
           </Slide>
         </Carousel>
       </div>
@@ -20,7 +42,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
 import { useCozinhaStore } from 'stores/cozinha/cozinha.store'
@@ -29,13 +51,11 @@ import OButton from 'components/Button/OButton.vue'
 import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 
+const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
-const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore());
+const { atualizarStatusPedido } = useCozinhaStore()
 
-const {atualizarStatusPedido} = useCozinhaStore();
-
-const {getPedidosCliente} = usePedidosClientesStore();
-
+const { getPedidosCliente } = usePedidosClientesStore()
 
 const settings = {
   itemsToShow: 1.2,
@@ -67,216 +87,56 @@ const settings = {
   },
 }
 const slide = ref(1)
-const pedidos = ref([
-  {
-    id: 0,
-    num_mesa: 1,
-    status_pedido: 'Concluído',
-    nome_cliente: 'João Vitor',
-    numero_pedido: '#151',
-    itens_pedido: [
-      {
-        id: 0,
-        status: 'Preparar',
-        itens: [
-          {
-            id: 0,
-            nome: 'Estrogonoff de frango com arroz e batata a dorê!',
-            quantidade: 1,
-          },
-          {
-            id: 1,
-            nome: 'Bobó de camarão com arroz e batata a dorê!',
-            quantidade: 2,
-          },
-          {
-            id: 2,
-            nome: 'Picanha com arroz e batata a dorê!',
-            quantidade: 5,
-          },
-        ],
-      },
-      {
-        id: 1,
-        status: 'Bebidas',
-        itens: [
-          {
-            id: 0,
-            nome: 'Coca Cola 2,5l',
-            quantidade: 1,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 1,
-    num_mesa: 3,
-    status_pedido: 'Em preparo',
-    nome_cliente: 'Maria Silva',
-    numero_pedido: '#152',
-    itens_pedido: [
-      {
-        id: 0,
-        status: 'Preparar',
-        itens: [
-          {
-            id: 0,
-            nome: 'Filé mignon ao molho madeira com purê de batatas',
-            quantidade: 2,
-          },
-          {
-            id: 1,
-            nome: 'Peixe grelhado com legumes',
-            quantidade: 1,
-          },
-        ],
-      },
-      {
-        id: 1,
-        status: 'Bebidas',
-        itens: [
-          {
-            id: 0,
-            nome: 'Suco de laranja natural',
-            quantidade: 2,
-          },
-          {
-            id: 1,
-            nome: 'Água mineral sem gás',
-            quantidade: 1,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 2,
-    num_mesa: 5,
-    status_pedido: 'Pendente',
-    nome_cliente: 'Carlos Oliveira',
-    numero_pedido: '#153',
-    itens_pedido: [
-      {
-        id: 0,
-        status: 'Preparar',
-        itens: [
-          {
-            id: 0,
-            nome: 'Lasanha de frango',
-            quantidade: 1,
-          },
-        ],
-      },
-      {
-        id: 1,
-        status: 'Bebidas',
-        itens: [
-          {
-            id: 0,
-            nome: 'Cerveja Heineken Long Neck',
-            quantidade: 3,
-          },
-          {
-            id: 1,
-            nome: 'Caipirinha de limão',
-            quantidade: 2,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 3,
-    num_mesa: 4,
-    status_pedido: 'Pendente',
-    nome_cliente: 'Carlos Oliveira',
-    numero_pedido: '#152',
-    itens_pedido: [
-      {
-        id: 0,
-        status: 'Preparar',
-        itens: [
-          {
-            id: 0,
-            nome: 'Lasanha de frango',
-            quantidade: 1,
-          },
-        ],
-      },
-      {
-        id: 1,
-        status: 'Bebidas',
-        itens: [
-          {
-            id: 0,
-            nome: 'Cerveja Heineken Long Neck',
-            quantidade: 3,
-          },
-          {
-            id: 1,
-            nome: 'Caipirinha de limão',
-            quantidade: 2,
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 4,
-    num_mesa: 2,
-    status_pedido: 'Pendente',
-    nome_cliente: 'Carlos Oliveira',
-    numero_pedido: '#160',
-    itens_pedido: [
-      {
-        id: 0,
-        status: 'Preparar',
-        itens: [
-          {
-            id: 0,
-            nome: 'Lasanha de frango',
-            quantidade: 1,
-          },
-        ],
-      },
-      {
-        id: 1,
-        status: 'Bebidas',
-        itens: [
-          {
-            id: 0,
-            nome: 'Cerveja Heineken Long Neck',
-            quantidade: 3,
-          },
-          {
-            id: 1,
-            nome: 'Caipirinha de limão',
-            quantidade: 2,
-          },
-        ],
-      },
-    ],
-  },
-])
 
-const activeTab = ref('fila');
+const pedidos = ref([])
+const activeTab = ref('Na fila')
 
-
-function handleClickTab(tab){
-  activeTab.value = tab;
-  statusPedido.value = tab;
+function handleClickTab(tab) {
+  activeTab.value = tab
+  statusPedido.value = tab
 }
 
-function handleClickButtonPedido(id, val){
-  console.log(id,val)
-  atualizarStatusPedido(id, val);
+function handleClickButtonPedido(id, val) {
+  console.log(id, val)
+  atualizarStatusPedido(id, val)
 }
 
+watch(
+  () => pedidosCliente.value,
+  (v) => {
+    pedidos.value = v.filter((pedido) => {
+      if (statusPedido.value === 'Na fila') {
+        return (
+          pedido.status_pedido === 'Aguardando Preparo' ||
+          pedido.status_pedido === 'Em preparo'
+        )
+      }
+      return pedido.status_pedido === statusPedido.value
+    })
+  }
+)
 
-onMounted(()=>{
-  getPedidosCliente();
-  statusPedido.value = activeTab.value;
+
+watch(
+  () => statusPedido.value,
+  (v) => {
+    pedidos.value = pedidosCliente.value.filter((pedido) => {
+      if (v === 'Na fila') {
+        return (
+          pedido.status_pedido === 'Aguardando Preparo' ||
+          pedido.status_pedido === 'Em preparo'
+        )
+      }
+      return pedido.status_pedido === statusPedido.value
+    })
+  },
+  
+
+)
+
+onMounted(() => {
+  getPedidosCliente()
+  statusPedido.value = activeTab.value
 })
 </script>
 
@@ -315,11 +175,9 @@ body
   color: rgba(var(--neutral-70),1)
   background: rgba(var(--white),1)
   border-radius: 3px
-  transition: .3s cubic-bezier(.25, .8, .5, 1) 
+  transition: .3s cubic-bezier(.25, .8, .5, 1)
   &.ativo, &:hover
     border-color: rgba(var(--primary-pure),1)
     color: rgba(var(--primary-pure),1)
     background: rgba(var(--primary-pure),.1)
-
-
 </style>
