@@ -87,6 +87,7 @@
                   @update:model-value="updateQuantityProduct"
                   :model-value="quantityProduct"
                 />
+                {{ quantityProduct }}
                 <OButton
                   primary
                   :disabled="disabled"

@@ -166,13 +166,22 @@ const totalComplementos = ref(0)
 const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
+const quantityComplemento = ref(null)
 
 watch(
   () => itensComplementosArr.value,
   (v) => {
+    itensComplementosArr.value.forEach((item) => {
+      console.log(item, 'item do foreach')
+    })
     const reduceComplementos = v.reduce((acc, item) => {
-      return acc + item.precoComplemento * item.quantidade
+      if (item.precoComplemento) {
+        return acc + item.precoComplemento * item.quantidade
+      }
+      return acc + item.total
     }, 0)
+
+    console.log(reduceComplementos, 'reduceComplementos')
 
     totalComplementos.value = reduceComplementos
   },
@@ -206,6 +215,15 @@ const valorFinal = computed(() => {
   )
   const calculoTotalProduto = Number(
     finalProductPrice.value + calculoComplementos
+  )
+  console.log(totalComplementos.value, 'totalComplementos')
+  console.log(
+    calculoTotalProduto,
+    'calculoTotalProduto',
+    calculoComplementos,
+    'calculoComplementos',
+    totalComplementos.value,
+    'totalComplementos'
   )
   return calculoTotalProduto
 })
@@ -255,12 +273,12 @@ watch(
     if (v) {
       const { id_item_pedido, id_produto, itemPedido } = props.state.data
       const produtoDoCarrinho = getCurrentProduct(id_produto)
-
+      itensComplementosArr.value = itemPedido.complementos
       currentProduct.value = produtoDoCarrinho
       currentProduct.value?.grupo_complemento_read.forEach((grupo) => {
         grupo.complemento_read.forEach((complemento) => (complemento.qnt = 0))
       })
-      setQuantidadeJaExistente(itemPedido.quantidade)
+      setQuantidadeJaExistente(itemPedido.multiplicador_item_pedido)
       if (!itemPedido.complementos.length) return
       setQuantidadeComplementosJaExistente(itemPedido)
     } else {
@@ -282,17 +300,18 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
   const complementExists = itensComplementosArr.value.find(
     (item) => item.complemento === complementoID
   )
+  console.log(complementExists, 'complementExists')
   if (complementExists) {
     complementExists.quantidade = quantidade
-  } else {
-    const newItem = {
-      quantidade,
-      complemento: complementoID,
-      precoComplemento: Number(precoComplemento),
-    }
-    console.log(newItem, 'newItem')
-    itensComplementosArr.value.push(newItem)
+    return
   }
+  const newItem = {
+    quantidade,
+    complemento: complementoID,
+    precoComplemento: Number(precoComplemento),
+  }
+  console.log(newItem, 'newItem')
+  itensComplementosArr.value.push(newItem)
 }
 
 /**
@@ -304,6 +323,7 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
  * @param {*} grupoID id do grupo do complemento que está sendo adicionado
  */
 function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
+  quantityComplemento.value = qnt
   currentProduct.value.grupo_complemento_read =
     currentProduct.value.grupo_complemento_read.map((grupo) => {
       if (grupo.id === grupoID) {
@@ -326,7 +346,8 @@ function handleSubmitProduto() {
     props.state.data.id_item_pedido,
     currentProduct.value.id,
     quantityProduct.value,
-    itensComplementosArr.value
+    itensComplementosArr.value,
+    quantityComplemento.value
   )
 
   props.close()

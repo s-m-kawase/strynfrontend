@@ -16,7 +16,7 @@
 
     <q-item-section side top>
       <q-item-label caption>
-        <o-badge  size="sm"  bg="--cor-status-pendente">
+        <o-badge  size="sm"  :bg="colorBadge">
           <template v-slot:content>{{pedido.status_pedido}}</template>
 
         </o-badge>
@@ -26,7 +26,7 @@
 </template>
 
 <script setup>
-import {ref} from 'vue'
+import {ref, computed} from 'vue'
 
 import OBadge from "src/components/Badge/OBadge.vue";
 
@@ -40,6 +40,20 @@ const props = defineProps({
   active: {
     type: Boolean,
     default: false
+  }
+})
+
+const colorBadge = computed(() => {
+  if (props.pedido.status_pedido === 'Aguardando Preparo') {
+    return '--cor-status-aguardando-preparo'
+  } else if (props.pedido.status_pedido === 'Em preparo') {
+    return '--cor-status-em-preparo'
+  } else if (props.pedido.status_pedido === 'Concluído') {
+    return '--cor-status-concluido'
+  } else if (props.pedido.status_pedido === 'Cancelado') {
+    return '--cor-status-cancelado'
+  } else {
+    return '#fff'
   }
 })
 
