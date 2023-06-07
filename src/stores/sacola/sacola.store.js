@@ -59,7 +59,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   watch(
     () => pedidoAtual.value,
     (v) => {
-      sacola.value = v.filter((item) => item.status_pedido === 'Sacola')
+      sacola.value = v
     }
   )
 

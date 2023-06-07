@@ -88,6 +88,8 @@ const { FMoney } = GLOBAL
 //   },
 // })
 
+
+
 const emit = defineEmits([
   'openModalPagamento',
   'increment',
