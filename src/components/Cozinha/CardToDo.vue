@@ -6,7 +6,7 @@
       <h3 class="text-caps-3">A Preparar</h3>
     </div>
     {{ itens }}
-    <ItemToDo :item="item" />
+    <ItemToDo v-for="item in itens_pedido" :key="item.id" :item="item" />
   </q-list>
 </template>
 
@@ -16,14 +16,10 @@ import {ref} from 'vue';
 import ItemToDo from './ItemToDo.vue';
 
 const props = defineProps({
-  item: {
+  itens_pedido: {
     type: Array,
     required: true
   },
-  status: {
-    type: String,
-    required: true
-  }
 })
 
 </script>
