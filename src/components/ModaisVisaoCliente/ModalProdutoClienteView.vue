@@ -295,8 +295,7 @@ watch(
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
-  // console.log(quantidade, 'quantidade')
-  debugger
+  // console.log(quantidade, 'quantidade')  
 
   console.log(
     itensComplementosArr.value.forEach((item) =>
