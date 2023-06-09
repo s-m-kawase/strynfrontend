@@ -12,7 +12,7 @@
       :foto="setFoto(item?.foto_item)"
       :price="item?.preco_total"
       :complementos="item?.complementos"
-      :quantidade="item?.quantidade"
+      :quantidade="item?.multiplicador_item_pedido"
       @increment="$emit('increment', item.id)"
       @decrement="$emit('decrement', item.id)"
       @remover_item="$emit('remover_item', item.id)"

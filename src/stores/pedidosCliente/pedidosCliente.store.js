@@ -68,7 +68,7 @@ export const usePedidosClientesStore = defineStore(
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
-        localStorage.removeItem('idPedido')
+        // localStorage.removeItem('idPedido')
         idPedido.value = null
         return err
       } finally {
