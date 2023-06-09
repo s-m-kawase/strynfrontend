@@ -295,10 +295,17 @@ watch(
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
-  console.log(quantidade, 'quantidade')
+  // console.log(quantidade, 'quantidade')
+  debugger
 
+  console.log(
+    itensComplementosArr.value.forEach((item) =>
+      console.log(item, 'item de gado')
+    )
+  )
+  const is = itensComplementosArr.value
   const complementExists = itensComplementosArr.value.find(
-    (item) => item.complemento === complementoID
+    (item) => item.id === complementoID || item.complemento === complementoID
   )
   console.log(complementExists, 'complementExists')
   if (complementExists) {
@@ -310,8 +317,9 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
     complemento: complementoID,
     precoComplemento: Number(precoComplemento),
   }
-  console.log(newItem, 'newItem')
-  itensComplementosArr.value.push(newItem)
+
+  itensComplementosArr.value = [...itensComplementosArr.value, newItem]
+  console.log(itensComplementosArr.value, 'itensComplementosArr.value')
 }
 
 /**
@@ -349,7 +357,6 @@ function handleSubmitProduto() {
     itensComplementosArr.value,
     quantityComplemento.value
   )
-
   props.close()
 }
 

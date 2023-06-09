@@ -244,6 +244,16 @@ const getProduto = async (id) => {
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento, grupoID) {
   console.log(quantidade, complementoID, precoComplemento, 'params')
+
+  if (quantidade === 0) {
+    itensComplementosArr.value = itensComplementosArr.value.filter(
+      (item) => item.complemento !== complementoID
+    )
+    return
+  }
+  /** 
+   * @description verifica se o complemento já existe no array de complementos
+   */
   const complementExists = itensComplementosArr.value.find(
     (item) => item.complemento === complementoID
   )
@@ -257,6 +267,7 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento, gr
       grupo_id: grupoID,
     }
     itensComplementosArr.value.push(newItem)
+
   }
 }
 

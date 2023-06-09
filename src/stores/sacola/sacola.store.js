@@ -43,12 +43,18 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       })
       if (!data) return
 
+      debugger
+
       const id = data.id
-      if (listaComplementos.length > 0) {
-        for (const complemento of listaComplementos) {
-          await novoItemComplementoDoItemPedido(complemento, id)
-        }
-      }
+      const complementoPromises = listaComplementos.map((complemento) =>
+        novoItemComplementoDoItemPedido(complemento, id)
+      )
+      await Promise.all(complementoPromises)
+      // if (listaComplementos.length > 0) {
+      //   for (const complemento of listaComplementos) {
+      //     await novoItemComplementoDoItemPedido(complemento, id)
+      //   }
+      // }
       NotifySucess('Item adicionado à sacola.')
     } catch (err) {
       return err
@@ -84,24 +90,34 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         pedido: idPedido.value,
         preco: produto.preco,
       })
+      if (!data) return
       const id = data.id
-      console.log(listaComplementos, ' listaComplementos aqui em baixo')
+      const itemPedidoAtual = await data.pedido_read.itens_read.find(
+        (item) => item.id === idItemPedido
+      ).complementos
+
       debugger
-      if (listaComplementos.length > 0) {
+      if (itemPedidoAtual) {
         for (const complemento of listaComplementos) {
-          if (complemento.id) {
+          console.log(complemento, ' complemento aqui')
+          const complementoAtual = itemPedidoAtual.find(
+            (item) => item.id === complemento.id
+          )
+
+          console.log(complementoAtual, ' complementoAtual aqui')
+          if (complementoAtual && complemento.quantidade > 0) {
             await editItemComplementoDoItemPedido(
               complemento,
               idItemPedido,
-              quantidadeComplemento
+              complemento.quantidade
             )
             await getPedidoAtual(idPedido.value)
-            return
+          } else {
+            await novoItemComplementoDoItemPedido(complemento, id)
+            await getPedidoAtual(idPedido.value)
           }
-          await novoItemComplementoDoItemPedido(complemento, id)
         }
       }
-      getPedidoAtual(idPedido.value)
 
       NotifySucess('Item da sacola editado com sucesso!')
     } catch (err) {
@@ -137,6 +153,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
 
   async function novoItemComplementoDoItemPedido(complemento, idItemPedido) {
     if (!complemento) return
+    console.log(complemento, ' complemento aqui')
     try {
       isLoading.value = true
       const { data } = await api.post(URLS.item_complemento, {
