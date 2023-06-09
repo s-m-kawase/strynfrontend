@@ -16,7 +16,7 @@
       <template v-if="complementos">
         <p
           class="text-paragraph-3 text-neutral-75"
-          v-for="{ complemento, quantidade } in complementosFiltrados"
+          v-for="{ complemento, quantidade } in complementos"
           :key="complemento"
         >
           {{ quantidade }}x {{ complemento }}

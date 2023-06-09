@@ -39,6 +39,7 @@
       </div>
     </div>
   </div>
+  {{ colorBadge }}
 </template>
 
 <script setup>
@@ -56,6 +57,8 @@ const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 const { atualizarStatusPedido } = useCozinhaStore()
 
 const { getPedidosCliente } = usePedidosClientesStore()
+
+const {colorBadge} = storeToRefs(usePedidosClientesStore());
 
 const settings = {
   itemsToShow: 1.2,

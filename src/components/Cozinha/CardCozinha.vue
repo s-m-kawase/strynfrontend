@@ -19,7 +19,9 @@
         </div>
         <div class="col-2">
           <span class="text-neutral-75 text-caps-3 block">Pedido</span>
-          <p class="text-paragraph-1 text-neutral-100 text-right">#{{ pedido.id }}</p>
+          <p class="text-paragraph-1 text-neutral-100 text-right">
+            #{{ pedido.id }}
+          </p>
         </div>
       </div>
     </q-card-section>

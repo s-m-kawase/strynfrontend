@@ -4,7 +4,6 @@
     :number="grupo_complemento.quantidade_maxima"
     :options="grupo_complemento.obrigatoriedade ? 'Obrigatório' : 'Opcional'"
   />
-
   <section class="flex flex-col divide-y">
     <ListaComplementoItem
       v-for="complemento in grupo_complemento.complemento_read"
@@ -30,13 +29,13 @@
     />
   </section>
 
-  <ItemListaCompĺemento
-      :model-value="model"
-      @update:model-value="(value) => (model = value)"
+  <!-- <ItemListaComplemento
+    :model-value="model"
+    @update:model-value="(value) => (model = value)"
     value="2"
-      title="1° Mal passada"
-      type="single"
-    />
+    title="1° Mal passada"
+    type="single"
+  /> -->
 </template>
 
 <script setup>
@@ -54,16 +53,12 @@ const complementos = ref(props.grupo_complemento.complemento_read)
 
 const quantidadeTotalAdicionada = computed(() => {
   return complementos.value.reduce((acc, complemento) => {
-    return acc + (complemento.qnt || 0);
-  }, 0);
-});
-
-
+    return acc + (complemento.qnt || 0)
+  }, 0)
+})
 
 const qntMaxima = computed(() => {
-  return (
-    props.grupo_complemento.quantidade_maxima 
-  )
+  return props.grupo_complemento.quantidade_maxima
 })
 
 function handleClickItem({ qnt, complemento_read_ID, preco }) {
@@ -71,8 +66,6 @@ function handleClickItem({ qnt, complemento_read_ID, preco }) {
   const complementoAtual = complementos.value.find(
     (complemento) => complemento.id === complemento_read_ID
   )
-
-
 
   emit('update:model-value', { qnt, complemento_read_ID, preco })
 }
