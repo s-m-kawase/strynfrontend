@@ -96,7 +96,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         (item) => item.id === idItemPedido
       ).complementos
 
-      debugger
       if (itemPedidoAtual) {
         for (const complemento of listaComplementos) {
           console.log(complemento, ' complemento aqui')
