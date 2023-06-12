@@ -73,7 +73,7 @@
               placeholder="Ex: tirar cebola, maionese à parte etc"
               counter
               maxlength="140"
-              :model-value="observacao"
+              v-model="observacao"
             ></o-input>
           </div>
 
@@ -167,10 +167,10 @@ const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 
+
 watch(
   () => itensComplementosArr.value,
   (v) => {
-    console.log(v)
     const reduceComplementos = v.reduce((acc, item) => {
       return acc + item.precoComplemento * item.quantidade
     }, 0)
@@ -233,7 +233,6 @@ const getProduto = async (id) => {
     await getProdutos()
     const current = getCurrentProduct(id)
     current && (currentProduct.value = current)
-    console.log("oi2")
 }
 
 /**
@@ -243,8 +242,6 @@ const getProduto = async (id) => {
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento, grupoID) {
-  console.log(quantidade, complementoID, precoComplemento, 'params')
-
   if (quantidade === 0) {
     itensComplementosArr.value = itensComplementosArr.value.filter(
       (item) => item.complemento !== complementoID
@@ -255,14 +252,14 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento, gr
    * @description verifica se o complemento já existe no array de complementos
    */
   const complementExists = itensComplementosArr.value.find(
-    (item) => item.complemento === complementoID
+    (item) => item.id === complementoID
   )
   if (complementExists) {
     complementExists.quantidade = quantidade
   } else {
     const newItem = {
       quantidade,
-      complemento: complementoID,
+      id: complementoID,
       precoComplemento: Number(precoComplemento),
       grupo_id: grupoID,
     }
@@ -298,11 +295,11 @@ function handleClickComplemento({ qnt, complemento_read_ID, preco }, grupoID) {
  * @description função que insere os produtos na sacola
  */
 function handleSubmitProduto() {
-  console.log(itensComplementosArr.value, 'itensComplementosArr')
   setSacola(
     currentProduct?.value,
     quantityProduct?.value,
-    itensComplementosArr?.value
+    itensComplementosArr?.value,
+    observacao?.value
   )
   props.close()
   itensComplementosArr.value = []
@@ -311,7 +308,6 @@ function handleSubmitProduto() {
 onMounted(async () => {
   await getProduto(props.state.id)
   itensComplementosArr.value = []
-  console.log(currentProduct.value, 'currentProduct')
 })
 </script>
 

@@ -7,6 +7,11 @@
       >
         {{ text }}
       </p>
+      <p
+        class="text-neutral-75 text-paragraph-3 max-w-[150px] text-center mt-12"
+      >
+        {{ description }}
+      </p>
     </div>
     <slot></slot>
   </div>
@@ -21,7 +26,9 @@ const props = defineProps({
   },
   text: {
     type: String,
-    default: 'Não encontramos nenhum pedido com esse número',
+  },
+  description: {
+    type: String,
   },
 })
 </script>

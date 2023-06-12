@@ -21,6 +21,11 @@
         >
           {{ quantidade }}x {{ complemento }}
         </p>
+        <p
+          class="text-paragraph-3 text-neutral-75">
+          {{ observacao }}
+        </p>
+
       </template>
 
       <div class="flex justify-between items-end mt-12">
@@ -55,6 +60,7 @@ const props = defineProps({
   foto: String,
   price: [Number, String],
   quantidade: [Number, String],
+  observacao: String,
 })
 
 const emit = defineEmits(['increment', 'decrement', 'remover_item', 'click:open'])

@@ -13,6 +13,7 @@
       :price="item?.preco_total"
       :complementos="item?.complementos"
       :quantidade="item?.multiplicador_item_pedido"
+      :observacao="item?.observacoes"
       @increment="$emit('increment', item.id)"
       @decrement="$emit('decrement', item.id)"
       @remover_item="$emit('remover_item', item.id)"
@@ -30,8 +31,8 @@
   <NaoEncontrado
     v-else-if="!sacola?.itens_read?.length && !isLoading"
     class="h-screen"
-    titulo="Sua sacola está vazia"
-    subtitulo="Adicione itens para continuar"
+    text="Sua sacola está vazia"
+    description="Adicione itens para continuar"
   />
 
   <q-inner-loading :showing="!sacola?.itens_read?.length && isLoading">
@@ -81,14 +82,6 @@ const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
 const { FMoney } = GLOBAL
 
-// const props = defineProps({
-//   sacola: {
-//     type: Object,
-//     default: () => {},
-//   },
-// })
-
-
 
 const emit = defineEmits([
   'openModalPagamento',
@@ -107,11 +100,7 @@ const setFoto = (imgPath) => {
 }
 
 function handleClickModalProduto(id, id_item_cardapio, event) {
-  console.log(id, id_item_cardapio, 'AQUI ESTÁ')
-
   const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id === id)
-
-  console.log(itemPedido, 'AQUI ESTÁ O ITEM PEDIDO')
   if (!event.target.closest('.q-btn')) {
     modalProdutoClienteView.open({
       data: {

@@ -68,7 +68,6 @@ export const usePedidosClientesStore = defineStore(
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
-        // localStorage.removeItem('idPedido')
         idPedido.value = null
         return err
       } finally {
@@ -90,7 +89,7 @@ export const usePedidosClientesStore = defineStore(
         })
         if (data) {
           idPedido.value = data.id
-          localStorage.setItem('idPedido', idPedido.value)
+          sessionStorage.setItem('idPedido', idPedido.value)
         }
       } catch (err) {
         NotifyError('Erro ao criar pedido.', err)
