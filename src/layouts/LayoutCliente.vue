@@ -88,7 +88,7 @@ import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 
 const { getPedidoAtual } = usePedidosClientesStore()
-const { idPedido, sacola, pedidoAtual } = storeToRefs(usePedidosClientesStore())
+const { idPedido, sacola} = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
 
@@ -265,9 +265,10 @@ function handleClickModalSacola(id) {
 
 onMounted(async () => {
   await getCliente()
-  const id = Number(localStorage.getItem('idPedido'))
+  const id = Number(sessionStorage.getItem('idPedido'))
   if (!id) return
   idPedido.value = id
+  console.log(idPedido.value, 'idPedido')
   await getPedidoAtual(id)
 
 })

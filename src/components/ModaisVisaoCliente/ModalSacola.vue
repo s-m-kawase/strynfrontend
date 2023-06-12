@@ -40,13 +40,13 @@ import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
 
 
 const {
-  removerTodosPedidos,
+  removerPedidoAtual,
   decrementQuantidadeItemPedido,
   incrementQuantidadeItemPedido,
 } = useSacolaStore()
 
 const {removerItemPedido } = useSacolaStore();
-const { pedidoAtual,isLoading} = storeToRefs(usePedidosClientesStore())
+const { pedidoAtual , isLoading} = storeToRefs(usePedidosClientesStore())
 
 const {sacola} = storeToRefs(useSacolaStore())
 
@@ -74,6 +74,8 @@ const { modalPagamento } = inject('modalPagamento')
 
 async function handleClickRemoverTodosPedidos() {
   console.log('removeu')
+  await removerPedidoAtual(pedidoAtual.value.id)
+
 }
 
 function handleClickModalPagamento() {

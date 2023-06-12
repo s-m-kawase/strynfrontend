@@ -125,14 +125,14 @@ import InputNumberClienteProduto from 'src/components/Input/InputNumberClientePr
 import OButton from 'src/components/Button/OButton.vue'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OLoading from 'components/OLoading/OLoading.vue'
+import { api } from 'boot/axios'
 
 const { editarItemPedido } = useSacolaStore()
 const { itensComplementosArr } = storeToRefs(useSacolaStore())
-
-const emit = defineEmits(['click:close', 'update:model-value'])
-
 const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
+
+const emit = defineEmits(['click:close', 'update:model-value'])
 
 const props = defineProps({
   /**
@@ -160,6 +160,8 @@ const currentProduct = ref({
 
 const quantidade = ref(1)
 
+const idsEdicao = new Set()
+
 const finalProductPrice = ref(0)
 const totalComplementos = ref(0)
 
@@ -167,27 +169,26 @@ const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 const quantityComplemento = ref(null)
+const { URLS } = api.defaults
 
 watch(
   () => itensComplementosArr.value,
   (v) => {
-    itensComplementosArr.value.forEach((item) => {
-      console.log(item, 'item do foreach')
-    })
+    itensComplementosArr.value.forEach((item) => {})
     const reduceComplementos = v.reduce((acc, item) => {
       if (item.precoComplemento) {
         return acc + item.precoComplemento * item.quantidade
       }
       return acc + item.total
     }, 0)
-
-    console.log(reduceComplementos, 'reduceComplementos')
-
     totalComplementos.value = reduceComplementos
   },
   { deep: true }
 )
 
+/**
+ * @description Observa mudanças em currentProduct e atualiza a quantidade do produto, mudando o valor total imediatamente;
+ */
 watch(
   () => currentProduct.value,
   (v) => {
@@ -199,6 +200,9 @@ watch(
   { deep: true, immediate: true }
 )
 
+/**
+ * @description Observa mudanças na quantidade do produto e atualiza a quantidade do produto, mudando o valor total imediatamente;
+ */
 watch(
   () => quantityProduct.value,
   (v) => {
@@ -215,15 +219,6 @@ const valorFinal = computed(() => {
   )
   const calculoTotalProduto = Number(
     finalProductPrice.value + calculoComplementos
-  )
-  console.log(totalComplementos.value, 'totalComplementos')
-  console.log(
-    calculoTotalProduto,
-    'calculoTotalProduto',
-    calculoComplementos,
-    'calculoComplementos',
-    totalComplementos.value,
-    'totalComplementos'
   )
   return calculoTotalProduto
 })
@@ -252,28 +247,38 @@ const setQuantidadeJaExistente = (qnt) => {
 const setQuantidadeComplementosJaExistente = (itemPedido) => {
   currentProduct.value?.grupo_complemento_read.forEach((grupo) => {
     grupo.complemento_read.forEach((complemento) => {
-      itemPedido.complementos.forEach((item) => {
-        console.log(item, 'item2222')
-      })
       if (!itemPedido.complementos.length) return
       const complementoDoCarrinho = itemPedido.complementos.find(
         (item) => item.id === complemento.id
       )
-
       if (!complementoDoCarrinho) return
-
       complemento.qnt = complementoDoCarrinho.quantidade
     })
   })
 }
 
+/**
+ *  @description Atualiza que cria o array com os complementos no front-end
+ * @param {array} arrItensPedido
+ */
+function populateItensComplementos(arrItensPedido) {
+  if (!arrItensPedido) return
+  itensComplementosArr.value = [
+    ...arrItensPedido.complementos.map((item) => ({
+      id: item.id,
+      quantidade: item.quantidade,
+      precoComplemento: item.valor,
+    })),
+  ]
+}
+
 watch(
-  () => props.state.data.id_item_pedido,
+  () => props.state.open,
   (v) => {
     if (v) {
-      const { id_item_pedido, id_produto, itemPedido } = props.state.data
+      const { id_produto, itemPedido } = props.state.data
       const produtoDoCarrinho = getCurrentProduct(id_produto)
-      itensComplementosArr.value = itemPedido.complementos
+      populateItensComplementos(itemPedido)
       currentProduct.value = produtoDoCarrinho
       currentProduct.value?.grupo_complemento_read.forEach((grupo) => {
         grupo.complemento_read.forEach((complemento) => (complemento.qnt = 0))
@@ -295,30 +300,20 @@ watch(
  * @param {*} precoComplemento
  */
 function checkIfComplementExists(quantidade, complementoID, precoComplemento) {
-  // console.log(quantidade, 'quantidade')  
-
-  console.log(
-    itensComplementosArr.value.forEach((item) =>
-      console.log(item, 'item de gado')
-    )
-  )
-  const is = itensComplementosArr.value
   const complementExists = itensComplementosArr.value.find(
-    (item) => item.id === complementoID || item.complemento === complementoID
+    (item) => item.id === complementoID
   )
-  console.log(complementExists, 'complementExists')
   if (complementExists) {
     complementExists.quantidade = quantidade
     return
   }
   const newItem = {
+    id: complementoID,
     quantidade,
-    complemento: complementoID,
     precoComplemento: Number(precoComplemento),
   }
 
   itensComplementosArr.value = [...itensComplementosArr.value, newItem]
-  console.log(itensComplementosArr.value, 'itensComplementosArr.value')
 }
 
 /**
@@ -353,8 +348,7 @@ function handleSubmitProduto() {
     props.state.data.id_item_pedido,
     currentProduct.value.id,
     quantityProduct.value,
-    itensComplementosArr.value,
-    quantityComplemento.value
+    itensComplementosArr.value
   )
   props.close()
 }
