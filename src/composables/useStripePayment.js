@@ -7,10 +7,6 @@ export default function useStripePayment() {
   const stripe = ref(null)
   const cardElement = ref(null)
 
-  onMounted(() => {
-    setupStripeElements()
-  })
-
   async function setupStripeElements() {
     stripe.value = await stripePromise
     const elements = stripe.value?.elements()
