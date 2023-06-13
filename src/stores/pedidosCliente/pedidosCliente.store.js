@@ -108,7 +108,6 @@ export const usePedidosClientesStore = defineStore(
           numero_mesa: mesa,
         })
         if (data) {
-          NotifySucess('Mesa alterada com sucesso.')
           getPedidoAtual(id)
         }
       } catch (err) {
@@ -128,7 +127,15 @@ export const usePedidosClientesStore = defineStore(
     }
 
     function setPedidoAtual(value) {
-      pedidoAtual.value = value
+      if (value.status_pedido === 'Sacola') {
+        pedidoAtual.value = value
+        idPedido.value = value.id
+        sessionStorage.setItem('idPedido', idPedido.value)
+      } else {
+        pedidoAtual.value = null
+        idPedido.value = null
+        sessionStorage.removeItem('idPedido')
+      }
     }
 
     /**
@@ -155,6 +162,23 @@ export const usePedidosClientesStore = defineStore(
       return pedidosPorMes
     })
 
+    async function alterarStatusPedido(id, status) {
+      try {
+        isLoading.value = true
+        const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
+          status_pedido: status,
+        })
+        if (data) {
+          getPedidoAtual(id)
+        }
+      } catch (err) {
+        NotifyError('Erro ao alterar status.', err)
+        console.log(err)
+      } finally {
+        isLoading.value = false
+      }
+    }
+
     return {
       getPedidosCliente,
       getPedidoAtual,
@@ -167,6 +191,7 @@ export const usePedidosClientesStore = defineStore(
       idPedido,
       pedidoAtual,
       editarMesaPedido,
+      alterarStatusPedido,
     }
   }
 )

@@ -5,7 +5,7 @@
     >
       <h3 class="text-neutral-100 text-title-6">Pedido #{{ num_pedido }}</h3>
 
-      <o-badge size="sm" :badge="false" bg="--cor-status-pendente">
+      <o-badge size="sm" :badge="false" :bg="colorBadge">
         <template v-slot:content>{{ status_pedido }}</template>
       </o-badge>
     </div>
@@ -20,6 +20,7 @@
 </template>
 
 <script setup>
+import { computed } from 'vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 
 const props = defineProps({
@@ -35,6 +36,22 @@ const props = defineProps({
     type: String,
     required: true,
   },
+})
+
+
+
+const colorBadge = computed(() => {
+  if (props.status_pedido === 'Aguardando Preparo') {
+    return '--cor-status-aguardando-preparo'
+  } else if (props.status_pedido === 'Em preparo') {
+    return '--cor-status-em-preparo'
+  } else if (props.status_pedido === 'Concluído') {
+    return '--cor-status-concluido'
+  } else if (props.status_pedido === 'Cancelado') {
+    return '--cor-status-cancelado'
+  } else {
+    return '#fff'
+  }
 })
 </script>
 

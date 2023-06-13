@@ -11,7 +11,6 @@
             <h1 class="text-title-3 titulo">Lista de pedidos</h1>
           </div>
           <q-list class="mt-24">
-
             <CardItemPedido
               v-for="pedido in pedidos"
               :pedido="pedido"
@@ -29,7 +28,11 @@
             <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
           </div>
 
-          <PedidoDetalhes v-if="pedidoDetalhe" :pedidoDetalhe="pedidoDetalhe" />
+          <PedidoDetalhes
+            v-if="pedidoDetalhe"
+            :pedidoDetalhe="pedidoDetalhe"
+            @alterar-status="handleClickStatusPedido"
+          />
           <div class="flex flex-col h-full justify-center items-center" v-else>
             <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
           </div>
@@ -43,18 +46,20 @@
 </template>
 
 <script setup>
-import { ref, onMounted, provide } from 'vue'
+import { ref, onMounted, provide, watch } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
 import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue'
 import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
+import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 
-const { pedidos, pedidoDetalhe, isLoading } = storeToRefs(
+const { pedidos, pedidoDetalhe, isLoading} = storeToRefs(
   useGestorPedidosStore()
 )
 
-const { getPedidos, getDetalhesPedidos } = useGestorPedidosStore()
+const { getPedidos, getDetalhesPedidos,alterarStatusPedido } = useGestorPedidosStore()
+
 
 const active = ref(false)
 provide('pedidos', pedidos)
@@ -63,6 +68,12 @@ function handleClickPedido(id) {
   active.value = !active.value
   getDetalhesPedidos(id)
 }
+
+function handleClickStatusPedido(id, status) {
+  alterarStatusPedido(id, status)
+}
+
+
 
 onMounted(async () => {
   await getPedidos()

@@ -6,7 +6,7 @@
         >
         <div class="flex items-center flex-nowrap mt-10">
           <p class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'">Entregar até 12:49</p>
-        <span class="block ml-8 text-neutral-75 text-paragraph-3">#0005</span>
+        <span class="block ml-8 text-neutral-75 text-paragraph-3">#{{ pedido.id }}</span>
         </div>
 
           

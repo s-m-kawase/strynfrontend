@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
+import { format } from 'date-fns'
+import { NotifyError, NotifySucess } from 'boot/Notify'
 
 export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   const { URLS } = api.defaults
@@ -33,11 +35,37 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   }
 
   function setPedidos(value) {
-    pedidos.value = value
+    const dataAtual = new Date()
+    const dataFormatada = format(dataAtual, 'dd-MM-yy')
+    pedidos.value = value.filter((pedido) => {
+      const dataPedido = new Date(pedido.data_criacao)
+      const dataFormatadaPedido = format(dataPedido, 'dd-MM-yy')
+      return (
+        pedido.status_pedido !== 'Sacola' &&
+        dataFormatadaPedido === dataFormatada
+      )
+    })
   }
 
   function setDetalhePedido(value) {
     pedidoDetalhe.value = value
+  }
+
+  async function alterarStatusPedido(id, status) {
+    try {
+      isLoading.value = true
+      const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
+        status_pedido: status,
+      })
+      if (data) {
+        getPedidos()
+      }
+    } catch (err) {
+      NotifyError('Erro ao alterar status.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
   }
 
   return {
@@ -46,5 +74,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     isLoading,
     pedidos,
     pedidoDetalhe,
+    alterarStatusPedido,
   }
 })

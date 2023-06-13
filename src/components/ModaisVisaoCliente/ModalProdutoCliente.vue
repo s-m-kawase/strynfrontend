@@ -63,7 +63,6 @@
                 )
             "
           />
-
           <div class="mx-20 my-24">
             <o-input
               label="Alguma observação?"
@@ -166,7 +165,6 @@ const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 
-
 watch(
   () => itensComplementosArr.value,
   (v) => {
@@ -200,8 +198,6 @@ watch(
   { deep: true, immediate: true }
 )
 
-
-
 const valorFinal = computed(() => {
   const calculoComplementos = Number(
     totalComplementos.value * quantityProduct.value
@@ -212,14 +208,12 @@ const valorFinal = computed(() => {
   return calculoTotalProduto
 })
 
-
 const disabled = computed(() => {
   if (quantityProduct.value === 0) {
     return true
   }
   return false
 })
-
 
 /**
  * @description função que atualiza a quantidade do produto
