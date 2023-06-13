@@ -46,15 +46,7 @@ const { FMoney } = GLOBAL
 
 
 const props = defineProps({
-  // item_resumo: {
-  //   type: String,
-  //   default: '10% - Taxa de atendimento'
-  // },
-  // item_resumo_valor: {
-  //   type: Number,
-  //   required: true
-  // },
-  
+
   subtotal: {
     type: Number,
   

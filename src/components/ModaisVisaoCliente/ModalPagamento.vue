@@ -20,7 +20,7 @@
           <ItemSacola
             subtitle="Nº da sua mesa"
             :title="sacola.numero_mesa"
-            :buttonMessage="sacola.numero_mesa ? 'Alterar':'Selecione'"
+            :buttonMessage="sacola.numero_mesa ? 'Alterar' : 'Selecione'"
             :showIcon="false"
             @click="handleClickModalMesa"
           />
@@ -66,7 +66,31 @@
         >
           <q-item clickable v-ripple class="flex flex-col !p-0">
             <q-item-section class="!ml-0">
-              <OButton size="lg" primary type="submit" class="w-full">
+              <OButton
+                size="lg"
+                primary
+                type="button"
+                class="w-full"
+                v-if="!mesaSelecionada"
+                @click="handleClickModalMesa"
+              >
+                <span class="text-paragraph-3 !font-normal">
+                  Selecione a mesa</span
+                >
+              </OButton>
+              <OButton
+                size="lg"
+                primary
+                type="button"
+                class="w-full"
+                v-else-if="!formaPagamento"
+                @click="handleClickFormaPagamento"
+              >
+                <span class="text-paragraph-3 !font-normal">
+                  Selecione uma forma de pagamento</span
+                >
+              </OButton>
+              <OButton v-else size="lg" primary type="submit" class="w-full">
                 <span class="text-paragraph-3 !font-normal">
                   Finalizar pagamento</span
                 >
@@ -113,7 +137,7 @@ const formaPagamento = ref(null)
 
 // const mesaSelecionada = inject('mesaSelecionada')
 
-const { editarMesaPedido } = usePedidosClientesStore()
+const { editarMesaPedido, alterarStatusPedido } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
 const { sacola } = storeToRefs(useSacolaStore())
 
@@ -151,7 +175,7 @@ const mesas = ref([
   },
 ])
 
-async function submitAForm() {
+async function stripeSubmit() {
   try {
     const { data } = await api.get(
       `${process.env.API_URL}pedido/${sacola.value.id}/create_checkout_session/`
@@ -161,6 +185,14 @@ async function submitAForm() {
     })
   } catch (error) {
     console.log(error)
+  }
+}
+
+function submitAForm() {
+  if (formaPagamento.value === 'Pagamento online') {
+    stripeSubmit()
+  } else if (formaPagamento.value === 'Pagamento na mesa') {
+    alterarStatusPedido(idPedido.value, 'Aguardando Pagamento Mesa');
   }
 }
 

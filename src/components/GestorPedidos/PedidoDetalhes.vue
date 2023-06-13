@@ -1,27 +1,48 @@
 <template>
-  <q-card-actions class="mt-24 justify-end !px-0">
-    <OButton size="lg" class="flex-1" cancel @click="closeModal"
-      >Recusar pedido</OButton
+  <q-card-actions class="mt-24 justify-end !px-0" v-if="hasButtonToShow">
+    <OButton v-if="showCancelButton"  size="lg" class="flex-1" cancel @click="$emit('alterar-status', pedidoDetalhe.id, 'Cancelado')"
+      >{{ pedidoDetalhe.status_pedido === 'Aguardando Preparo' ? 'Cancelar pedido' : 'Recusar pedido' }}</OButton
     >
-    <OButton size="lg" class="flex-1" primary type="submit"
+    <OButton v-if="showButtonAccept" size="lg" class="flex-1" primary
+    @click="$emit('alterar-status', pedidoDetalhe.id, 'Aguardando Preparo')"
       >Aceitar pedido</OButton
     >
+    <OButton v-if="showButtonConfirmPayment" size="lg" class="flex-1" primary
+    @click="$emit('alterar-status', pedidoDetalhe.id, 'Pago')"
+      >Confirmar Pagamento</OButton
+    >
   </q-card-actions>
-  <CardDadosPedido class="mt-12" :num_pedido="pedidoDetalhe.id" :status_pedido="pedidoDetalhe.status_pedido" :horario_pedido="pedidoDetalhe.cliente_read.horario_pedido"  />
-  <CardDadosCliente class="mt-12" :cliente="pedidoDetalhe.cliente_read.cliente" />
+  <CardDadosPedido
+    class="mt-12"
+    :num_pedido="pedidoDetalhe.id"
+    :status_pedido="pedidoDetalhe.status_pedido"
+    :horario_pedido="pedidoDetalhe.cliente_read.horario_pedido"
+  />
+  <CardDadosCliente
+    class="mt-12"
+    :cliente="pedidoDetalhe.cliente_read.cliente"
+  />
   <q-card flat class="card-mesa mt-12">
     <h3 class="text-neutral-75 text-paragraph-4">Nº da mesa</h3>
-    <p class="text-paragraph-1 text-neutral-100">{{pedidoDetalhe.numero_mesa}}</p>
+    <p class="text-paragraph-1 text-neutral-100">
+      {{ pedidoDetalhe.numero_mesa }}
+    </p>
   </q-card>
-  <CardTabelaItensPedido class="mt-12" v-if="pedidoDetalhe.itens_read.length"  :itens_pedido="pedidoDetalhe.itens_read" />
-  <CardResumoValores class="mt-12" />
+  <CardTabelaItensPedido
+    class="mt-12"
+    v-if="pedidoDetalhe.itens_read.length"
+    :itens_pedido="pedidoDetalhe.itens_read"
+  />
+  <CardResumoValores
+    class="mt-12"
+    :total="pedidoDetalhe.total"
+    :subtotal="pedidoDetalhe.subtotal"
+  />
   <CardPagamento class="mt-12" />
-
 </template>
 
-
-
 <script setup>
+import {computed } from 'vue'
 import CardResumoValores from 'components/Card/CardResumoValores.vue'
 import CardPagamento from 'components/Card/CardPagamento.vue'
 import CardDadosCliente from 'components/GestorPedidos/CardDadosCliente.vue'
@@ -35,6 +56,40 @@ const props = defineProps({
     required: true,
   },
 })
+
+const emits = defineEmits(['alterar-status'])
+
+
+
+const showButtonAccept = computed(() => {
+  if(['Pago'].includes(props.pedidoDetalhe.status_pedido)) {
+    return true
+  }
+  return false
+})
+
+const showCancelButton = computed(() => {
+  if(['Pago','Aguardando Pagamento Mesa','Aguardando Preparo', 'Em Preparo'].includes(props.pedidoDetalhe.status_pedido)) {
+    return true
+  }
+  return false
+})
+
+const showButtonConfirmPayment = computed(() => {
+  if(['Aguardando Pagamento Mesa'].includes(props.pedidoDetalhe.status_pedido)) {
+    return true
+  }
+  return false
+})
+
+const hasButtonToShow = computed(() => {
+  if(showButtonAccept.value || showCancelButton.value || showButtonConfirmPayment.value) {
+    return true
+  }
+  return false
+})
+
+
 </script>
 
 <style lang="sass" scoped>
