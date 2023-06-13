@@ -56,7 +56,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         multiplicador_item_pedido: quantidadeProduto,
         pedido: idPedido.value,
         preco: produto.preco,
-        observacao,
+        observacoes: observacao,
       }
       const { data } = await api.post(
         `${URLS.item_pedido}?no_loading`,
@@ -68,8 +68,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         novoItemComplementoDoItemPedido(complemento, id)
       )
       await Promise.all(complementoPromises)
-      NotifySucess('Item adicionado à sacola.')
     } catch (err) {
+      NotifyError('Erro ao adicionar item.', err)
       return err
     } finally {
       isLoading.value = false
@@ -91,7 +91,8 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     idItemPedido,
     produto,
     quantidadeProduto,
-    listaComplementos
+    listaComplementos,
+    observacao
   ) {
     try {
       isLoading.value = true
@@ -101,6 +102,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         multiplicador_item_pedido: quantidadeProduto,
         pedido: idPedido.value,
         preco: produto.preco,
+        observacoes: observacao,
       }
       const { data } = await api.patch(
         `${URLS.item_pedido}${idItemPedido}/`,
@@ -108,19 +110,19 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       )
       if (!data) return
       const id = data.id
-      const itemPedidoAtual = await data.pedido_read.itens_read.find(
-        (item) => item.id === idItemPedido
-      ).complementos
-
+      const itemPedidoAtual = getItemPedidoAtual(
+        pedidoAtual.value,
+        idItemPedido
+      )
       if (itemPedidoAtual) {
         for (const complemento of listaComplementos) {
-          const complementoAtual = itemPedidoAtual.find(
-            (item) => item.id === complemento.id
+          const complementoAtual = getItemComplementoAtual(
+            itemPedidoAtual,
+            complemento.id
           )
           if (complementoAtual && complemento.quantidade > 0) {
             await editItemComplementoDoItemPedido(
               complementoAtual,
-              idItemPedido,
               complemento.quantidade
             )
           } else if (complementoAtual && complemento.quantidade === 0) {
@@ -132,7 +134,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
           }
         }
       }
-      NotifySucess('Item da sacola editado com sucesso!')
       getPedidoAtual(idPedido.value)
     } catch (err) {
       NotifyError('Erro ao alterar quantidade.', err)
@@ -141,20 +142,16 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     }
   }
 
-  async function editItemComplementoDoItemPedido(
-    complemento,
-    quantidadeComplemento
-  ) {
-    console.log(complemento, ' complemento aqui')
+  /**
+   * @description Edita um complemento do item do pedido
+   */
+  async function editItemComplementoDoItemPedido(complementoAtual, quantidade) {
     try {
       await api.patch(
-        `${URLS.item_complemento}${complemento.id_item_complemento}/`,
+        `${URLS.item_complemento}${complementoAtual.id_item_complemento}/`,
         {
-          quantidade: quantidadeComplemento,
+          quantidade,
         }
-      )
-      quantidadeComplemento = NotifySucess(
-        'Item da sacola editado com sucesso!'
       )
     } catch (err) {
       NotifyError('Erro ao alterar quantidade.', err)
@@ -178,8 +175,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         quantidade: Number(complemento.quantidade),
         preco: Number(complemento.preco),
       })
-      if (!data) return
-      NotifySucess('Complemento adicionado.')
     } catch (err) {
       NotifyError('Erro ao adicionar complemento.', err)
       console.log(err)
@@ -202,6 +197,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       pedidoAtual.value = []
     } catch (err) {
       console.log(err)
+      NotifyError('Erro ao remover pedido.', err)
       return err
     } finally {
       isLoading.value = false
@@ -217,7 +213,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     try {
       isLoading.value = true
       const { data } = await api.delete(`${URLS.item_pedido}${id}`)
-      NotifySucess('Item removido.')
       getPedidoAtual(idPedido.value)
     } catch (err) {
       NotifyError('Erro ao remover item.', err)
@@ -234,7 +229,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     try {
       isLoading.value = true
       const { data } = await api.delete(`${URLS.item_complemento}${id}`)
-      NotifySucess('Item removido.')
       getPedidoAtual(idPedido.value)
     } catch (err) {
       NotifyError('Erro ao remover item.', err)
@@ -292,6 +286,15 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     } catch (err) {
       NotifyError('Erro ao decrementar quantidade.', err)
     }
+  }
+
+  function getItemPedidoAtual(pedido, idItemPedido) {
+    return pedido.itens_read.find((item) => item.id === idItemPedido)
+      ?.complementos
+  }
+
+  function getItemComplementoAtual(itemPedidoAtual, complementoId) {
+    return itemPedidoAtual.find((item) => item.id === complementoId)
   }
 
   return {

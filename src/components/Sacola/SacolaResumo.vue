@@ -76,11 +76,11 @@ import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 
 import GLOBAL from 'utils/GLOBAL'
 
+const { FMoney } = GLOBAL
 const pedidoAtual = inject('pedidoAtual')
 const sacola = inject('sacola')
 const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
-const { FMoney } = GLOBAL
 
 
 const emit = defineEmits([

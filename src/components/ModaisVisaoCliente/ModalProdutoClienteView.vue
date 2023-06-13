@@ -73,7 +73,7 @@
               placeholder="Ex: tirar cebola, maionese à parte etc"
               counter
               maxlength="140"
-              :model-value="observacao"
+              v-model="observacao"
             ></o-input>
           </div>
 
@@ -89,7 +89,8 @@
                 />
                 <OButton
                   primary
-                  :disabled="disabled"
+                  v-if="!isRemoveButton"
+                  :loading="isLoading"
                   type="submit"
                   align="between"
                   class="flex-1 h-40 p-12"
@@ -101,6 +102,15 @@
                     >
                     {{ FMoney(valorFinal) }}
                   </p>
+                </OButton>
+                <OButton
+                  v-else
+                  primary
+                  :loading="isLoading"
+                  class="flex-1 h-40 p-12"
+                  @click="handleClickRemoveItemPedido"
+                >
+                  <p class="text-paragraph-3">Remover</p>
                 </OButton>
               </div>
             </q-footer>
@@ -114,20 +124,21 @@
 
 <script setup>
 import { ref, computed, onMounted, watch, provide } from 'vue'
-import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
-import GLOBAL from 'src/utils/GLOBAL'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store'
 import { storeToRefs } from 'pinia'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
+import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
+import GLOBAL from 'src/utils/GLOBAL'
 import ListaComplementos from 'src/components/VisaoCliente/ListaComplementos.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
-import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OLoading from 'components/OLoading/OLoading.vue'
-import { api } from 'boot/axios'
 
-const { editarItemPedido } = useSacolaStore()
+
+const { FMoney } = GLOBAL
+const { editarItemPedido, removerItemPedido } = useSacolaStore()
 const { itensComplementosArr } = storeToRefs(useSacolaStore())
 const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
@@ -143,7 +154,6 @@ const props = defineProps({
   close: { type: Function, required: true },
 })
 
-const { FMoney } = GLOBAL
 
 const currentProduct = ref({
   nome: '',
@@ -158,18 +168,19 @@ const currentProduct = ref({
   },
 })
 
-const quantidade = ref(1)
-
-const idsEdicao = new Set()
-
 const finalProductPrice = ref(0)
 const totalComplementos = ref(0)
-
 const form = ref(null)
 const observacao = ref('')
 const quantityProduct = ref(1)
 const quantityComplemento = ref(null)
-const { URLS } = api.defaults
+
+const isRemoveButton = computed(() => {
+  if (quantityProduct.value === 0) {
+    return true
+  }
+  return false
+})
 
 watch(
   () => itensComplementosArr.value,
@@ -221,11 +232,6 @@ const valorFinal = computed(() => {
     finalProductPrice.value + calculoComplementos
   )
   return calculoTotalProduto
-})
-
-const disabled = computed(() => {
-  if (quantityProduct.value === 0) return true
-  return false
 })
 
 /**
@@ -348,9 +354,20 @@ function handleSubmitProduto() {
     props.state.data.id_item_pedido,
     currentProduct.value.id,
     quantityProduct.value,
-    itensComplementosArr.value
+    itensComplementosArr.value,
+    observacao.value
   )
   props.close()
+}
+
+
+/**
+ * @description função que remove o item do pedido quando a quantidade é 0
+ */
+function handleClickRemoveItemPedido() {
+  removerItemPedido(props.state.data.id_item_pedido)
+  props.close()
+
 }
 
 onMounted(async () => {
