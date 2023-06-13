@@ -22,8 +22,8 @@
           {{ quantidade }}x {{ complemento }}
         </p>
         <p
-          class="text-paragraph-3 text-neutral-75">
-          {{ observacao }}
+          class="text-paragraph-3 text-neutral-75" v-if="observacao">
+          Obs: {{ observacao }}
         </p>
 
       </template>
