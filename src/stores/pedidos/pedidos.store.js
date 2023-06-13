@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
-
+import { NotifyError, NotifySucess } from 'src/boot/Notify'
 
 export const usePedidosStore = defineStore('pedidosStore', () => {
   const { URLS } = api.defaults

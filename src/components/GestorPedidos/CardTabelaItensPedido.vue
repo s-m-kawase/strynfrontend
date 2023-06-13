@@ -17,14 +17,14 @@
       </div>
       <div class="tabela-conteudo py-4" v-for="item in itens_pedido" :key="item.id">
         <p class="tabela_conteudo_item text-paragraph-2 text-neutral-100">
-          {{item.quantidade}}x
+          {{item.multiplicador_item_pedido}}x
         </p>
         <p class="tabela_conteudo_item text-paragraph-2 text-neutral-100">
           {{item.item}}
         </p>
         <p class="text-neutral-100 text-paragraph-2 ml-2">
           <span class="text-neutral-75 text-paragraph-4">R$</span>
-          {{ FMoney(item.preco * item.quantidade) }}
+          {{ FMoney(item.preco_total * item.quantidade) }}
         </p>
       </div>
 

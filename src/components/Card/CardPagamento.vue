@@ -19,7 +19,6 @@
 const props = defineProps({
   forma_pagamento: {
     type: String,
-    default: 'Cartão de crédito'
   },
   // numero_cartao: {
   //   type: String,
