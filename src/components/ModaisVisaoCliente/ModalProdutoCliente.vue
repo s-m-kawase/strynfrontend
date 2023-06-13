@@ -87,9 +87,10 @@
                   @update:model-value="updateQuantityProduct"
                   :model-value="quantityProduct"
                 />
-                {{ quantityProduct }}
+
                 <OButton
                   primary
+                  :loading="isLoading"
                   :disabled="disabled"
                   type="submit"
                   align="between"
@@ -126,8 +127,6 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
-
-
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
@@ -175,7 +174,6 @@ watch(
       return acc + item.precoComplemento * item.quantidade
     }, 0)
 
-
     totalComplementos.value = reduceComplementos
   },
   { deep: true }
@@ -202,6 +200,8 @@ watch(
   { deep: true, immediate: true }
 )
 
+
+
 const valorFinal = computed(() => {
   const calculoComplementos = Number(
     totalComplementos.value * quantityProduct.value
@@ -212,10 +212,14 @@ const valorFinal = computed(() => {
   return calculoTotalProduto
 })
 
+
 const disabled = computed(() => {
-  if (quantityProduct.value === 0) return true
+  if (quantityProduct.value === 0) {
+    return true
+  }
   return false
 })
+
 
 /**
  * @description função que atualiza a quantidade do produto
@@ -230,9 +234,9 @@ const getCurrentProduct = (id) =>
   produtos.value.find((produto) => Number(produto.id) === Number(id))
 
 const getProduto = async (id) => {
-    await getProdutos()
-    const current = getCurrentProduct(id)
-    current && (currentProduct.value = current)
+  await getProdutos()
+  const current = getCurrentProduct(id)
+  current && (currentProduct.value = current)
 }
 
 /**
@@ -241,14 +245,19 @@ const getProduto = async (id) => {
  * @param {*} complementoID
  * @param {*} precoComplemento
  */
-function checkIfComplementExists(quantidade, complementoID, precoComplemento, grupoID) {
+function checkIfComplementExists(
+  quantidade,
+  complementoID,
+  precoComplemento,
+  grupoID
+) {
   if (quantidade === 0) {
     itensComplementosArr.value = itensComplementosArr.value.filter(
-      (item) => item.complemento !== complementoID
+      (item) => item.id !== complementoID
     )
     return
   }
-  /** 
+  /**
    * @description verifica se o complemento já existe no array de complementos
    */
   const complementExists = itensComplementosArr.value.find(
@@ -264,7 +273,6 @@ function checkIfComplementExists(quantidade, complementoID, precoComplemento, gr
       grupo_id: grupoID,
     }
     itensComplementosArr.value.push(newItem)
-
   }
 }
 
