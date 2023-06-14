@@ -31,6 +31,7 @@
           />
           <CardResumoValores
             :subtotal="sacola.subtotal"
+            :total_taxa_servico_no_pedido="sacola?.total_taxa_servico_no_pedido"
             :total="sacola.total"
           />
 
@@ -192,7 +193,7 @@ function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
     stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
-    alterarStatusPedido(idPedido.value, 'Aguardando Pagamento Mesa');
+    alterarStatusPedido(idPedido.value, 'Aguardando Pagamento Mesa')
   }
 }
 

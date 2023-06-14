@@ -24,15 +24,15 @@
                 Pedido nº <span>{{ singlePedidoCliente.id }}</span> -
                 <span>{{ data }} | {{ horario }}</span>
               </p>
-              <p class="text-paragraph-3">   {{ singlePedidoCliente.status_pedido }}</p>
+              <p class="text-paragraph-3">
+                {{ singlePedidoCliente.status_pedido }}
+              </p>
             </div>
-            <div class="col-2 ">
+            <div class="col-2">
               <q-icon
                 size="1.5rem"
                 name="svguse:/icons.svg#icon-sucess"
               ></q-icon>
-           
-           
             </div>
           </div>
           <div class="time-content mt-12">
@@ -58,6 +58,7 @@
         <CardResumoValores
           class="mt-6"
           :subtotal="singlePedidoCliente?.subtotal"
+          :total_taxa_servico_no_pedido="singlePedidoCliente?.total_taxa_servico_no_pedido"
           :total="singlePedidoCliente?.total"
         />
 
@@ -93,6 +94,8 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { storeToRefs } from 'pinia'
 
 // const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+
+const { modalSacola } = inject('modalSacola')
 
 const { getSinglePedidoCliente } = usePedidosClientesStore()
 
@@ -133,6 +136,11 @@ const horario = computed(() => {
   })
   return horario
 })
+
+function handleClickModalSacola(id) {
+  if(!id) return
+  modalSacola.open({ id })
+}
 
 onMounted(async () => {
   await getSinglePedidoCliente(props.state.id)
