@@ -15,6 +15,8 @@ import 'src/css/tailwind.css'
 import 'src/css/stores/blurMode.sass'
 import 'src/css/vendor/materialSymbols.sass'
 
+
+
 </script>
 
 <style>

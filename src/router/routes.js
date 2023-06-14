@@ -101,11 +101,11 @@ const routes = [
     component: LayoutCliente,
     children: [
       {
-        name: 'visao-geral',
-        path: '/cliente/visao-geral',
+        name: 'home-cliente',
+        path: '/cliente',
         component: PageHomeCliente,
         meta: {
-          breadcrumbs: [{ label: 'Visão Geral', name: 'visao-geral' }],
+          breadcrumbs: [{ label: 'Home', name: 'home-cliente' }],
         },
       },
       {

@@ -44,13 +44,7 @@
         title="Início"
         name="inicio"
         icon="svguse:/icons.svg#icon-home"
-        to="/cliente/visao-geral"
-      />
-      <!-- <ItemMenu
-        title="Buscar"
-        name="buscar"
-        icon="svguse:/icons.svg#icon-search"
-        to="/cliente/busca"
+        to="/cliente"
       />
       <ItemMenu
         title="Pedidos"
@@ -58,6 +52,13 @@
         icon="svguse:/icons.svg#icon-order"
         to="/cliente/pedidos"
       />
+      <!-- <ItemMenu
+        title="Buscar"
+        name="buscar"
+        icon="svguse:/icons.svg#icon-search"
+        to="/cliente/busca"
+      />
+
       <ItemMenu
         title="Perfil"
         name="perfil"

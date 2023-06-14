@@ -130,7 +130,11 @@ module.exports = configure(function (ctx) {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
     framework: {
-      config: {},
+      config: {
+        loading: {
+          /* look at QuasarConfOptions from the API card */
+        },
+      },
 
       // iconSet: 'material-icons', // Quasar icon set
       lang: 'pt-BR', // Quasar language pack
@@ -143,7 +147,7 @@ module.exports = configure(function (ctx) {
       // directives: [],
       iconSet: 'svg-mdi-v6',
       // Quasar plugins
-      plugins: ['Notify', 'Dialog', 'LoadingBar'],
+      plugins: ['Notify', 'Dialog', 'LoadingBar', 'Loading'],
     },
 
     // animations: 'all', // --- includes all animations
