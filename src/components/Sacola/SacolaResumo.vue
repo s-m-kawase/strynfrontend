@@ -19,7 +19,7 @@
       @remover_item="$emit('remover_item', item.id)"
       @click:open="handleClickModalProduto"
     />
-    <q-item clickable v-ripple to="/cliente/visao-geral" class="addItems">
+    <q-item clickable v-ripple to="/cliente" class="addItems">
       <q-item-section>
         <p class="text-primary-pure text-paragraph-3 !font-normal">
           Adicionar mais itens

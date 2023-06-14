@@ -27,17 +27,13 @@
       :state="stateModalCategoriaBusca"
       :open="openModalCategoriaBusca"
       :close="closeModalCategoriaBusca"
-
     />
-
 
     <ModalNotificacoes
       :state="stateModalNotificacoes"
       :open="openModalNotificacoes"
       :close="closeModalNotificacoes"
     />
-
-
 
     <ModalTermos
       :state="stateModalTermos"
@@ -58,17 +54,17 @@
     />
 
     <ModalHistorico
-    :state="stateModalHistorico"
-    :open="openModalHistorico"
-    :close="closeModalHistorico"
-  />
+      :state="stateModalHistorico"
+      :open="openModalHistorico"
+      :close="closeModalHistorico"
+    />
 
     <FooterMobile @openModalSacola="handleClickModalSacola" />
   </q-layout>
 </template>
 
 <script setup>
-import { provide, ref, inject, onMounted } from 'vue'
+import { provide, onMounted, onBeforeUnmount } from 'vue'
 import ModalProdutoCliente from 'src/components/ModaisVisaoCliente/ModalProdutoCliente.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
@@ -78,7 +74,7 @@ import ModalNotificacoes from 'components/ModaisVisaoCliente/ModalNotificacoes.v
 import ModalHistorico from 'components/ModaisVisaoCliente/ModalHistorico.vue'
 import ModalTermos from 'components/ModaisVisaoCliente/ModalTermos.vue'
 import ModalMeusDados from 'components/ModaisVisaoCliente/ModalMeusDados.vue'
-import ModalProdutoClienteView from 'src/components/ModaisVisaoCliente/ModalProdutoClienteView.vue';
+import ModalProdutoClienteView from 'src/components/ModaisVisaoCliente/ModalProdutoClienteView.vue'
 import FooterMobile from 'components/VisaoCliente/FooterMobile.vue'
 import useModal from 'src/composables/useModal'
 import { storeToRefs } from 'pinia'
@@ -86,16 +82,16 @@ import { useRoute, useRouter } from 'vue-router'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useQuasar } from 'quasar'
 
 const { getPedidoAtual } = usePedidosClientesStore()
-const { idPedido, sacola} = storeToRefs(usePedidosClientesStore())
+const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
 
-
 const { produtos } = storeToRefs(useHomeClienteStore())
 
-
+const router = useRouter()
 
 const {
   state: stateModalProduto,
@@ -125,8 +121,6 @@ const {
   setState: setModalCategoriaBusca,
 } = useModal()
 
-
-
 const {
   state: stateModalNotificacoes,
   open: openModalNotificacoes,
@@ -154,8 +148,6 @@ const {
   close: closeModalMeusDados,
   setState: setStateModalMeusDados,
 } = useModal()
-
-
 
 const {
   state: stateModalProdutoClienteView,
@@ -197,8 +189,6 @@ provide('modalCategoriaBusca', {
     setState: setModalCategoriaBusca,
   },
 })
-
-
 
 provide('modalNotificacoes', {
   modalNotificacoes: {
@@ -245,7 +235,6 @@ provide('modalMeusDados', {
   },
 })
 
-
 provide('modalProdutoClienteView', {
   modalProdutoClienteView: {
     state: stateModalProdutoClienteView,
@@ -263,6 +252,7 @@ function handleClickModalSacola(id) {
 }
 
 
+
 onMounted(async () => {
   await getCliente()
   const id = Number(sessionStorage.getItem('idPedido'))
@@ -270,7 +260,6 @@ onMounted(async () => {
   idPedido.value = id
   console.log(idPedido.value, 'idPedido')
   await getPedidoAtual(id)
-
 })
 </script>
 

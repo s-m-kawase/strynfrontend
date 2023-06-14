@@ -24,12 +24,15 @@
                 Pedido nº <span>{{ singlePedidoCliente.id }}</span> -
                 <span>{{ data }} | {{ horario }}</span>
               </p>
+              <p class="text-paragraph-3">   {{ singlePedidoCliente.status_pedido }}</p>
             </div>
-            <div class="col-2">
+            <div class="col-2 ">
               <q-icon
                 size="1.5rem"
                 name="svguse:/icons.svg#icon-sucess"
               ></q-icon>
+           
+           
             </div>
           </div>
           <div class="time-content mt-12">
@@ -38,7 +41,7 @@
               secondary
               type="button"
               class="w-full"
-              to="/cliente/visao-geral"
+              to="/cliente"
               @click="close()"
             >
               <span class="text-paragraph-3 !font-normal">
@@ -65,8 +68,8 @@
         />
         <div class="btn-container mt-12 flex justify-center">
           <OButton size="md" tertiary type="button">
-            <span class="text-paragraph-3 !font-normal text-alert-error">
-              Cancelar Pedido
+            <span class="text-paragraph-3 !font-normal">
+              Adicionar à sacola novamente
             </span>
           </OButton>
         </div>
@@ -89,7 +92,7 @@ import strogonoff from 'src/assets/img/strogonofff.png'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 
-const { modalSelecaoMesa } = inject('modalSelecaoMesa')
+// const { modalSelecaoMesa } = inject('modalSelecaoMesa')
 
 const { getSinglePedidoCliente } = usePedidosClientesStore()
 
@@ -106,9 +109,9 @@ const props = defineProps({
 })
 const slide = 'snap-start'
 
-function handleClickModalSacola() {
-  modalSelecaoMesa.open()
-}
+// function handleClickModalSacola() {
+//   modalSelecaoMesa.open()
+// }
 
 const data = computed(() => {
   if (!singlePedidoCliente.value) return

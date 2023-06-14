@@ -39,6 +39,7 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
 
 
+
 const {
   removerPedidoAtual,
   decrementQuantidadeItemPedido,
@@ -73,7 +74,6 @@ const { modalPagamento } = inject('modalPagamento')
 
 
 async function handleClickRemoverTodosPedidos() {
-  console.log('removeu')
   await removerPedidoAtual(pedidoAtual.value.id)
 
 }

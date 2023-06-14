@@ -37,9 +37,7 @@
             >
             </q-img>
           </Slide>
-          
         </Carousel>
-
       </div>
     </div>
 
@@ -62,7 +60,7 @@
           @click.prevent
         >
           <span class="text-paragraph-3 !font-normal pointer-events-none">
-            Adicionar à pedidoAtual novamente
+            Adicionar à sacola novamente
           </span>
         </OButton>
       </q-item-section>
