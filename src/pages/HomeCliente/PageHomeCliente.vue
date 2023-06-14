@@ -33,14 +33,13 @@
           </template>
         </OTabs>
       </q-page-sticky>
-      <section class="produtos ">
+      <section class="produtos">
         <template
           v-for="({ produtos, categoria }, index) in categoriaComProdutos"
           :key="categoria.categoria_read.id"
         >
           <div
             :name="'categoria' + index"
-            @click="isModalOpen = true"
             ref="sectionRef"
             :id="categoria.categoria_read.id"
             v-if="produtos.length"
@@ -81,33 +80,32 @@ import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
 import TheIntroducao from 'src/pages/HomeCliente/TheIntroducao.vue'
 import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
-
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { modalProduto } = inject('modalProduto')
 
-const { categorias, categoriaComProdutos, ultimoCardapio, isLoading } =
-  storeToRefs(useHomeClienteStore())
 const { getCategorias } = useCategoriasStore()
 const { getProdutos, getCardapios } = useHomeClienteStore()
 const { getRestaurante } = useRestauranteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
+const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
+  useHomeClienteStore()
+)
 
 const sectionRef = ref(null)
 const tab = ref('categoria0')
-const isModalOpen = ref(false)
 
 async function handleClickModalProduto(id) {
-  if(!id) return
+  if (!id) return
   await modalProduto.open({ id })
 }
 
 function scrollToSection(sectionId) {
   const section = sectionRef.value.filter((el) => el.id === sectionId)[0]
   if (section) {
-    section.scrollIntoView({ behavior: 'smooth' })
+    section.scrollIntoView({ behavior: "smooth", block: "end" });
   }
 }
 
@@ -119,6 +117,8 @@ onMounted(async () => {
   await getProdutos()
   await getCategorias(ultimoCardapio.value.id)
 })
+
+
 
 const removeEventsWrapper = ref(false)
 

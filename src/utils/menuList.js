@@ -46,7 +46,7 @@ const menuList = [
     title: 'Visão Cliente',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-mobile',
-    href: '/cliente/visao-geral',
+    href: '/cliente',
     show: true,
   },
   {

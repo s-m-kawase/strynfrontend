@@ -133,7 +133,7 @@ watch(
       return pedido.status_pedido === statusPedido.value
     })
   },
-  
+
 
 )
 

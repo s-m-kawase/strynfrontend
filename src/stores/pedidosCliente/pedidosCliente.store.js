@@ -144,9 +144,13 @@ export const usePedidosClientesStore = defineStore(
 
     const pedidosPorMes = computed(() => {
       if (!pedidosCliente.value) return
+      const pedidosSemSacola = pedidosCliente.value.filter(
+        (pedido) => pedido.status_pedido !== 'Sacola'
+      )
+
       const pedidosPorMes = {}
       // Iterar sobre os pedidos
-      pedidosCliente.value.forEach((pedido) => {
+      pedidosSemSacola.forEach((pedido) => {
         const dataCriacao = new Date(pedido.data_criacao)
         const mes = dataCriacao.getMonth()
 

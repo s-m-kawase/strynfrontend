@@ -22,7 +22,7 @@
           {{ quantidade }}x {{ complemento }}
         </p>
         <p
-          class="text-paragraph-3 text-neutral-75" v-if="observacao">
+          class="text-paragraph-3 text-neutral-75 mt-8" v-if="observacao">
           Obs: {{ observacao }}
         </p>
 
