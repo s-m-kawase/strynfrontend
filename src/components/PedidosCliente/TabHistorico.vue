@@ -1,5 +1,4 @@
 <template>
-
   <template v-if="pedidosCliente?.length">
     <ItemPedidoCliente
       v-for="(pedidos, mes) in pedidosPorMes"
@@ -16,7 +15,6 @@
     :icon="'icon-bag-shopping-cross-delete'"
     text="Nenhum pedido disponível"
   >
-  
     <div class="btn-container mt-32 flex justify-center">
       <OButton size="md" secondary type="button">
         <span class="text-paragraph-3 !font-normal">
@@ -38,9 +36,7 @@ import ptBR from 'date-fns/locale/pt-BR'
 import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 
-
 const { modalPedidoCliente } = inject('modalPedidoCliente')
-
 
 const props = defineProps({
   pedidosCliente: {
@@ -55,7 +51,6 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
-  
 })
 
 const obterNomeMes = (mes) => {
@@ -66,14 +61,10 @@ const obterNomeMes = (mes) => {
   return nomeMes
 }
 
- function handleModalPedidoCliente(id) {
-  console.log(id)
-  if(!id) return
-   modalPedidoCliente.open({id})
-
+function handleModalPedidoCliente(id) {
+  if (!id) return
+  modalPedidoCliente.open({ id })
 }
-
-
 </script>
 
 <style lang="scss" scoped></style>
