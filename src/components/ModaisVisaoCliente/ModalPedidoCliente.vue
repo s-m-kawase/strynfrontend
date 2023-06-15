@@ -21,11 +21,11 @@
             <div class="col-1">
               <p class="text-neutral-100 text-title-6">Tempo estimado</p>
               <p class="text-neutral-75 text-paragraph-3">
-                Pedido nº <span>{{ singlePedidoCliente.id }}</span> -
+                Pedido nº <span>{{ singlePedidoCliente?.id }}</span> -
                 <span>{{ data }} | {{ horario }}</span>
               </p>
               <p class="text-paragraph-3">
-                {{ singlePedidoCliente.status_pedido }}
+                {{ singlePedidoCliente?.status_pedido }}
               </p>
             </div>
             <div class="col-2">

@@ -42,10 +42,34 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import { storeToRefs } from 'pinia'
 
+import { useRouter, useRoute } from 'vue-router'
+
+import GLOBAL from 'src/utils/GLOBAL'
+
+//
+const { URLSearch } = GLOBAL
+
 const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
 const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } = storeToRefs(
   usePedidosClientesStore()
 )
+
+
+console.log(URLSearch )
+
+
+const router = useRouter();
+
+const route = useRoute();
+
+
+onMounted(async () => {
+  await getPedidosCliente()
+  if (route.params.tab){
+    tab.value = route.params.tab;
+  }
+
+})
 
 const tab = ref('historico')
 

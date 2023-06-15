@@ -3,7 +3,7 @@
     clickable
     v-ripple
     href="#"
-    class="item-sacola border border-neutral-30 bg-white" 
+    class="item-sacola border border-neutral-30 bg-white"
   >
     <q-item-section>
       <p class="text-neutral-75 text-paragraph-4">{{ subtitle }}</p>
@@ -17,7 +17,7 @@
       v-show="showIcon"
     ></q-icon>
 
-    <OButton tertiary size="sm" height="md" class="text-title-9">
+    <OButton tertiary size="sm" height="md" class="text-title-9" type="button">
       {{ buttonMessage }}
     </OButton>
   </q-item>

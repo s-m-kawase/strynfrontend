@@ -30,7 +30,11 @@
             <p
               class="text-neutral-80 text-paragraph-1 inline-flex items-center"
             >
-              {{ singlePedidoCliente.numero_mesa ? singlePedidoCliente.numero_mesa : '-' }}
+              {{
+                singlePedidoCliente.numero_mesa
+                  ? singlePedidoCliente.numero_mesa
+                  : '-'
+              }}
             </p>
           </div>
           <div class="col-2" v-if="false">
@@ -88,8 +92,11 @@ import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
 import { debounce } from 'quasar'
+import { useRoute } from 'vue-router'
 
 // const  {modalSelecaoMesa } = inject('modalSelecaoMesa')
+
+const route = useRoute()
 
 const tab = ref('pedido-1')
 
@@ -100,10 +107,6 @@ const {
   getSinglePedidoCliente,
   singlePedidoCliente,
 } = inject('pedidosCliente')
-
-// function handleClickModalMesa() {
-//   modalSelecaoMesa.open()
-// }
 
 async function handleClickTabPedido(idPedido) {
   await getSinglePedidoCliente(idPedido)
