@@ -85,7 +85,7 @@
       <CardPagamento
         class="mt-6"
         :forma_pagamento="singlePedidoCliente.pagamentos_read[0]?.pagamento"
-        v-if="singlePedidoCliente.pagamentos_read?.length"
+       
       />
       <div class="btn-container mt-12 flex justify-center">
         <OButton size="md" tertiary type="button">
