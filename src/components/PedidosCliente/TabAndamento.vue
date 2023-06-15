@@ -18,38 +18,10 @@
     </q-tabs>
 
     <template v-if="singlePedidoCliente">
-      <div class="time mt-12">
-        <div class="time-header">
-          <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
-          <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
-        </div>
-        <div class="time-content">
-          <p
-            class="text-neutral-80 text-paragraph-1 mt-4 inline-flex items-center"
-          >
-            14:00 -14:15
-            <span class="text-paragraph-4 block text-neutral-60 mx-4"
-              >&#9632;</span
-            >15min
-          </p>
-          <q-linear-progress
-            :value="progress"
-            color="progress-bar"
-            class="rounded-md mt-12"
-          />
-          <OButton
-            size="md"
-            secondary
-            type="button"
-            class="w-full mt-12"
-            to="/cliente"
-          >
-            <span class="text-paragraph-3 !font-normal">
-              Ver cardápio completo
-            </span>
-          </OButton>
-        </div>
-      </div>
+      <CardStatusPedido
+        class="mt-12"
+        :status_pedido="singlePedidoCliente.status_pedido"
+      />
 
       <div class="card-mesa mt-12">
         <div class="flex items-center justify-between">
@@ -58,10 +30,10 @@
             <p
               class="text-neutral-80 text-paragraph-1 inline-flex items-center"
             >
-              {{ singlePedidoCliente.numero_mesa }}
+              {{ singlePedidoCliente.numero_mesa ? singlePedidoCliente.numero_mesa : '-' }}
             </p>
           </div>
-          <div class="col-2">
+          <div class="col-2" v-if="false">
             <OButton tertiary size="md">
               <span class="text-paragraph-3 !font-normal"> Trocar </span>
             </OButton>
@@ -85,9 +57,11 @@
       <CardPagamento
         class="mt-6"
         :forma_pagamento="singlePedidoCliente.pagamentos_read[0]?.pagamento"
-       
       />
-      <div class="btn-container mt-12 flex justify-center">
+      <div
+        class="btn-container mt-12 flex justify-center"
+        v-if="singlePedidoCliente.status_pedido !== 'Cancelado'"
+      >
         <OButton size="md" tertiary type="button">
           <span class="text-paragraph-3 !font-normal text-alert-error">
             Cancelar Pedido
@@ -110,6 +84,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardDetalhesPedido from './CardDetalhesPedido.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
+import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
 import { debounce } from 'quasar'
@@ -125,8 +100,6 @@ const {
   getSinglePedidoCliente,
   singlePedidoCliente,
 } = inject('pedidosCliente')
-
-const progress = ref(0.5)
 
 // function handleClickModalMesa() {
 //   modalSelecaoMesa.open()
@@ -151,17 +124,6 @@ onMounted(async () => {
 </script>
 
 <style lang="sass" scoped>
-.time
-  display: flex
-  flex-direction: column
-  padding: .75rem
-  background: #fff
-  border: 1px solid rgba(var(--neutral-30), 1)
-  border-radius: .375rem
-  &-header
-    display: flex
-    justify-content: space-between
-    align-items: center
 
 .card-mesa
   background-color: rgba(var(--white), 1)

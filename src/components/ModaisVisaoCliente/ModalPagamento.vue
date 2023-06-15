@@ -131,6 +131,9 @@ import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import { useRouter } from 'vue-router'
+
+const route = useRouter()
 
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
@@ -194,6 +197,17 @@ function submitAForm() {
     stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
     alterarStatusPedido(idPedido.value, 'Aguardando Pagamento Mesa')
+    props.close()
+    route.push(
+      {
+        path: `/cliente/pedidos/?`,
+        params: {
+          tab: 'andamento',
+          status_pedido: 'Aguardando Pagamento Mesa',
+          id: idPedido.value,
+        },
+      }
+    )
   }
 }
 

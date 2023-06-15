@@ -1,6 +1,12 @@
 <template>
   <div class="gestor-pedidos-page-container">
     <div class="main-container">
+      <div class="flex justify-end mb-32">
+        <OAtualizar
+          :horario-atualizacao="horarioAtualizacao"
+          @atualizar="atualizarPedidos"
+        />
+      </div>
       <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
         <section class="section-card col-1">
           <div class="section-card-titulo" v-show="$q.screen.gt.md">
@@ -53,27 +59,40 @@ import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
 import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue'
 import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
 import { usePedidosStore } from 'stores/pedidos/pedidos.store'
+import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
+import { format } from 'date-fns'
 
-const { pedidos, pedidoDetalhe, isLoading} = storeToRefs(
+const { pedidos, pedidoDetalhe, isLoading } = storeToRefs(
   useGestorPedidosStore()
 )
 
-const { getPedidos, getDetalhesPedidos,alterarStatusPedido } = useGestorPedidosStore()
-
+const { getPedidos, getDetalhesPedidos, alterarStatusPedido } =
+  useGestorPedidosStore()
 
 const active = ref(false)
 provide('pedidos', pedidos)
 
-function handleClickPedido(id) {
+async function handleClickPedido(id) {
   active.value = !active.value
-  getDetalhesPedidos(id)
+  await getDetalhesPedidos(id)
+  await getPedidos()
 }
 
-function handleClickStatusPedido(id, status) {
-  alterarStatusPedido(id, status)
+async function handleClickStatusPedido(id, status) {
+  await alterarStatusPedido(id, status)
+  await getDetalhesPedidos(id)
 }
 
+const horarioAtualizacao = ref('')
 
+async function atualizarPedidos() {
+  await getPedidos()
+  const dataAtual = new Date()
+  const dataFormatada = format(dataAtual, 'dd/MM/yy')
+  const horarioFormatado = format(dataAtual, 'HH:mm:ss')
+
+  horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+}
 
 onMounted(async () => {
   await getPedidos()

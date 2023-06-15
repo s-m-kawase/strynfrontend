@@ -784,6 +784,25 @@
 <path fill="#fff" style="fill: var(--color2, #fff)" d="M6.562 8.201c-0.679 0-1.229 0.55-1.229 1.229v11.88c0 0.679 0.55 1.229 1.229 1.229h1.321l0.159 3.637c0.019 0.434 0.536 0.649 0.857 0.356l4.374-3.993h9.676c0.679 0 1.229-0.55 1.229-1.229v-11.88c0-0.679-0.55-1.229-1.229-1.229h-16.387zM20.901 15.37c0 0.905-0.734 1.639-1.639 1.639s-1.639-0.734-1.639-1.639c0-0.905 0.734-1.639 1.639-1.639s1.639 0.734 1.639 1.639zM14.756 17.009c0.905 0 1.639-0.734 1.639-1.639s-0.734-1.639-1.639-1.639c-0.905 0-1.639 0.734-1.639 1.639s0.734 1.639 1.639 1.639zM11.888 15.37c0 0.905-0.734 1.639-1.639 1.639s-1.639-0.734-1.639-1.639c0-0.905 0.734-1.639 1.639-1.639s1.639 0.734 1.639 1.639z"></path>
 </symbol>
 
+<symbol id="icon-cancel" viewBox="0 0 32 32">
+<path fill="none" stroke="#ec3539" style="stroke: var(--color1, #ec3539)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.667 21.333l10.667-10.667"></path>
+<path fill="none" stroke="#ec3539" style="stroke: var(--color1, #ec3539)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M9.495 26.828l-4.324-4.324c-0.749-0.749-1.171-1.767-1.171-2.828v-7.352c0-1.061 0.421-2.079 1.172-2.828l4.324-4.324c0.749-0.751 1.767-1.172 2.828-1.172h7.352c1.061 0 2.079 0.421 2.828 1.172l4.325 4.325c0.749 0.749 1.171 1.767 1.171 2.828v7.351c0 1.061-0.421 2.077-1.171 2.828l-4.324 4.325c-0.751 0.749-1.768 1.171-2.829 1.171h-7.352c-1.061 0-2.079-0.421-2.829-1.172v0z"></path>
+</symbol>
+<symbol id="icon-time-coins" viewBox="0 0 32 32">
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M29.339 22.669v-4.002c0-1.106-2.241-2.001-5.002-2.001s-5.001 0.896-5.002 2.001v8.003c0.001 1.105 2.239 2.001 5.002 2.001s5.001-0.896 5.002-2.001v-8.003"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.171 18.49l4.877-2.973v-6.204"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M26.363 11.998c-1.398-6.123-7.28-10.133-13.491-9.196s-10.648 6.504-10.178 12.767c0.471 6.263 5.691 11.104 11.971 11.102"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M19.337 18.668c0 1.105 2.24 2.001 5.002 2.001s5.001-0.896 5.001-2.001"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M19.337 22.669c0 1.105 2.24 2.001 5.002 2.001s5.002-0.896 5.002-2.001"></path>
+</symbol>
+<symbol id="icon-wallet-minimal-time-clock-left-down" viewBox="0 0 32 32">
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M28 12.667v-4c0-1.841-1.492-3.333-3.333-3.333h-17.333c-1.841 0-3.333 1.492-3.333 3.333v4.667"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M28 19.333v4c0 1.841-1.492 3.333-3.333 3.333h-7.333"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M26 12.667h2c0.736 0 1.333 0.597 1.333 1.333v4c0 0.736-0.597 1.333-1.333 1.333h-2c-1.841 0-3.333-1.492-3.333-3.333v0c0-1.841 1.492-3.333 3.333-3.333v0z"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10.333 23.333l-2-1.25v-2.35"></path>
+<path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M14.667 22c0 3.314-2.686 6-6 6s-6-2.686-6-6c0-3.314 2.686-6 6-6s6 2.686 6 6z"></path>
+</symbol>
+
 
 
 </svg>

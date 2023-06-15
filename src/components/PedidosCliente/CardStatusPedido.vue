@@ -1,0 +1,138 @@
+<template>
+  <div class="card-status-pedido">
+    <div class="card-status-pedido-header">
+      <p
+        class="text-neutral-75 text-paragraph-4"
+        v-if="status_pedido_obj.dados_horario"
+      >
+        Tempo estimado
+      </p>
+      <p
+        class="text-paragraph-8"
+        v-if="!status_pedido_obj.dados_horario"
+        :style="`color: ${status_pedido_obj.cor_texto}`"
+      >
+        {{ status_pedido_obj.texto }}
+      </p>
+
+      <q-icon
+        v-if="status_pedido_obj.icone"
+        size="1.5rem"
+        :name="`svguse:/icons.svg#${status_pedido_obj.icone}`"
+        class="ml-auto"
+      ></q-icon>
+    </div>
+    <div class="card-status-pedido-content">
+      <p
+        class="text-neutral-80 text-paragraph-1 mt-4 inline-flex items-center"
+        v-if="status_pedido_obj.dados_horario"
+      >
+        {{ status_pedido_obj.dados_horario.tempo_estimado }}
+        <span class="text-paragraph-4 block text-neutral-60 mx-4">&#9632;</span>
+        {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }}
+      </p>
+      <q-linear-progress
+        :value="progress"
+        :color="status_pedido_obj.cor_barra"
+        class="rounded-md mt-12"
+      />
+      <OButton
+        size="md"
+        secondary
+        type="button"
+        class="w-full mt-12"
+        to="/cliente"
+      >
+        <span class="text-paragraph-3 !font-normal">
+          Ver cardápio completo
+        </span>
+      </OButton>
+    </div>
+  </div>
+</template>
+
+<script setup>
+import { ref, computed, watch } from 'vue'
+import OButton from 'src/components/Button/OButton.vue'
+const progress = ref(0.5)
+
+const props = defineProps({
+  progress: {
+    type: Number,
+    default: 0.5,
+  },
+  status_pedido: {
+    type: String,
+    required: true,
+  },
+})
+
+const status_pedido_obj = ref({
+  icone: '',
+  horario: '',
+  dados_horario: {
+    tempo_estimado: '',
+    tempo_estimado_minutos: 0,
+  },
+  texto: '',
+  cor_texto: '',
+  cor_barra: '',
+})
+
+watch(
+  () => props.status_pedido,
+  (v) => {
+    if (
+      props.status_pedido === 'Em preparo' ||
+      props.status_pedido === 'Aguardando Preparo'
+    ) {
+      status_pedido_obj.value = {
+        icone: 'icon-clock',
+        dados_horario: {
+          tempo_estimado: 'ESTÁTICO',
+          tempo_estimado_minutos: 'ESTÁTICO',
+        },
+        texto: 'Seu pedido está sendo preparado',
+        cor_texto: 'text-neutral-75',
+        cor_barra: 'progress-bar',
+      }
+    } else if (props.status_pedido === 'Aguardando Pagamento Mesa') {
+      status_pedido_obj.value = {
+        icone: '',
+        dados_horario: null,
+        texto: 'Aguarde o garçom para realizar o pagamento',
+        cor_texto: '#EC8D35',
+        cor_barra: '#EC8D35',
+      }
+    } else if (props.status_pedido === 'Concluído') {
+      return 'icon-check'
+    } else if (props.status_pedido === 'Cancelado') {
+      status_pedido_obj.value = {
+        icone: '',
+        dados_horario: null,
+        texto:
+          'Seu pedido foi cancelado, o estorno do seu pagamento será realizado.',
+        cor_texto: '#EC3539',
+        cor_barra: '#EC3539',
+      }
+    }
+  },
+  {
+    immediate: true,
+  }
+)
+</script>
+
+<style scoped lang="sass">
+.card-status-pedido
+  display: flex
+  flex-direction: column
+  padding: .75rem
+  background: #fff
+  border: 1px solid rgba(var(--neutral-30), 1)
+  border-radius: .375rem
+  &-header
+    display: flex
+    justify-content: space-between
+    align-items: center
+</style>

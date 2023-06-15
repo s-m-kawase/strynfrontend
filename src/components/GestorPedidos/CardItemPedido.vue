@@ -1,24 +1,35 @@
 <template>
-  <q-item class="card-pedido transition-all" clickable :active="active" active-class="active" @click="$emit('cliquePedido', pedido.id)">
-    <q-item-section >
-      <q-item-label class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-title-5': 'text-title-4' ">{{pedido?.cliente_read.cliente?.nome_cliente}}</q-item-label>
-      <q-item-label caption
-        >
-        <div class="flex items-center flex-nowrap mt-10">
-          <p class="text-neutral-100" :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'">Entregar até 12:49</p>
-        <span class="block ml-8 text-neutral-75 text-paragraph-3">#{{ pedido.id }}</span>
-        </div>
-
-          
-        </q-item-label
+  <q-item
+    class="card-pedido transition-all"
+    clickable
+    :active="active"
+    active-class="active"
+    @click="$emit('cliquePedido', pedido.id)"
+  >
+    <q-item-section>
+      <q-item-label
+        class="text-neutral-100"
+        :class="$q.screen.lt.sm ? 'text-title-5' : 'text-title-4'"
+        >{{ pedido?.cliente_read.cliente?.nome_cliente }}</q-item-label
       >
+      <q-item-label caption>
+        <div class="flex items-center flex-nowrap mt-10">
+          <p
+            class="text-neutral-100"
+            :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
+          >
+            Entregar até 12:49
+          </p>
+          <span class="block ml-8 text-neutral-75 text-paragraph-3"
+            >#{{ pedido.id }}</span
+          >
+        </div>
+      </q-item-label>
     </q-item-section>
-
     <q-item-section side top>
       <q-item-label caption>
-        <o-badge  size="sm"  :bg="colorBadge">
-          <template v-slot:content>{{pedido.status_pedido}}</template>
-
+        <o-badge size="sm" :bg="colorBadge">
+          <template v-slot:content>{{ pedido.status_pedido }}</template>
         </o-badge>
       </q-item-label>
     </q-item-section>
@@ -26,21 +37,19 @@
 </template>
 
 <script setup>
-import {ref, computed} from 'vue'
+import { ref, computed } from 'vue'
 
-import OBadge from "src/components/Badge/OBadge.vue";
-
-
+import OBadge from 'src/components/Badge/OBadge.vue'
 
 const props = defineProps({
   pedido: {
     type: Object,
-    required: true
+    required: true,
   },
   active: {
     type: Boolean,
-    default: false
-  }
+    default: false,
+  },
 })
 
 const colorBadge = computed(() => {
@@ -48,6 +57,8 @@ const colorBadge = computed(() => {
     return '--cor-status-aguardando-preparo'
   } else if (props.pedido.status_pedido === 'Em preparo') {
     return '--cor-status-em-preparo'
+  } else if (props.pedido.status_pedido === 'Aguardando Pagamento Mesa') {
+    return '--cor-aguardando-pagamento-mesa'
   } else if (props.pedido.status_pedido === 'Concluído') {
     return '--cor-status-concluido'
   } else if (props.pedido.status_pedido === 'Cancelado') {
@@ -56,11 +67,7 @@ const colorBadge = computed(() => {
     return '#fff'
   }
 })
-
-
-
 </script>
-
 
 <style scoped lang="sass">
 .card-pedido
@@ -77,7 +84,4 @@ const colorBadge = computed(() => {
   &.active
     border-color: rgba(var(--neutral-100), 1)
     box-shadow: 0px 6px 10px rgba(1, 7, 27, 0.08), 0px 1px 18px rgba(1, 7, 27, 0.06), 0px 3px 5px rgba(1, 7, 27, 0.1)
-
-
-
 </style>

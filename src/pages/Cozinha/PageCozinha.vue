@@ -1,30 +1,36 @@
 <template>
   <div class="cozinha-page-container">
-    {{ pedidosCliente.itens_read }}
-    {{ statusPedido }}
+
+
     <div class="main-container">
-      <div class="tabs flex items-center mt-20">
-        <OButton
-          class="btn-tab mr-8"
-          size="md"
-          :class="{ ativo: activeTab === 'Na fila' }"
-          @click="handleClickTab('Na fila')"
-          >Na fila</OButton
-        >
-        <OButton
-          class="btn-tab mr-8"
-          size="md"
-          :class="{ ativo: activeTab === 'Concluído' }"
-          @click="handleClickTab('Concluído')"
-          >Concluídos</OButton
-        >
-        <OButton
-          class="btn-tab"
-          size="md"
-          :class="{ ativo: activeTab === 'Cancelado' }"
-          @click="handleClickTab('Cancelado')"
-          >Cancelados</OButton
-        >
+      <div class="flex items-center justify-between mt-20">
+        <div class="tabs flex items-center">
+          <OButton
+            class="btn-tab mr-8"
+            size="md"
+            :class="{ ativo: activeTab === 'Na fila' }"
+            @click="handleClickTab('Na fila')"
+            >Na fila</OButton
+          >
+          <OButton
+            class="btn-tab mr-8"
+            size="md"
+            :class="{ ativo: activeTab === 'Concluído' }"
+            @click="handleClickTab('Concluído')"
+            >Concluídos</OButton
+          >
+          <OButton
+            class="btn-tab"
+            size="md"
+            :class="{ ativo: activeTab === 'Cancelado' }"
+            @click="handleClickTab('Cancelado')"
+            >Cancelados</OButton
+          >
+        </div>
+        <div class="ml-32 flex items-center">
+          <OAtualizar :horario-atualizacao="horarioAtualizacao" @atualizar="atualizarPedidos"/>
+          
+        </div>
       </div>
       <div class="mt-24">
         <Carousel v-bind="settings">
@@ -42,15 +48,8 @@
   {{ colorBadge }}
 </template>
 
-{
-
-  subtotal: 100,00,
-  taxa_servico: {
-    porcentagem_taxa: 0.1,
-    total_taxa: 10,00 
-  },
-  total: 110,00
-}
+{ subtotal: 100,00, taxa_servico: { porcentagem_taxa: 0.1, total_taxa: 10,00 },
+total: 110,00 }
 
 <script setup>
 import { ref, onMounted, watch } from 'vue'
@@ -61,6 +60,8 @@ import 'vue3-carousel/dist/carousel.css'
 import OButton from 'components/Button/OButton.vue'
 import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { format } from 'date-fns'
+import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
@@ -68,7 +69,18 @@ const { atualizarStatusPedido } = useCozinhaStore()
 
 const { getPedidosCliente } = usePedidosClientesStore()
 
-const {colorBadge} = storeToRefs(usePedidosClientesStore());
+const { colorBadge } = storeToRefs(usePedidosClientesStore())
+
+const horarioAtualizacao = ref('')
+
+async function atualizarPedidos() {
+  await getPedidosCliente()
+  const dataAtual = new Date()
+  const dataFormatada = format(dataAtual, 'dd/MM/yy')
+  const horarioFormatado = format(dataAtual, 'HH:mm:ss')
+
+  horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+}
 
 const settings = {
   itemsToShow: 1.2,
@@ -129,7 +141,6 @@ watch(
   }
 )
 
-
 watch(
   () => statusPedido.value,
   (v) => {
@@ -142,9 +153,7 @@ watch(
       }
       return pedido.status_pedido === statusPedido.value
     })
-  },
-
-
+  }
 )
 
 onMounted(() => {
