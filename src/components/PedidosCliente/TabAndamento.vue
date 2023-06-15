@@ -17,7 +17,7 @@
       />
     </q-tabs>
 
-    <template v-if="singlePedidoCliente.length">
+    <template v-if="singlePedidoCliente">
       <div class="time mt-12">
         <div class="time-header">
           <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
@@ -97,7 +97,7 @@
     </template>
     <OLoading v-else-if="isLoading" />
     <NaoEncontrado
-      v-else-if="!singlePedidoCliente.length && !isLoading"
+      v-else-if="!singlePedidoCliente"
       :icon="'icon-bag-shopping-cross-delete'"
       text="Não há pedidos em andamento!"
     />
