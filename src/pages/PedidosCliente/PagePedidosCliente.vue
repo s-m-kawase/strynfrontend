@@ -42,8 +42,8 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import { storeToRefs } from 'pinia'
 
-const { getPedidosCliente } = usePedidosClientesStore()
-const { pedidosPorMes, pedidosCliente, isLoading } = storeToRefs(
+const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
+const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } = storeToRefs(
   usePedidosClientesStore()
 )
 
@@ -65,9 +65,20 @@ provide('modalPedidoCliente', {
   },
 })
 
+provide('pedidosCliente', {
+  pedidosCliente,
+  isLoading,
+  getPedidosCliente,
+  getSinglePedidoCliente,
+  singlePedidoCliente,
+
+})
+
 onMounted(async () => {
   await getPedidosCliente()
 })
+
+
 </script>
 
 <style lang="sass" scoped>

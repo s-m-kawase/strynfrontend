@@ -42,6 +42,16 @@
   {{ colorBadge }}
 </template>
 
+{
+
+  subtotal: 100,00,
+  taxa_servico: {
+    porcentagem_taxa: 0.1,
+    total_taxa: 10,00 
+  },
+  total: 110,00
+}
+
 <script setup>
 import { ref, onMounted, watch } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'

@@ -11,13 +11,12 @@
     @update:model-value="close()"
   >
     <q-card
-      class="rounded-s-xl pt-4 px-20 h-[75vh] "
+      class="rounded-s-xl pt-4 px-20 h-[75vh]"
       v-touch-pan.vertical.prevent.mouse="handlePan"
     >
-    <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>
+      <span class="w-24 h-6 bg-neutral-30 rounded-md mx-auto block"></span>
       <div class="titulo pt-24">
         <h3 class="text-title-5">Selecione a mesa</h3>
-        {{ mesa_selecionada }}
       </div>
       <div class="mt-12">
         <q-item
@@ -28,13 +27,15 @@
           :key="mesa.id"
         >
           <o-radio
-          left-label
+            left-label
             size="sm"
             :val="mesa.numero"
             v-model="mesa_selecionada"
             :label="mesa.nome"
             class="justify-between w-full"
-            @update:model-value="emit('update:mesa_selecionada', mesa_selecionada)"
+            @update:model-value="
+              emit('update:mesa_selecionada', mesa_selecionada)
+            "
           ></o-radio>
         </q-item>
       </div>
@@ -46,12 +47,8 @@
 import { ref, inject } from 'vue'
 import ORadio from 'src/components/Radio/ORadio.vue'
 
-
-
 const info = ref(null)
 const panning = ref(false)
-
-
 
 const props = defineProps({
   /**
@@ -64,23 +61,19 @@ const props = defineProps({
 
 const mesa_selecionada = ref(null)
 
-
 const emit = defineEmits(['update:mesa_selecionada'])
 
 function handlePan({ evt, ...newInfo }) {
   info.value = newInfo
-
-
 
   if (newInfo.isFirst) {
     panning.value = true
   } else if (newInfo.isFinal) {
     panning.value = false
     const direction = newInfo.direction
-    if(direction === 'down') {
+    if (direction === 'down') {
       props.close()
     }
-
   }
 }
 </script>
