@@ -131,7 +131,7 @@ const routes = [
         },
       },
       {
-        path: '/cliente/pedidos/:param1?/:param2?/:id?',
+        path: '/cliente/pedidos/:tab?',
         name: 'pedidos-cliente',
         component: PagePedidosCliente,
         meta: {
