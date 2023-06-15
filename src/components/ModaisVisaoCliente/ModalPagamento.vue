@@ -192,22 +192,23 @@ async function stripeSubmit() {
   }
 }
 
-function submitAForm() {
+async function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
-    stripeSubmit()
+    await stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
-    alterarStatusPedido(idPedido.value, 'Aguardando Pagamento Mesa')
-    props.close()
-    route.push(
-      {
-        path: `/cliente/pedidos/?`,
-        params: {
-          tab: 'andamento',
-          status_pedido: 'Aguardando Pagamento Mesa',
-          id: idPedido.value,
-        },
-      }
-    )
+    await api.patch(`pedido/${sacola.value.id}/`, {
+      numero_mesa: mesaSelecionada.value,
+      status_pedido: 'Aguardando Pagamento Mesa',
+    })
+    await props.close()
+
+    await route.push({
+      push: `/cliente/pedidos/`,
+      name: 'pedidos-cliente',
+      params: {
+        tab: 'andamento',
+      },
+    })
   }
 }
 
@@ -255,7 +256,6 @@ function handleClickFormaPagamento() {
 
 async function handleMesaSelecionada(value) {
   mesaSelecionada.value = value
-  await editarMesaPedido(idPedido.value, mesaSelecionada.value)
 }
 
 onMounted(async () => {
