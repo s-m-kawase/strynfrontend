@@ -13,7 +13,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   async function getPedidos() {
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.pedidos)
+      const { data } = await api.get(`${URLS.pedidos}?page_size=999`)
       setPedidos(data.results)
       isLoading.value = false
     } catch (err) {
@@ -35,6 +35,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   }
 
   function setPedidos(value) {
+    console.log({ value })
     const dataAtual = new Date()
     const dataFormatada = format(dataAtual, 'dd-MM-yy')
     pedidos.value = value.filter((pedido) => {
