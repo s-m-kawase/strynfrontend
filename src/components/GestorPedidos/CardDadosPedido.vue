@@ -38,13 +38,13 @@ const props = defineProps({
   },
 })
 
-
-
 const colorBadge = computed(() => {
   if (props.status_pedido === 'Aguardando Preparo') {
     return '--cor-status-aguardando-preparo'
   } else if (props.status_pedido === 'Em preparo') {
     return '--cor-status-em-preparo'
+  } else if (props.status_pedido === 'Aguardando Pagamento Mesa') {
+    return '--cor-aguardando-pagamento-mesa'
   } else if (props.status_pedido === 'Concluído') {
     return '--cor-status-concluido'
   } else if (props.status_pedido === 'Cancelado') {
