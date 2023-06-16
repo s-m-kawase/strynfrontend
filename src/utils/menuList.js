@@ -40,7 +40,7 @@ const menuList = [
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-cozinha',
     href: '/cozinha',
-    show: process.env.NODE_ENV === 'development',
+    show: true,
   },
   {
     title: 'Visão Cliente',
