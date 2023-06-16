@@ -65,6 +65,7 @@ const route = useRoute();
 
 onMounted(async () => {
   await getPedidosCliente()
+  console.log(route.params.tab)
   if (route.params.tab){
     tab.value = route.params.tab;
   }

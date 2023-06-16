@@ -105,20 +105,20 @@ async function handleClickModalProduto(id) {
 function scrollToSection(sectionId) {
   const section = sectionRef.value.filter((el) => el.id === sectionId)[0]
   if (section) {
-    section.scrollIntoView({ behavior: "smooth", block: "end" });
+    section.scrollIntoView({ behavior: 'smooth', block: 'end' })
   }
 }
 
 provide('ultimoCardapio', ultimoCardapio.value)
 
+const loading = ref(false)
+
 onMounted(async () => {
+
   await getCardapios()
-  await getRestaurante()
   await getProdutos()
-  await getCategorias(ultimoCardapio.value.id)
+  await getCategorias(ultimoCardapio.value?.id)
 })
-
-
 
 const removeEventsWrapper = ref(false)
 

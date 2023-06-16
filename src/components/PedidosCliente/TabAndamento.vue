@@ -22,6 +22,7 @@
         class="mt-12"
         :status_pedido="singlePedidoCliente.status_pedido"
       />
+      {{ singlePedidoCliente.data_criacao }}
 
       <div class="card-mesa mt-12">
         <div class="flex items-center justify-between">

@@ -3,11 +3,17 @@
     <div class="flex items-center justify-between w-full py-40">
       <div class="main-container">
         <div class="flex items-center">
-          <q-avatar >
-            <q-img :src="restaurante.logo ? restaurante.logo : imgPlaceholder" alt="Foto do Restaurante"></q-img>
+          <q-avatar>
+            <q-img
+              v-if="restaurante"
+              :src="restaurante.logo ? restaurante.logo : imgPlaceholder"
+              alt="Foto do Restaurante"
+            ></q-img>
+            <q-img v-else :src="imgPlaceholder" alt="Foto provisória"></q-img>
           </q-avatar>
+
           <h1 class="ml-12 text-title-2 text-neutral-100 !font-light">
-            {{restaurante?.nome}}
+            {{ restaurante?.nome ? restaurante.nome : 'Nome do Restaurante' }}
           </h1>
         </div>
       </div>
@@ -24,12 +30,9 @@ const tab = ref('quadro')
 
 const restaurante = inject('restaurante')
 
-
 const restaurante_logo = computed(() => {
   return restaurante.value.logo
 })
-
-
 </script>
 
 <style lang="sass">

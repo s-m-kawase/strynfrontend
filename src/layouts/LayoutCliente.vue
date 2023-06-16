@@ -83,11 +83,16 @@ import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { useQuasar } from 'quasar'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
+
+const {getRestaurante} = useRestauranteStore()
+
+const { restaurante } = storeToRefs(useRestauranteStore())
 
 const { produtos } = storeToRefs(useHomeClienteStore())
 
@@ -156,11 +161,10 @@ const {
   setState: setStateModalProdutoClienteView,
 } = useModal()
 
-setStateModalProduto({ name: 'modal_produto' })
+setStateModalProduto({ name: 'modal_produto', data: {restaurante}})
 setStateModalSacola({ name: 'modal_sacola', data: { sacola } })
 setStateModalPagamento({ data: { sacola } })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
-
 setStateModalHistorico({ name: 'modal_historico' })
 
 provide('modalProduto', {
@@ -254,6 +258,7 @@ function handleClickModalSacola(id) {
 
 
 onMounted(async () => {
+  await getRestaurante()
   await getCliente()
   const id = Number(sessionStorage.getItem('idPedido'))
   if (!id) return
