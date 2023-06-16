@@ -2,8 +2,8 @@
   <q-item
     clickable
     v-ripple
-    href="#"
     class="item-sacola border border-neutral-30 bg-white"
+    @click="$emit('click:open')"
   >
     <q-item-section>
       <p class="text-neutral-75 text-paragraph-4">{{ subtitle }}</p>
@@ -33,6 +33,8 @@ const props = defineProps({
   buttonMessage: String,
   showIcon: Boolean,
 })
+
+const emit = defineEmits(['click:open'])
 </script>
 
 <style lang="sass" scoped>

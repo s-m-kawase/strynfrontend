@@ -52,7 +52,6 @@ const { pedidoAtual , isLoading} = storeToRefs(usePedidosClientesStore())
 const {sacola} = storeToRefs(useSacolaStore())
 
 
-
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
 provide('sacola', sacola)

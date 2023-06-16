@@ -104,9 +104,11 @@ function handleClickModalProduto(id, id_item_cardapio, event) {
   if (!event.target.closest('.q-btn')) {
     modalProdutoClienteView.open({
       data: {
+        restaurante: pedidoAtual.value.restaurante_read,
         id_item_pedido: itemPedido.id,
         id_produto: id_item_cardapio,
         itemPedido,
+      
       },
     })
   } else {
