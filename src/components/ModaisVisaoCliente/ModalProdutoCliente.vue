@@ -42,7 +42,9 @@
           <div class="time border border-neutral-30 rounded-md">
             <div>
               <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
-              <p class="text-neutral-80 text-paragraph-3">15 a 20 minutos</p>
+              <p class="text-neutral-80 text-paragraph-3" v-if="state.data.restaurante.tempo_estimado_read">
+               {{ state.data.restaurante?.tempo_estimado_read[0].tempo}}
+              </p>
             </div>
 
             <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
@@ -126,6 +128,7 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 import InputNumberClienteProduto from 'src/components/Input/InputNumberClienteProduto.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const emit = defineEmits(['click:close', 'update:model-value'])
 
@@ -133,6 +136,8 @@ const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
 const { setSacola } = useSacolaStore()
 const { itensComplementosArr } = storeToRefs(useSacolaStore())
+const {getRestaurante} = useRestauranteStore()
+const { restaurante } = storeToRefs(useRestauranteStore())
 
 const props = defineProps({
   /**
@@ -310,6 +315,7 @@ function handleSubmitProduto() {
 onMounted(async () => {
   await getProduto(props.state.id)
   itensComplementosArr.value = []
+
 })
 </script>
 

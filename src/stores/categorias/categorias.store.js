@@ -35,6 +35,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
         `${URLS.categoria_cardapio}${id}/?no_loading`,
         itemCategoria.value
       )
+      if (!ultimoCardapio) return
       await getCategorias(ultimoCardapio.id)
       await modal.value.dialogRef.hide()
       NotifySucess('Categoria editada com sucesso.')
@@ -66,6 +67,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       await setCategorias(data.results)
       return data.value
     } catch (e) {
+      NotifyError('Erro ao buscar categorias, tente novamente.')
       return e
     }
   }
@@ -118,6 +120,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       )
       return data.value
     } catch (err) {
+      NotifyError('Erro ao alterar status da categoria, tente novamente.')
       return err
     }
   }

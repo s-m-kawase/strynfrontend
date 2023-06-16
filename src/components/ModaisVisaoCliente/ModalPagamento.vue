@@ -19,19 +19,19 @@
         >
           <ItemSacola
             subtitle="Nº da sua mesa"
-            :title="sacola.numero_mesa"
-            :buttonMessage="sacola.numero_mesa ? 'Alterar' : 'Selecione'"
+            :title="mesaSelecionada"
+            :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'"
             :showIcon="false"
-            @click="handleClickModalMesa"
+            @click:open="handleClickModalMesa"
           />
           <ItemSacola
             subtitle="Tempo estimado"
-            title="15 - 20 min"
+            :title="sacola.restaurante_read.tempo_estimado_read[0].tempo"
             :showIcon="true"
           />
           <CardResumoValores
             :subtotal="sacola.subtotal"
-            :total_taxa_servico_no_pedido="sacola?.total_taxa_servico_no_pedido"
+            :total_taxa_servico_no_pedido="sacola.total_taxa_servico_no_pedido"
             :total="sacola.total"
           />
 
@@ -192,23 +192,37 @@ async function stripeSubmit() {
   }
 }
 
-async function submitAForm() {
-  if (formaPagamento.value === 'Pagamento online') {
-    await stripeSubmit()
-  } else if (formaPagamento.value === 'Pagamento na mesa') {
+async function redirectToAndamentoTab() {
+  await route.push({
+    push: `/cliente/pedidos/`,
+    name: 'pedidos-cliente',
+    params: {
+      tab: 'andamento',
+    },
+  })
+}
+
+async function submitPagamentoNaMesa() {
+  try {
     await api.patch(`pedido/${sacola.value.id}/`, {
       numero_mesa: mesaSelecionada.value,
       status_pedido: 'Aguardando Pagamento Mesa',
     })
+    await api.get(`pedido/${idPedido.value}/criar_pagamento_na_mesa/`)
     await props.close()
+    await redirectToAndamentoTab()
+    sacola.value = null
+    idPedido.value = null
+  } catch (error) {
+    console.log(error)
+  }
+}
 
-    await route.push({
-      push: `/cliente/pedidos/`,
-      name: 'pedidos-cliente',
-      params: {
-        tab: 'andamento',
-      },
-    })
+async function submitAForm() {
+  if (formaPagamento.value === 'Pagamento online') {
+    await stripeSubmit()
+  } else if (formaPagamento.value === 'Pagamento na mesa') {
+    await submitPagamentoNaMesa()
   }
 }
 

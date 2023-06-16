@@ -12,9 +12,6 @@
         <p class="inline text-primary-pure">
           R$ <span>{{ FMoney(price) }}</span>
         </p>
-        <!-- <p class="inline text-paragraph-3 line-through" v-if="discount">
-          R$ <span>{{ FMoney() }}</span>
-        </p> -->
       </div>
     </div>
 
