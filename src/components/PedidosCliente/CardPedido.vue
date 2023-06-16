@@ -28,12 +28,12 @@
         class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12"
       >
         <Carousel v-bind="settings">
-          <Slide v-for="(foto, index) in fotosDosItensPedido" :key="foto">
+          <Slide v-for="item in fotosDosItensPedido" :key="item.id">
             <q-img
-              v-if="foto"
+              v-if="item.foto"
               :class="slide"
-              :id="index"
-              :src="foto"
+              :id="item.id"
+              :src="item.foto"
               class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
             >
             </q-img>
@@ -134,38 +134,41 @@ const setFoto = (imgPath) => {
 
 const fotosDosItensPedido = computed(() => {
   if (!props.pedido_mes) return
-  return props.pedido_mes.itens_read.map((item) => {
-    console.log(item.foto_item)
-    return setFoto(item.foto_item)
+  return props.pedido_mes.itens_read.map((item, index) => {
+    return {
+      id: index,
+      foto: setFoto(item.foto_item),
+    }
   })
 })
 
 const settings = {
-  itemsToShow: 1.2,
+  itemsToShow: fotosDosItensPedido.value.length,
   snapAlign: 'center',
   showArrows: false,
 
+
   breakpoints: {
     300: {
-      itemsToShow: 4.2,
+      itemsToShow: fotosDosItensPedido.value.length,
     },
 
     // 700px and up
     599: {
-      itemsToShow: 5.2,
+      itemsToShow: fotosDosItensPedido.value.length,
       snapAlign: 'start',
     },
     // 1024 and up
     1023: {
-      itemsToShow: 3.5,
+      itemsToShow: fotosDosItensPedido.value.length,
       snapAlign: 'start',
     },
     1439: {
-      itemsToShow: 4.5,
+      itemsToShow: fotosDosItensPedido.value.length,
       snapAlign: 'start',
     },
     2000: {
-      itemsToShow: 5.5,
+      itemsToShow: fotosDosItensPedido.value.length,
       snapAlign: 'start',
     },
   },
