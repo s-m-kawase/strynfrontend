@@ -25,19 +25,19 @@
     </div>
     <div class="imgs pt-12 px-12 border-b border-b-neutral-30 border-dashed">
       <div
-        class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12" 
+        class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12"
       >
         <Carousel v-bind="settings">
-            <Slide v-for="(foto, index) in fotosDosItensPedido" :key="foto">
-              <q-img
-                :class="slide"
-                :id="index"
-                :src="`http://localhost:8000${foto}`"
-                class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
-              >
-              </q-img>
-            </Slide>
-
+          <Slide v-for="(foto, index) in fotosDosItensPedido" :key="foto">
+            <q-img
+              v-if="foto"
+              :class="slide"
+              :id="index"
+              :src="foto"
+              class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
+            >
+            </q-img>
+          </Slide>
         </Carousel>
       </div>
     </div>
@@ -74,6 +74,7 @@ import { ref, computed } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import GLOBAL from 'utils/GLOBAL'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const { FMoney } = GLOBAL
 const slide = 'snap-start'
@@ -122,20 +123,22 @@ function handleClickCard(event) {
   }
 }
 
-
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')
-  return imgPath
+  if (imgPath) {
+    return process.env.DEV ? `${urlBackend}${imgPath}` : imgPath
+  } else {
+    return imgPlaceholder
+  }
 }
 
 const fotosDosItensPedido = computed(() => {
   if (!props.pedido_mes) return
-  return props.pedido_mes.itens_read.map((item) =>{
+  return props.pedido_mes.itens_read.map((item) => {
     console.log(item.foto_item)
-    return setFoto( item.foto_item)
+    return setFoto(item.foto_item)
   })
 })
-
 
 const settings = {
   itemsToShow: 1.2,
