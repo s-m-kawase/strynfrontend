@@ -270,6 +270,7 @@ function handleClickFormaPagamento() {
 
 async function handleMesaSelecionada(value) {
   mesaSelecionada.value = value
+  closeModalSelecaoMesa()
 }
 
 onMounted(async () => {
