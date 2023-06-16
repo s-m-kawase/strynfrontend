@@ -16,11 +16,13 @@
     text="Nenhum pedido disponível"
   >
     <div class="btn-container mt-32 flex justify-center">
-      <OButton size="md" secondary type="button">
-        <span class="text-paragraph-3 !font-normal">
-          Adicionar à sacola novamente
-        </span>
-      </OButton>
+      <router-link to="/cliente">
+        <OButton size="md" secondary type="button">
+          <span class="text-paragraph-3 !font-normal">
+            Ver cardápio completo
+          </span>
+        </OButton>
+      </router-link>
     </div>
   </NaoEncontrado>
 </template>

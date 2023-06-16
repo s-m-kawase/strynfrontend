@@ -28,11 +28,12 @@
         class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12"
       >
         <Carousel v-bind="settings">
-          <Slide v-for="n in 5" :key="n">
+          <Slide v-for="(foto, index) in fotosDosItensPedido" :key="foto">
             <q-img
+              v-if="foto"
               :class="slide"
-              :id="n"
-              src="https://cdn.quasar.dev/img/parallax2.jpg"
+              :id="index"
+              :src="foto"
               class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
             >
             </q-img>
@@ -51,7 +52,7 @@
           {{ FMoney(pedido_mes.total) }}
         </p>
       </q-item-section>
-      <q-item-section class="!ml-0">
+      <q-item-section class="!ml-0" v-if="false">
         <OButton
           size="md"
           secondary
@@ -73,6 +74,7 @@ import { ref, computed } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import GLOBAL from 'utils/GLOBAL'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 
 const { FMoney } = GLOBAL
 const slide = 'snap-start'
@@ -120,6 +122,23 @@ function handleClickCard(event) {
     event.stopPropagation()
   }
 }
+
+const setFoto = (imgPath) => {
+  const urlBackend = process.env.API_URL.replace('/api/', '')
+  if (imgPath) {
+    return process.env.DEV ? `${urlBackend}${imgPath}` : imgPath
+  } else {
+    return imgPlaceholder
+  }
+}
+
+const fotosDosItensPedido = computed(() => {
+  if (!props.pedido_mes) return
+  return props.pedido_mes.itens_read.map((item) => {
+    console.log(item.foto_item)
+    return setFoto(item.foto_item)
+  })
+})
 
 const settings = {
   itemsToShow: 1.2,

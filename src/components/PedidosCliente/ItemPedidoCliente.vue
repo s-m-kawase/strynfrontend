@@ -34,6 +34,8 @@ const props = defineProps({
   },
 })
 
+
+
 const pedidosTexto = computed(() => {
   return props.quantidade_pedidos > 1 ? 'Pedidos' : 'Pedido'
 })
