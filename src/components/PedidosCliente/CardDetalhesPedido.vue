@@ -9,9 +9,9 @@
       </p>
     </div>
     <div class="card-detalhes-pedido-content">
-      <ItemDetalhesPedido v-for="item in item_pedidos " :key="item.id" :titulo_produto="item.item"  
-      :valor_produto="item.preco_total" :id="item.id" :quantidade_produto="item.quantidade"
-      />
+      <ItemDetalhePedido v-for="item in item_pedidos " :key="item.id" :titulo_produto="item.item"  
+      :valor_produto="item.preco_total" :id="item.id" :quantidade_produto="item.quantidade" :foto_produto="item.foto_item"/>
+      
     </div>
   </div>
 </template>
@@ -19,7 +19,7 @@
 <script setup>
 import { ref } from 'vue'
 import GLOBAL from 'src/utils/GLOBAL'
-import ItemDetalhesPedido from 'src/components/PedidosCliente/ItemDetalhePedido.vue'
+import ItemDetalhePedido from 'src/components/PedidosCliente/ItemDetalhePedido.vue'
 
 
 
