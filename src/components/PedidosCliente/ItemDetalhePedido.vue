@@ -2,7 +2,7 @@
   <div class="card-detalhes-pedido-content-item">
     <div class="col-1 flex items-center flex-nowrap">
       <q-img
-        src="https://cdn.quasar.dev/img/parallax2.jpg"
+        :src="setFoto(foto_produto)"
         class="rounded-md object-cover w-64 h-56 flex-shrink-0 mr-8"
       ></q-img>
       <p class="text-paragraph-8 text-neutral-100">{{quantidade_produto}}x {{ titulo_produto }}</p>
@@ -18,7 +18,7 @@
 
 <script setup>
 import GLOBAL from 'src/utils/GLOBAL';
-
+import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { FMoney } = GLOBAL
 
 
@@ -36,7 +36,20 @@ const props = defineProps({
   quantidade_produto: {
     type: Number,
   },
+  foto_produto: {
+    type: String,
+  },
 })
+
+
+const setFoto = (imgPath) => {
+  const urlBackend = process.env.API_URL.replace('/api/', '')
+  if (imgPath) {
+    return process.env.DEV ? `${urlBackend}${imgPath}` : imgPath
+  } else {
+    return imgPlaceholder
+  }
+}
 </script>
 
 <style lang="sass" scoped>
