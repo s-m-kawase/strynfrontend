@@ -102,8 +102,6 @@ const {
   isLoading,
   getPedidosCliente,
   pedidosCliente,
-  getSinglePedidoCliente,
-  singlePedidoCliente,
 } = inject('pedidosCliente')
 
 async function handleClickTabPedido(idPedido) {

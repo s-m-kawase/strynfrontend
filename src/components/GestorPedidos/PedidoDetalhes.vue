@@ -54,8 +54,10 @@
     class="mt-12"
     :total="pedidoDetalhe.total"
     :subtotal="pedidoDetalhe.subtotal"
+    :total_taxa_servico_no_pedido="pedidoDetalhe.total_taxa_servico_no_pedido"
+    
   />
-  <CardPagamento class="mt-12" />
+  <CardPagamento class="mt-12" :forma_pagamento="pedidoDetalhe.pagamentos_read[0]?.pagamento"  />
 </template>
 
 <script setup>

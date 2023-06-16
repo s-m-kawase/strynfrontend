@@ -62,9 +62,7 @@ import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
 
-const { pedidos, pedidoDetalhe, isLoading } = storeToRefs(
-  useGestorPedidosStore()
-)
+const { pedidos, isLoading } = storeToRefs(useGestorPedidosStore())
 
 const { getPedidos, getDetalhesPedidos, alterarStatusPedido } =
   useGestorPedidosStore()
@@ -72,10 +70,12 @@ const { getPedidos, getDetalhesPedidos, alterarStatusPedido } =
 const active = ref(false)
 provide('pedidos', pedidos)
 
+const pedidoDetalhe = ref(null)
+
 async function handleClickPedido(id) {
   active.value = !active.value
-  await getDetalhesPedidos(id)
   await getPedidos()
+  pedidoDetalhe.value = pedidos.value.find((pedido) => pedido.id === id)
 }
 
 async function handleClickStatusPedido(id, status) {
