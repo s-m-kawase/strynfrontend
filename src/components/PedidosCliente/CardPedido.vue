@@ -25,18 +25,19 @@
     </div>
     <div class="imgs pt-12 px-12 border-b border-b-neutral-30 border-dashed">
       <div
-        class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12"
+        class="flex gap-6 flex-nowrap overflow-x-auto snap-x snap-proximity pb-12" 
       >
         <Carousel v-bind="settings">
-          <Slide v-for="n in 5" :key="n">
-            <q-img
-              :class="slide"
-              :id="n"
-              src="https://cdn.quasar.dev/img/parallax2.jpg"
-              class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
-            >
-            </q-img>
-          </Slide>
+            <Slide v-for="(foto, index) in fotosDosItensPedido" :key="foto">
+              <q-img
+                :class="slide"
+                :id="index"
+                :src="`http://localhost:8000${foto}`"
+                class="rounded-md object-cover min-w-[72px] w-full h-[72px]"
+              >
+              </q-img>
+            </Slide>
+
         </Carousel>
       </div>
     </div>
@@ -51,7 +52,7 @@
           {{ FMoney(pedido_mes.total) }}
         </p>
       </q-item-section>
-      <q-item-section class="!ml-0">
+      <q-item-section class="!ml-0" v-if="false">
         <OButton
           size="md"
           secondary
@@ -120,6 +121,21 @@ function handleClickCard(event) {
     event.stopPropagation()
   }
 }
+
+
+const setFoto = (imgPath) => {
+  const urlBackend = process.env.API_URL.replace('/api/', '')
+  return imgPath
+}
+
+const fotosDosItensPedido = computed(() => {
+  if (!props.pedido_mes) return
+  return props.pedido_mes.itens_read.map((item) =>{
+    console.log(item.foto_item)
+    return setFoto( item.foto_item)
+  })
+})
+
 
 const settings = {
   itemsToShow: 1.2,

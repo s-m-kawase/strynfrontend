@@ -93,7 +93,7 @@ const emit = defineEmits([
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')
   if (imgPath) {
-    return urlBackend + imgPath
+    return imgPath
   } else {
     return imgPlaceholder
   }

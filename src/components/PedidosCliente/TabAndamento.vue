@@ -17,12 +17,12 @@
       />
     </q-tabs>
 
-    <template v-if="singlePedidoCliente">
+    <template v-if="pedidoAtual">
       <CardStatusPedido
         class="mt-12"
-        :status_pedido="singlePedidoCliente.status_pedido"
+        :status_pedido="pedidoAtual.status_pedido"
       />
-      {{ singlePedidoCliente.data_criacao }}
+
 
       <div class="card-mesa mt-12">
         <div class="flex items-center justify-between">
@@ -31,11 +31,7 @@
             <p
               class="text-neutral-80 text-paragraph-1 inline-flex items-center"
             >
-              {{
-                singlePedidoCliente.numero_mesa
-                  ? singlePedidoCliente.numero_mesa
-                  : '-'
-              }}
+              {{ pedidoAtual.numero_mesa ? pedidoAtual.numero_mesa : '-' }}
             </p>
           </div>
           <div class="col-2" v-if="false">
@@ -48,24 +44,22 @@
 
       <CardDetalhesPedido
         class="mt-12"
-        :item_pedidos="singlePedidoCliente.itens_read"
-        :num_pedido="singlePedidoCliente.id"
+        :item_pedidos="pedidoAtual.itens_read"
+        :num_pedido="pedidoAtual.id"
       />
       <CardResumoValores
         class="mt-6"
-        :subtotal="singlePedidoCliente.subtotal"
-        :total_taxa_servico_no_pedido="
-          singlePedidoCliente.total_taxa_servico_no_pedido
-        "
-        :total="singlePedidoCliente.total"
+        :subtotal="pedidoAtual.subtotal"
+        :total_taxa_servico_no_pedido="pedidoAtual.total_taxa_servico_no_pedido"
+        :total="pedidoAtual.total"
       />
       <CardPagamento
         class="mt-6"
-        :forma_pagamento="singlePedidoCliente.pagamentos_read[0]?.pagamento"
+        :forma_pagamento="pedidoAtual.pagamentos_read[0]?.pagamento"
       />
       <div
         class="btn-container mt-12 flex justify-center"
-        v-if="singlePedidoCliente.status_pedido !== 'Cancelado'"
+        v-if="pedidoAtual.status_pedido !== 'Cancelado'"
       >
         <OButton size="md" tertiary type="button">
           <span class="text-paragraph-3 !font-normal text-alert-error">
@@ -76,7 +70,7 @@
     </template>
     <OLoading v-else-if="isLoading" />
     <NaoEncontrado
-      v-else-if="!singlePedidoCliente"
+      v-else-if="!pedidoAtual"
       :icon="'icon-bag-shopping-cross-delete'"
       text="Não há pedidos em andamento!"
     />
@@ -94,12 +88,15 @@ import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
 import { debounce } from 'quasar'
 import { useRoute } from 'vue-router'
+import { id } from 'date-fns/esm/locale'
 
 // const  {modalSelecaoMesa } = inject('modalSelecaoMesa')
 
 const route = useRoute()
 
 const tab = ref('pedido-1')
+
+const pedidoAtual = ref(null)
 
 const {
   isLoading,
@@ -110,7 +107,9 @@ const {
 } = inject('pedidosCliente')
 
 async function handleClickTabPedido(idPedido) {
-  await getSinglePedidoCliente(idPedido)
+  pedidoAtual.value = pedidosCliente.value.find(
+    (pedido) => pedido.id === idPedido
+  )
 }
 
 const pedidosEmAndamento = computed(() => {
@@ -123,7 +122,9 @@ const pedidosEmAndamento = computed(() => {
 
 onMounted(async () => {
   await getPedidosCliente()
-  await getSinglePedidoCliente(pedidosEmAndamento.value[0].id)
+  if (pedidosEmAndamento.value.length > 0) {
+    pedidoAtual.value = pedidosEmAndamento.value[0]
+  }
 })
 </script>
 
