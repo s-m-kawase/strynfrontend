@@ -21,6 +21,7 @@
               v-for="pedido in pedidos"
               :pedido="pedido"
               :key="pedido.id"
+              :active="pedido.id === activeId"
               @cliquePedido="handleClickPedido"
             />
           </q-list>
@@ -72,11 +73,13 @@ provide('pedidos', pedidos)
 
 const pedidoDetalhe = ref(null)
 
-const interval = 30000 // Intervalo de tempo em milissegundos
+const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
+const activeId = ref(null)
+
 async function handleClickPedido(id) {
-  active.value = !active.value
+  activeId.value = id
   await getPedidos()
   pedidoDetalhe.value = pedidos.value.find((pedido) => pedido.id === id)
 }
@@ -109,11 +112,10 @@ onUnmounted(() => {
   stopAPICalls()
 })
 
-onMounted( async () => {
+onMounted(async () => {
   await atualizarPedidos()
   startAPICalls()
 })
-
 </script>
 
 <style lang="sass" scoped>

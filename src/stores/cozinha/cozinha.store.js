@@ -13,16 +13,39 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
 
   const statusPedido = ref('')
 
-  async function atualizarStatusPedido(id, status) {
-    isLoading.value = true
+  async function reembolsarPedido(id) {
     try {
-      await api.put(`${URLS.pedidos}${id}/`, {
+      isLoading.value = true
+      const { data } = await api.get(
+        `${URLS.pedidos}${id}/solicitar_reembolso/`
+      )
+      if (data) {
+        getPedidosCliente()
+      }
+    } catch (err) {
+      NotifyError('Erro ao reembolsar pedido.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function alterarStatusPedido(id, status) {
+    try {
+      isLoading.value = true
+      const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
       })
-      await getPedidosCliente()
-    } catch (error) {
-      console.log(error)
-      NotifyError('Erro ao atualizar status do pedido.', error)
+      if (data) {
+        if (status === 'Cancelado') {
+          await reembolsarPedido(id)
+          return
+        }
+        getPedidosCliente()
+      }
+    } catch (err) {
+      NotifyError('Erro ao alterar status.', err)
+      console.log(err)
     } finally {
       isLoading.value = false
     }
@@ -31,6 +54,6 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
   return {
     pedidosCliente,
     statusPedido,
-    atualizarStatusPedido,
+    alterarStatusPedido,
   }
 })

@@ -15,7 +15,7 @@
           />
         </q-tab-panel>
         <q-tab-panel name="andamento">
-          <TabAndamento />
+          <TabAndamento @cancelar-pedido="alterarStatus" />
         </q-tab-panel>
       </q-tab-panels>
     </q-page>
@@ -49,7 +49,7 @@ import GLOBAL from 'src/utils/GLOBAL'
 //
 const { URLSearch } = GLOBAL
 
-const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
+const { getPedidosCliente, getSinglePedidoCliente, alterarStatusPedido } = usePedidosClientesStore()
 const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } = storeToRefs(
   usePedidosClientesStore()
 )
@@ -61,6 +61,12 @@ console.log(URLSearch )
 const router = useRouter();
 
 const route = useRoute();
+
+
+async function alterarStatus(id, status) {
+  await alterarStatusPedido(id, status)
+  
+}
 
 
 onMounted(async () => {

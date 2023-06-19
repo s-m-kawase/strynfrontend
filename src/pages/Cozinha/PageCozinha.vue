@@ -62,11 +62,10 @@ import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
-import { debounce } from 'quasar'
 
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
-const { atualizarStatusPedido } = useCozinhaStore()
+const { alterarStatusPedido } = useCozinhaStore()
 
 const { getPedidosCliente } = usePedidosClientesStore()
 
@@ -74,7 +73,7 @@ const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
 const horarioAtualizacao = ref('')
 
-const interval = 30000 // Intervalo de tempo em milissegundos
+const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
 async function atualizarPedidos() {
@@ -82,7 +81,6 @@ async function atualizarPedidos() {
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
-
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
 }
 
@@ -127,7 +125,7 @@ function handleClickTab(tab) {
 
 function handleClickButtonPedido(id, val) {
   console.log(id, val)
-  atualizarStatusPedido(id, val)
+  alterarStatusPedido(id, val)
 }
 
 watch(
@@ -159,8 +157,6 @@ watch(
     })
   }
 )
-
-
 
 const startAPICalls = () => {
   timer.value = setInterval(atualizarPedidos, interval)
