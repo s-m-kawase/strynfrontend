@@ -82,9 +82,15 @@ const colorBadge = computed(() => {
     return '--cor-status-aguardando-preparo'
   } else if (props.pedido.status_pedido === 'Em preparo') {
     return '--cor-status-em-preparo'
-  } else if (props.pedido.status_pedido === 'Concluído' || props.pedido.status_pedido === 'Pago') {
+  } else if (
+    props.pedido.status_pedido === 'Concluído' ||
+    props.pedido.status_pedido === 'Pago'
+  ) {
     return '--cor-status-concluido'
-  } else if (props.pedido.status_pedido === 'Cancelado') {
+  } else if (
+    props.pedido.status_pedido === 'Cancelado' ||
+    props.pedido.status_pedido === 'Estornado'
+  ) {
     return '--cor-status-cancelado'
   } else {
     return '#fff'

@@ -21,7 +21,7 @@
             <div class="col-1 flex-1">
               <p
                 class="text-neutral-100 text-title-6"
-                v-if="singlePedidoCliente?.status_pedido !== 'Cancelado'"
+                v-if="status_pedido_obj.show_status === true"
               >
                 {{ singlePedidoCliente?.status_pedido }}
               </p>
@@ -168,15 +168,17 @@ watch(
         cor_texto: 'text-neutral-75',
         cor_barra: '',
         progress: 0.5,
+        show_status: true,
       }
     } else if (v === 'Aguardando Pagamento Mesa') {
       status_pedido_obj.value = {
-        icone: '',
+        icone: 'icon-time-coins',
         dados_horario: null,
         texto: 'Aguarde o garçom para realizar o pagamento',
         cor_texto: 'cor-aguardando-pagamento-mesa',
         cor_barra: 'orange-status',
         progress: 1,
+        show_status: false,
       }
     } else if (v === 'Concluído') {
       return 'icon-check'
@@ -189,6 +191,7 @@ watch(
         cor_texto: 'cor-status-cancelado',
         cor_barra: 'cancelado-status',
         progress: 1,
+        show_status: false,
       }
     }
   },

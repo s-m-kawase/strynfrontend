@@ -166,6 +166,24 @@ export const usePedidosClientesStore = defineStore(
       return pedidosPorMes
     })
 
+    async function reembolsarPedido(id) {
+      try {
+        isLoading.value = true
+        const { data } = await api.get(
+          `${URLS.pedidos}${id}/solicitar_reembolso/`
+        )
+        if (data) {
+          await getPedidoAtual(id)
+          await getPedidosCliente()
+        }
+      } catch (err) {
+        NotifyError('Erro ao reembolsar pedido.', err)
+        console.log(err)
+      } finally {
+        isLoading.value = false
+      }
+    }
+
     async function alterarStatusPedido(id, status) {
       try {
         isLoading.value = true
@@ -173,6 +191,10 @@ export const usePedidosClientesStore = defineStore(
           status_pedido: status,
         })
         if (data) {
+          if (status === 'Cancelado') {
+            await reembolsarPedido(id)
+            return
+          }
           getPedidoAtual(id)
         }
       } catch (err) {

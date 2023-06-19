@@ -109,7 +109,7 @@ watch(
       }
     } else if (props.status_pedido === 'Concluído') {
       return 'icon-check'
-    } else if (props.status_pedido === 'Cancelado') {
+    } else if (props.status_pedido === 'Cancelado' || props.status_pedido === 'Estornado') {
       status_pedido_obj.value = {
         icone: 'icon-cancel',
         dados_horario: null,

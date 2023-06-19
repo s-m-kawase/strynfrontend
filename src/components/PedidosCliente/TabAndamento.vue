@@ -58,9 +58,16 @@
       />
       <div
         class="btn-container mt-12 flex justify-center"
-        v-if="pedidoAtual.status_pedido !== 'Cancelado'"
+        v-if="
+          pedidoAtual.status_pedido !== 'Cancelado'
+        "
       >
-        <OButton size="md" tertiary type="button">
+        <OButton
+          size="md"
+          tertiary
+          type="button"
+          @click="$emit('cancelar-pedido', pedidoAtual.id, 'Cancelado')"
+        >
           <span class="text-paragraph-3 !font-normal text-alert-error">
             Cancelar Pedido
           </span>
@@ -78,6 +85,7 @@
 
 <script setup>
 import { ref, inject, onMounted, computed } from 'vue'
+import { useRoute } from 'vue-router'
 import OButton from 'src/components/Button/OButton.vue'
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardDetalhesPedido from './CardDetalhesPedido.vue'
@@ -85,9 +93,6 @@ import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
-import { debounce } from 'quasar'
-import { useRoute } from 'vue-router'
-import { id } from 'date-fns/esm/locale'
 
 // const  {modalSelecaoMesa } = inject('modalSelecaoMesa')
 
@@ -97,11 +102,10 @@ const tab = ref('pedido-1')
 
 const pedidoAtual = ref(null)
 
-const {
-  isLoading,
-  getPedidosCliente,
-  pedidosCliente,
-} = inject('pedidosCliente')
+const emits = defineEmits(['cancelar-pedido'])
+
+const { isLoading, getPedidosCliente, pedidosCliente } =
+  inject('pedidosCliente')
 
 async function handleClickTabPedido(idPedido) {
   pedidoAtual.value = pedidosCliente.value.find(
