@@ -38,6 +38,9 @@ module.exports = {
       'alert-success': withOpacity('--alert-success'),
       'alert-green': withOpacity('--alert-green'),
 
+      'cor-status-aguardando-pagamento-mesa': withOpacity(
+        '--cor-status-aguardando-pagamento-mesa'
+      ),
       'cor-status-preparo': withOpacity('--cor-status-preparo'),
       'cor-status-entregue': withOpacity('--cor-status-entregue'),
       'cor-status-cancelado': withOpacity('--cor-status-cancelado'),

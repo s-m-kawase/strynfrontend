@@ -65,6 +65,7 @@ import { ref, computed } from 'vue'
 import OBadge from 'components/Badge/OBadge.vue'
 import OButton from 'components/Button/OButton.vue'
 import CardToDo from 'components/Cozinha/CardToDo.vue'
+import { debounce } from 'quasar'
 
 const props = defineProps({
   pedido: {
@@ -75,12 +76,13 @@ const props = defineProps({
 
 const emit = defineEmits(['atualizar-status'])
 
+
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {
     return '--cor-status-aguardando-preparo'
   } else if (props.pedido.status_pedido === 'Em preparo') {
     return '--cor-status-em-preparo'
-  } else if (props.pedido.status_pedido === 'Concluído') {
+  } else if (props.pedido.status_pedido === 'Concluído' || props.pedido.status_pedido === 'Pago') {
     return '--cor-status-concluido'
   } else if (props.pedido.status_pedido === 'Cancelado') {
     return '--cor-status-cancelado'

@@ -52,7 +52,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, provide, watch } from 'vue'
+import { ref, onMounted, provide, watch, onUnmounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
@@ -71,6 +71,9 @@ const active = ref(false)
 provide('pedidos', pedidos)
 
 const pedidoDetalhe = ref(null)
+
+const interval = 30000 // Intervalo de tempo em milissegundos
+const timer = ref(null)
 
 async function handleClickPedido(id) {
   active.value = !active.value
@@ -94,9 +97,23 @@ async function atualizarPedidos() {
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
 }
 
-onMounted(async () => {
-  await getPedidos()
+const startAPICalls = () => {
+  timer.value = setInterval(atualizarPedidos, interval)
+}
+
+const stopAPICalls = () => {
+  clearInterval(timer.value)
+}
+
+onUnmounted(() => {
+  stopAPICalls()
 })
+
+onMounted( async () => {
+  await atualizarPedidos()
+  startAPICalls()
+})
+
 </script>
 
 <style lang="sass" scoped>

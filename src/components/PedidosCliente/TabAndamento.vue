@@ -23,7 +23,6 @@
         :status_pedido="pedidoAtual.status_pedido"
       />
 
-
       <div class="card-mesa mt-12">
         <div class="flex items-center justify-between">
           <div class="col-1">
