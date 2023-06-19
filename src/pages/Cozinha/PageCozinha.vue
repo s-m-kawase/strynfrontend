@@ -63,12 +63,11 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
-
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
 const { alterarStatusPedido } = useCozinhaStore()
 
-const { getPedidosCliente} = usePedidosClientesStore()
+const { getPedidosCliente } = usePedidosClientesStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
@@ -158,8 +157,6 @@ watch(
     })
   }
 )
-
-
 
 const startAPICalls = () => {
   timer.value = setInterval(atualizarPedidos, interval)
