@@ -74,7 +74,7 @@ const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
 const horarioAtualizacao = ref('')
 
-const interval = 30000 // Intervalo de tempo em milissegundos
+const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
 async function atualizarPedidos() {

@@ -73,7 +73,7 @@ provide('pedidos', pedidos)
 
 const pedidoDetalhe = ref(null)
 
-const interval = 30000 // Intervalo de tempo em milissegundos
+const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
 const activeId = ref(null)
