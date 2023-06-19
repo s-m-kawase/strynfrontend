@@ -1,7 +1,5 @@
 <template>
   <div class="cozinha-page-container">
-
-
     <div class="main-container">
       <div class="flex items-center justify-between mt-20">
         <div class="tabs flex items-center">
@@ -28,8 +26,10 @@
           >
         </div>
         <div class="ml-32 flex items-center">
-          <OAtualizar :horario-atualizacao="horarioAtualizacao" @atualizar="atualizarPedidos"/>
-          
+          <OAtualizar
+            :horario-atualizacao="horarioAtualizacao"
+            @atualizar="atualizarPedidos"
+          />
         </div>
       </div>
       <div class="mt-24">
@@ -52,7 +52,7 @@
 total: 110,00 }
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, onUnmounted } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
 import { useCozinhaStore } from 'stores/cozinha/cozinha.store'
@@ -62,6 +62,7 @@ import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
+import { debounce } from 'quasar'
 
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
@@ -72,6 +73,9 @@ const { getPedidosCliente } = usePedidosClientesStore()
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
 const horarioAtualizacao = ref('')
+
+const interval = 30000 // Intervalo de tempo em milissegundos
+const timer = ref(null)
 
 async function atualizarPedidos() {
   await getPedidosCliente()
@@ -156,9 +160,24 @@ watch(
   }
 )
 
+
+
+const startAPICalls = () => {
+  timer.value = setInterval(atualizarPedidos, interval)
+}
+
+const stopAPICalls = () => {
+  clearInterval(timer.value)
+}
+
+onUnmounted(() => {
+  stopAPICalls()
+})
+
 onMounted(() => {
-  getPedidosCliente()
+  atualizarPedidos()
   statusPedido.value = activeTab.value
+  startAPICalls()
 })
 </script>
 
