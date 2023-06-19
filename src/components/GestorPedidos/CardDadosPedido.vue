@@ -47,7 +47,7 @@ const colorBadge = computed(() => {
     return '--cor-aguardando-pagamento-mesa'
   } else if (props.status_pedido === 'Concluído' || props.status_pedido === 'Pago') {
     return '--cor-status-concluido'
-  } else if (props.status_pedido === 'Cancelado') {
+  } else if (props.status_pedido === 'Cancelado' || props.status_pedido === 'Estornado') {
     return '--cor-status-cancelado'
   } else {
     return '#fff'

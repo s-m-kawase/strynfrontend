@@ -62,13 +62,13 @@ import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
-import { debounce } from 'quasar'
+
 
 const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
 
-const { atualizarStatusPedido } = useCozinhaStore()
+const { alterarStatusPedido } = useCozinhaStore()
 
-const { getPedidosCliente } = usePedidosClientesStore()
+const { getPedidosCliente} = usePedidosClientesStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
@@ -82,7 +82,6 @@ async function atualizarPedidos() {
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
-
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
 }
 
@@ -127,7 +126,7 @@ function handleClickTab(tab) {
 
 function handleClickButtonPedido(id, val) {
   console.log(id, val)
-  atualizarStatusPedido(id, val)
+  alterarStatusPedido(id, val)
 }
 
 watch(

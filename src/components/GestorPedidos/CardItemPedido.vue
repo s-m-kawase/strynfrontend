@@ -1,6 +1,8 @@
 <template>
+
   <q-item
     class="card-pedido transition-all"
+    :class="`active-${active}`"
     clickable
     :active="active"
     active-class="active"
@@ -59,9 +61,12 @@ const colorBadge = computed(() => {
     return '--cor-status-em-preparo'
   } else if (props.pedido.status_pedido === 'Aguardando Pagamento Mesa') {
     return '--cor-aguardando-pagamento-mesa'
-  } else if (props.pedido.status_pedido === 'Concluído' || props.pedido.status_pedido === 'Pago') {
+  } else if (
+    props.pedido.status_pedido === 'Concluído' ||
+    props.pedido.status_pedido === 'Pago'
+  ) {
     return '--cor-status-concluido'
-  } else if (props.pedido.status_pedido === 'Cancelado') {
+  } else if (props.pedido.status_pedido === 'Cancelado' || props.pedido.status_pedido === 'Estornado') {
     return '--cor-status-cancelado'
   } else {
     return '#fff'

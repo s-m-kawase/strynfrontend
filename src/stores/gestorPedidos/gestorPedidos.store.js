@@ -35,7 +35,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   }
 
   function setPedidos(value) {
-    console.log({ value })
     const dataAtual = new Date()
     const dataFormatada = format(dataAtual, 'dd-MM-yy')
     pedidos.value = value.filter((pedido) => {
@@ -52,6 +51,23 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     pedidoDetalhe.value = value
   }
 
+  async function reembolsarPedido(id) {
+    try {
+      isLoading.value = true
+      const { data } = await api.get(
+        `${URLS.pedidos}${id}/solicitar_reembolso/`
+      )
+      if (data) {
+        getPedidos()
+      }
+    } catch (err) {
+      NotifyError('Erro ao reembolsar pedido.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   async function alterarStatusPedido(id, status) {
     try {
       isLoading.value = true
@@ -59,6 +75,10 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
         status_pedido: status,
       })
       if (data) {
+        if (status === 'Cancelado') {
+          await reembolsarPedido(id)
+          return
+        }
         getPedidos()
       }
     } catch (err) {
