@@ -10,7 +10,7 @@
       <p
         class="text-paragraph-8"
         v-if="!status_pedido_obj.dados_horario"
-        :style="`color: ${status_pedido_obj.cor_texto}`"
+        :style="`color: rgba(var(--${status_pedido_obj.cor_texto}),1)`"
       >
         {{ status_pedido_obj.texto }}
       </p>
@@ -32,7 +32,7 @@
         {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }}
       </p>
       <q-linear-progress
-        :value="progress"
+        :value="status_pedido_obj.progress"
         :color="status_pedido_obj.cor_barra"
         class="rounded-md mt-12"
       />
@@ -55,6 +55,7 @@
 import { ref, computed, watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 const progress = ref(0.5)
+import { setCssVar } from 'quasar'
 
 const props = defineProps({
   progress: {
@@ -94,26 +95,29 @@ watch(
         },
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
-        cor_barra: 'progress-bar',
+        cor_barra: '',
+        progress: 0.5,
       }
     } else if (props.status_pedido === 'Aguardando Pagamento Mesa') {
       status_pedido_obj.value = {
         icone: '',
         dados_horario: null,
         texto: 'Aguarde o garçom para realizar o pagamento',
-        cor_texto: '#EC8D35',
-        cor_barra: '#EC8D35',
+        cor_texto: 'cor-aguardando-pagamento-mesa',
+        cor_barra: 'orange-status',
+        progress: 1,
       }
     } else if (props.status_pedido === 'Concluído') {
       return 'icon-check'
     } else if (props.status_pedido === 'Cancelado') {
       status_pedido_obj.value = {
-        icone: '',
+        icone: 'icon-cancel',
         dados_horario: null,
         texto:
           'Seu pedido foi cancelado, o estorno do seu pagamento será realizado.',
-        cor_texto: '#EC3539',
-        cor_barra: '#EC3539',
+        cor_texto: 'cor-status-cancelado',
+        cor_barra: 'cancelado-status',
+        progress: 1,
       }
     }
   },
@@ -124,6 +128,18 @@ watch(
 </script>
 
 <style scoped lang="sass">
+
+.bg-orange-status
+  background : #a2aa33 !important
+
+.text-orange-status
+  color: rgba(var(--cor-aguardando-pagamento-mesa), 1)
+
+.text-cancelado-status
+  color: rgba(var(--cor-status-cancelado),1)
+
+
+
 .card-status-pedido
   display: flex
   flex-direction: column
