@@ -76,11 +76,6 @@ const props = defineProps({
 
 const emit = defineEmits(['atualizar-status'])
 
-const myMethod = () => {
-  console.log('myMethod')
-}
-
-debounce(myMethod, 500)
 
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {

@@ -169,15 +169,12 @@ export const usePedidosClientesStore = defineStore(
     async function reembolsarPedido(id) {
       try {
         isLoading.value = true
-        const { data } = await api.post(
-          `${URLS.pedidos}${id}/solicitar_reembolso/`,
-          {
-            id,
-          }
+        const { data } = await api.get(
+          `${URLS.pedidos}${id}/solicitar_reembolso/`
         )
-        console.log(data)
         if (data) {
-          getPedidoAtual(id)
+          await getPedidoAtual(id)
+          await getPedidosCliente()
         }
       } catch (err) {
         NotifyError('Erro ao reembolsar pedido.', err)
