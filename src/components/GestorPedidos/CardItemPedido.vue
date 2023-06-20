@@ -1,5 +1,4 @@
 <template>
-
   <q-item
     class="card-pedido transition-all"
     :class="`active-${active}`"
@@ -19,8 +18,12 @@
           <p
             class="text-neutral-100"
             :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
+            v-if="
+              pedido?.status_pedido === 'Aguardando Preparo' ||
+              pedido?.status_pedido === 'Em Preparo'
+            "
           >
-            Entregar até 12:49
+            Entregar até {{ entregarAte }}
           </p>
           <span class="block ml-8 text-neutral-75 text-paragraph-3"
             >#{{ pedido.id }}</span
@@ -42,6 +45,8 @@
 import { ref, computed } from 'vue'
 
 import OBadge from 'src/components/Badge/OBadge.vue'
+import { addMinutes, format } from 'date-fns'
+import { te } from 'date-fns/locale'
 
 const props = defineProps({
   pedido: {
@@ -66,11 +71,29 @@ const colorBadge = computed(() => {
     props.pedido.status_pedido === 'Pago'
   ) {
     return '--cor-status-concluido'
-  } else if (props.pedido.status_pedido === 'Cancelado' || props.pedido.status_pedido === 'Estornado') {
+  } else if (
+    props.pedido.status_pedido === 'Cancelado' ||
+    props.pedido.status_pedido === 'Estornado'
+  ) {
     return '--cor-status-cancelado'
   } else {
     return '#fff'
   }
+})
+
+const entregarAte = computed(() => {
+  const tempoEstimadoRestaurante = Number(props.pedido.restaurante_read.tempo_estimado_read[0].tempo.replace('minutos', ''));
+  if (
+    props.pedido.status_pedido === 'Aguardando Preparo' && tempoEstimadoRestaurante ||
+    props.pedido.status_pedido === 'Em preparo' && tempoEstimadoRestaurante
+  ) {
+    const dataAtual = new Date(props.pedido.data_atualizacao)
+    const novaDataHora = addMinutes(dataAtual, tempoEstimadoRestaurante )
+    const formatoLocal = 'HH:mm'
+    const novaDataHoraFormatada = format(novaDataHora, formatoLocal)
+    return novaDataHoraFormatada
+  }
+  return ''
 })
 </script>
 
