@@ -166,7 +166,7 @@ onMounted(async () => {
     pedidoAtual.value = pedidosEmAndamento.value[0]
     setTempoEstimado()
   }
-  startAPICalls()
+  // startAPICalls()
 })
 </script>
 

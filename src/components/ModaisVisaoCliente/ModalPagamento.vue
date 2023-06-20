@@ -34,7 +34,6 @@
             :total_taxa_servico_no_pedido="sacola.total_taxa_servico_no_pedido"
             :total="sacola.total"
           />
-
           <q-card class="card-pagamento" flat>
             <div
               class="card-pagamento-header border-b border-b-neutral-30 border-dashed"
@@ -57,6 +56,39 @@
                   {{ formaPagamento }}
                 </p>
               </div>
+            </div>
+          </q-card>
+
+          <q-card class="card-cupom" flat>
+            <div
+              class="card-cupom-header border-b border-b-neutral-30 border-dashed"
+            >
+              <h3 class="text-neutral-100 text-title-6">Cupom de desconto</h3>
+            </div>
+            <div class="card-cupom-content">
+              <div class="card-cupom-content-wrapper">
+                <o-input
+                  size="md"
+                  type="text"
+                  name="name"
+                  v-model="cupom"
+                />
+                <OButton primary size="md" type="button" class="w-full">
+                  <span
+                    class="text-paragraph-3 !font-normal"
+                    @click="handleClickValidar"
+                  >
+                    Validar</span
+                  >
+                </OButton>
+              </div>
+              <p
+                class="inline-flex items-center text-alert-green text-paragraph-3 mt-6"
+                v-if="false"
+              >
+                <q-icon size="1.25rem" name="check"></q-icon>
+                Cupom válido
+              </p>
             </div>
           </q-card>
         </q-list>
@@ -120,6 +152,10 @@
 import { ref, onMounted, inject, provide } from 'vue'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { storeToRefs } from 'pinia'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
+import { useRouter } from 'vue-router'
 import useModal from 'src/composables/useModal'
 import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
@@ -128,10 +164,9 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import useStripePayment from 'composables/useStripePayment'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
-import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { storeToRefs } from 'pinia'
-import { useSacolaStore } from 'stores/sacola/sacola.store'
-import { useRouter } from 'vue-router'
+import OInput from 'components/Input/OInput.vue'
+
+const cupom = ref('')
 
 const route = useRouter()
 
@@ -141,14 +176,11 @@ const formaPagamento = ref(null)
 
 // const mesaSelecionada = inject('mesaSelecionada')
 
-const { editarMesaPedido, alterarStatusPedido } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
+const { validarCupom } = useSacolaStore()
 const { sacola } = storeToRefs(useSacolaStore())
 
 provide('formaPagamento', formaPagamento)
-
-const { cardElement, setupStripeElements, createPaymentMethod } =
-  useStripePayment()
 
 const props = defineProps({
   /**
@@ -273,6 +305,11 @@ async function handleMesaSelecionada(value) {
   closeModalSelecaoMesa()
 }
 
+async function handleClickValidar() {
+  if (!cupom.value) return
+  await validarCupom(sacola.value.id, cupom.value)
+}
+
 onMounted(async () => {
   stripe.value = await stripePromise
   console.log(stripe.value)
@@ -286,18 +323,33 @@ onMounted(async () => {
   flex-direction: column
   background: white
 
-
 .card-pagamento
   background-color: rgba(var(--white), 1)
   border-radius: 6px
   border: 1px solid rgba(var(--neutral-30), 1)
-  .card-pagamento-header
+  &-header
     display: flex
     justify-content: space-between
     align-items: center
     padding: .75rem
-  .card-pagamento-content
+  &-content
     padding: .75rem
     display: flex
     align-items: center
+
+.card-cupom
+  background-color: rgba(var(--white), 1)
+  border-radius: 6px
+  border: 1px solid rgba(var(--neutral-30), 1)
+  &-header
+    display: flex
+    justify-content: space-between
+    align-items: center
+    padding: .75rem
+  &-content
+    padding: .75rem
+    &-wrapper
+      display: grid
+      grid-template-columns: 1fr 4.1875rem
+      gap: .375rem
 </style>
