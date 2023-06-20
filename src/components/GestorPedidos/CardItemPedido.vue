@@ -95,15 +95,16 @@ function setHorarioEntrega(){
 watch(
  () => props.pedido.status_pedido,
  (v) => {
-    if(v === 'Aguardando Preparo'){
+    if(v === 'Aguardando Preparo' || v === 'Em preparo'){
       setHorarioEntrega()
     }
  }
 
+
 )
 
 onMounted(() => {
-  if(props.pedido.status_pedido === 'Aguardando Preparo'){
+  if(props.pedido.status_pedido === 'Aguardando Preparo' || props.pedido.status_pedido === 'Em preparo'){
     setHorarioEntrega()
   }
 })
