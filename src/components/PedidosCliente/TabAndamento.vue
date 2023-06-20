@@ -21,6 +21,11 @@
       <CardStatusPedido
         class="mt-12"
         :status_pedido="pedidoAtual.status_pedido"
+        :tempo_estimado="tempoEstimado"
+        :horario_pedido="horarioPedido"
+        :tempo_estimado_restaurante_formatado="
+          tempoEstimadoRestauranteFormatado
+        "
       />
 
       <div class="card-mesa mt-12">
@@ -58,9 +63,7 @@
       />
       <div
         class="btn-container mt-12 flex justify-center"
-        v-if="
-          pedidoAtual.status_pedido !== 'Cancelado'
-        "
+        v-if="pedidoAtual.status_pedido !== 'Cancelado'"
       >
         <OButton
           size="md"
@@ -84,7 +87,7 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, computed } from 'vue'
+import { ref, inject, onMounted, computed, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
 import OButton from 'src/components/Button/OButton.vue'
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
@@ -93,17 +96,17 @@ import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
-
-// const  {modalSelecaoMesa } = inject('modalSelecaoMesa')
-
-const route = useRoute()
+import { addMinutes, format } from 'date-fns'
 
 const tab = ref('pedido-1')
-
 const pedidoAtual = ref(null)
+const tempoEstimado = ref(null)
+const horarioPedido = ref(null)
+const tempoEstimadoRestauranteFormatado = ref(null)
+const interval = 5000 // Intervalo de tempo em milissegundos
+const timer = ref(null)
 
 const emits = defineEmits(['cancelar-pedido'])
-
 const { isLoading, getPedidosCliente, pedidosCliente } =
   inject('pedidosCliente')
 
@@ -121,11 +124,49 @@ const pedidosEmAndamento = computed(() => {
   return pedidosFiltrados
 })
 
+function setTempoEstimado() {
+  const tempoEstimadoRestaurante = Number(
+    pedidoAtual.value.restaurante_read.tempo_estimado_read[0].tempo.replace(
+      'minutos',
+      ''
+    )
+  )
+  const dataAtual = new Date(pedidoAtual.value.data_atualizacao)
+  const novaDataHora = addMinutes(dataAtual, tempoEstimadoRestaurante)
+  const formatoLocal = 'HH:mm'
+  const novaDataHoraFormatada = format(novaDataHora, formatoLocal)
+  horarioPedido.value = format(dataAtual, formatoLocal)
+  tempoEstimado.value = novaDataHoraFormatada
+  tempoEstimadoRestauranteFormatado.value = tempoEstimadoRestaurante
+}
+
+const atualizarPedidos = async () => {
+  await getPedidosCliente()
+  if (pedidosEmAndamento.value.length > 0) {
+    pedidoAtual.value = pedidosEmAndamento.value[0]
+    setTempoEstimado()
+  }
+}
+
+const startAPICalls = () => {
+  timer.value = setInterval(atualizarPedidos, interval)
+}
+
+const stopAPICalls = () => {
+  clearInterval(timer.value)
+}
+
+onUnmounted(() => {
+  stopAPICalls()
+})
+
 onMounted(async () => {
   await getPedidosCliente()
   if (pedidosEmAndamento.value.length > 0) {
     pedidoAtual.value = pedidosEmAndamento.value[0]
+    setTempoEstimado()
   }
+  startAPICalls()
 })
 </script>
 

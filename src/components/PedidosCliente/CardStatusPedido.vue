@@ -27,9 +27,11 @@
         class="text-neutral-80 text-paragraph-1 mt-4 inline-flex items-center"
         v-if="status_pedido_obj.dados_horario"
       >
-        {{ status_pedido_obj.dados_horario.tempo_estimado }}
+        {{ status_pedido_obj.dados_horario.horario_pedido }}
+        - {{ status_pedido_obj.dados_horario.tempo_estimado }}
         <span class="text-paragraph-4 block text-neutral-60 mx-4">&#9632;</span>
-        {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }}
+
+        {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }} min
       </p>
       <q-linear-progress
         :value="status_pedido_obj.progress"
@@ -66,12 +68,26 @@ const props = defineProps({
     type: String,
     required: true,
   },
+  horario_pedido: {
+    type: String,
+    default: 'ESTÁTICO',
+  },
+  tempo_estimado: {
+    type: String,
+    default: 'ESTÁTICO',
+  },
+  tempo_estimado_restaurante_formatado:{
+    type: String,
+    default: 'ESTÁTICO',
+  }
+
 })
 
 const status_pedido_obj = ref({
   icone: '',
   horario: '',
   dados_horario: {
+    horario_pedido: '',
     tempo_estimado: '',
     tempo_estimado_minutos: 0,
   },
@@ -90,8 +106,9 @@ watch(
       status_pedido_obj.value = {
         icone: 'icon-clock',
         dados_horario: {
-          tempo_estimado: 'ESTÁTICO',
-          tempo_estimado_minutos: 'ESTÁTICO',
+          horario_pedido: props.horario_pedido,
+          tempo_estimado: props.tempo_estimado,
+          tempo_estimado_minutos: props.tempo_estimado_restaurante_formatado,
         },
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
