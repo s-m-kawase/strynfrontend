@@ -1,5 +1,4 @@
 <template>
-
   <q-item
     class="card-pedido transition-all"
     :class="`active-${active}`"
@@ -19,8 +18,12 @@
           <p
             class="text-neutral-100"
             :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
+            v-if="
+              pedido?.status_pedido === 'Aguardando Preparo' ||
+              pedido?.status_pedido === 'Em preparo'
+            "
           >
-            Entregar até 12:49
+            Entregar até {{ horarioEntrega }}
           </p>
           <span class="block ml-8 text-neutral-75 text-paragraph-3"
             >#{{ pedido.id }}</span
@@ -39,9 +42,10 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
 
 import OBadge from 'src/components/Badge/OBadge.vue'
+import { addMinutes, format } from 'date-fns'
 
 const props = defineProps({
   pedido: {
@@ -53,6 +57,8 @@ const props = defineProps({
     default: false,
   },
 })
+
+const horarioEntrega = ref(null);
 
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {
@@ -66,12 +72,44 @@ const colorBadge = computed(() => {
     props.pedido.status_pedido === 'Pago'
   ) {
     return '--cor-status-concluido'
-  } else if (props.pedido.status_pedido === 'Cancelado' || props.pedido.status_pedido === 'Estornado') {
+  } else if (
+    props.pedido.status_pedido === 'Cancelado' ||
+    props.pedido.status_pedido === 'Estornado'
+  ) {
     return '--cor-status-cancelado'
   } else {
     return '#fff'
   }
 })
+
+
+function setHorarioEntrega(){
+  const tempoEstimadoRestaurante = Number(props.pedido.restaurante_read.tempo_estimado_read[0].tempo.replace('minutos', ''));
+  const dataAtual = new Date(props.pedido.data_atualizacao)
+    const novaDataHora = addMinutes(dataAtual, tempoEstimadoRestaurante )
+    const formatoLocal = 'HH:mm'
+    const novaDataHoraFormatada = format(novaDataHora, formatoLocal)
+    horarioEntrega.value = novaDataHoraFormatada
+}
+
+watch(
+ () => props.pedido.status_pedido,
+ (v) => {
+    if(v === 'Aguardando Preparo'){
+      setHorarioEntrega()
+    }
+ }
+
+)
+
+onMounted(() => {
+  if(props.pedido.status_pedido === 'Aguardando Preparo'){
+    setHorarioEntrega()
+  }
+})
+
+
+
 </script>
 
 <style scoped lang="sass">

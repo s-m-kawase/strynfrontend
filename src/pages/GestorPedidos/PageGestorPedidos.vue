@@ -43,9 +43,9 @@
           <div class="flex flex-col h-full justify-center items-center" v-else>
             <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
           </div>
-          <q-inner-loading :showing="isLoading">
+          <!-- <q-inner-loading :showing="isLoading">
             <q-spinner color="primary" size="5rem" :thickness="3" />
-          </q-inner-loading>
+          </q-inner-loading> -->
         </section>
       </div>
     </div>
@@ -63,40 +63,37 @@ import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
 
-const { pedidos, isLoading } = storeToRefs(useGestorPedidosStore())
+const { pedidos, isLoading, activeId, pedidoDetalhe } = storeToRefs(useGestorPedidosStore())
 
-const { getPedidos, getDetalhesPedidos, alterarStatusPedido } =
-  useGestorPedidosStore()
+const { getPedidos, alterarStatusPedido } = useGestorPedidosStore()
 
 const active = ref(false)
 provide('pedidos', pedidos)
 
-const pedidoDetalhe = ref(null)
 
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
-const activeId = ref(null)
+
 
 async function handleClickPedido(id) {
   activeId.value = id
   await getPedidos()
-  pedidoDetalhe.value = pedidos.value.find((pedido) => pedido.id === id)
 }
 
 async function handleClickStatusPedido(id, status) {
   await alterarStatusPedido(id, status)
-  await getDetalhesPedidos(id)
+
 }
 
 const horarioAtualizacao = ref('')
+
 
 async function atualizarPedidos() {
   await getPedidos()
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
-
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
 }
 

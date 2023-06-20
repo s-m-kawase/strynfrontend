@@ -3,12 +3,15 @@ import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { format } from 'date-fns'
 import { NotifyError, NotifySucess } from 'boot/Notify'
+import { get } from '@vueuse/core'
 
 export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   const { URLS } = api.defaults
   const pedidos = ref([])
   const pedidoDetalhe = ref(null)
   const isLoading = ref(false)
+
+  const activeId = ref(null)
 
   async function getPedidos() {
     try {
@@ -23,14 +26,9 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     }
   }
 
-  async function getDetalhesPedidos(id) {
-    try {
-      isLoading.value = true
-      const { data } = await api.get(`${URLS.pedidos}${id}?no_loading`)
-      setDetalhePedido(data)
-      isLoading.value = false
-    } catch (err) {
-      return err
+  const getDetalhesPedidos = async (id) => {
+    if (id) {
+      pedidoDetalhe.value = pedidos.value.find((pedido) => pedido.id === id)
     }
   }
 
@@ -45,6 +43,11 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
         dataFormatadaPedido === dataFormatada
       )
     })
+
+    if (activeId.value) {
+      console.log('activeId.value', activeId.value)
+      getDetalhesPedidos(activeId.value)
+    }
   }
 
   function setDetalhePedido(value) {
@@ -77,6 +80,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
       if (data) {
         if (status === 'Cancelado') {
           await reembolsarPedido(id)
+          getPedidos()
           return
         }
         getPedidos()
@@ -96,5 +100,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     pedidos,
     pedidoDetalhe,
     alterarStatusPedido,
+    activeId,
   }
 })
