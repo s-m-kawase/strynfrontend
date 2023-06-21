@@ -82,7 +82,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { useQuasar } from 'quasar'
+import { Cookies, useQuasar } from 'quasar'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 
 const { getPedidoAtual } = usePedidosClientesStore()
@@ -260,7 +260,7 @@ function handleClickModalSacola(id) {
 onMounted(async () => {
   await getRestaurante()
   await getCliente()
-  const id = Number(sessionStorage.getItem('idPedido'))
+  const id = Number(Cookies.get('idPedido'))
   if (!id) return
   idPedido.value = id  
   await getPedidoAtual(id)

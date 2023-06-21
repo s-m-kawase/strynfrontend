@@ -32,7 +32,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   async function setCategoriaEditada(id, categoriaID, ultimoCardapio, modal) {
     try {
       const { data } = await api.patch(
-        `${URLS.categoria_cardapio}${id}/?no_loading`,
+        `${URLS.categoria_cardapio}${id}/`,
         itemCategoria.value
       )
       if (!ultimoCardapio) return
@@ -193,9 +193,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    */
   async function removerCategoria(id) {
     try {
-      const { data } = await api.delete(
-        `${URLS.categoria_cardapio}${id}?no_loading`
-      )
+      const { data } = await api.delete(`${URLS.categoria_cardapio}${id}`)
       NotifySucess('Categoria removida com sucesso.')
       return true
     } catch (e) {

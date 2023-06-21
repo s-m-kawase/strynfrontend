@@ -22,11 +22,7 @@ export const useUserStore = defineStore('userStore', () => {
     isLoading.value = true
     user.value = []
 
-    const { data, error } = await useAxios(
-      URLS.user + '?no_loading',
-      { method: 'GET' },
-      api
-    )
+    const { data, error } = await useAxios(URLS.user, { method: 'GET' }, api)
 
     try {
       setUser(data.value)
@@ -45,7 +41,7 @@ export const useUserStore = defineStore('userStore', () => {
     if (!id) return
     try {
       const { data, error } = await useAxios(
-        `${URLS.profile}?user__id=${id}&no_loading`,
+        `${URLS.profile}?user__id=${id}`,
         { method: 'GET' },
         api
       )
@@ -60,7 +56,7 @@ export const useUserStore = defineStore('userStore', () => {
 
   async function getUserById(id) {
     const { data, error } = await useAxios(
-      URLS.usuario + id + '/?no_loading',
+      URLS.usuario + id,
       { method: 'GET' },
       api
     )
@@ -81,7 +77,7 @@ export const useUserStore = defineStore('userStore', () => {
     const id = userProfile.value.id
     if (!id) return
     try {
-      api.patch(`${URLS.profile}${id}/?no_loading`, userProfile.value)
+      api.patch(`${URLS.profile}${id}`, userProfile.value)
     } catch (e) {
       console.log(e)
     }
