@@ -58,10 +58,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         preco: produto.preco,
         observacoes: observacao,
       }
-      const { data } = await api.post(
-        `${URLS.item_pedido}?no_loading`,
-        dadosPedido
-      )
+      const { data } = await api.post(`${URLS.item_pedido}`, dadosPedido)
       if (!data) return
       const id = data.id
       const complementoPromises = listaComplementos.map((complemento) =>
@@ -250,12 +247,9 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       if (item.multiplicador_item_pedido >= 10) {
         return
       }
-      const { data } = await api.patch(
-        `${URLS.item_pedido}${item.id}/?no_loading`,
-        {
-          multiplicador_item_pedido: item.multiplicador_item_pedido + 1,
-        }
-      )
+      const { data } = await api.patch(`${URLS.item_pedido}${item.id}`, {
+        multiplicador_item_pedido: item.multiplicador_item_pedido + 1,
+      })
       getPedidoAtual(idPedido.value)
     } catch (err) {
       NotifyError('Erro ao incrementar quantidade.', err)
@@ -276,12 +270,9 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       if (item.multiplicador_item_pedido <= 1) {
         return
       }
-      const { data } = await api.patch(
-        `${URLS.item_pedido}${item.id}/?no_loading`,
-        {
-          multiplicador_item_pedido: item.multiplicador_item_pedido - 1,
-        }
-      )
+      const { data } = await api.patch(`${URLS.item_pedido}${item.id}`, {
+        multiplicador_item_pedido: item.multiplicador_item_pedido - 1,
+      })
       getPedidoAtual(idPedido.value)
     } catch (err) {
       NotifyError('Erro ao decrementar quantidade.', err)

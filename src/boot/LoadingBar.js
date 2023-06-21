@@ -23,9 +23,9 @@ LoadingBar.setDefaults({
   color: 'primary',
   hijackFilter(url) {
     logURLS(url)
-    const list = [/no_loading/].filter((i) => i.test(url))
+    const list = [/loading/].filter((i) => i.test(url))
     const verif = Boolean(list.length)
-    const deveAcionar = !verif
+    const deveAcionar = verif
     return deveAcionar
   },
 })

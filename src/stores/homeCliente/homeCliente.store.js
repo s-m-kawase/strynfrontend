@@ -66,7 +66,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   async function getCardapios() {
     try {
       const { data } = await api.get(
-        `${URLS.cardapio_com_ordem}?page_size=999/?no_loading`,
+        `${URLS.cardapio_com_ordem}?page_size=999/`,
         {
           method: 'GET',
         }

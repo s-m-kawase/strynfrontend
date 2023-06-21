@@ -15,56 +15,94 @@
       <div class="pt-64">
         <div class="h-[240px] relative bg-foto">
           <q-img
+            v-if="!isLoading"
             :no-spinner="true"
             class="rounded-0 w-full h-full object-cover"
             :src="currentProduct?.foto ? currentProduct?.foto : imgPlaceholder"
           />
+          <q-skeleton v-else class="w-full h-full" />
         </div>
         <div class="produtoInfo">
-          <h4 class="pdt-title text-title-6 text-neutral-100">
-            {{ currentProduct?.nome }}
-          </h4>
-          <p class="text-paragraph-3 text-neutral-75 font-thin" v-if="currentProduct?.descricao">
-            {{ currentProduct?.descricao }}
-          </p>
-          <span class="text-paragraph-3 text-neutral-100 font-medium">
-            Serve {{ currentProduct?.tamanho_fome }}</span
-          >
-          <div class="price flex gap-12 items-end">
-            <p class="inline text-primary-pure">
-              R$
-              <span>{{
-                currentProduct?.preco && FMoney(currentProduct.preco)
-              }}</span>
+          <template v-if="!isLoading">
+            <h4 class="pdt-title text-title-6 text-neutral-100">
+              {{ currentProduct?.nome }}
+            </h4>
+            <p
+              class="text-paragraph-3 text-neutral-75 font-thin"
+              v-if="currentProduct?.descricao"
+            >
+              {{ currentProduct?.descricao }}
             </p>
-          </div>
-
-          <div class="time border border-neutral-30 rounded-md">
-            <div>
-              <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
-              <p class="text-neutral-80 text-paragraph-3" v-if="state.data.restaurante.tempo_estimado_read">
-               {{ state.data.restaurante?.tempo_estimado_read[0].tempo}}
+            <span class="text-paragraph-3 text-neutral-100 font-medium">
+              Serve {{ currentProduct?.tamanho_fome }}</span
+            >
+            <div class="price flex gap-12 items-end">
+              <p class="inline text-primary-pure">
+                R$
+                <span>{{
+                  currentProduct?.preco && FMoney(currentProduct.preco)
+                }}</span>
               </p>
             </div>
+            <div class="time border border-neutral-30 rounded-md">
+              <div>
+                <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
+                <p
+                  class="text-neutral-80 text-paragraph-3"
+                  v-if="state.data.restaurante.tempo_estimado_read"
+                >
+                  {{ state.data.restaurante?.tempo_estimado_read[0].tempo }}
+                </p>
+              </div>
 
-            <q-icon size="1.5rem" name="svguse:/icons.svg#icon-clock"></q-icon>
+              <q-icon
+                size="1.5rem"
+                name="svguse:/icons.svg#icon-clock"
+              ></q-icon>
+            </div>
+          </template>
+          <div v-else>
+            <q-skeleton width="80%" height="16px" />
+            <q-skeleton width="80%" height="16px" class="mt-12" />
+            <q-skeleton width="30%" height="16px" class="mt-12" />
+            <q-skeleton width="30%" height="21px" class="mt-24" />
+            <q-skeleton width="100%" height="62px" class="mt-12 p-12">
+              <q-skeleton width="30%" height="16px" />
+              <q-skeleton width="35%" height="16px" class="mt-6" />
+            </q-skeleton>
           </div>
         </div>
 
         <q-form ref="form" @submit.prevent="handleSubmitProduto">
-          <ListaComplementos
-            v-for="grupo_complemento in currentProduct?.grupo_complemento_read"
-            :key="grupo_complemento.id"
-            :grupo_complemento="grupo_complemento"
-            :form="form"
-            @update:model-value="
-              ({ qnt, complemento_read_ID, preco }) =>
-                handleClickComplemento(
-                  { qnt, complemento_read_ID, preco },
-                  grupo_complemento.id
-                )
+          <template
+            v-if="currentProduct.grupo_complemento_read.length && !isLoading"
+          >
+            <ListaComplementos
+              v-for="grupo_complemento in currentProduct.grupo_complemento_read"
+              :key="grupo_complemento.id"
+              :grupo_complemento="grupo_complemento"
+              :form="form"
+              @update:model-value="
+                ({ qnt, complemento_read_ID, preco }) =>
+                  handleClickComplemento(
+                    { qnt, complemento_read_ID, preco },
+                    grupo_complemento.id
+                  )
+              "
+            />
+          </template>
+
+          <q-skeleton
+            width="100%"
+            v-else-if="
+              currentProduct.grupo_complemento_read.length && isLoading
             "
-          />
+            square
+          >
+            <q-skeleton width="100%" height="56px" class="p-12" square />
+            <q-skeleton width="100%" class="px-20 py-[1.875rem]" square />
+          </q-skeleton>
+
           <div class="mx-20 my-24">
             <o-input
               label="Alguma observação?"
@@ -75,7 +113,9 @@
               counter
               maxlength="140"
               v-model="observacao"
+              v-if="!isLoading"
             ></o-input>
+            <q-skeleton width="100%" height="120px" class="p-12" v-else />
           </div>
 
           <div class="pt-64">
@@ -85,13 +125,15 @@
             >
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
+                  v-if="isLoading"
                   @update:model-value="updateQuantityProduct"
                   :model-value="quantityProduct"
                 />
+                <q-skeleton width="30%" height="40px" v-else />
 
                 <OButton
                   primary
-                  :loading="isLoading"
+                  :loading="!isLoading"
                   :disabled="disabled"
                   type="submit"
                   align="between"
@@ -111,7 +153,7 @@
         </q-form>
       </div>
     </q-layout>
-    <OLoading :showing="isLoading" />
+    <!-- <OLoading :showing="isLoading" /> -->
   </q-dialog>
 </template>
 
@@ -136,7 +178,7 @@ const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
 const { setSacola } = useSacolaStore()
 const { itensComplementosArr } = storeToRefs(useSacolaStore())
-const {getRestaurante} = useRestauranteStore()
+const { getRestaurante } = useRestauranteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 
 const props = defineProps({
@@ -315,7 +357,6 @@ function handleSubmitProduto() {
 onMounted(async () => {
   await getProduto(props.state.id)
   itensComplementosArr.value = []
-
 })
 </script>
 
