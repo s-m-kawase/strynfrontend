@@ -122,9 +122,13 @@
             >
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
+                v-if="!isLoading"
                   @update:model-value="updateQuantityProduct"
                   :model-value="quantityProduct"
                 />
+                <q-skeleton width="30%" height="40px" v-else />
+              
+          
                 <OButton
                   primary
                   v-if="!isRemoveButton"
@@ -156,7 +160,6 @@
         </q-form>
       </div>
     </q-layout>
-    <OLoading :showing="isLoading" />
   </q-dialog>
 </template>
 
