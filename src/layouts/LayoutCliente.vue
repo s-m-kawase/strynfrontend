@@ -262,8 +262,7 @@ onMounted(async () => {
   await getCliente()
   const id = Number(sessionStorage.getItem('idPedido'))
   if (!id) return
-  idPedido.value = id
-  console.log(idPedido.value, 'idPedido')
+  idPedido.value = id  
   await getPedidoAtual(id)
 })
 </script>

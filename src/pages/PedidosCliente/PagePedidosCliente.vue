@@ -39,7 +39,6 @@ import TabHistorico from 'src/components/PedidosCliente/TabHistorico.vue'
 import ModalPedidoCliente from 'components/ModaisVisaoCliente/ModalPedidoCliente.vue'
 import useModal from 'src/composables/useModal'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { usePedidosStore } from 'stores/pedidos/pedidos.store'
 import { storeToRefs } from 'pinia'
 
 import { useRouter, useRoute } from 'vue-router'
@@ -49,34 +48,17 @@ import GLOBAL from 'src/utils/GLOBAL'
 //
 const { URLSearch } = GLOBAL
 
-const { getPedidosCliente, getSinglePedidoCliente, alterarStatusPedido } = usePedidosClientesStore()
-const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } = storeToRefs(
+const { getPedidosCliente, getSinglePedidoCliente} =
   usePedidosClientesStore()
-)
+const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } =
+  storeToRefs(usePedidosClientesStore())
 
+console.log(URLSearch)
 
-console.log(URLSearch )
+const router = useRouter()
 
+const route = useRoute()
 
-const router = useRouter();
-
-const route = useRoute();
-
-
-async function alterarStatus(id, status) {
-  await alterarStatusPedido(id, status)
-  
-}
-
-
-onMounted(async () => {
-  await getPedidosCliente()
-  console.log(route.params.tab)
-  if (route.params.tab){
-    tab.value = route.params.tab;
-  }
-
-})
 
 const tab = ref('historico')
 
@@ -102,14 +84,17 @@ provide('pedidosCliente', {
   getPedidosCliente,
   getSinglePedidoCliente,
   singlePedidoCliente,
-
 })
 
 onMounted(async () => {
   await getPedidosCliente()
+
+  const url = new URL(window.location.href)
+  const tabInURL = url.searchParams.get('tab')
+  if (route.params.tab || tabInURL) {
+    tab.value = 'andamento'
+  }
 })
-
-
 </script>
 
 <style lang="sass" scoped>

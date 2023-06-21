@@ -98,7 +98,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @param {*} obj
    */
   async function setItemCategoria(obj) {
-    console.log(obj, 'obj')
     itemCategoria.value = {
       id: obj.id,
       nome: obj.nome,
@@ -153,7 +152,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   function handleCategoria(value) {
     let id
     let categoriaData
-    console.log(value)
     if (Array.isArray(value)) {
       categoriaData = value[0]
 
@@ -194,7 +192,6 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    * @param {*} id
    */
   async function removerCategoria(id) {
-    console.log(id, 'ID EXCLUSÃO')
     try {
       const { data } = await api.delete(
         `${URLS.categoria_cardapio}${id}?no_loading`

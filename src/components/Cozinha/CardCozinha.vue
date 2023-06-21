@@ -1,5 +1,5 @@
 <template>
-  <q-card class="card-cozinha">
+  <q-card class="card-cozinha" flat>
     <q-card-section class="!p-16">
       <div class="flex items-center justify-between">
         <h3 class="text-title-11 text-neutral-100">

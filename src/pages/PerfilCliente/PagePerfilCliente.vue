@@ -57,28 +57,22 @@ const {ModalHistorico} = inject('ModalHistorico');
 
 const {modalMeusDados} = inject('modalMeusDados');
 
-console.log(modalMeusDados)
-
 
 
 const handleNotificacoes = () => {
-  console.log('Notificações')
   modalNotificacoes.open()
 }
 
 
 const handleTermos = () => {
-  console.log('Termos')
   modalTermos.open()
 }
 
 const handleClickModalHistorico = () => {
-  console.log('historico')
   ModalHistorico.open()
 }
 
 const handleClickModalMeusDados = () => {
-  console.log('Meus dados')
   modalMeusDados.open()
 }
 </script>

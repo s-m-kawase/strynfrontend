@@ -90,8 +90,6 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    * @param {number} id
    */
   async function getProdutos(id) {
-    console.log({ idProduto: id })
-
     if (controller?.signal && !controller.signal.aborted) {
       controller.abort()
     }

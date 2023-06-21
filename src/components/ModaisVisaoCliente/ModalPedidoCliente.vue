@@ -124,23 +124,6 @@ const props = defineProps({
 })
 const slide = 'snap-start'
 
-// function handleClickModalSacola() {
-//   modalSelecaoMesa.open()
-// }
-
-// const icone_status = computed(() => {
-//   if (!singlePedidoCliente.value) return
-//   if (
-//     singlePedidoCliente.value.status_pedido === 'Em preparo' ||
-//     singlePedidoCliente.value.status_pedido === 'Aguardando preparo'
-//   )
-//     return 'icon-clock'
-//   else if (singlePedidoCliente.value.status_pedido === 'Concluído')
-//     return 'icon-sucess'
-//   else if (singlePedidoCliente.value.status_pedido === 'Cancelado')
-//     return 'icon-cancel'
-//   return ''
-// })
 
 const status_pedido_obj = ref({
   icone: '',
@@ -157,7 +140,7 @@ const status_pedido_obj = ref({
 watch(
   () => singlePedidoCliente.value?.status_pedido,
   (v) => {
-    if (v === 'Em preparo' || v === 'Aguardando Preparo') {
+    if (v === 'Em preparo' || v === 'Aguardando Preparo' || v === 'Em Preparo') {
       status_pedido_obj.value = {
         icone: 'icon-clock',
         dados_horario: {
@@ -181,8 +164,14 @@ watch(
         show_status: false,
       }
     } else if (v === 'Concluído') {
-      return 'icon-check'
-    } else if (v === 'Cancelado') {
+      status_pedido_obj.value = {
+        dados_horario: {
+          tempo_estimado: 'ESTÁTICO',
+          tempo_estimado_minutos: 'ESTÁTICO',
+        },
+        show_status: true
+      }
+    } else if (v === 'Cancelado' || v === 'Estornado') {
       status_pedido_obj.value = {
         icone: 'icon-cancel',
         dados_horario: null,
@@ -196,7 +185,7 @@ watch(
     }
   },
   {
-    immediate: true,
+    deep: true,
   }
 )
 

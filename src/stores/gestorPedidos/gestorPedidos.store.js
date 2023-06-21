@@ -45,7 +45,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     })
 
     if (activeId.value) {
-      console.log('activeId.value', activeId.value)
       getDetalhesPedidos(activeId.value)
     }
   }
