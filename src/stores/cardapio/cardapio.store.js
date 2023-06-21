@@ -101,7 +101,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function getCardapios() {
     try {
       const { data } = await api.get(
-        `${URLS.cardapio_com_ordem}?page_size=999/?no_loading`,
+        `${URLS.cardapio_com_ordem}?page_size=999/`,
         {
           method: 'GET',
         }
@@ -151,7 +151,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function getGrupoComplementos() {
     try {
       isLoading.value = true
-      const { data } = await api.get(URLS.grupo_complemento + '?no_loading', {
+      const { data } = await api.get(URLS.grupo_complemento, {
         method: 'GET',
         params: {
           page_size: 999,
@@ -170,12 +170,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   async function getItemProduto(id) {
     try {
       isLoading.value = true
-      const { data } = await api.get(
-        `${URLS.itens_cardapio}${id}/?no_loading`,
-        {
-          method: 'GET',
-        }
-      )
+      const { data } = await api.get(`${URLS.itens_cardapio}${id}/`, {
+        method: 'GET',
+      })
 
       setItemProduto(data)
 

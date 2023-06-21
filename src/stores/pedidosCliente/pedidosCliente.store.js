@@ -4,6 +4,7 @@ import { api } from 'src/boot/axios'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
+import { Cookies } from 'quasar'
 export const usePedidosClientesStore = defineStore(
   'pedidosClientesStore',
   () => {
@@ -23,6 +24,12 @@ export const usePedidosClientesStore = defineStore(
     const { cliente } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
 
+    function saveCookie(idPedido) {
+      Cookies.set('idPedido', idPedido, {
+        expires: 1,
+      })
+    }
+
     /**
      * @summary Busca todos os pedidos do cliente
      */
@@ -30,7 +37,7 @@ export const usePedidosClientesStore = defineStore(
     async function getPedidosCliente() {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}?page_size=999`)
+        const { data } = await api.get(`${URLS.pedidos}?page_size=999/?loading`)
         setPedidosCliente(data.results)
       } catch (err) {
         return err
@@ -46,7 +53,7 @@ export const usePedidosClientesStore = defineStore(
     async function getSinglePedidoCliente(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
+        const { data } = await api.get(`${URLS.pedidos}${id}`)
         setSinglePedidoCliente(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -64,7 +71,7 @@ export const usePedidosClientesStore = defineStore(
     async function getPedidoAtual(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}/?no_loading`)
+        const { data } = await api.get(`${URLS.pedidos}${id}/`)
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -89,7 +96,7 @@ export const usePedidosClientesStore = defineStore(
         })
         if (data) {
           idPedido.value = data.id
-          sessionStorage.setItem('idPedido', idPedido.value)
+          saveCookie(idPedido.value)
         }
       } catch (err) {
         NotifyError('Erro ao criar pedido.', err)
@@ -129,11 +136,11 @@ export const usePedidosClientesStore = defineStore(
       if (value.status_pedido === 'Sacola') {
         pedidoAtual.value = value
         idPedido.value = value.id
-        sessionStorage.setItem('idPedido', idPedido.value)
+        Cookies.get('idPedido') !== idPedido.value && saveCookie(idPedido.value)
       } else {
         pedidoAtual.value = null
         idPedido.value = null
-        sessionStorage.removeItem('idPedido')
+        Cookies.remove('idPedido')
       }
     }
 

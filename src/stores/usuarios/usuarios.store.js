@@ -12,7 +12,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   async function getUsuarios() {
     try {
-      const { data } = await api.get(URLS.fotoUsuario + '?no_loading')
+      const { data } = await api.get(URLS.fotoUsuario)
       const usuarios = data.map((i) => {
         i.foto = i.profile?.foto
         return i
@@ -27,7 +27,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   async function getCliente() {
     try {
-      const { data } = await api.get(URLS.cliente + '?no_loading')
+      const { data } = await api.get(URLS.cliente)
       setCliente(data.results[0])
       return usuarios
     } catch (e) {
