@@ -67,12 +67,7 @@
             </div>
             <div class="card-cupom-content">
               <div class="card-cupom-content-wrapper">
-                <o-input
-                  size="md"
-                  type="text"
-                  name="name"
-                  v-model="cupom"
-                />
+                <o-input size="md" type="text" name="name" v-model="cupom" />
                 <OButton primary size="md" type="button" class="w-full">
                   <span
                     class="text-paragraph-3 !font-normal"

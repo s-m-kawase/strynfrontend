@@ -63,13 +63,13 @@
       />
       <div
         class="btn-container mt-12 flex justify-center"
-        v-if="pedidoAtual.status_pedido !== 'Cancelado'"
+        v-if="pedidoAtual.status_pedido !== 'Estornado'"
       >
         <OButton
           size="md"
           tertiary
           type="button"
-          @click="$emit('cancelar-pedido', pedidoAtual.id, 'Cancelado')"
+          @click="handleClickCancelarPedido(pedidoAtual.id, 'Cancelado')"
         >
           <span class="text-paragraph-3 !font-normal text-alert-error">
             Cancelar Pedido
@@ -87,8 +87,9 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, computed, onUnmounted } from 'vue'
+import { ref, inject, onMounted, computed, watch, onUnmounted } from 'vue'
 import { useRoute } from 'vue-router'
+import { addMinutes, format } from 'date-fns'
 import OButton from 'src/components/Button/OButton.vue'
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardDetalhesPedido from './CardDetalhesPedido.vue'
@@ -96,17 +97,18 @@ import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
-import { addMinutes, format } from 'date-fns'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 
 const tab = ref('pedido-1')
 const pedidoAtual = ref(null)
 const tempoEstimado = ref(null)
 const horarioPedido = ref(null)
 const tempoEstimadoRestauranteFormatado = ref(null)
-const interval = 5000 // Intervalo de tempo em milissegundos
+const interval = 5000
 const timer = ref(null)
 
-const emits = defineEmits(['cancelar-pedido'])
+const { alterarStatusPedido } = usePedidosClientesStore()
+
 const { isLoading, getPedidosCliente, pedidosCliente } =
   inject('pedidosCliente')
 
@@ -123,6 +125,17 @@ const pedidosEmAndamento = computed(() => {
   )
   return pedidosFiltrados
 })
+
+
+/**
+ * description - Altera o status do pedido para cancelado
+ * @param {*} id
+ * @param {*} status
+ */
+async function handleClickCancelarPedido(id, status) {
+  await alterarStatusPedido(id, status)
+  pedidoAtual.value = pedidosCliente.value.find((pedido) => pedido.id === id)
+}
 
 function setTempoEstimado() {
   const tempoEstimadoRestaurante = Number(
