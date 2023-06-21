@@ -297,6 +297,20 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     return itemPedidoAtual.find((item) => item.id === complementoId)
   }
 
+
+  async function validarCupom(idPedido, cupom) {
+    try {
+      const { data } = api.get(
+        `${URLS.pedidos}${idPedido}/validar_cupom/?cod_cupom=${cupom}`
+      )
+
+      console.log(data)
+    } catch (err) {
+      NotifyError('Erro ao validar cupom.', err)
+      console.log(err)
+    }
+  }
+
   return {
     sacola,
     setSacola,
@@ -307,5 +321,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     incrementQuantidadeItemPedido,
     decrementQuantidadeItemPedido,
     itensComplementosArr,
+    validarCupom,
   }
 })

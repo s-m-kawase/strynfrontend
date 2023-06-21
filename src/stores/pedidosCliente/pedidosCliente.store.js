@@ -101,7 +101,6 @@ export const usePedidosClientesStore = defineStore(
     }
 
     async function editarMesaPedido(id, mesa) {
-      console.log(id, 'id', mesa, 'mesa')
       try {
         isLoading.value = true
         const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
