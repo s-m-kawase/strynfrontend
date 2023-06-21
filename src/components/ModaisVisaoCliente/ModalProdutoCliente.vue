@@ -125,7 +125,7 @@
             >
               <div class="btn-container flex gap-8 py-8">
                 <InputNumberClienteProduto
-                  v-if="isLoading"
+                  v-if="!isLoading"
                   @update:model-value="updateQuantityProduct"
                   :model-value="quantityProduct"
                 />
@@ -133,7 +133,7 @@
 
                 <OButton
                   primary
-                  :loading="!isLoading"
+                  :loading="isLoading"
                   :disabled="disabled"
                   type="submit"
                   align="between"
