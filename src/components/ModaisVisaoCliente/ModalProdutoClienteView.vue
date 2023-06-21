@@ -24,7 +24,7 @@
           <h4 class="pdt-title text-title-6 text-neutral-100">
             {{ currentProduct?.nome }}
           </h4>
-          <p class="text-paragraph-3 text-neutral-75 font-thin">
+          <p class="text-paragraph-3 text-neutral-75 font-thin" v-if="currentProduct?.descricao">
             {{ currentProduct?.descricao }}
           </p>
           <span class="text-paragraph-3 text-neutral-100 font-medium">
