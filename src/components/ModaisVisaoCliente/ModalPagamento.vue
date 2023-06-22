@@ -25,8 +25,9 @@
             @click:open="handleClickModalMesa"
           />
           <ItemSacola
+          v-if="sacola.restaurante_read"
             subtitle="Tempo estimado"
-            :title="sacola.restaurante_read.tempo_estimado_read[0].tempo"
+            :title="sacola?.restaurante_read?.tempo_estimado_read[0]?.tempo"
             :showIcon="true"
           />
           <CardResumoValores

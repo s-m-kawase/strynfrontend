@@ -1,5 +1,5 @@
 <template>
-  <template v-if="pedidosCliente?.length">
+  <template v-if="pedidosPorMes">
     <ItemPedidoCliente
       v-for="(pedidos, mes) in pedidosPorMes"
       :key="mes"
@@ -11,7 +11,7 @@
   </template>
 
   <NaoEncontrado
-    v-else-if="!pedidosCliente.length && !isLoading"
+    v-else-if="!pedidosCliente.length"
     :icon="'icon-bag-shopping-cross-delete'"
     text="Nenhum pedido disponível"
   >

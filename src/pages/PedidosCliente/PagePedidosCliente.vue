@@ -15,13 +15,11 @@
           />
         </q-tab-panel>
         <q-tab-panel name="andamento">
-          <TabAndamento @cancelar-pedido="alterarStatus" />
+          <TabAndamento />
         </q-tab-panel>
       </q-tab-panels>
     </q-page>
-    <q-inner-loading :showing="isLoading">
-      <q-spinner color="primary" size="5rem" :thickness="3" />
-    </q-inner-loading>
+
   </q-page-container>
   <ModalPedidoCliente
     v-if="stateModalPedidoCliente.id"
