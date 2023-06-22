@@ -1,13 +1,37 @@
 <template>
   <q-header
+    v-if="!isLoading"
     reveal
     class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
-    v-if="restaurante"
   >
     <BgHeaderMobile />
 
     <div class="-mt-48">
-      <TheIntroducao :restaurante="restaurante" />
+      <TheIntroducao :restaurante="restaurante" :loading="!isLoading" />
+    </div>
+  </q-header>
+
+  <q-header
+    v-else
+    reveal
+    class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
+  >
+    <q-skeleton class="h-160" />
+
+    <div class="-mt-48">
+      <div class="px-20">
+        <div class="flex items-end gap-12 flex-nowrap">
+          <q-skeleton
+            width="96px"
+            height="96px"
+            class="rounded-md flex-shrink-0"
+          />
+          <q-skeleton width="100%" height="22px" />
+        </div>
+        <div class="py-12">
+          <q-skeleton width="100%" height="54px" />
+        </div>
+      </div>
     </div>
   </q-header>
 
@@ -18,7 +42,7 @@
         expand
         class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto"
       >
-        <OTabs v-model="tab" class="w-full">
+        <OTabs v-model="tab" class="w-full" v-if="!isLoading">
           <template
             v-for="(categoria, index) in ultimoCardapio?.ordens"
             :key="categoria.id"
@@ -32,8 +56,9 @@
             </q-tab>
           </template>
         </OTabs>
+        <q-skeleton v-else width="100%" height="40px" />
       </q-page-sticky>
-      <section class="produtos">
+      <section class="produtos" v-if="!isLoading">
         <template
           v-for="({ produtos, categoria }, index) in categoriaComProdutos"
           :key="categoria.categoria_read.id"
@@ -64,12 +89,23 @@
           </div>
         </template>
       </section>
+      <section class="produtos" v-else>
+        <q-skeleton width="100%" square>
+          <q-skeleton width="100%" height="57px" square/>
+          <q-skeleton width="100%" class="p-20" v-for="n in 5" :key="n" square>
+            <div class="flex items-center gap-12 flex-nowrap justify-between">
+              
+              <q-skeleton width="65%">
+                <q-skeleton width="100%" height="16px" />
+              <q-skeleton width="100%" height="40px" class="mt-6" />
+              </q-skeleton>
+              <q-skeleton width="96px" height="80px"  />
+            </div>
+          </q-skeleton>
+        </q-skeleton>
+      </section>
     </q-page>
   </q-page-container>
-
-  <q-inner-loading :showing="isLoading">
-    <q-spinner color="primary" size="5rem" :thickness="3" />
-  </q-inner-loading>
 </template>
 
 <script setup>
@@ -114,7 +150,6 @@ provide('ultimoCardapio', ultimoCardapio.value)
 const loading = ref(false)
 
 onMounted(async () => {
-
   await getCardapios()
   await getProdutos()
   await getCategorias(ultimoCardapio.value?.id)
