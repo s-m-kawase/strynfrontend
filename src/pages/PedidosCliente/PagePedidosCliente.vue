@@ -15,7 +15,7 @@
           />
         </q-tab-panel>
         <q-tab-panel name="andamento">
-          <TabAndamento @cancelar-pedido="alterarStatus" />
+          <TabAndamento />
         </q-tab-panel>
       </q-tab-panels>
     </q-page>

@@ -46,7 +46,9 @@
     </div>
   </div>
   {{ colorBadge }}
+
 </template>
+
 
 { subtotal: 100,00, taxa_servico: { porcentagem_taxa: 0.1, total_taxa: 10,00 },
 total: 110,00 }
@@ -63,11 +65,9 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
-const { pedidosCliente, statusPedido } = storeToRefs(useCozinhaStore())
+const { statusPedido, pedidosCozinha } = storeToRefs(useCozinhaStore())
 
-const { alterarStatusPedido } = useCozinhaStore()
-
-const { getPedidosCliente } = usePedidosClientesStore()
+const { alterarStatusPedido, getPedidosCozinha } = useCozinhaStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
@@ -76,8 +76,13 @@ const horarioAtualizacao = ref('')
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
+/**
+ * @summary Busca todos os pedidos do cliente
+ */
+
+
 async function atualizarPedidos() {
-  await getPedidosCliente()
+  await getPedidosCozinha()
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
@@ -124,13 +129,13 @@ function handleClickTab(tab) {
 }
 
 function handleClickButtonPedido(id, val) {
-  console.log(id, val)
   alterarStatusPedido(id, val)
 }
 
 watch(
-  () => pedidosCliente.value,
+  () => pedidosCozinha.value,
   (v) => {
+    if(!v) return
     pedidos.value = v.filter((pedido) => {
       if (statusPedido.value === 'Na fila') {
         return (
@@ -146,7 +151,7 @@ watch(
 watch(
   () => statusPedido.value,
   (v) => {
-    pedidos.value = pedidosCliente.value.filter((pedido) => {
+    pedidos.value = pedidosCozinha.value?.filter((pedido) => {
       if (v === 'Na fila') {
         return (
           pedido.status_pedido === 'Aguardando Preparo' ||

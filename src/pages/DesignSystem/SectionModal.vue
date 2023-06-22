@@ -61,23 +61,11 @@ import SyntaxHighlight from 'src/components/DesignSystem/SyntaxHighlight.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 
-const props = defineProps(['title', 'code'])
+const props = defineProps(['title'])
 
 const modal = ref(null)
 
 defineExpose(modal)
-
-// const useConsole = (condicional) => {
-//   const isOpen = ref(false)
-//   isOpen.value = condicional
-//   return {
-//     isOpen,
-//   }
-// }
-
-// const { isOpen } = useConsole(true)
-
-// console.log(isOpen.value)
 
 const fechou = () => {}
 
