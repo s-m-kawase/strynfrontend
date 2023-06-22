@@ -5,7 +5,6 @@
     >
       <h3 class="text-caps-3">A Preparar</h3>
     </div>
-    {{ itens }}
     <ItemToDo v-for="item in itens_pedido" :key="item.id" :item="item" />
   </q-list>
 </template>

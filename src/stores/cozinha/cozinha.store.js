@@ -1,15 +1,13 @@
 import { defineStore, storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
-import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { NotifyError } from 'boot/Notify'
 
 export const useCozinhaStore = defineStore('CozinhaStore', () => {
   const { URLS } = api.defaults
 
-  const { getPedidosCliente } = usePedidosClientesStore()
-  const { pedidosCliente, idPedido } = storeToRefs(usePedidosClientesStore())
   const isLoading = ref(false)
+  const pedidosCozinha = ref(null)
 
   const statusPedido = ref('')
 
@@ -20,7 +18,7 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
         `${URLS.pedidos}${id}/solicitar_reembolso/`
       )
       if (data) {
-        getPedidosCliente()
+        getPedidosCozinha()
       }
     } catch (err) {
       NotifyError('Erro ao reembolsar pedido.', err)
@@ -41,7 +39,7 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
           await reembolsarPedido(id)
           return
         }
-        getPedidosCliente()
+        getPedidosCozinha()
       }
     } catch (err) {
       NotifyError('Erro ao alterar status.', err)
@@ -51,9 +49,26 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     }
   }
 
+  async function getPedidosCozinha() {
+    try {
+      isLoading.value = true
+      const { data } = await api.get(`${URLS.pedidos}?page_size=999`)
+      setPedidosCozinha(data.results)
+    } catch (err) {
+      return err
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  function setPedidosCozinha(value) {
+    pedidosCozinha.value = value
+  }
+
   return {
-    pedidosCliente,
+    pedidosCozinha,
     statusPedido,
     alterarStatusPedido,
+    getPedidosCozinha,
   }
 })

@@ -144,8 +144,8 @@ watch(
       status_pedido_obj.value = {
         icone: 'icon-clock',
         dados_horario: {
-          tempo_estimado: 'ESTÁTICO',
-          tempo_estimado_minutos: 'ESTÁTICO',
+          tempo_estimado: '',
+          tempo_estimado_minutos: '',
         },
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
@@ -166,8 +166,8 @@ watch(
     } else if (v === 'Concluído') {
       status_pedido_obj.value = {
         dados_horario: {
-          tempo_estimado: 'ESTÁTICO',
-          tempo_estimado_minutos: 'ESTÁTICO',
+          tempo_estimado: '',
+          tempo_estimado_minutos: '',
         },
         show_status: true
       }

@@ -56,7 +56,6 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
-const progress = ref(0.5)
 import { setCssVar } from 'quasar'
 
 const props = defineProps({
