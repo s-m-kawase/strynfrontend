@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { NotifySucess, NotifyError } from 'boot/Notify'
+import { get } from '@vueuse/core'
 
 export const useSacolaStore = defineStore('sacolaStore', () => {
   const { URLS } = api.defaults
@@ -12,6 +13,11 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
   const itensComplementosArr = ref([])
   const sacola = ref({})
+  const cupomObj = ref({
+    texto: '',
+    cupom_valido: false,
+  })
+  const textoCupom = ref('')
 
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
@@ -288,14 +294,21 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     return itemPedidoAtual.find((item) => item.id === complementoId)
   }
 
-
   async function validarCupom(idPedido, cupom) {
     try {
-      const { data } = api.get(
-        `${URLS.pedidos}${idPedido}/validar_cupom/?cod_cupom=${cupom}`
-      )
+      const { data } = await api.post(`${URLS.cupom}validar_cupom/`, {
+        cod_cupom: cupom,
+        pedido_id: idPedido,
+      })
 
-      console.log(data)
+      if (data.cupom_valido) {
+        cupomObj.value.texto = data.message
+        cupomObj.value.cupom_valido = false
+      }
+
+      cupomObj.value.texto = data.mensagem
+      cupomObj.value.cupom_valido = data.cupom_valido
+      getPedidoAtual(idPedido)
     } catch (err) {
       NotifyError('Erro ao validar cupom.', err)
       console.log(err)
@@ -313,5 +326,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     decrementQuantidadeItemPedido,
     itensComplementosArr,
     validarCupom,
+    cupomObj,
   }
 })

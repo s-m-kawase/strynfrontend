@@ -25,7 +25,7 @@
             @click:open="handleClickModalMesa"
           />
           <ItemSacola
-          v-if="sacola.restaurante_read"
+            v-if="sacola.restaurante_read"
             subtitle="Tempo estimado"
             :title="sacola?.restaurante_read?.tempo_estimado_read[0]?.tempo"
             :showIcon="true"
@@ -80,10 +80,10 @@
               </div>
               <p
                 class="inline-flex items-center text-alert-green text-paragraph-3 mt-6"
-                v-if="false"
+                v-if="cupomObj.cupom_valido"
               >
                 <q-icon size="1.25rem" name="check"></q-icon>
-                Cupom válido
+                {{cupomObj.texto}}
               </p>
             </div>
           </q-card>
@@ -174,7 +174,7 @@ const formaPagamento = ref(null)
 
 const { idPedido } = storeToRefs(usePedidosClientesStore())
 const { validarCupom } = useSacolaStore()
-const { sacola } = storeToRefs(useSacolaStore())
+const { sacola, cupomObj } = storeToRefs(useSacolaStore())
 
 provide('formaPagamento', formaPagamento)
 
