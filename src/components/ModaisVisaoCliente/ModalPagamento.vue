@@ -33,6 +33,7 @@
           <CardResumoValores
             :subtotal="sacola.subtotal"
             :total_taxa_servico_no_pedido="sacola.total_taxa_servico_no_pedido"
+            :cupom="sacola.cupom"
             :total="sacola.total"
           />
           <q-card class="card-pagamento" flat>
@@ -59,34 +60,14 @@
               </div>
             </div>
           </q-card>
-
-          <q-card class="card-cupom" flat>
-            <div
-              class="card-cupom-header border-b border-b-neutral-30 border-dashed"
-            >
-              <h3 class="text-neutral-100 text-title-6">Cupom de desconto</h3>
-            </div>
-            <div class="card-cupom-content">
-              <div class="card-cupom-content-wrapper">
-                <o-input size="md" type="text" name="name" v-model="cupom" />
-                <OButton primary size="md" type="button" class="w-full">
-                  <span
-                    class="text-paragraph-3 !font-normal"
-                    @click="handleClickValidar"
-                  >
-                    Validar</span
-                  >
-                </OButton>
-              </div>
-              <p
-                class="inline-flex items-center text-alert-green text-paragraph-3 mt-6"
-                v-if="cupomObj.cupom_valido"
-              >
-                <q-icon size="1.25rem" name="check"></q-icon>
-                {{cupomObj.texto}}
-              </p>
-            </div>
-          </q-card>
+          <!---->
+          <AreaCupom
+            v-model:cupom="cupom"
+            :loading="isLoading"
+            :cupom-obj="cupomObj"
+            @validar-cupom="handleClickValidarCupom"
+            @remover-cupom="handleClickRemoverCupom"
+          />
         </q-list>
 
         <q-footer
@@ -157,10 +138,9 @@ import ItemSacola from 'src/components/VisaoCliente/ItemSacola.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
-import useStripePayment from 'composables/useStripePayment'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
-import OInput from 'components/Input/OInput.vue'
+import AreaCupom from 'components/Pagamento/AreaCupom.vue'
 
 const cupom = ref('')
 
@@ -173,10 +153,8 @@ const formaPagamento = ref(null)
 // const mesaSelecionada = inject('mesaSelecionada')
 
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom } = useSacolaStore()
-const { sacola, cupomObj } = storeToRefs(useSacolaStore())
-
-provide('formaPagamento', formaPagamento)
+const { validarCupom, removerCupomDoPedido } = useSacolaStore()
+const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 
 const props = defineProps({
   /**
@@ -286,6 +264,10 @@ provide('modalSelecaoMesa', {
   },
 })
 
+provide('formaPagamento', formaPagamento)
+
+provide('sacola', sacola)
+
 setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
 
 function handleClickModalMesa() {
@@ -301,9 +283,16 @@ async function handleMesaSelecionada(value) {
   closeModalSelecaoMesa()
 }
 
-async function handleClickValidar() {
-  if (!cupom.value) return
-  await validarCupom(sacola.value.id, cupom.value)
+async function handleClickValidarCupom(sacolaID, cupomValue) {
+  if (!cupomValue.length) return
+  await validarCupom(sacolaID, cupomValue)
+  cupom.value = ''
+}
+
+async function handleClickRemoverCupom(sacolaID) {
+  await removerCupomDoPedido(sacolaID)
+  
+
 }
 
 onMounted(async () => {
@@ -332,20 +321,4 @@ onMounted(async () => {
     padding: .75rem
     display: flex
     align-items: center
-
-.card-cupom
-  background-color: rgba(var(--white), 1)
-  border-radius: 6px
-  border: 1px solid rgba(var(--neutral-30), 1)
-  &-header
-    display: flex
-    justify-content: space-between
-    align-items: center
-    padding: .75rem
-  &-content
-    padding: .75rem
-    &-wrapper
-      display: grid
-      grid-template-columns: 1fr 4.1875rem
-      gap: .375rem
 </style>

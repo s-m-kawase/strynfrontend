@@ -69,11 +69,9 @@ const props = defineProps({
   },
   horario_pedido: {
     type: String,
-    default: 'ESTÁTICO',
   },
   tempo_estimado: {
     type: String,
-    default: 'ESTÁTICO',
   },
   tempo_estimado_restaurante_formatado:{
     type: Number,

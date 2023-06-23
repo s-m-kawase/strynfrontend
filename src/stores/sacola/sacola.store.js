@@ -13,11 +13,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
   const itensComplementosArr = ref([])
   const sacola = ref({})
-  const cupomObj = ref({
-    texto: '',
-    cupom_valido: false,
-  })
-  const textoCupom = ref('')
+  const cupomObj = ref(null)
 
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
@@ -296,21 +292,32 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
 
   async function validarCupom(idPedido, cupom) {
     try {
+      isLoading.value = true
       const { data } = await api.post(`${URLS.cupom}validar_cupom/`, {
         cod_cupom: cupom,
         pedido_id: idPedido,
       })
-
-      if (data.cupom_valido) {
-        cupomObj.value.texto = data.message
-        cupomObj.value.cupom_valido = false
-      }
-
-      cupomObj.value.texto = data.mensagem
-      cupomObj.value.cupom_valido = data.cupom_valido
+      if (!data) return
+      cupomObj.value = data
       getPedidoAtual(idPedido)
     } catch (err) {
       NotifyError('Erro ao validar cupom.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function removerCupomDoPedido(idPedido) {
+    console.log(idPedido, 'idPedido')
+    try {
+      const { data } = await api.post(`${URLS.cupom}remover_cupom/`, {
+        pedido_id: idPedido,
+      })
+      cupomObj.value = null
+      getPedidoAtual(idPedido)
+    } catch (err) {
+      NotifyError('Erro ao remover cupom.', err)
       console.log(err)
     }
   }
@@ -326,6 +333,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     decrementQuantidadeItemPedido,
     itensComplementosArr,
     validarCupom,
+    removerCupomDoPedido,
     cupomObj,
   }
 })
