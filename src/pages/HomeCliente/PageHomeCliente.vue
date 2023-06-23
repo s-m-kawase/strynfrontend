@@ -124,7 +124,6 @@ const { modalProduto } = inject('modalProduto')
 
 const { getCategorias } = useCategoriasStore()
 const { getProdutos, getCardapios } = useHomeClienteStore()
-const { getRestaurante } = useRestauranteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
   useHomeClienteStore()

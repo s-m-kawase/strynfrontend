@@ -54,6 +54,7 @@
     class="mt-12"
     :total="pedidoDetalhe.total"
     :subtotal="pedidoDetalhe.subtotal"
+    :cupom="pedidoDetalhe.cupom"
     :total_taxa_servico_no_pedido="pedidoDetalhe.total_taxa_servico_no_pedido"
     
   />

@@ -46,9 +46,7 @@
     </div>
   </div>
   {{ colorBadge }}
-
 </template>
-
 
 { subtotal: 100,00, taxa_servico: { porcentagem_taxa: 0.1, total_taxa: 10,00 },
 total: 110,00 }
@@ -79,7 +77,6 @@ const timer = ref(null)
 /**
  * @summary Busca todos os pedidos do cliente
  */
-
 
 async function atualizarPedidos() {
   await getPedidosCozinha()
@@ -118,7 +115,7 @@ const settings = {
     },
   },
 }
-const slide = ref(1)
+
 
 const pedidos = ref([])
 const activeTab = ref('Na fila')
@@ -128,19 +125,26 @@ function handleClickTab(tab) {
   statusPedido.value = tab
 }
 
-function handleClickButtonPedido(id, val) {
+async function handleClickButtonPedido(id, val) {
   alterarStatusPedido(id, val)
 }
 
 watch(
   () => pedidosCozinha.value,
   (v) => {
-    if(!v) return
+    if (!v) return
     pedidos.value = v.filter((pedido) => {
       if (statusPedido.value === 'Na fila') {
         return (
           pedido.status_pedido === 'Aguardando Preparo' ||
           pedido.status_pedido === 'Em preparo'
+        )
+      } else if (statusPedido.value === 'Cancelado') {
+        console.log(pedido.status_pedido, pedido)
+
+        return (
+          pedido.status_pedido === 'Cancelado' ||
+          pedido.status_pedido === 'Estornado'
         )
       }
       return pedido.status_pedido === statusPedido.value
@@ -156,6 +160,11 @@ watch(
         return (
           pedido.status_pedido === 'Aguardando Preparo' ||
           pedido.status_pedido === 'Em preparo'
+        )
+      } else if (statusPedido.value === 'Cancelado') {
+        return (
+          pedido.status_pedido === 'Cancelado' ||
+          pedido.status_pedido === 'Estornado'
         )
       }
       return pedido.status_pedido === statusPedido.value
