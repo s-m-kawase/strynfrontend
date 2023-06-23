@@ -25,9 +25,11 @@
               >
                 {{ singlePedidoCliente?.status_pedido }}
               </p>
-              <p class="text-neutral-75 text-paragraph-3"
-                v-if="status_pedido_obj.dados_horario" > Pedido nº
-                <span>{{ singlePedidoCliente?.id }}</span> -
+              <p
+                class="text-neutral-75 text-paragraph-3"
+                v-if="status_pedido_obj.dados_horario"
+              >
+                Pedido nº <span>{{ singlePedidoCliente?.id }}</span> -
                 <span>{{ data }} | {{ horario }}</span>
               </p>
               <p
@@ -71,6 +73,7 @@
           :total_taxa_servico_no_pedido="
             singlePedidoCliente?.total_taxa_servico_no_pedido
           "
+          :cupom="singlePedidoCliente?.cupom"
           :total="singlePedidoCliente?.total"
         />
 
@@ -79,13 +82,6 @@
           :forma_pagamento="singlePedidoCliente?.pagamentos_read[0]?.pagamento"
           v-if="singlePedidoCliente?.pagamentos_read?.length"
         />
-        <div class="btn-container mt-12 flex justify-center">
-          <OButton size="md" tertiary type="button">
-            <span class="text-paragraph-3 !font-normal">
-              Adicionar à sacola novamente
-            </span>
-          </OButton>
-        </div>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
@@ -124,7 +120,6 @@ const props = defineProps({
 })
 const slide = 'snap-start'
 
-
 const status_pedido_obj = ref({
   icone: '',
   horario: '',
@@ -140,7 +135,11 @@ const status_pedido_obj = ref({
 watch(
   () => singlePedidoCliente.value?.status_pedido,
   (v) => {
-    if (v === 'Em preparo' || v === 'Aguardando Preparo' || v === 'Em Preparo') {
+    if (
+      v === 'Em preparo' ||
+      v === 'Aguardando Preparo' ||
+      v === 'Em Preparo'
+    ) {
       status_pedido_obj.value = {
         icone: 'icon-clock',
         dados_horario: {
@@ -169,7 +168,7 @@ watch(
           tempo_estimado: '',
           tempo_estimado_minutos: '',
         },
-        show_status: true
+        show_status: true,
       }
     } else if (v === 'Cancelado' || v === 'Estornado') {
       status_pedido_obj.value = {

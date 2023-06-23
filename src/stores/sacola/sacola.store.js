@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { NotifySucess, NotifyError } from 'boot/Notify'
+import { get } from '@vueuse/core'
 
 export const useSacolaStore = defineStore('sacolaStore', () => {
   const { URLS } = api.defaults
@@ -12,6 +13,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
   const itensComplementosArr = ref([])
   const sacola = ref({})
+  const cupomObj = ref(null)
 
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
@@ -288,16 +290,34 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     return itemPedidoAtual.find((item) => item.id === complementoId)
   }
 
-
   async function validarCupom(idPedido, cupom) {
     try {
-      const { data } = api.get(
-        `${URLS.pedidos}${idPedido}/validar_cupom/?cod_cupom=${cupom}`
-      )
-
-      console.log(data)
+      isLoading.value = true
+      const { data } = await api.post(`${URLS.cupom}validar_cupom/`, {
+        cod_cupom: cupom,
+        pedido_id: idPedido,
+      })
+      if (!data) return
+      cupomObj.value = data
+      getPedidoAtual(idPedido)
     } catch (err) {
       NotifyError('Erro ao validar cupom.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function removerCupomDoPedido(idPedido) {
+    console.log(idPedido, 'idPedido')
+    try {
+      const { data } = await api.post(`${URLS.cupom}remover_cupom/`, {
+        pedido_id: idPedido,
+      })
+      cupomObj.value = null
+      getPedidoAtual(idPedido)
+    } catch (err) {
+      NotifyError('Erro ao remover cupom.', err)
       console.log(err)
     }
   }
@@ -313,5 +333,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     decrementQuantidadeItemPedido,
     itensComplementosArr,
     validarCupom,
+    removerCupomDoPedido,
+    cupomObj,
   }
 })
