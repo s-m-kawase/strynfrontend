@@ -34,7 +34,7 @@
         {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }} min
       </p>
       <q-linear-progress
-        :value="status_pedido_obj.progress"
+        :value="progress ? progress : 1"
         :color="status_pedido_obj.cor_barra"
         class="rounded-md mt-12"
       />
@@ -54,30 +54,29 @@
 </template>
 
 <script setup>
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { setCssVar } from 'quasar'
+import { parse } from 'date-fns'
+
+const progressoIntervalo = ref(null)
+
+
 
 const props = defineProps({
-  progress: {
-    type: Number,
-    default: 0.5,
-  },
   status_pedido: {
     type: String,
     required: true,
   },
   horario_pedido: {
     type: String,
-    default: 'ESTÁTICO',
   },
   tempo_estimado: {
     type: String,
-    default: 'ESTÁTICO',
   },
   tempo_estimado_restaurante_formatado:{
     type: Number,
-  }
+  },
 
 })
 
@@ -93,6 +92,19 @@ const status_pedido_obj = ref({
   cor_texto: '',
   cor_barra: '',
 })
+
+
+const progress = ref(null)
+
+const stopAPICalls = () => {
+  clearInterval(progressoIntervalo.value)
+}
+
+
+onUnmounted(() => {
+  stopAPICalls()
+})
+
 
 watch(
   () => props.status_pedido,
@@ -111,7 +123,6 @@ watch(
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
         cor_barra: '',
-        progress: 0.5,
       }
     } else if (props.status_pedido === 'Aguardando Pagamento Mesa') {
       status_pedido_obj.value = {
@@ -120,7 +131,7 @@ watch(
         texto: 'Aguarde o garçom para realizar o pagamento',
         cor_texto: 'cor-aguardando-pagamento-mesa',
         cor_barra: 'orange-status',
-        progress: 1,
+      
       }
     } else if (props.status_pedido === 'Concluído') {
       return 'icon-check'
@@ -132,7 +143,6 @@ watch(
           'Seu pedido foi cancelado, o estorno do seu pagamento será realizado.',
         cor_texto: 'cor-status-cancelado',
         cor_barra: 'cancelado-status',
-        progress: 1,
       }
     }
   },
@@ -140,6 +150,39 @@ watch(
     immediate: true,
   }
 )
+
+
+function iniciarProgresso() {
+  const horarioAtualizacao = parse(props.horario_pedido, 'HH:mm', new Date());
+  const tempoEstimado = parse(props.tempo_estimado, 'HH:mm', new Date());
+  const tempoEstimadoMinutos = tempoEstimado.getHours() * 60 + tempoEstimado.getMinutes();
+
+  const tempoTotalMilissegundos = tempoEstimadoMinutos * 60000;
+  const incrementoMilissegundos = tempoTotalMilissegundos / 100; // Dividir em 100 partes
+
+  let tempoDecorridoMilissegundos = 0;
+
+  progress.value = setInterval(() => {
+    tempoDecorridoMilissegundos += incrementoMilissegundos;
+
+    const porcentagemProgresso = (tempoDecorridoMilissegundos / tempoTotalMilissegundos) * 100;
+    progress.value = porcentagemProgresso;
+
+    if (progress.value >= 100) {
+      clearInterval(progress.value);
+    }
+  }, incrementoMilissegundos);
+}
+
+
+
+onMounted(() => {
+  // progress.value = 0
+  // iniciarProgresso()
+  // console.log(progresso.value)
+})
+
+
 </script>
 
 <style scoped lang="sass">

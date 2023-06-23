@@ -9,17 +9,17 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
 
   async function getRestaurante() {
     try {
-      const { data } = await api.get(`${URLS.restaurante}`, {
-        method: 'GET',
-      })
+      const { data } = await api.get(`${URLS.restaurante}`)
       setRestaurante(data.results)
       return data.value
     } catch (e) {
+      console.log(e)
       return e
     }
   }
 
   function setRestaurante(value) {
+    console.log(value)
     restaurante.value = value[0]
   }
 

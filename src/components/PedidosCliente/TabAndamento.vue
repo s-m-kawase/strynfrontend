@@ -20,6 +20,7 @@
     <template v-if="pedidoAtual">
       <CardStatusPedido
         class="mt-12"
+        :horario_atualizacao="pedidoAtual.data_atualizacao"
         :status_pedido="pedidoAtual.status_pedido"
         :tempo_estimado="tempoEstimado"
         :horario_pedido="horarioPedido"
@@ -55,13 +56,14 @@
         class="mt-6"
         :subtotal="pedidoAtual.subtotal"
         :total_taxa_servico_no_pedido="pedidoAtual.total_taxa_servico_no_pedido"
+        :cupom="pedidoAtual.cupom"
         :total="pedidoAtual.total"
       />
       <CardPagamento
         class="mt-6"
         :forma_pagamento="pedidoAtual.pagamentos_read[0]?.pagamento"
       />
-      <div
+      <!-- <div
         class="btn-container mt-12 flex justify-center"
         v-if="pedidoAtual.status_pedido !== 'Estornado'"
       >
@@ -75,7 +77,7 @@
             Cancelar Pedido
           </span>
         </OButton>
-      </div>
+      </div> -->
     </template>
     <OLoading v-else-if="isLoading" />
     <NaoEncontrado
@@ -105,6 +107,7 @@ const tempoEstimado = ref(null)
 const horarioPedido = ref(null)
 const tempoEstimadoRestauranteFormatado = ref(null)
 const interval = 5000
+
 const timer = ref(null)
 
 const { alterarStatusPedido } = usePedidosClientesStore()
@@ -137,6 +140,8 @@ async function handleClickCancelarPedido(id, status) {
   pedidoAtual.value = pedidosCliente.value.find((pedido) => pedido.id === id)
 }
 
+
+
 function setTempoEstimado() {
   const tempoEstimadoRestaurante = Number(
     pedidoAtual.value.restaurante_read.tempo_estimado_read[0].tempo.replace(
@@ -151,6 +156,12 @@ function setTempoEstimado() {
   horarioPedido.value = format(dataAtual, formatoLocal)
   tempoEstimado.value = novaDataHoraFormatada
   tempoEstimadoRestauranteFormatado.value = tempoEstimadoRestaurante
+
+  const dataAgora = new Date();
+const diferencaMilissegundos = dataAgora.getTime() - dataAtual.getTime();
+const diferencaMinutos = Math.floor(diferencaMilissegundos / 1000 / 60);
+console.log(diferencaMilissegundos)
+  
 }
 
 const atualizarPedidos = async () => {
@@ -161,17 +172,7 @@ const atualizarPedidos = async () => {
   }
 }
 
-const startAPICalls = () => {
-  timer.value = setInterval(atualizarPedidos, interval)
-}
 
-const stopAPICalls = () => {
-  clearInterval(timer.value)
-}
-
-onUnmounted(() => {
-  stopAPICalls()
-})
 
 onMounted(async () => {
   await getPedidosCliente()
@@ -179,7 +180,7 @@ onMounted(async () => {
     pedidoAtual.value = pedidosEmAndamento.value[0]
     setTempoEstimado()
   }
-  // startAPICalls()
+
 })
 </script>
 

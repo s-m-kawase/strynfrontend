@@ -24,6 +24,15 @@
           {{ FMoney(total_taxa_servico_no_pedido?.taxa_de_servico) }}
         </p>
       </div>
+      <div class="flex justify-between items-center mt-6" v-if="cupom">
+        <p class="text-neutral-75 text-paragraph-3">
+          Cupom
+        </p>
+        <p class="text-alert-green text-title-9 ml-2">
+          - <span class=" text-paragraph-4">R$</span>
+          {{ FMoney(cupom) }}
+        </p>
+      </div>
 
       <div class="flex justify-between items-center text-neutral-100 mt-14">
         <p class="text-title-9">Total</p>
@@ -49,6 +58,10 @@ const props = defineProps({
 
   subtotal: {
     type: Number,
+  },
+
+  cupom: {
+    type: [Number, String],
   },
 
   total: {
