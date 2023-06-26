@@ -25,7 +25,7 @@
             <q-skeleton
               width="96px"
               height="96px"
-              class="rounded-md flex-shrink-0"
+              class="rounded-md flex-shrink-0 opacity-100 bg-[#dadbdc]"
             />
             <q-skeleton width="100%" height="22px" />
           </div>
@@ -57,7 +57,6 @@
               </q-tab>
             </template>
           </OTabs>
-          <q-skeleton v-else width="100%" height="40px" />
         </q-page-sticky>
         <section class="produtos" v-if="!isLoading">
           <template
@@ -91,24 +90,27 @@
           </template>
         </section>
         <section class="produtos" v-else>
-          <q-skeleton width="100%" square>
-            <q-skeleton width="100%" height="57px" square />
-            <q-skeleton
-              width="100%"
-              class="p-20"
-              v-for="n in 5"
-              :key="n"
-              square
-            >
-              <div class="flex items-center gap-12 flex-nowrap justify-between">
-                <q-skeleton width="65%">
-                  <q-skeleton width="100%" height="16px" />
-                  <q-skeleton width="100%" height="40px" class="mt-6" />
-                </q-skeleton>
-                <q-skeleton width="96px" height="80px" />
-              </div>
-            </q-skeleton>
-          </q-skeleton>
+          <div
+            class="flex items-center gap-12 flex-nowrap justify-between p-20"
+            v-for="n in getRandomInt(1,3)"
+            :key="n"
+          >
+            <div class="w-full">
+              <q-skeleton
+                :width="getRandomInt(60, 100) + '%'"
+                height="24px"
+                square
+              />
+              <q-skeleton width="100%" height="12px" class="mt-12" square />
+              <q-skeleton
+                :width="getRandomInt(20, 80) + '%'"
+                height="12px"
+                class="mt-6"
+                square
+              />
+            </div>
+            <q-skeleton width="96px" height="80px" />
+          </div>
         </section>
       </q-page>
     </q-page-container>
@@ -135,6 +137,8 @@ const { restaurante } = storeToRefs(useRestauranteStore())
 const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
   useHomeClienteStore()
 )
+
+const { getRandomInt } = GLOBAL
 
 const sectionRef = ref(null)
 const tab = ref('categoria0')
