@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between w-full py-40">
       <div class="main-container">
         <div class="flex items-center">
-          <q-avatar>
+          <q-avatar @click="modalPhotoUpload.open()">
             <q-img
               v-if="restaurante"
               :src="restaurante.logo ? restaurante.logo : imgPlaceholder"
@@ -33,6 +33,8 @@ const restaurante = inject('restaurante')
 const restaurante_logo = computed(() => {
   return restaurante.value.logo
 })
+
+const {modalPhotoUpload} = inject('modalPhotoUpload')
 </script>
 
 <style lang="sass">
