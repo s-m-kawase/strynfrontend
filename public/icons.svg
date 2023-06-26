@@ -436,9 +436,9 @@
 
   <symbol id="icon-home" width="25" height="24" viewBox="0 0 25 24" fill="none"
     xmlns="http://www.w3.org/2000/svg">
-    <path d="M16.1755 15.918H9.43945" stroke="#686C74" style="stroke: var(--color1, #686C74)"
+    <path d="M16.1755 15.918H9.43945" stroke="#686C74" style="stroke: var(--cor-icone-footer, #686C74)"
       stroke-linecap="round" stroke-linejoin="round" />
-    <path fill-rule="evenodd" style="stroke: var(--color1, #686C74)" clip-rule="evenodd"
+    <path fill-rule="evenodd" style="stroke: var(--cor-icone-footer, #686C74)" clip-rule="evenodd"
       d="M16.875 21H8.875C6.11358 21 3.875 18.7614 3.875 16V11.2C3.87501 9.68108 4.56546 8.24453 5.75153 7.29568L9.75153 4.09568C11.5776 2.63477 14.1724 2.63477 15.9985 4.09568L19.9985 7.29568C21.1846 8.24455 21.875 9.6811 21.875 11.2V16C21.875 18.7614 19.6364 21 16.875 21Z"
       stroke="#686C74" stroke-linecap="round" stroke-linejoin="round" />
   </symbol>
@@ -481,20 +481,20 @@
     xmlns="http://www.w3.org/2000/svg">
     <path
       d="M5.375 2H3.375C2.27 2 1.375 2.895 1.375 4V18C1.375 19.105 2.27 20 3.375 20H15.375C16.48 20 17.375 19.105 17.375 18V17"
-      stroke="#686C74" style="stroke: var(--color1, #686C74)" stroke-linecap="round"
+      stroke="#686C74" style="stroke: var(--cor-icone-footer, #686C74)" stroke-linecap="round"
       stroke-linejoin="round" />
-    <path fill-rule="evenodd" clip-rule="evenodd" style="stroke: var(--color1, #686C74)"
+    <path fill-rule="evenodd" clip-rule="evenodd" style="stroke: var(--cor-icone-footer, #686C74)"
       d="M11.375 15.9998L14.525 15.6108C14.746 15.5838 14.952 15.4828 15.11 15.3258L19.741 10.6948C20.586 9.84975 20.586 8.47975 19.741 7.63375V7.63375C18.896 6.78875 17.526 6.78875 16.68 7.63375L12.12 12.1937C11.967 12.3467 11.868 12.5447 11.837 12.7597L11.375 15.9998Z"
       stroke="#686C74" stroke-linecap="round" stroke-linejoin="round" />
-    <path fill-rule="evenodd" clip-rule="evenodd" style="stroke: var(--color1, #686C74)"
+    <path fill-rule="evenodd" clip-rule="evenodd" style="stroke: var(--cor-icone-footer, #686C74)"
       d="M11.875 3.5H6.875C6.047 3.5 5.375 2.828 5.375 2V2C5.375 1.172 6.047 0.5 6.875 0.5H11.875C12.703 0.5 13.375 1.172 13.375 2V2C13.375 2.828 12.703 3.5 11.875 3.5Z"
       stroke="#686C74" stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M5.375 7H11.375" stroke="#686C74" style="stroke: var(--color1, #686C74)"
+    <path d="M5.375 7H11.375" stroke="#686C74" style="stroke: var(--cor-icone-footer, #686C74)"
       stroke-linecap="round" stroke-linejoin="round" />
-    <path d="M5.375 11H9.375" stroke="#686C74" style="stroke: var(--color1, #686C74)"
+    <path d="M5.375 11H9.375" stroke="#686C74" style="stroke: var(--cor-icone-footer, #686C74)"
       stroke-linecap="round" stroke-linejoin="round" />
     <path d="M13.375 2H15.375C16.48 2 17.375 2.895 17.375 4" stroke="#686C74"
-      style="stroke: var(--color1, #686C74)" stroke-linecap="round"
+      style="stroke: var(--cor-icone-footer, #686C74)" stroke-linecap="round"
       stroke-linejoin="round" />
   </symbol>
 

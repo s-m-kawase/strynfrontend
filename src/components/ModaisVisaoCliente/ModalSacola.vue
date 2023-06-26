@@ -10,29 +10,31 @@
     :model-value="state.open"
     @update:model-value="close()"
   >
-    <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
-      <HeaderMobile
-        title="Sacola"
-        :showButton="true"
-        @click:close="close()"
-        @click:limpar="handleClickRemoverTodosPedidos"
-      />
-
-      <SacolaResumo
-        v-if="sacola?.itens_read?.length"
-        @openModalPagamento="handleClickModalPagamento"
-        @increment="handleClickIncrement"
-        @decrement="handleClickDecrement"
-        @remover_item="handleClickRemoverItemPedido"
-      ></SacolaResumo>
-      <q-page-container v-else-if="!sacola?.itens_read?.length && !isLoading">
-        <NaoEncontrado
-          class="h-screen"
-          text="Sua sacola está vazia"
-          description="Adicione itens para continuar"
+    <q-pull-to-refresh @refresh="refresh">
+      <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
+        <HeaderMobile
+          title="Sacola"
+          :showButton="true"
+          @click:close="close()"
+          @click:limpar="handleClickRemoverTodosPedidos"
         />
-      </q-page-container>
-    </q-layout>
+
+        <SacolaResumo
+          v-if="sacola?.itens_read?.length"
+          @openModalPagamento="handleClickModalPagamento"
+          @increment="handleClickIncrement"
+          @decrement="handleClickDecrement"
+          @remover_item="handleClickRemoverItemPedido"
+        ></SacolaResumo>
+        <q-page-container v-else-if="!sacola?.itens_read?.length && !isLoading">
+          <NaoEncontrado
+            class="h-screen"
+            text="Sua sacola está vazia"
+            description="Adicione itens para continuar"
+          />
+        </q-page-container>
+      </q-layout>
+    </q-pull-to-refresh>
   </q-dialog>
 </template>
 
@@ -50,9 +52,9 @@ const {
   removerPedidoAtual,
   decrementQuantidadeItemPedido,
   incrementQuantidadeItemPedido,
+  removerItemPedido,
 } = useSacolaStore()
-
-const { removerItemPedido } = useSacolaStore()
+const { getPedidoAtual } = usePedidosClientesStore()
 const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
 
 const { sacola } = storeToRefs(useSacolaStore())
@@ -74,9 +76,9 @@ const props = defineProps({
 const { modalPagamento } = inject('modalPagamento')
 
 async function handleClickRemoverTodosPedidos() {
-  if(!pedidoAtual.value) return
+  if (!pedidoAtual.value) return
   await removerPedidoAtual(pedidoAtual.value.id)
-   props.close()
+  props.close()
 }
 
 function handleClickModalPagamento() {
@@ -93,6 +95,13 @@ function handleClickDecrement(id) {
 
 function handleClickRemoverItemPedido(id) {
   removerItemPedido(id)
+}
+
+function refresh(done) {
+  setTimeout(() => {
+    getPedidoAtual(pedidoAtual.value.id)
+    done()
+  }, 1000)
 }
 </script>
 

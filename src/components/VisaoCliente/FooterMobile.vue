@@ -8,7 +8,6 @@
       <q-item
         clickable
         v-ripple
-        :active="active"
         class="bg-primary-pure py-12"
         @click="$emit('openModalSacola', sacola.id)"
       >
