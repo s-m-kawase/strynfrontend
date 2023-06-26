@@ -34,7 +34,7 @@
         {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }} min
       </p>
       <q-linear-progress
-        :value="progress ? progress : 1"
+      indeterminate
         :color="status_pedido_obj.cor_barra"
         class="rounded-md mt-12"
       />
@@ -96,22 +96,12 @@ const status_pedido_obj = ref({
 
 const progress = ref(null)
 
-const stopAPICalls = () => {
-  clearInterval(progressoIntervalo.value)
-}
-
-
-onUnmounted(() => {
-  stopAPICalls()
-})
-
-
 watch(
   () => props.status_pedido,
   (v) => {
     if (
       props.status_pedido === 'Em preparo' ||
-      props.status_pedido === 'Aguardando Preparo'
+      props.status_pedido === 'Aguardando Preparo' 
     ) {
       status_pedido_obj.value = {
         icone: 'icon-clock',
@@ -133,7 +123,18 @@ watch(
         cor_barra: 'orange-status',
       
       }
-    } else if (props.status_pedido === 'Concluído') {
+    } else if (props.status_pedido === 'Pago') {
+      status_pedido_obj.value = {
+        icone: '',
+        dados_horario: null,
+        texto: 'Aguarde o restaurante aceitar seu pedido.',
+        cor_texto: 'cor-aguardando-pagamento-mesa',
+        cor_barra: 'orange-status',
+      
+      }
+    }
+    
+    else if (props.status_pedido === 'Concluído') {
       return 'icon-check'
     } else if (props.status_pedido === 'Cancelado' || props.status_pedido === 'Estornado') {
       status_pedido_obj.value = {
@@ -150,37 +151,6 @@ watch(
     immediate: true,
   }
 )
-
-
-function iniciarProgresso() {
-  const horarioAtualizacao = parse(props.horario_pedido, 'HH:mm', new Date());
-  const tempoEstimado = parse(props.tempo_estimado, 'HH:mm', new Date());
-  const tempoEstimadoMinutos = tempoEstimado.getHours() * 60 + tempoEstimado.getMinutes();
-
-  const tempoTotalMilissegundos = tempoEstimadoMinutos * 60000;
-  const incrementoMilissegundos = tempoTotalMilissegundos / 100; // Dividir em 100 partes
-
-  let tempoDecorridoMilissegundos = 0;
-
-  progress.value = setInterval(() => {
-    tempoDecorridoMilissegundos += incrementoMilissegundos;
-
-    const porcentagemProgresso = (tempoDecorridoMilissegundos / tempoTotalMilissegundos) * 100;
-    progress.value = porcentagemProgresso;
-
-    if (progress.value >= 100) {
-      clearInterval(progress.value);
-    }
-  }, incrementoMilissegundos);
-}
-
-
-
-onMounted(() => {
-  // progress.value = 0
-  // iniciarProgresso()
-  // console.log(progresso.value)
-})
 
 
 </script>

@@ -1,5 +1,5 @@
 <template>
-  <template v-if="temHistoricoPedidos">
+  <template v-if="!isLoading && temHistoricoPedidos">
     <ItemPedidoCliente
       v-for="(pedidos, mes) in pedidosPorMes"
       :key="mes"
@@ -11,7 +11,7 @@
   </template>
 
   <NaoEncontrado
-    v-else
+    v-else-if="!isLoading && !temHistoricoPedidos"
     :icon="'icon-bag-shopping-cross-delete'"
     text="Nenhum pedido disponível"
   >
@@ -63,9 +63,9 @@ const obterNomeMes = (mes) => {
   return nomeMes
 }
 
-function handleModalPedidoCliente(id) {
+async function handleModalPedidoCliente(id) {
   if (!id) return
-  modalPedidoCliente.open({ id })
+  await modalPedidoCliente.open({ id })
 }
 
 const temHistoricoPedidos = computed(() => {

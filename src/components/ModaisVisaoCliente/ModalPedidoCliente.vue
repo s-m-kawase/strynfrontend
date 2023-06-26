@@ -19,26 +19,15 @@
         <div class="time">
           <div class="time-header">
             <div class="col-1 flex-1">
-              <p
-                class="text-neutral-100 text-title-6"
-                v-if="status_pedido_obj.show_status === true"
-              >
+              <p class="text-neutral-100 text-title-6">
                 {{ singlePedidoCliente?.status_pedido }}
               </p>
-              <p
-                class="text-neutral-75 text-paragraph-3"
-                v-if="status_pedido_obj.dados_horario"
-              >
+
+              <p class="text-neutral-75 text-paragraph-3" >
                 Pedido nº <span>{{ singlePedidoCliente?.id }}</span> -
                 <span>{{ data }} | {{ horario }}</span>
               </p>
-              <p
-                v-else
-                class="text-paragraph-3 flex-1"
-                :style="`color: rgba(var(--${status_pedido_obj.cor_texto}),1)`"
-              >
-                {{ status_pedido_obj.texto }}
-              </p>
+
             </div>
             <div class="col-2">
               <q-icon
@@ -62,6 +51,8 @@
             </OButton>
           </div>
         </div>
+
+
         <CardDetalhesPedido
           class="mt-12"
           :item_pedidos="singlePedidoCliente?.itens_read"
@@ -105,7 +96,7 @@ import { storeToRefs } from 'pinia'
 
 const { modalSacola } = inject('modalSacola')
 
-const { getSinglePedidoCliente } = usePedidosClientesStore()
+const { getSinglePedidoCliente, isLoading } = usePedidosClientesStore()
 
 const { singlePedidoCliente } = storeToRefs(usePedidosClientesStore())
 
@@ -146,45 +137,45 @@ watch(
           tempo_estimado: '',
           tempo_estimado_minutos: '',
         },
-        texto: 'Seu pedido está sendo preparado',
-        cor_texto: 'text-neutral-75',
-        cor_barra: '',
-        progress: 0.5,
-        show_status: true,
       }
     } else if (v === 'Aguardando Pagamento Mesa') {
+
       status_pedido_obj.value = {
         icone: 'icon-time-coins',
-        dados_horario: null,
-        texto: 'Aguarde o garçom para realizar o pagamento',
-        cor_texto: 'cor-aguardando-pagamento-mesa',
-        cor_barra: 'orange-status',
-        progress: 1,
-        show_status: false,
-      }
-    } else if (v === 'Concluído') {
-      status_pedido_obj.value = {
         dados_horario: {
           tempo_estimado: '',
           tempo_estimado_minutos: '',
         },
-        show_status: true,
+      }
+    } else if (v === 'Concluído') {
+      status_pedido_obj.value = {
+        icone: 'icon-check',
+        dados_horario: {
+          tempo_estimado: '',
+          tempo_estimado_minutos: '',
+        },
+
       }
     } else if (v === 'Cancelado' || v === 'Estornado') {
       status_pedido_obj.value = {
         icone: 'icon-cancel',
-        dados_horario: null,
-        texto:
-          'Seu pedido foi cancelado, o estorno do seu pagamento será realizado.',
-        cor_texto: 'cor-status-cancelado',
-        cor_barra: 'cancelado-status',
-        progress: 1,
-        show_status: false,
+        dados_horario: {
+          tempo_estimado: '',
+          tempo_estimado_minutos: '',
+        },
+      }
+    } else if (v === 'Pago') {
+      status_pedido_obj.value = {
+        icone: 'icon-clock',
+        dados_horario: {
+          tempo_estimado: '',
+          tempo_estimado_minutos: '',
+        },
       }
     }
   },
   {
-    deep: true,
+    deep: true, immediate: true,
   }
 )
 
@@ -213,6 +204,7 @@ function handleClickModalSacola(id) {
   if (!id) return
   modalSacola.open({ id })
 }
+
 
 onMounted(async () => {
   await getSinglePedidoCliente(props.state.id)
