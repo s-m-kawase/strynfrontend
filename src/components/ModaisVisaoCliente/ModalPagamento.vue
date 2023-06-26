@@ -11,7 +11,12 @@
     @update:model-value="close()"
   >
     <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
-      <HeaderMobile title="Sacola" :showButton="true" @click:close="close()" />
+      <HeaderMobile
+        title="Sacola"
+        :showButton="true"
+        @click:close="close()"
+        @click:limpar="handleClickRemoverTodosPedidos"
+      />
       <q-form ref="form" @submit.prevent="submitAForm">
         <q-list
           v-if="sacola"
@@ -141,6 +146,8 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import AreaCupom from 'components/Pagamento/AreaCupom.vue'
+import { Cookies } from 'quasar'
+const { removerPedidoAtual } = useSacolaStore()
 
 const cupom = ref('')
 
@@ -193,6 +200,8 @@ async function stripeSubmit() {
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,
     })
+
+
   } catch (error) {
     console.log(error)
   }
@@ -291,8 +300,11 @@ async function handleClickValidarCupom(sacolaID, cupomValue) {
 
 async function handleClickRemoverCupom(sacolaID) {
   await removerCupomDoPedido(sacolaID)
-  
+}
 
+async function handleClickRemoverTodosPedidos() {
+  await removerPedidoAtual(sacola.value.id)
+  await props.close()
 }
 
 onMounted(async () => {

@@ -19,26 +19,32 @@
       />
 
       <SacolaResumo
+        v-if="sacola?.itens_read?.length"
         @openModalPagamento="handleClickModalPagamento"
         @increment="handleClickIncrement"
         @decrement="handleClickDecrement"
         @remover_item="handleClickRemoverItemPedido"
       ></SacolaResumo>
+      <q-page-container v-else-if="!sacola?.itens_read?.length && !isLoading">
+        <NaoEncontrado
+          class="h-screen"
+          text="Sua sacola está vazia"
+          description="Adicione itens para continuar"
+        />
+      </q-page-container>
     </q-layout>
   </q-dialog>
-
 </template>
 
 <script setup>
 import { storeToRefs } from 'pinia'
 import { inject, ref, onMounted, provide } from 'vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import {useSacolaStore} from 'stores/sacola/sacola.store'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OButton from 'components/Button/OButton.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
-import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue';
-
-
+import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
+import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
 
 const {
   removerPedidoAtual,
@@ -46,17 +52,14 @@ const {
   incrementQuantidadeItemPedido,
 } = useSacolaStore()
 
-const {removerItemPedido } = useSacolaStore();
-const { pedidoAtual , isLoading} = storeToRefs(usePedidosClientesStore())
+const { removerItemPedido } = useSacolaStore()
+const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
 
-const {sacola} = storeToRefs(useSacolaStore())
-
+const { sacola } = storeToRefs(useSacolaStore())
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
 provide('sacola', sacola)
-
-
 
 const props = defineProps({
   /**
@@ -70,11 +73,10 @@ const props = defineProps({
 
 const { modalPagamento } = inject('modalPagamento')
 
-
-
 async function handleClickRemoverTodosPedidos() {
+  if(!pedidoAtual.value) return
   await removerPedidoAtual(pedidoAtual.value.id)
-
+   props.close()
 }
 
 function handleClickModalPagamento() {

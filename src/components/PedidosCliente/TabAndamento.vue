@@ -79,9 +79,8 @@
         </OButton>
       </div> -->
     </template>
-    <OLoading v-else-if="isLoading" />
     <NaoEncontrado
-      v-else-if="!pedidoAtual"
+      v-else
       :icon="'icon-bag-shopping-cross-delete'"
       text="Não há pedidos em andamento!"
     />
