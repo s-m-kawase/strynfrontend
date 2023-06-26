@@ -2,7 +2,7 @@
   <div>
     <StoreHeader></StoreHeader>
     <div class="main-container">
-      <TabLink></TabLink>
+      <TabLink/>
       <TheAcompanhamento class="mt-16"></TheAcompanhamento>
       <TheDesempenho class="mt-16"></TheDesempenho>
     </div>
@@ -11,14 +11,15 @@
   
 
 <script setup>
-import { onMounted, ref,provide } from 'vue'
+import { onMounted, ref,provide, inject } from 'vue'
 import { storeToRefs } from 'pinia'
+import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store.js'
+import { useHomeAdministrativaStore } from 'stores/homeAdministrativa/homeAdministrativa.store.js'
 import StoreHeader from 'src/components/Home/StoreHeader.vue'
 import TabLink from 'src/components/Home/TabLinks.vue'
 import TheAcompanhamento from 'src/components/Home/TheAcompanhamento.vue'
 import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
-import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store.js'
-import { useHomeAdministrativaStore } from 'stores/homeAdministrativa/homeAdministrativa.store.js'
+
 
 
 const {getRestaurante} = useRestauranteStore();
@@ -27,6 +28,8 @@ const {ticketMedioHoje, ticketMedioMes} = storeToRefs(useHomeAdministrativaStore
 const {getTicketsHoje, getTicketsMes } = useHomeAdministrativaStore()
 
 provide('restaurante', restaurante)
+
+
 
 onMounted(async()=>{
   await getRestaurante();
