@@ -18,14 +18,20 @@ import TabLink from 'src/components/Home/TabLinks.vue'
 import TheAcompanhamento from 'src/components/Home/TheAcompanhamento.vue'
 import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
 import { useRestauranteStore } from 'src/stores/restaurante/restaurante.store.js'
+import { useHomeAdministrativaStore } from 'stores/homeAdministrativa/homeAdministrativa.store.js'
+
 
 const {getRestaurante} = useRestauranteStore();
 const {restaurante } = storeToRefs(useRestauranteStore())
+const {ticketMedioHoje, ticketMedioMes} = storeToRefs(useHomeAdministrativaStore())
+const {getTicketsHoje, getTicketsMes } = useHomeAdministrativaStore()
 
 provide('restaurante', restaurante)
 
 onMounted(async()=>{
   await getRestaurante();
+  await getTicketsHoje();
+  await getTicketsMes();
 })
 
 </script>
