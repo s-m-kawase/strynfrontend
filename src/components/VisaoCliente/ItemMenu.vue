@@ -14,4 +14,16 @@ const props = defineProps({
 })
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="sass">
+
+.menu-item 
+  &.q-tab--active, &:hover
+    .q-tab__content
+      p
+        color: var(--q-primary)
+      .q-icon
+        --cor-icone-footer: var(--q-primary)
+
+  
+
+</style>

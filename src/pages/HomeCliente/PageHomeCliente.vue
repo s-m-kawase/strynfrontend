@@ -1,111 +1,118 @@
 <template>
-  <q-header
-    v-if="!isLoading"
-    reveal
-    class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
-  >
-    <BgHeaderMobile />
+  <q-pull-to-refresh @refresh="refresh">
+    <q-header
+      v-if="!isLoading"
+      reveal
+      class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
+    >
+      <BgHeaderMobile />
 
-    <div class="-mt-48">
-      <TheIntroducao :restaurante="restaurante" :loading="!isLoading" />
-    </div>
-  </q-header>
+      <div class="-mt-48">
+        <TheIntroducao :restaurante="restaurante" :loading="!isLoading" />
+      </div>
+    </q-header>
 
-  <q-header
-    v-else
-    reveal
-    class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
-  >
-    <q-skeleton class="h-160" />
+    <q-header
+      v-else
+      reveal
+      class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
+    >
+      <q-skeleton class="h-160" />
 
-    <div class="-mt-48">
-      <div class="px-20">
-        <div class="flex items-end gap-12 flex-nowrap">
-          <q-skeleton
-            width="96px"
-            height="96px"
-            class="rounded-md flex-shrink-0"
-          />
-          <q-skeleton width="100%" height="22px" />
-        </div>
-        <div class="py-12">
-          <q-skeleton width="100%" height="54px" />
+      <div class="-mt-48">
+        <div class="px-20">
+          <div class="flex items-end gap-12 flex-nowrap">
+            <q-skeleton
+              width="96px"
+              height="96px"
+              class="rounded-md flex-shrink-0"
+            />
+            <q-skeleton width="100%" height="22px" />
+          </div>
+          <div class="py-12">
+            <q-skeleton width="100%" height="54px" />
+          </div>
         </div>
       </div>
-    </div>
-  </q-header>
+    </q-header>
 
-  <q-page-container class="mt-40">
-    <q-page>
-      <q-page-sticky
-        position="top"
-        expand
-        class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto"
-      >
-        <OTabs v-model="tab" class="w-full" v-if="!isLoading">
-          <template
-            v-for="(categoria, index) in ultimoCardapio?.ordens"
-            :key="categoria.id"
-          >
-            <q-tab
-              :name="'categoria' + index"
-              :label="categoria.categoria_read.nome"
-              @click="scrollToSection(`${categoria.categoria_read.id}`)"
-              v-if="categoriaComProdutos[index].produtos.length"
-            >
-            </q-tab>
-          </template>
-        </OTabs>
-        <q-skeleton v-else width="100%" height="40px" />
-      </q-page-sticky>
-      <section class="produtos" v-if="!isLoading">
-        <template
-          v-for="({ produtos, categoria }, index) in categoriaComProdutos"
-          :key="categoria.categoria_read.id"
+    <q-page-container class="mt-40">
+      <q-page>
+        <q-page-sticky
+          position="top"
+          expand
+          class="bg-neutral-10 border-b border-neutral-30 h-40 lg:max-w-[350px] lg:mx-auto"
         >
-          <div
-            :name="'categoria' + index"
-            ref="sectionRef"
-            :id="categoria.categoria_read.id"
-            v-if="produtos.length"
-            class="bg-white"
-          >
-            <div class="titulo-categoria border-b border-neutral-30">
-              <h1 class="text-headline-2 text-neutral-100 capitalize">
-                {{ categoria.categoria_read.nome }}
-              </h1>
-            </div>
-            <template v-for="produto in produtos" :key="produto.id">
-              <CardProduto
-                v-if="produto.status_venda === true"
-                :id="produto.id"
-                :title="produto.nome"
-                :description="produto.descricao"
-                :price="produto.preco"
-                :image="produto.foto"
-                @click:open="handleClickModalProduto"
-              />
+          <OTabs v-model="tab" class="w-full" v-if="!isLoading">
+            <template
+              v-for="(categoria, index) in ultimoCardapio?.ordens"
+              :key="categoria.id"
+            >
+              <q-tab
+                :name="'categoria' + index"
+                :label="categoria.categoria_read.nome"
+                @click="scrollToSection(`${categoria.categoria_read.id}`)"
+                v-if="categoriaComProdutos[index].produtos.length"
+              >
+              </q-tab>
             </template>
-          </div>
-        </template>
-      </section>
-      <section class="produtos" v-else>
-        <q-skeleton width="100%" square>
-          <q-skeleton width="100%" height="57px" square/>
-          <q-skeleton width="100%" class="p-20" v-for="n in 5" :key="n" square>
-            <div class="flex items-center gap-12 flex-nowrap justify-between">
-              
-              <q-skeleton width="65%">
-                <q-skeleton width="100%" height="16px" />
-              <q-skeleton width="100%" height="40px" class="mt-6" />
-              </q-skeleton>
-              <q-skeleton width="96px" height="80px"  />
+          </OTabs>
+          <q-skeleton v-else width="100%" height="40px" />
+        </q-page-sticky>
+        <section class="produtos" v-if="!isLoading">
+          <template
+            v-for="({ produtos, categoria }, index) in categoriaComProdutos"
+            :key="categoria.categoria_read.id"
+          >
+            <div
+              :name="'categoria' + index"
+              ref="sectionRef"
+              :id="categoria.categoria_read.id"
+              v-if="produtos.length"
+              class="bg-white"
+            >
+              <div class="titulo-categoria border-b border-neutral-30">
+                <h1 class="text-headline-2 text-neutral-100 capitalize">
+                  {{ categoria.categoria_read.nome }}
+                </h1>
+              </div>
+              <template v-for="produto in produtos" :key="produto.id">
+                <CardProduto
+                  v-if="produto.status_venda === true"
+                  :id="produto.id"
+                  :title="produto.nome"
+                  :description="produto.descricao"
+                  :price="produto.preco"
+                  :image="produto.foto"
+                  @click:open="handleClickModalProduto"
+                />
+              </template>
             </div>
+          </template>
+        </section>
+        <section class="produtos" v-else>
+          <q-skeleton width="100%" square>
+            <q-skeleton width="100%" height="57px" square />
+            <q-skeleton
+              width="100%"
+              class="p-20"
+              v-for="n in 5"
+              :key="n"
+              square
+            >
+              <div class="flex items-center gap-12 flex-nowrap justify-between">
+                <q-skeleton width="65%">
+                  <q-skeleton width="100%" height="16px" />
+                  <q-skeleton width="100%" height="40px" class="mt-6" />
+                </q-skeleton>
+                <q-skeleton width="96px" height="80px" />
+              </div>
+            </q-skeleton>
           </q-skeleton>
-        </q-skeleton>
-      </section>
-    </q-page>
-  </q-page-container>
+        </section>
+      </q-page>
+    </q-page-container>
+  </q-pull-to-refresh>
 </template>
 
 <script setup>
@@ -147,6 +154,15 @@ function scrollToSection(sectionId) {
 provide('ultimoCardapio', ultimoCardapio.value)
 
 const loading = ref(false)
+
+function refresh(done) {
+  setTimeout(() => {
+    getCardapios()
+    getProdutos()
+    getCategorias(ultimoCardapio.value?.id)
+    done()
+  }, 1000)
+}
 
 onMounted(async () => {
   await getCardapios()

@@ -3,6 +3,7 @@
     view="hHh Lpr fFf"
     class="layout-home_cliente lg:max-w-[350px] lg:mx-auto"
   >
+  
     <router-view />
     <ModalSacola
       :state="stateModalSacola"
