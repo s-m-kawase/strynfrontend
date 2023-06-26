@@ -1,8 +1,5 @@
 <template>
-  <q-list
-    class="bg-white border-b border-b-neutral-30 mt-64"
-    v-if="sacola?.itens_read?.length"
-  >
+  <q-list class="bg-white border-b border-b-neutral-30 mt-64">
     <ItemLista
       v-for="item in sacola?.itens_read"
       :key="item.id"
@@ -27,17 +24,6 @@
       </q-item-section>
     </q-item>
   </q-list>
-
-  <NaoEncontrado
-    v-else-if="!sacola?.itens_read?.length && !isLoading"
-    class="h-screen"
-    text="Sua sacola está vazia"
-    description="Adicione itens para continuar"
-  />
-
-  <q-inner-loading :showing="!sacola?.itens_read?.length && isLoading">
-    <q-spinner color="primary" size="5rem" :thickness="3" />
-  </q-inner-loading>
 
   <q-footer
     v-if="sacola?.itens_read?.length"
@@ -72,7 +58,7 @@ import { ref, inject, computed, onMounted, watch } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import ItemLista from 'src/components/VisaoCliente/ItemLista.vue'
 import imgPlaceholder from 'src/assets/img/placeholder.png'
-import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
+
 
 import GLOBAL from 'utils/GLOBAL'
 
@@ -81,7 +67,6 @@ const pedidoAtual = inject('pedidoAtual')
 const sacola = inject('sacola')
 const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
-
 
 const emit = defineEmits([
   'openModalPagamento',
@@ -93,7 +78,7 @@ const emit = defineEmits([
 const setFoto = (imgPath) => {
   const urlBackend = process.env.API_URL.replace('/api/', '')
   if (imgPath) {
-    return process.env.DEV ? `${urlBackend}${imgPath}` : imgPath;
+    return process.env.DEV ? `${urlBackend}${imgPath}` : imgPath
   } else {
     return imgPlaceholder
   }
@@ -108,7 +93,6 @@ function handleClickModalProduto(id, id_item_cardapio, event) {
         id_item_pedido: itemPedido.id,
         id_produto: id_item_cardapio,
         itemPedido,
-      
       },
     })
   } else {

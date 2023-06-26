@@ -1,32 +1,33 @@
 <template>
-  <HeaderMobilePedidosCliente
-    title="Pedidos"
-    @update_tab="(value) => (tab = value)"
-    :tab="tab"
-  />
-  <q-page-container>
-    <q-page :padding="false">
-      <q-tab-panels v-model="tab" animated class="bg-transparent">
-        <q-tab-panel name="historico">
-          <TabHistorico
-            :pedidosCliente="pedidosCliente"
-            :pedidosPorMes="pedidosPorMes"
-            :isLoading="isLoading"
-          />
-        </q-tab-panel>
-        <q-tab-panel name="andamento">
-          <TabAndamento />
-        </q-tab-panel>
-      </q-tab-panels>
-    </q-page>
-
-  </q-page-container>
-  <ModalPedidoCliente
-    v-if="stateModalPedidoCliente.id"
-    :state="stateModalPedidoCliente"
-    :open="openModalPedidoCliente"
-    :close="closeModalPedidoCliente"
-  />
+  <q-pull-to-refresh @refresh="refresh">
+    <HeaderMobilePedidosCliente
+      title="Pedidos"
+      @update_tab="(value) => (tab = value)"
+      :tab="tab"
+    />
+    <q-page-container>
+      <q-page :padding="false">
+        <q-tab-panels v-model="tab" animated class="bg-transparent">
+          <q-tab-panel name="historico">
+            <TabHistorico
+              :pedidosCliente="pedidosCliente"
+              :pedidosPorMes="pedidosPorMes"
+              :isLoading="isLoading"
+            />
+          </q-tab-panel>
+          <q-tab-panel name="andamento">
+            <TabAndamento />
+          </q-tab-panel>
+        </q-tab-panels>
+      </q-page>
+    </q-page-container>
+    <ModalPedidoCliente
+      v-if="stateModalPedidoCliente.id"
+      :state="stateModalPedidoCliente"
+      :open="openModalPedidoCliente"
+      :close="closeModalPedidoCliente"
+    />
+  </q-pull-to-refresh>
 </template>
 
 <script setup>
@@ -46,8 +47,7 @@ import GLOBAL from 'src/utils/GLOBAL'
 //
 const { URLSearch } = GLOBAL
 
-const { getPedidosCliente, getSinglePedidoCliente} =
-  usePedidosClientesStore()
+const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
 const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } =
   storeToRefs(usePedidosClientesStore())
 
@@ -56,7 +56,6 @@ console.log(URLSearch)
 const router = useRouter()
 
 const route = useRoute()
-
 
 const tab = ref('historico')
 
@@ -93,6 +92,13 @@ onMounted(async () => {
     tab.value = 'andamento'
   }
 })
+
+function refresh(done) {
+  setTimeout(() => {
+    getPedidosCliente()
+    done()
+  }, 1000)
+}
 </script>
 
 <style lang="sass" scoped>
