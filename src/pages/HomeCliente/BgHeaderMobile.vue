@@ -1,5 +1,6 @@
 <template>
-  <q-img :src="BackgroundHeader" class="w-full h-160 object-cover " />
+  <q-img :src="capa" class="w-full h-160 object-cover " v-if="capa" />
+  <q-img :src="BackgroundHeader" class="w-full h-160 object-cover " v-else/>
 </template>
 
 <script setup>
@@ -9,7 +10,9 @@ import BackgroundHeader from 'src/assets/img/background-mobile.png'
 
 const emit = defineEmits(['tree-points-click'])
 
-
+const props = defineProps({
+ capa: Object,
+})
 
 const tab = ref('quadro')
 </script>

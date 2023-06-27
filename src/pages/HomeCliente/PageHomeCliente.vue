@@ -5,7 +5,7 @@
       reveal
       class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
     >
-      <BgHeaderMobile />
+      <BgHeaderMobile :capa="restaurante?.baner" />
 
       <div class="-mt-48">
         <TheIntroducao :restaurante="restaurante" :loading="!isLoading" />

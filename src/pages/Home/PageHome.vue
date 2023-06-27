@@ -3,10 +3,16 @@
     <StoreHeader></StoreHeader>
     <div class="main-container">
       <TabLink/>
-      <TheAcompanhamento class="mt-16"></TheAcompanhamento>
+      <TheAcompanhamento class=" sm:mt-48 mt-16"></TheAcompanhamento>
       <TheDesempenho class="mt-16"></TheDesempenho>
     </div>
   </div>
+
+  <ModalPhotoUpload
+    :state="stateModalPhotoUpload"
+    :open="openModalPhotoUpload"
+    :close="closeModalPhotoUpload"
+  />
   </template>
   
 
@@ -19,6 +25,8 @@ import StoreHeader from 'src/components/Home/StoreHeader.vue'
 import TabLink from 'src/components/Home/TabLinks.vue'
 import TheAcompanhamento from 'src/components/Home/TheAcompanhamento.vue'
 import TheDesempenho from 'src/components/Home/TheDesempenho.vue'
+import useModal from 'src/composables/useModal'
+import ModalPhotoUpload from 'components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 
 
 
@@ -27,8 +35,32 @@ const {restaurante } = storeToRefs(useRestauranteStore())
 const {ticketMedioHoje, ticketMedioMes} = storeToRefs(useHomeAdministrativaStore())
 const {getTicketsHoje, getTicketsMes } = useHomeAdministrativaStore()
 
+const foto = ref(null);
+
 provide('restaurante', restaurante)
 
+function handleHandle(foto){
+  console.log(foto,'awsdasdasdasdasdasd')
+}
+
+const {
+  state: stateModalPhotoUpload,
+  open: openModalPhotoUpload,
+  close: closeModalPhotoUpload,
+  setState: setStateModalPhotoUpload,
+} = useModal()
+
+provide('modalPhotoUpload', {
+  modalPhotoUpload: {
+    state: stateModalPhotoUpload,
+    open: openModalPhotoUpload,
+    close: closeModalPhotoUpload,
+    setState: setStateModalPhotoUpload,
+  },
+})
+
+
+setStateModalPhotoUpload({data: {foto: foto.value}})
 
 
 onMounted(async()=>{
@@ -45,8 +77,10 @@ body
   --top-size: calc(var(--header-base-height))
   --bottom-size: 3rem
 
+
 .home-page-container
   margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
+  
 </style>
