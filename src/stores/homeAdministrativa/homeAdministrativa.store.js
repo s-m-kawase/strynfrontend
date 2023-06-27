@@ -11,13 +11,19 @@ export const useHomeAdministrativaStore = defineStore(
     const { URLS } = api.defaults
     const pedidosHoje = ref(null)
     const pedidosMes = ref(null)
-    const ticketMedioHoje = ref(null)
-    const ticketMedioMes = ref(null)
+
+
+    const dadosHome = ref({
+      pedidosHoje: null,
+      pedidosMes: null,
+      ticketMedioHoje: null,
+      ticketMedioMes: null,
+    })
 
     async function getTicketsHoje() {
       try {
         const { data } = await api.get(`${URLS.pagamentos}ticket_medio_do_dia/`)
-        ticketMedioHoje.value = data
+        dadosHome.value.ticketMedioHoje = data
         return data
       } catch (err) {
         return err
@@ -27,13 +33,23 @@ export const useHomeAdministrativaStore = defineStore(
     async function getTicketsMes() {
       try {
         const { data } = await api.get(`${URLS.pagamentos}ticket_medio_do_mes/`)
-        ticketMedioMes.value = data
+        dadosHome.value.ticketMedioMes = data[0]
         return data
       } catch (err) {
         return err
       }
     }
 
-    return { ticketMedioHoje, ticketMedioMes, getTicketsHoje, getTicketsMes }
+    const getPedidosMes = async () => {
+      try {
+        const { data } = await api.get(`${URLS.pedidos}pedidos_do_mes/`)
+        dadosHome.value.pedidosMes = data[0]
+        return data
+      } catch (err) {
+        return err
+      }
+    }
+
+    return { dadosHome, getTicketsHoje, getTicketsMes, getPedidosMes }
   }
 )

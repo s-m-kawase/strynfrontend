@@ -32,12 +32,14 @@ import ModalPhotoUpload from 'components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 
 const {getRestaurante} = useRestauranteStore();
 const {restaurante } = storeToRefs(useRestauranteStore())
-const {ticketMedioHoje, ticketMedioMes} = storeToRefs(useHomeAdministrativaStore())
+const {dadosHome} = storeToRefs(useHomeAdministrativaStore())
 const {getTicketsHoje, getTicketsMes } = useHomeAdministrativaStore()
 
 const foto = ref(null);
 
 provide('restaurante', restaurante)
+
+provide('dadosHome', dadosHome)
 
 function handleHandle(foto){
   console.log(foto,'awsdasdasdasdasdasd')
