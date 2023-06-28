@@ -1,19 +1,16 @@
 <template>
   
   <apexchart
-    v-if="vendasPorDia.length"
     type="line"
     height="166px"
     :options="chartOptions"
     :series="series"
   >
   </apexchart>
-  <NotFound v-else />
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import NotFound from 'components/NaoEncontrado/NotFound.vue'
 
 const props = defineProps({
   vendasPorDia: Array,

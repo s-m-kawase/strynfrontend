@@ -10,15 +10,19 @@
     <div class="graficos-wrapper mt-32 grid grid-cols-2 sm:grid-cols-1 gap-16">
       <CardCharts title="Pedidos por Horário" :dados="dados">
         <PedidosPorHorario :pedidosPorHorario="dadosHome.pedidosPorHorario" v-if="dadosHome.pedidosPorHorario.length" />
+        <NotFound v-else />
       </CardCharts>
       <CardCharts title="Pedidos por Dia">
         <PedidosPorDia :periodosPorDia="dadosHome.periodosPorDia" v-if="dadosHome.periodosPorDia.length" />
+        <NotFound v-else />
       </CardCharts>
       <CardCharts title="Vendas do Dia">
         <VendasDoDia :vendasPorDia="dadosHome.vendasPorDia" v-if="dadosHome.vendasPorDia.length"  />
+        <NotFound v-else />
       </CardCharts>
       <CardCharts title="Vendas do Mês">
         <VendasDoMes :vendasPorMes="dadosHome.vendasPorMes" v-if="dadosHome.vendasPorMes.length" />
+        <NotFound v-else />s
       </CardCharts>
     </div>
   </OCard>
@@ -28,6 +32,7 @@
 import { ref, defineAsyncComponent, inject } from 'vue'
 import CardCharts from './CardCharts.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
+import NotFound from 'components/NaoEncontrado/NotFound.vue'
 
 
 const dadosHome = inject('dadosHome')
