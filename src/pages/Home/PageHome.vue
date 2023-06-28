@@ -4,7 +4,7 @@
     <div class="main-container">
       <TabLink/>
       <TheAcompanhamento class=" sm:mt-48 mt-16"></TheAcompanhamento>
-      <TheDesempenho class="mt-16"></TheDesempenho>
+      <TheDesempenho :dadosHome="dadosHome" class="mt-16"></TheDesempenho>
     </div>
   </div>
 
@@ -32,12 +32,14 @@ import ModalPhotoUpload from 'components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 
 const {getRestaurante} = useRestauranteStore();
 const {restaurante } = storeToRefs(useRestauranteStore())
-const {ticketMedioHoje, ticketMedioMes} = storeToRefs(useHomeAdministrativaStore())
-const {getTicketsHoje, getTicketsMes } = useHomeAdministrativaStore()
+const {dadosHome} = storeToRefs(useHomeAdministrativaStore())
+const {pegarDadosHome } = useHomeAdministrativaStore()
 
 const foto = ref(null);
 
 provide('restaurante', restaurante)
+
+provide('dadosHome', dadosHome)
 
 function handleHandle(foto){
   console.log(foto,'awsdasdasdasdasdasd')
@@ -64,9 +66,9 @@ setStateModalPhotoUpload({data: {foto: foto.value}})
 
 
 onMounted(async()=>{
-  await getRestaurante();
-  await getTicketsHoje();
-  await getTicketsMes();
+  await getRestaurante()
+  await pegarDadosHome()
+
 })
 
 </script>

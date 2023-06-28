@@ -8,9 +8,17 @@ import { ref } from 'vue'
 
 const colors = ['#3377FF']
 
+
+
+const props = defineProps({
+  pedidosPorHorario: Array,
+})
+
+
 const series = [
   {
-    data: [10, 50, 200, 100, 155, 75],
+    name: 'Pedidos concluídos',
+    data: props.pedidosPorHorario.map((periodo) => periodo.pedidos_concluidos ),
   },
 ]
 const chartOptions = {
@@ -38,8 +46,9 @@ const chartOptions = {
     show: false,
   },
   xaxis: {
-    categories: ['09:00', '10:00', '11:00', '12:00', '13:00', '14:00'],
+    categories: props.pedidosPorHorario.map((periodo) => periodo.intervalo ),
     labels: {
+      
       style: {
         color: '#343840',
         fontSize: '.875rem',
@@ -48,6 +57,9 @@ const chartOptions = {
   },
   yaxis: {
     labels: {
+      formatter: function (val) {
+        return Math.floor(val);
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',
