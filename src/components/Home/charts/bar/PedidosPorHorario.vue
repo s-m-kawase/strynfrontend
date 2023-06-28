@@ -1,12 +1,12 @@
 <template>
   <apexchart type="bar" height="166" :options="chartOptions" :series="series" v-if="pedidosPorHorario.length">
   </apexchart>
-  <NotFound v-else />
+
 </template>
 
 <script setup>
 import { ref } from 'vue'
-import NotFound from 'components/NaoEncontrado/NotFound.vue'
+
 
 const colors = ['#3377FF']
 

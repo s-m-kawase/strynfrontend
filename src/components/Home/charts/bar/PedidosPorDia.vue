@@ -1,8 +1,8 @@
 <template>
 
-  <apexchart type="bar" height="166px" :options="chartOptions" :series="series" v-if="periodosPorDia.length">
+  <apexchart type="bar" height="166px" :options="chartOptions" :series="series" >
   </apexchart>
-  <NotFound v-else />
+
   
 </template>
 
