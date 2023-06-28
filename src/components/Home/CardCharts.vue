@@ -1,5 +1,5 @@
 <template>
-  <OCard>
+  <OCard class="min-h-[15rem]">
     <h3 class="text-neutral-100 !font-light text-title-4">{{ title }}</h3>
     <slot></slot>
   </OCard>

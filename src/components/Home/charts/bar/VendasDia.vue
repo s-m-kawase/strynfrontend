@@ -1,21 +1,30 @@
 <template>
+  
   <apexchart
+    v-if="vendasPorDia.length"
     type="line"
     height="166px"
     :options="chartOptions"
     :series="series"
   >
   </apexchart>
+  <NotFound v-else />
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import NotFound from 'components/NaoEncontrado/NotFound.vue'
+
+const props = defineProps({
+  vendasPorDia: Array,
+})
 
 const colors = ['#3377FF']
 
 const series = [
   {
-    data: [10, 50, 200, 100, 155, 75],
+    name: 'Vendas',
+    data: props.vendasPorDia.map((periodo) => periodo.pedidos_concluidos),
   },
 ]
 const chartOptions = {
@@ -48,7 +57,7 @@ const chartOptions = {
     show: true,
   },
   xaxis: {
-    categories: ['25/11', '26/11', '27/11', '28/11', '29/11', '30/11'],
+    categories: props.vendasPorDia.map((periodo) => periodo.intervalo),
     labels: {
       style: {
         color: '#343840',
@@ -62,6 +71,9 @@ const chartOptions = {
 
   yaxis: {
     labels: {
+      formatter: function (val) {
+        return Math.floor(val);
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',

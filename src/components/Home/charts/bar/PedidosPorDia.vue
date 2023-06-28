@@ -1,11 +1,15 @@
 <template>
 
-  <apexchart type="bar" height="166px" :options="chartOptions" :series="series">
+  <apexchart type="bar" height="166px" :options="chartOptions" :series="series" v-if="periodosPorDia.length">
   </apexchart>
+  <NotFound v-else />
+  
 </template>
 
 <script setup>
 import { ref, inject } from 'vue'
+import { format } from 'date-fns'
+import NotFound from 'components/NaoEncontrado/NotFound.vue'
 
 const props = defineProps({
   periodosPorDia: Array,
@@ -16,7 +20,7 @@ const colors = ['#1D5BD7']
 
 const series = [
   {
-    name: 'Contagem',
+    name: 'Pedidos',
     data: props.periodosPorDia.map((periodo) => Math.floor(periodo.contagem)  ),
   },
 ]
@@ -50,6 +54,11 @@ const chartOptions = {
   xaxis: {
     categories: props.periodosPorDia.map((periodo) => periodo.intervalo ),
     labels: {
+      formatter: function (val) {
+        const data = new Date(val);
+        const dataFormatada = format(data, 'dd/MM');
+        return dataFormatada;
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',
