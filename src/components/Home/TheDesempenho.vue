@@ -9,13 +9,13 @@
     </div>
     <div class="graficos-wrapper mt-32 grid grid-cols-2 sm:grid-cols-1 gap-16">
       <CardCharts title="Pedidos por Horário" :dados="dados">
-        <PedidosPorHorario />
+        <PedidosPorHorario :pedidosPorHorario="dadosHome?.pedidosPorHorario" v-if="dadosHome.pedidosPorHorario.length" />
       </CardCharts>
       <CardCharts title="Pedidos por Dia">
-        <PedidosPorDia />
+        <PedidosPorDia :periodosPorDia="dadosHome?.periodosPorDia" v-if="dadosHome.periodosPorDia.length" />
       </CardCharts>
       <CardCharts title="Vendas do Dia">
-        <VendasDoDia />
+        <VendasDoDia  />
       </CardCharts>
       <CardCharts title="Vendas do Mês">
         <VendasDoMes />
@@ -25,9 +25,12 @@
 </template>
 
 <script setup>
-import { ref, defineAsyncComponent } from 'vue'
+import { ref, defineAsyncComponent, inject } from 'vue'
 import CardCharts from './CardCharts.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
+
+
+const dadosHome = inject('dadosHome')
 
 const PedidosPorHorario = defineAsyncComponent(() =>
   import('src/components/Home/charts/bar/PedidosPorHorario.vue')
@@ -71,6 +74,7 @@ const dados = [
     cliente: 2,
   },
 ]
+
 </script>
 
 <style lang="sass" scoped>

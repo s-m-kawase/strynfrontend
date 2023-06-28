@@ -18,10 +18,10 @@
             Pedidos de hoje
           </h3>
           <p class="text-title-6 text-neutral-75 !font-light mt-6">
-            <span class="text-neutral-100 text-title-6">12</span> Pedidos
+            <span class="text-neutral-100 text-title-6">{{dadosHome?.pedidosHoje?.pedidos_hoje}}</span> Pedidos
           </p>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.pedidosHoje?.valor_hoje)}}
           </p>
         </div>
         <div
@@ -32,7 +32,7 @@
           </h3>
 
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.ticketMedioHoje) }}
           </p>
         </div>
       </div>
@@ -43,23 +43,23 @@
           class="card rounded-tl-md flex flex-col border border-neutral-30 p-24"
         >
           <h3 class="text-neutral-80 text-title-5 !font-light">
-            Pedidos de novembro
+            Pedidos de <span class="capitalize">{{mesAtual}}</span>
           </h3>
           <p class="text-title-6 text-neutral-75 !font-light mt-6">
-            <span class="text-neutral-100 text-title-6">0</span> Pedidos
+            <span class="text-neutral-100 text-title-6">{{dadosHome?.pedidosMes?.pedidos_hoje}}</span> Pedidos
           </p>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 0,00
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.pedidosMes?.valor_hoje)}}
           </p>
         </div>
         <div
           class="card flex rounded-tr-md flex-col border border-neutral-30 p-24"
         >
           <h3 class="text-neutral-80 text-title-5 !font-light">
-            Ticket médio de novembro
+            Ticket médio de <span class="capitalize">{{mesAtual}}</span>
           </h3>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 0,00
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.ticketMedioMes) }}
           </p>
         </div>
       </div>
@@ -68,8 +68,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject, computed } from 'vue'
 import OCard from 'src/components/Card/BaseCard.vue'
+import GLOBAL from 'src/utils/GLOBAL'
+import { format } from 'date-fns'
+import { pt } from 'date-fns/locale';
+
+const {FMoney} = GLOBAL
+const dadosHome = inject('dadosHome')
+const dataAtual = ref(new Date())
+
+
+const mesAtual = computed(() => {
+    return format(dataAtual.value, 'MMMM', { locale: pt });
+})
 </script>
 
 <style lang="sass" scoped>
@@ -89,6 +101,4 @@ body.mobile
   .acompanhamento-wrapper
     grid-template-columns: 1fr
     gap: 0
-
-
 </style>

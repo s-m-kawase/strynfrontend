@@ -1,18 +1,28 @@
 <template>
+
   <apexchart type="bar" height="166px" :options="chartOptions" :series="series">
   </apexchart>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject } from 'vue'
+
+const props = defineProps({
+  periodosPorDia: Array,
+})
+
 
 const colors = ['#1D5BD7']
 
 const series = [
   {
-    data: [10, 50, 200, 100, 155, 75],
+    name: 'Contagem',
+    data: props.periodosPorDia.map((periodo) => Math.floor(periodo.contagem)  ),
   },
 ]
+
+
+
 const chartOptions = {
   chart: {
     toolbar: {
@@ -38,7 +48,7 @@ const chartOptions = {
     show: false,
   },
   xaxis: {
-    categories: ['25/11', '26/11', '27/11', '28/11', '29/11', '30/11'],
+    categories: props.periodosPorDia.map((periodo) => periodo.intervalo ),
     labels: {
       style: {
         color: '#343840',
@@ -48,6 +58,9 @@ const chartOptions = {
   },
   yaxis: {
     labels: {
+      formatter: function (val) {
+        return Math.floor(val);
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',

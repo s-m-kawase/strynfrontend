@@ -138,6 +138,8 @@ const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
   useHomeClienteStore()
 )
 
+
+
 const { getRandomInt } = GLOBAL
 
 const sectionRef = ref(null)
