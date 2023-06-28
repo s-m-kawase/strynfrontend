@@ -9,16 +9,16 @@
     </div>
     <div class="graficos-wrapper mt-32 grid grid-cols-2 sm:grid-cols-1 gap-16">
       <CardCharts title="Pedidos por Horário" :dados="dados">
-        <PedidosPorHorario :pedidosPorHorario="dadosHome?.pedidosPorHorario" v-if="dadosHome.pedidosPorHorario.length" />
+        <PedidosPorHorario :pedidosPorHorario="dadosHome.pedidosPorHorario" v-if="dadosHome.pedidosPorHorario.length" />
       </CardCharts>
       <CardCharts title="Pedidos por Dia">
-        <PedidosPorDia :periodosPorDia="dadosHome?.periodosPorDia" v-if="dadosHome.periodosPorDia.length" />
+        <PedidosPorDia :periodosPorDia="dadosHome.periodosPorDia" v-if="dadosHome.periodosPorDia.length" />
       </CardCharts>
       <CardCharts title="Vendas do Dia">
-        <VendasDoDia  />
+        <VendasDoDia :vendasPorDia="dadosHome.vendasPorDia" v-if="dadosHome.vendasPorDia.length"  />
       </CardCharts>
       <CardCharts title="Vendas do Mês">
-        <VendasDoMes />
+        <VendasDoMes :vendasPorMes="dadosHome.vendasPorMes" v-if="dadosHome.vendasPorMes.length" />
       </CardCharts>
     </div>
   </OCard>
@@ -74,6 +74,8 @@ const dados = [
     cliente: 2,
   },
 ]
+
+
 
 </script>
 
