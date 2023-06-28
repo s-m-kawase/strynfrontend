@@ -18,10 +18,10 @@
             Pedidos de hoje
           </h3>
           <p class="text-title-6 text-neutral-75 !font-light mt-6">
-            <span class="text-neutral-100 text-title-6">12</span> Pedidos
+            <span class="text-neutral-100 text-title-6">{{dadosHome?.pedidosHoje?.pedidos_hoje}}</span> Pedidos
           </p>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.pedidosHoje?.valor_hoje)}}
           </p>
         </div>
         <div
@@ -32,7 +32,7 @@
           </h3>
 
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> 20.572,50
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.ticketMedioHoje) }}
           </p>
         </div>
       </div>
@@ -46,10 +46,10 @@
             Pedidos de <span class="capitalize">{{mesAtual}}</span>
           </h3>
           <p class="text-title-6 text-neutral-75 !font-light mt-6">
-            <span class="text-neutral-100 text-title-6">0</span> Pedidos
+            <span class="text-neutral-100 text-title-6">{{dadosHome?.pedidosMes?.pedidos_hoje}}</span> Pedidos
           </p>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span>
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.pedidosMes?.valor_hoje)}}
           </p>
         </div>
         <div
@@ -59,7 +59,7 @@
             Ticket médio de <span class="capitalize">{{mesAtual}}</span>
           </h3>
           <p class="text-neutral-100 text-title-3 pt-12 mt-auto">
-            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.ticketMedioMes?.ticket_medio) }}
+            <span class="text-title-6 text-neutral-75">R$</span> {{FMoney(dadosHome?.ticketMedioMes) }}
           </p>
         </div>
       </div>
@@ -77,7 +77,6 @@ import { pt } from 'date-fns/locale';
 const {FMoney} = GLOBAL
 const dadosHome = inject('dadosHome')
 const dataAtual = ref(new Date())
-
 
 
 const mesAtual = computed(() => {
