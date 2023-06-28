@@ -2,8 +2,8 @@
   <div v-if='!isLoading'>
     <StoreHeader></StoreHeader>
     <div class="main-container">
-      <TabLink/>
-      <TheAcompanhamento class=" sm:mt-48 mt-16"></TheAcompanhamento>
+      <TabLink class="md:mt-48 mt-0"/>
+      <TheAcompanhamento class=" mt-16"></TheAcompanhamento>
       <TheDesempenho :dadosHome="dadosHome" class="mt-16"></TheDesempenho>
     </div>
   </div>

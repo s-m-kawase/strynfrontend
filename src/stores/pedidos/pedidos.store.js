@@ -17,10 +17,14 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
   })
 
   const optionsStatusPedido = ref([
-    { value: 'Solicitado', label: 'Solicitado' },
-    { value: 'Entregue', label: 'Entregue' },
-    { value: 'Concluído', label: 'Concluído' },
+    { value: 'Sacola', label: 'Sacola' },
+    { value: 'Aguardando Pagamento Mesa', label: 'Aguardando Pagamento Mesa' },
+    { value: 'Pago', label: 'Pago' },
+    { value: 'Aguardando Preparo', label: 'Aguardando Preparo' },
+    { value: 'Em Preparo', label: 'Em Preparo' },
     { value: 'Cancelado', label: 'Cancelado' },
+    { value: 'Com erro', label: 'Com erro' },
+    { value: 'Estornado', label: 'Estornado' },
   ])
 
   async function getPedidos() {

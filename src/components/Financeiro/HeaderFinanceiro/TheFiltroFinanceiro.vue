@@ -1,13 +1,19 @@
 <template>
   <div class="flex justify-between mt-32">
-    <div class="select-box ">
-      <p class="label-text text-paragraph-5 text-neutral-100">Período de vendas</p>
+    <div class="select-box">
+      <p class="label-text text-paragraph-5 text-neutral-100">
+        Período de vendas
+      </p>
+
       <o-select
-        v-model="modelSingle"
-        :options="options"
+        :model-value="mesAtual"
+        :options="mesesArr"
+        @update:model-value="(value) => $emit('update:mesAtual', value)"
+        option-value="id"
+        option-label="periodo"
         size="sm"
         behavior="menu"
-        class="secondary xs:w-full"
+        class="secondary xs:w-full min-w-[162px]"
         standout
         :dropdown-icon="`img: ${arrowSelect}`"
       >
@@ -17,14 +23,37 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, inject, computed, watch } from 'vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
+import { parse, format } from 'date-fns'
 
-const options = ref(['Outubro de 2022'])
-const modelSingle = ref(options.value[0])
+const emits = defineEmits(['update:mesAtual'])
+
+const meses = inject('meses')
+
+const mesesArr = computed(() => {
+  const placeholder = {
+    id: crypto.randomUUID(),
+    periodo: 'Selecione um período',
+  }
+
+  const mapMeses = meses.value.map((mes) => ({
+    id: crypto.randomUUID(),
+    periodo: mes.to_char,
+  }))
+
+  const arr = [placeholder, ...mapMeses]
+
+  return arr
+})
+
+
+const props = defineProps(['mesAtual'])
+
+
+
 </script>
-
 
 <style scoped lang="sass">
 .select-box
@@ -43,5 +72,4 @@ const modelSingle = ref(options.value[0])
 
 .q-field--standout.q-field--highlighted .q-field__control
   background: red !important
-
 </style>

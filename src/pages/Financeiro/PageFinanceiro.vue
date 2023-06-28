@@ -4,13 +4,13 @@
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden">
-        <the-header-financeiro />
+        <the-header-financeiro   />
         <div class="bg-white border-t border-neutral-30 p-24">
           <VisaoGeralFinanceiro />
         </div>
         <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
           <LancamentosPeriodoFinanceiro />
-          <div class="mt-16" v-if="temRepasse">
+          <div class="mt-16" v-if="!temRepasse">
             <TabelaFinanceiro />
           </div>
         </div>
@@ -36,12 +36,30 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
 const { openFinancaViewModal } = useModalStore()
-
+const {getMeses, getTabelaPorDia} = useFinanceiroStore()
 const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
-const { temRepasse } = storeToRefs(useFinanceiroStore())
+const { temRepasse, meses , dadosTabela, mesAtual} = storeToRefs(useFinanceiroStore())
+
+const mes = ref(null)
 
 provide('openFinancaViewModal', openFinancaViewModal)
 provide('temRepasse', temRepasse)
+provide('meses', meses)
+provide('dadosTabela', dadosTabela)
+provide('mesAtual', mesAtual)
+
+watch(
+ () => mesAtual.value,
+ (v) => {
+    getTabelaPorDia(v.periodo)
+ }
+
+)
+
+
+onMounted(async () => {
+  await getMeses()
+})
 </script>
 
 <style lang="sass" scoped>

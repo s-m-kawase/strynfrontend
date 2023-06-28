@@ -20,19 +20,24 @@
               <h3 class="text-title-8 text-neutral-100">
                 Pedido nº {{ currentOrder.id }}
               </h3>
-              <o-badge size="lg" square class="!p-8 text-14 Concluido ml-12">
+              <o-badge
+                size="lg"
+                square
+                class="!p-8 text-14 ml-12"
+                :style="{ 'background-color': `rgba(var(${colorBadge}), 1)` }"
+              >
                 <template v-slot:content>
-                  {{ currentOrder.status_pedido }}</template
-                >
+                  <p class="text-white">{{ currentOrder.status_pedido }}</p>
+                </template>
               </o-badge>
             </div>
 
             <div class="mt-12">
               <p class="text-paragraph-5 text-neutral-75">
-                12 de Setembro - 20:04
+                {{ data }} | {{ horario }}
               </p>
               <p class="text-paragraph-5 text-neutral-75">
-                6 pedidos realizados
+                {{ currentOrder.itens_read.length }} pedidos realizados
               </p>
             </div>
           </section>
@@ -43,8 +48,10 @@
             <div class="flex mt-24">
               <q-icon size="1.5rem" name="svguse:/icons.svg#icon-card"></q-icon>
               <div class="flex flex-col ml-12">
-                <p class="text-paragraph-3 text-neutral-75">Pagamento online</p>
-                <p class="text-paragraph-2 text-neutral-100 mt-4">CRÉDITO</p>
+                <!-- <p class="text-paragraph-3 text-neutral-75">Pagamento online</p> -->
+                <p class="text-paragraph-2 text-neutral-100 mt-4">
+                  {{ currentOrder?.pagamentos_read[0]?.pagamento }}
+                </p>
               </div>
             </div>
           </section>
@@ -72,21 +79,14 @@
                 class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
               >
                 <p class="text-paragraph-5 text-neutral-75">
-                  10% - Taxa de atendimento
+                  {{ currentOrder.total_taxa_servico_no_pedido.porcentagem }}% -
+                  Taxa de atendimento
                 </p>
-                <span class="block text-paragraph-5 text-neutral-75"
-                  >R$ 10,67</span
-                >
-              </li>
-              <li
-                class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
-              >
-                <p class="text-paragraph-5 text-neutral-75">
-                  3x - Couvert Artístico p/ pessoa
-                </p>
-                <span class="block text-paragraph-5 text-neutral-75"
-                  >R$ 30,00</span
-                >
+                <span class="block text-paragraph-5 text-neutral-75">{{
+                  FMoney(
+                    currentOrder.total_taxa_servico_no_pedido.taxa_de_servico
+                  )
+                }}</span>
               </li>
               <li
                 class="flex items-center justify-between border-b border-neutral-30 py-6"
@@ -149,7 +149,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
@@ -177,7 +177,10 @@ watch(
   }
 )
 
+const { FMoney } = GLOBAL
+
 const $q = useQuasar()
+
 const visibleColumns = ref([
   'item',
   'qtde',
@@ -207,7 +210,7 @@ const columns = [
     name: 'preco',
     align: 'right',
     label: 'Valor Unit.',
-    field: 'preco',
+    field: 'valor_unitario_item',
     sortable: true,
     format: (val) => `R$ ${val?.toFixed(2)}`,
   },
@@ -223,28 +226,60 @@ const columns = [
     name: 'total',
     align: 'right',
     label: 'Total',
-    field: 'total',
+    field: 'preco_total',
     sortable: true,
     format: (val) => `R$ ${val?.toFixed(2)}`,
   },
 ]
+const dia_semana = computed(() => {
+  if (!currentOrder.value) return
+  const data = new Date(currentOrder.value.data_criacao)
+  const dia_semana = data.toLocaleDateString('pt-BR', { weekday: 'long' })
+  return dia_semana
+})
 
-const rows = [
-  {
-    item: 'Estrogonoff de frango com arroz e batata a dorê!',
-    qtde: 3,
-    valor_unitario: 39.9,
-    incentivo: 0.0,
-    subtotal: 119.7,
-  },
-  {
-    item: 'Coca-cola',
-    qtde: 3,
-    valor_unitario: 39.9,
-    incentivo: 0.0,
-    subtotal: 119.7,
-  },
-]
+const data = computed(() => {
+  if (!currentOrder.value) return
+  const data = new Date(currentOrder.value.data_criacao)
+  const data_formatada = data.toLocaleDateString('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  })
+  return data_formatada
+})
+
+const horario = computed(() => {
+  if (!currentOrder.value) return
+  const data = new Date(currentOrder.value.data_criacao)
+  const horario = data.toLocaleTimeString('pt-BR', {
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+  return horario
+})
+
+const colorBadge = computed(() => {
+  if (currentOrder.value.status_pedido === 'Aguardando Preparo') {
+    return '--cor-status-aguardando-preparo'
+  } else if (currentOrder.value.status_pedido === 'Em preparo') {
+    return '--cor-status-em-preparo'
+  } else if (currentOrder.value.status_pedido === 'Aguardando Pagamento Mesa') {
+    return '--cor-aguardando-pagamento-mesa'
+  } else if (
+    currentOrder.value.status_pedido === 'Concluído' ||
+    currentOrder.value.status_pedido === 'Pago'
+  ) {
+    return '--cor-status-concluido'
+  } else if (
+    currentOrder.value.status_pedido === 'Cancelado' ||
+    currentOrder.value.status_pedido === 'Estornado'
+  ) {
+    return '--cor-status-cancelado'
+  } else {
+    return '#fff'
+  }
+})
 </script>
 
 <style lang="sass">
