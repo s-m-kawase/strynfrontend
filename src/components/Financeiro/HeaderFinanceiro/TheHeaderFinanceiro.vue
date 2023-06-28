@@ -14,14 +14,21 @@
         </p>
       </div>
     </div>
-    <the-filtro-financeiro />
+    <the-filtro-financeiro v-model:mesAtual="mesAtual" @update:mesAtual="handleChange"   />
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, watch, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import TheFiltroFinanceiro from './TheFiltroFinanceiro.vue'
+
+const mesAtual = inject('mesAtual')
+
+function handleChange (value) {
+  mesAtual.value = value
+}
+
 </script>
 
 <style lang="sass">

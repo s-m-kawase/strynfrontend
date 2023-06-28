@@ -6,7 +6,7 @@
     período.
   </p>
   <div class="mt-16">
-    <base-card v-if="temRepasse">
+    <base-card v-if="!temRepasse">
       <h3 class="text-title-7 text-neutral-80">Repasses em 4 semanas</h3>
       <div class="info">
         <p class="text-neutral-75 text-paragraph-5 mt-12">Último repasse</p>
