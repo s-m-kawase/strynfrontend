@@ -1,5 +1,5 @@
 <template>
-  <q-list class="grid grid-cols-3 mt-16 gap-16 sm:grid-cols-1" tag="ul">
+  <q-list class="grid grid-cols-3 mt-16 sm:gap-8 gap-16" tag="ul">
     <TabLinkVue
       title="Cardápio"
       name="svguse:/icons.svg#icon-menu-restaurant"

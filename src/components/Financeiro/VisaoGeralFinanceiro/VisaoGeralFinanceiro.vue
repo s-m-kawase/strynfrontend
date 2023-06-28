@@ -8,7 +8,7 @@
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Total de vendas</h3>
       <div class="info">
-        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="!temRepasse">
           <span class="text-paragraph-5 text-neutral-75">R$ </span>20.572,50
         </p>
         <p
