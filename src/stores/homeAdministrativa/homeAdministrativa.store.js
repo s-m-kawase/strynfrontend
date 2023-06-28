@@ -11,6 +11,8 @@ export const useHomeAdministrativaStore = defineStore(
   () => {
     const { URLS } = api.defaults
 
+    const isLoading = ref(false)
+
     const dadosHome = ref({
       pedidosHoje: null,
       pedidosMes: null,
@@ -19,6 +21,8 @@ export const useHomeAdministrativaStore = defineStore(
       periodosPorDia: [],
       pedidosPorMes: [],
       pedidosPorHorario: [],
+      vendasPorMes: [],
+      vendasPorDia: [],
     })
 
     async function getTicketsHoje() {
@@ -76,7 +80,7 @@ export const useHomeAdministrativaStore = defineStore(
       }
     }
 
-    async function pedidosPorHorario() {
+    async function getPedidosPorHorario() {
       try {
         const { data } = await api.get(`${URLS.pedidos}pedidos_por_horario/`)
         dadosHome.value.pedidosPorHorario = data
@@ -86,8 +90,29 @@ export const useHomeAdministrativaStore = defineStore(
       }
     }
 
+    async function getVendasPorMes() {
+      try {
+        const { data } = await api.get(`${URLS.pagamentos}vendas_por_mes/`)
+        dadosHome.value.vendasPorMes = data
+        return data
+      } catch (err) {
+        NotifyError('Erro ao obter vendas por mês')
+      }
+    }
+
+    async function getVendasPorDia() {
+      try {
+        const { data } = await api.get(`${URLS.pagamentos}venda_do_dia/`)
+        dadosHome.value.vendasPorDia = data
+        return data
+      } catch (err) {
+        NotifyError('Erro ao obter vendas do dia')
+      }
+    }
+
     async function pegarDadosHome() {
       try {
+        isLoading.value = true
         // Ao mesmo tempo, aguarda a conclusão de todas as chamadas assíncronas
         await Promise.all([
           getTicketsHoje(),
@@ -95,13 +120,17 @@ export const useHomeAdministrativaStore = defineStore(
           getPedidosMes(),
           getPedidosHoje(),
           getPeriodosPorDia(),
-          pedidosPorHorario(),
+          getPedidosPorHorario(),
+          getVendasPorMes(),
+          getVendasPorDia(),
         ])
       } catch (error) {
         console.error('Ocorreu um erro ao obter os dados:', error)
+      } finally {
+        isLoading.value = false
       }
     }
 
-    return { dadosHome, pegarDadosHome }
+    return { dadosHome, pegarDadosHome, isLoading }
   }
 )

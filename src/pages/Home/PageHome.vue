@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div v-if='!isLoading'>
     <StoreHeader></StoreHeader>
     <div class="main-container">
       <TabLink/>
@@ -7,6 +7,7 @@
       <TheDesempenho :dadosHome="dadosHome" class="mt-16"></TheDesempenho>
     </div>
   </div>
+  <div v-else>Carregando</div>
 
   <ModalPhotoUpload
     :state="stateModalPhotoUpload"
@@ -32,7 +33,7 @@ import ModalPhotoUpload from 'components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 
 const {getRestaurante} = useRestauranteStore();
 const {restaurante } = storeToRefs(useRestauranteStore())
-const {dadosHome} = storeToRefs(useHomeAdministrativaStore())
+const {dadosHome, isLoading} = storeToRefs(useHomeAdministrativaStore())
 const {pegarDadosHome } = useHomeAdministrativaStore()
 
 const foto = ref(null);
@@ -66,8 +67,11 @@ setStateModalPhotoUpload({data: {foto: foto.value}})
 
 
 onMounted(async()=>{
-  await getRestaurante()
-  await pegarDadosHome()
+  await Promise.all([
+    getRestaurante(),
+    pegarDadosHome()
+  ])
+
 
 })
 

@@ -1,16 +1,28 @@
 <template>
-  <apexchart type="bar" height="166px" :options="chartOptions" :series="series">
+
+  <apexchart type="bar" height="166px" :options="chartOptions" :series="series" v-if="vendasPorMes.length">
   </apexchart>
+  <NotFound v-else />
 </template>
 
 <script setup>
 import { ref } from 'vue'
+import { format } from 'date-fns'
+import NotFound from 'components/NaoEncontrado/NotFound.vue'
+
+
+const props = defineProps({
+  vendasPorMes: {
+    type: Array,
+  },
+})
 
 const colors = ['#ADB2BD']
 
 const series = [
   {
-    data: [10, 50, 200, 100, 155, 75],
+    name: 'Vendas',
+    data: props.vendasPorMes.map((venda) => venda.contagem),
   },
 ]
 const chartOptions = {
@@ -38,8 +50,13 @@ const chartOptions = {
     show: false,
   },
   xaxis: {
-    categories: ['25/11', '26/11', '27/11', '28/11', '29/11', '30/11'],
+    categories: props.vendasPorMes.map((venda) => venda.intervalo),
     labels: {
+      formatter: function (val) {
+        const data = new Date(val);
+        const dataFormatada = format(data, 'dd/MM');
+        return dataFormatada;
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',
@@ -48,6 +65,9 @@ const chartOptions = {
   },
   yaxis: {
     labels: {
+      formatter: function (val) {
+        return Math.floor(val);
+      },
       style: {
         color: '#343840',
         fontSize: '.875rem',
