@@ -21,6 +21,7 @@
     ref="modal"
     :position="position"
     v-model="modalFinancaViewIsOpen"
+    
   />
 </template>
 
@@ -36,7 +37,7 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
 const { openFinancaViewModal } = useModalStore()
-const {getMeses, getTabelaPorDia} = useFinanceiroStore()
+const {getMeses, getTabelaFinanceiro} = useFinanceiroStore()
 const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
 const { temRepasse, meses , dadosTabela, mesAtual} = storeToRefs(useFinanceiroStore())
 
@@ -51,7 +52,7 @@ provide('mesAtual', mesAtual)
 watch(
  () => mesAtual.value,
  (v) => {
-    getTabelaPorDia(v.periodo)
+  getTabelaFinanceiro(v.periodo)
  }
 
 )

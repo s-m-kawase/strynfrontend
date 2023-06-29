@@ -1,25 +1,25 @@
 <template>
-  <o-table :rows="rows" :columns="columns" row-key="name" primary>
+  <o-table :rows="dadosTabela" :columns="columns" row-key="name" primary>
     <template v-slot:body="props">
       <q-tr :props="props">
         <q-td key="periodo" :props="props">
           <p class="mr-64">{{ props.row.periodo }}</p>
         </q-td>
-        <q-td key="recebidos_operadora" :props="props">
-          <p class="mr-64">R$ {{ props.row.recebidos_operadora }}</p>
+        <q-td key="recebidos_pela_operadora" :props="props">
+          <p class="mr-64">R$ {{ props.row.recebidos_pela_operadora }}</p>
         </q-td>
-        <q-td key="taxas" :props="props">
+        <!--<q-td key="taxas" :props="props">
           <p class="mr-64">R$ {{ props.row.taxas }}</p>
-        </q-td>
-        <q-td key="incentivos_loja" :props="props">
-          <p class="mr-64">R$ {{ props.row.incentivos_loja }}</p>
+        </q-td> -->
+        <q-td key="incentivo" :props="props">
+          <p class="mr-64">R$ {{ props.row.incentivo }}</p>
         </q-td>
         <q-td key="total_repasse" :props="props">
           <p class="text-alert-green text-paragraph-2">
-            R$ {{ props.row.total_repasse.valor }}
+            R$ {{ props.row.total_repasse }}
           </p>
           <p class="text-alert-green text-paragraph-3">
-            Pago em {{ props.row.total_repasse.data }}
+            Pago em {{ props.row.periodo }}
           </p>
         </q-td>
 
@@ -29,7 +29,7 @@
             secondary
             icon="sym_r_search"
             class="shadow-sm !p-0 w-32 h-32 !text-24"
-            @click="openFinancaViewModal"
+            @click="handleClickOpenFinancaViewModal(props.row.data_criacao)"
           >
           </o-button>
         </q-td>
@@ -51,6 +51,7 @@ import { ref, onMounted, inject } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store.js'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
@@ -58,9 +59,13 @@ import OInput from 'src/components/Input/OInput.vue'
 import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
 const $q = useQuasar()
-// const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
+
+const { getTabelaFinanceiroPorDia } = useFinanceiroStore()
+const { dadosTabelaDia } = useFinanceiroStore()
 
 const openFinancaViewModal = inject('openFinancaViewModal')
+
+const dadosTabela = inject('dadosTabela')
 
 const columns = [
   {
@@ -76,25 +81,25 @@ const columns = [
 
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'recebidos_operadora',
+    name: 'recebidos_pela_operadora',
     label: 'Recebidos pela operadora',
-    field: 'recebidos_operadora',
+    field: 'recebidos_pela_operadora',
     align: 'left',
     sortable: true,
   },
+  // {
+  //   style: ['paddingTop: 8px', 'paddingBottom: 8px'],
+  //   name: 'taxas',
+  //   label: 'Taxas',
+  //   field: 'taxas',
+  //   align: 'left',
+  //   sortable: true,
+  // },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'taxas',
-    label: 'Taxas',
-    field: 'taxas',
-    align: 'left',
-    sortable: true,
-  },
-  {
-    style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'incentivos_loja',
+    name: 'incentivo',
     label: 'Incentivos da loja',
-    field: 'incentivos_loja',
+    field: 'incentivo',
     align: 'left',
     sortable: true,
   },
@@ -194,6 +199,16 @@ const rows = [
 //     console.log('inativo')
 //   }
 // }
+
+async function handleClickOpenFinancaViewModal(data_criacao) {
+  await openFinancaViewModal()
+  await getTabelaFinanceiroPorDia(data_criacao)
+
+}
+
+onMounted(() => {
+  // setStatusVenda()
+})
 </script>
 
 <style lang="sass">

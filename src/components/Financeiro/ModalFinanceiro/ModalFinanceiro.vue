@@ -82,6 +82,7 @@ import OAccordion from 'src/components/Accordion/OAccordion.vue'
 
 const modal = ref(null)
 
+
 const $q = useQuasar()
 const visibleColumns = ref([
   'item',

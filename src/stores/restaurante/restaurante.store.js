@@ -19,7 +19,6 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
   }
 
   function setRestaurante(value) {
-    console.log(value)
     restaurante.value = value[0]
   }
 

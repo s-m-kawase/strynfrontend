@@ -65,7 +65,7 @@
 </template>
 
 <script setup>
-import { provide, onMounted, onBeforeUnmount } from 'vue'
+import { provide, onMounted, onBeforeUnmount, ref } from 'vue'
 import ModalProdutoCliente from 'src/components/ModaisVisaoCliente/ModalProdutoCliente.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
@@ -85,19 +85,23 @@ import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { Cookies, useQuasar } from 'quasar'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import useUrlParams from 'composables/useUrlParams'
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
 
+const {getSearchParam} =  useUrlParams()
+
 const {getRestaurante} = useRestauranteStore()
 
 const { restaurante } = storeToRefs(useRestauranteStore())
 
 const { produtos } = storeToRefs(useHomeClienteStore())
+const { getCardapio } = useHomeClienteStore()
 
-const router = useRouter()
+const route = useRoute()
 
 const {
   state: stateModalProduto,
@@ -256,15 +260,18 @@ function handleClickModalSacola(id) {
   openModalSacola({ id })
 }
 
+const idRestaurante =  Number(getSearchParam('restaurante'));
+const idCardapio =  Number(getSearchParam('cardapio'));
+
 
 
 onMounted(async () => {
-  await getRestaurante()
-  await getCliente()
-  const id = Number(Cookies.get('idPedido'))
-  if (!id) return
-  idPedido.value = id  
-  await getPedidoAtual(id)
+  await getCardapio(idCardapio, idRestaurante)
+  // await getCliente()
+  // const id = Number(Cookies.get('idPedido'))
+  // if (!id) return
+  // idPedido.value = id  
+  // await getPedidoAtual(id)
 })
 </script>
 

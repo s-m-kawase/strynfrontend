@@ -99,6 +99,10 @@ const routes = [
   {
     path: '/cliente',
     component: LayoutCliente,
+    props: (route) => ({
+      cardapio: route.query.cardapio,
+      restaurante: route.query.restaurante,
+    }),
     children: [
       {
         name: 'home-cliente',
@@ -107,6 +111,10 @@ const routes = [
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'home-cliente' }],
         },
+        props: (route) => ({
+          cardapio: route.query.cardapio,
+          restaurante: route.query.restaurante,
+        }),
       },
       {
         path: '/cliente/formapagamento',

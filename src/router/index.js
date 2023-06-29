@@ -37,7 +37,7 @@ export default route(function (/* { store, ssrContext } */) {
     emitter.emit('loader', 'stop')
     // redirect to login page if not logged in and trying to access a restricted page
     const auth = useAuthStore()
-    const publicPages = ['/login']
+    const publicPages = ['/login', '/cliente/']
     const paginasObrigatorias = !publicPages.includes(to.path)
     const haveRefresh = auth.user.refresh
     const haveToken = auth.user.access
@@ -46,6 +46,13 @@ export default route(function (/* { store, ssrContext } */) {
       next({ path: '/login' })
     } else if (to.fullPath === '/login' && haveRefresh) {
       next({ path: '/' })
+    } else if (to.path === '/cliente/' && !haveToken) {
+      const hasLength = Object.keys(to.query).length > 0
+      if (hasLength && to.query.cardapio && to.query.restaurante) {
+        next()
+      } else {
+        next({ path: '/login' })
+      }
     } else {
       next()
     }

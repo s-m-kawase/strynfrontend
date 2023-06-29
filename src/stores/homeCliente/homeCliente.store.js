@@ -24,8 +24,10 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
    * @summary Computed que retorna o ultimo cardapio
    */
   const ultimoCardapio = computed(() => {
+    console.log(cardapios.value)
     const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
     const ultimoCardapioId = Math.max(...cardapioIds)
+    console.log(ultimoCardapioId)
     const ultimoCardapio = cardapios.value.find(
       (cardapio) => cardapio.id === ultimoCardapioId
     )
@@ -63,6 +65,20 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     return arrOrganizado
   })
 
+  async function getCardapio(id_cardapio, id_restaurante) {
+    try {
+      const { data } = await api.get(
+        `${URLS.cardapios}?cardapio=${id_cardapio}&restaurante=${id_restaurante}`,
+        {
+          method: 'GET',
+        }
+      )
+      return data
+    } catch (err) {
+      console.log(err)
+    }
+  }
+
   async function getCardapios() {
     try {
       const { data } = await api.get(
@@ -74,6 +90,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
       await setCardapios(data.results)
       return data
     } catch (err) {
+      console.log(err)
       return err
     }
   }
@@ -219,5 +236,6 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     getCardapios,
     cardapios,
     ultimoCardapio,
+    getCardapio,
   }
 })

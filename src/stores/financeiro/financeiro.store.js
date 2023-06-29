@@ -9,7 +9,9 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
   const temRepasse = ref(false)
   const meses = ref([])
   const dadosTabela = ref([])
+  const dadosTabelaPorDia = ref([])
   const mesAtual = ref(null)
+  const totalVendas = ref(null)
 
   async function getMeses() {
     try {
@@ -21,16 +23,42 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
     }
   }
 
-  async function getTabelaPorDia(mesano) {
+  async function getTabelaFinanceiro(mesano) {
     console.log(mesano, 'mesano')
     try {
+      const { data } = await api.post(`${URLS.pagamentos}financeiro_tabela/`, {
+        mesano,
+      })
+      setDadosTabela(data)
+      return data
+    } catch (err) {
+      console.log(err)
+      NotifyError('Erro ao obter dados da tabela', err)
+    }
+  }
+
+  async function getTabelaFinanceiroPorDia(dia) {
+    try {
       const { data } = await api.post(
-        `${URLS.pagamentos}financeiro_tabela_por_dia/`,
+        `${URLS.pagamentos}financeiro_tabela_dia/`,
         {
-          mesano,
+          data_selecionada: dia,
         }
       )
-      console.log(data, 'data')
+      setDadosTabelaPorDia(data)
+      return data
+    } catch (err) {
+      console.log(err)
+      NotifyError('Erro ao obter tabela por dia', err)
+    }
+  }
+
+  async function getTotalVendas() {
+    try {
+      const { data } = await api.get(
+        `${URLS.pagamentos}financeiro_total_de_venda/`
+      )
+      setDadosTabelaPorDia(data)
       return data
     } catch (err) {
       console.log(err)
@@ -42,5 +70,23 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
     meses.value = value
   }
 
-  return { temRepasse, getMeses, meses, dadosTabela, mesAtual, getTabelaPorDia }
+  async function setDadosTabela(value) {
+    dadosTabela.value = value
+  }
+
+  async function setDadosTabelaPorDia(value) {
+    dadosTabelaPorDia.value = value
+  }
+
+  return {
+    temRepasse,
+    getMeses,
+    meses,
+    dadosTabela,
+    dadosTabelaPorDia,
+    mesAtual,
+    getTabelaFinanceiro,
+    getTabelaFinanceiroPorDia,
+    getTotalVendas,
+  }
 })
