@@ -10,7 +10,7 @@ const api = axios.create({
   baseURL: API_URL,
   signal: axiosController.signal,
   headers: {
-    Authorization: `Bearer ${TOKEN}`,
+    Authorization: TOKEN ? `Bearer ${TOKEN}` : '',
   },
 
   URLS: {
