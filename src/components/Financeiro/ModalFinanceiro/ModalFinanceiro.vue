@@ -1,6 +1,7 @@
 <template>
   <o-modal ref="modal" @hide="null">
     <o-card class="modal-content q-dialog-plugin">
+
       <div class="px-24">
         <div class="header-modal">
           <div class="flex flex-col">
@@ -69,7 +70,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { exportFile, useQuasar } from 'quasar'
@@ -79,6 +80,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
+import { useFinanceiroStore } from 'stores/financeiro/financeiro.store'
 
 const modal = ref(null)
 
@@ -157,6 +159,8 @@ const rows = [
     total: 1002,
   },
 ]
+
+const { dadosTabelaPorDia } = storeToRefs(useFinanceiroStore()) 
 </script>
 
 <style lang="sass">

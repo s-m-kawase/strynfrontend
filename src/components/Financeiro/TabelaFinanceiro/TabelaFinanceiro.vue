@@ -47,7 +47,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, inject } from 'vue'
+import { ref, onMounted, inject, provide } from 'vue'
 import { exportFile, useQuasar } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -60,12 +60,14 @@ import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
 
 const $q = useQuasar()
 
+
+
 const { getTabelaFinanceiroPorDia } = useFinanceiroStore()
-const { dadosTabelaDia } = useFinanceiroStore()
+const { dadosTabelaPorDia, dadosTabela } = storeToRefs(useFinanceiroStore()) 
 
 const openFinancaViewModal = inject('openFinancaViewModal')
 
-const dadosTabela = inject('dadosTabela')
+
 
 const columns = [
   {
@@ -201,8 +203,18 @@ const rows = [
 // }
 
 async function handleClickOpenFinancaViewModal(data_criacao) {
-  await openFinancaViewModal()
   await getTabelaFinanceiroPorDia(data_criacao)
+  if(dadosTabelaPorDia.value.length > 0){
+    await openFinancaViewModal()
+    
+  }else{
+    $q.notify({
+      message: 'Não há dados para essa data',
+      color: 'negative',
+      icon: 'warning',
+    })
+  }
+
 
 }
 

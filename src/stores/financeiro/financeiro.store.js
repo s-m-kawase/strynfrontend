@@ -40,9 +40,9 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
   async function getTabelaFinanceiroPorDia(dia) {
     try {
       const { data } = await api.post(
-        `${URLS.pagamentos}financeiro_tabela_dia/`,
+        `${URLS.pagamentos}financeiro_tabela_por_dia/`,
         {
-          data_selecionada: dia,
+          data: dia,
         }
       )
       setDadosTabelaPorDia(data)
