@@ -37,6 +37,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const request = await api.post(`token/`, { password, username })
       user.value = request.data
+      console.log(request.data)
       const TOKEN = user.value.access
       const REFRESH_TOKEN = user.value.refresh
 

@@ -8,8 +8,8 @@
     <base-card>
       <h3 class="text-title-7 text-neutral-80">Total de vendas</h3>
       <div class="info">
-        <p class="text-title-10 text-neutral-100 mt-12" v-if="!temRepasse">
-          <span class="text-paragraph-5 text-neutral-75">R$ </span>20.572,50
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="totalVendas">
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>{{FMoney(totalVendas)}}
         </p>
         <p
           class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
@@ -23,7 +23,7 @@
       <h3 class="text-title-7 text-neutral-80">Repasses para hoje</h3>
       <div class="info">
         <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
-          <span class="text-paragraph-5 text-neutral-75">R$ </span>5.072,20
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>15.500,30
         </p>
         <p
           class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
@@ -55,8 +55,12 @@ import { ref, inject } from 'vue'
 import BaseCard from 'src/components/Card/BaseCard.vue'
 import { storeToRefs } from 'pinia'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
+import GLOBAL from 'src/utils/GLOBAL'
 
+
+const { FMoney } = GLOBAL
 const temRepasse = inject('temRepasse')
+const totalVendas = inject('totalVendas')
 </script>
 
 

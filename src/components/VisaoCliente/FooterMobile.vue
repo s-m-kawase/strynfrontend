@@ -43,13 +43,14 @@
         title="Início"
         name="inicio"
         icon="svguse:/icons.svg#icon-home"
-        to="/cliente"
+        :to="`/cliente/?cardapio=${idCardapio}&restaurante=${idRestaurante}`"
       />
       <ItemMenu
         title="Pedidos"
         name="pedidos"
         icon="svguse:/icons.svg#icon-order"
         to="/cliente/pedidos"
+
       />
       <!-- <ItemMenu
         title="Buscar"
@@ -76,6 +77,10 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'utils/GLOBAL'
+import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
+
+const {idRestaurante, idCardapio} = storeToRefs(useHomeClienteStore())
+
 
 const { FMoney } = GLOBAL
 
@@ -100,6 +105,7 @@ onMounted(() => {
 
 onUpdated(() => {
   setCssVar('footer-height', footerHeight(), document.body)
+
 })
 </script>
 

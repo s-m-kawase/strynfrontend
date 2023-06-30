@@ -99,6 +99,10 @@ const routes = [
   {
     path: '/cliente',
     component: LayoutCliente,
+    props: (route) => ({
+      cardapio: route.query.cardapio,
+      restaurante: route.query.restaurante,
+    }),
     children: [
       {
         name: 'home-cliente',

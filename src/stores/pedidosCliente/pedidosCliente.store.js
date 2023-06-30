@@ -69,6 +69,7 @@ export const usePedidosClientesStore = defineStore(
      * @returns
      */
     async function getPedidoAtual(id) {
+      console.log('getPedidoAtual', id)
       try {
         isLoading.value = true
         const { data } = await api.get(`${URLS.pedidos}${id}/`)
@@ -87,6 +88,7 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function novoPedido() {
+      console.log(restaurante.value?.id)
       try {
         isLoading.value = true
         const { data } = await api.post(URLS.pedidos, {

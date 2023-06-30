@@ -7,10 +7,14 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
   const { URLS } = api.defaults
   const restaurante = ref({})
 
-  async function getRestaurante() {
+  async function getRestaurante(id) {
+    console.log(id)
     try {
-      const { data } = await api.get(`${URLS.restaurante}`)
-      setRestaurante(data.results)
+      const { data } = await api.get(
+        `${id ? URLS.restaurante + id : URLS.restaurante}`
+      )
+      const isArray = Array.isArray(data.results)
+      setRestaurante(isArray ? data.results[0] : data)
       return data.value
     } catch (e) {
       console.log(e)
@@ -19,8 +23,7 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
   }
 
   function setRestaurante(value) {
-    console.log(value)
-    restaurante.value = value[0]
+    restaurante.value = value
   }
 
   async function trocarFotoAvatar(foto) {

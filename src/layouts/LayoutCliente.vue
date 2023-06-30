@@ -3,7 +3,6 @@
     view="hHh Lpr fFf"
     class="layout-home_cliente lg:max-w-[350px] lg:mx-auto"
   >
-  
     <router-view />
     <ModalSacola
       :state="stateModalSacola"
@@ -65,7 +64,7 @@
 </template>
 
 <script setup>
-import { provide, onMounted, onBeforeUnmount } from 'vue'
+import { provide, onMounted, onBeforeUnmount, ref } from 'vue'
 import ModalProdutoCliente from 'src/components/ModaisVisaoCliente/ModalProdutoCliente.vue'
 import ModalSacola from 'src/components/ModaisVisaoCliente/ModalSacola.vue'
 import ModalPagamento from 'components/ModaisVisaoCliente/ModalPagamento.vue'
@@ -85,19 +84,20 @@ import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { Cookies, useQuasar } from 'quasar'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import useUrlParams from 'composables/useUrlParams'
 
+const route = useRoute()
+
+const { getSearchParam } = useUrlParams()
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
-const { cliente } = storeToRefs(useUsuarioStore())
-
-const {getRestaurante} = useRestauranteStore()
+const { getRestaurante } = useRestauranteStore()
 
 const { restaurante } = storeToRefs(useRestauranteStore())
+const { produtos, idCardapio, idRestaurante } = storeToRefs(useHomeClienteStore())
 
-const { produtos } = storeToRefs(useHomeClienteStore())
 
-const router = useRouter()
 
 const {
   state: stateModalProduto,
@@ -162,7 +162,7 @@ const {
   setState: setStateModalProdutoClienteView,
 } = useModal()
 
-setStateModalProduto({ name: 'modal_produto', data: {restaurante}})
+setStateModalProduto({ name: 'modal_produto', data: { restaurante } })
 setStateModalSacola({ name: 'modal_sacola', data: { sacola } })
 setStateModalPagamento({ data: { sacola } })
 setModalCategoriaBusca({ name: 'modal_categoria_busca' })
@@ -256,14 +256,14 @@ function handleClickModalSacola(id) {
   openModalSacola({ id })
 }
 
-
-
 onMounted(async () => {
-  await getRestaurante()
+  idCardapio.value  = route.query.cardapio
+  idRestaurante.value = route.query.restaurante
+  await getRestaurante(idRestaurante.value)
   await getCliente()
   const id = Number(Cookies.get('idPedido'))
   if (!id) return
-  idPedido.value = id  
+  idPedido.value = id
   await getPedidoAtual(id)
 })
 </script>

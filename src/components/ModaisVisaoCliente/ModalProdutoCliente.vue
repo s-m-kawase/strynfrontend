@@ -178,8 +178,6 @@ const { produtos, isLoading } = storeToRefs(useCardapioStore())
 const { getProdutos } = useCardapioStore()
 const { setSacola } = useSacolaStore()
 const { itensComplementosArr } = storeToRefs(useSacolaStore())
-const { getRestaurante } = useRestauranteStore()
-const { restaurante } = storeToRefs(useRestauranteStore())
 
 const props = defineProps({
   /**
