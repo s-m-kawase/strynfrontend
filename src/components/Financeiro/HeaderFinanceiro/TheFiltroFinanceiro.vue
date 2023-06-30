@@ -28,13 +28,16 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 import { parse, format } from 'date-fns'
 
+const mesesCorreto = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
+
 const emits = defineEmits(['update:mesAtual'])
 
 const meses = inject('meses')
 
 const mesesArr = computed(() => {
   const placeholder = {
-    id: crypto.randomUUID(),
+    id: 0,
     periodo: 'Selecione um período',
   }
 
