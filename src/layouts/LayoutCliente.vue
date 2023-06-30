@@ -85,14 +85,14 @@ import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { Cookies, useQuasar } from 'quasar'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
-import useUrlParams from 'composables/useUrlParams'
+
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { cliente } = storeToRefs(useUsuarioStore())
 
-const {getSearchParam} =  useUrlParams()
+
 
 const {getRestaurante} = useRestauranteStore()
 
@@ -260,14 +260,10 @@ function handleClickModalSacola(id) {
   openModalSacola({ id })
 }
 
-const idRestaurante =  Number(getSearchParam('restaurante'));
-const idCardapio =  Number(getSearchParam('cardapio'));
-
 
 
 onMounted(async () => {
-  await getCardapio(idCardapio, idRestaurante)
-  // await getCliente()
+
   // const id = Number(Cookies.get('idPedido'))
   // if (!id) return
   // idPedido.value = id  

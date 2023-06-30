@@ -128,11 +128,17 @@ import OTabs from 'src/components/Tabs/OTabs.vue'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import useUrlParams from 'composables/useUrlParams'
+
+const {getSearchParam} =  useUrlParams()
+
+const idRestaurante =  Number(getSearchParam('restaurante'));
+const idCardapio =  Number(getSearchParam('cardapio'));
 
 const { modalProduto } = inject('modalProduto')
 
 const { getCategorias } = useCategoriasStore()
-const { getProdutos, getCardapios } = useHomeClienteStore()
+const { getProdutos, getCardapio } = useHomeClienteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
   useHomeClienteStore()
@@ -163,17 +169,17 @@ const loading = ref(false)
 
 function refresh(done) {
   setTimeout(() => {
-    getCardapios()
+    getCardapio()
     getProdutos()
-    getCategorias(ultimoCardapio.value?.id)
+    getCategorias(idRestaurante)
     done()
   }, 1000)
 }
 
 onMounted(async () => {
-  await getCardapios()
+  await getCardapio(idCardapio, idRestaurante)
   await getProdutos()
-  await getCategorias(ultimoCardapio.value?.id)
+  await getCategorias(idRestaurante)
 })
 
 const removeEventsWrapper = ref(false)
