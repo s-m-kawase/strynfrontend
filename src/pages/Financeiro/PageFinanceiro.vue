@@ -37,22 +37,30 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
 
 const { openFinancaViewModal } = useModalStore()
-const {getMeses, getTabelaFinanceiro} = useFinanceiroStore()
+const {getMeses, getTabelaFinanceiro, getTotalVendas} = useFinanceiroStore()
 const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
-const { temRepasse, meses , dadosTabela, mesAtual} = storeToRefs(useFinanceiroStore())
+const { temRepasse, meses , dadosTabela, mesAtual, totalVendas} = storeToRefs(useFinanceiroStore())
 
-const mes = ref(null)
+
 
 provide('openFinancaViewModal', openFinancaViewModal)
 provide('temRepasse', temRepasse)
 provide('meses', meses)
 provide('dadosTabela', dadosTabela)
 provide('mesAtual', mesAtual)
+provide('totalVendas', totalVendas)
 
 watch(
  () => mesAtual.value,
  (v) => {
+  if(v.id === 0) {
+    dadosTabela.value = []
+    totalVendas.value = 0 
+    return
+  }
   getTabelaFinanceiro(v.periodo)
+  getTotalVendas(v.periodo)
+
  }
 
 )
@@ -60,6 +68,7 @@ watch(
 
 onMounted(async () => {
   await getMeses()
+
 })
 </script>
 

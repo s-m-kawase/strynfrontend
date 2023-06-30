@@ -7,7 +7,7 @@
           <div class="flex flex-col">
             <h1 class="text-title-3">Detalhes do período</h1>
             <p class="text-paragraph-5 text-neutral-75">
-              Vendas de 21/02 a 27/02.
+              Vendas de {{dadosTabelaPorDia[0]?.periodo }}
             </p>
           </div>
 
@@ -20,9 +20,8 @@
           </button>
         </div>
       </div>
-
       <section class="pt-32 px-24">
-        <o-table :rows="rows" :columns="columns" row-key="name" primary>
+        <o-table :rows="dadosTabelaPorDia" :columns="columns" row-key="name" primary>
           <template v-slot:body="props">
             <q-tr :props="props">
               <q-td key="pedido" :props="props">
@@ -30,17 +29,17 @@
                   <p
                     class="text-paragraph-2 leading-[-0.02em] text-neutral-100 mr-64"
                   >
-                    {{ props.row.pedido.numero }}
+                    {{ props.row.id }}
                   </p>
-                  <p
+                  <!-- <p
                     class="text-paragraph-3 leading-[-0.02em] !font-light text-neutral-75 mr-64"
                   >
                     {{ props.row.pedido.horario }}
-                  </p>
+                  </p> -->
                 </div>
               </q-td>
               <q-td key="valor_itens" :props="props">
-                <p class="mr-64">R$ {{ props.row.valor_itens }}</p>
+                <p class="mr-64">R$ {{ props.row.valor_dos_itens }}</p>
               </q-td>
               <q-td key="taxa_servico" :props="props">
                 <p class="mr-64">R$ {{ props.row.taxa_servico }}</p>
@@ -62,7 +61,7 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton size="lg" primary>Salvar alterações</OButton>
+          <OButton size="lg" primary @click="modal.dialogRef.hide()">Salvar</OButton>
         </q-card-actions>
       </q-form>
     </o-card>
@@ -106,14 +105,14 @@ const columns = [
   },
   {
     name: 'valor_itens',
-    align: 'right',
+    align: 'left',
     label: 'Valor dos itens',
     field: 'valor_itens',
     sortable: true,
   },
   {
     name: 'taxa_servico',
-    align: 'right',
+    align: 'left',
     label: 'Taxa de serviço',
     field: 'taxa_servico',
     sortable: true,
@@ -121,7 +120,7 @@ const columns = [
   },
   {
     name: 'incentivo',
-    align: 'right',
+    align: 'left',
     label: 'Incentivo',
     field: 'incentivo',
     sortable: true,
@@ -129,7 +128,7 @@ const columns = [
   },
   {
     name: 'total',
-    align: 'right',
+    align: 'left',
     label: 'Total',
     field: 'total',
     sortable: true,

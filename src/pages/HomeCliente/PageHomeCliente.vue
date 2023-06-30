@@ -118,7 +118,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed, inject, provide } from 'vue'
+import { ref, onMounted, inject, provide } from 'vue'
 import { storeToRefs } from 'pinia'
 import GLOBAL from 'src/utils/GLOBAL'
 import BgHeaderMobile from 'src/pages/HomeCliente/BgHeaderMobile.vue'
@@ -128,19 +128,19 @@ import OTabs from 'src/components/Tabs/OTabs.vue'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import {useRouter, useRoute} from 'vue-router'
 import useUrlParams from 'composables/useUrlParams'
 
 const {getSearchParam} =  useUrlParams()
 
-const idRestaurante =  Number(getSearchParam('restaurante'));
-const idCardapio =  Number(getSearchParam('cardapio'));
+
 
 const { modalProduto } = inject('modalProduto')
 
 const { getCategorias } = useCategoriasStore()
 const { getProdutos, getCardapio } = useHomeClienteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
-const { categoriaComProdutos, ultimoCardapio, isLoading } = storeToRefs(
+const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestaurante } = storeToRefs(
   useHomeClienteStore()
 )
 
@@ -165,26 +165,36 @@ function scrollToSection(sectionId) {
 
 provide('ultimoCardapio', ultimoCardapio.value)
 
-const loading = ref(false)
 
 function refresh(done) {
   setTimeout(() => {
-    getCardapio()
+    getCardapio(idCardapio.value, idRestaurante.value)
     getProdutos()
-    getCategorias(idRestaurante)
+    getCategorias(idRestaurante.value)
     done()
   }, 1000)
 }
 
 onMounted(async () => {
-  await getCardapio(idCardapio, idRestaurante)
+  await getCategorias(idRestaurante.value)
+  await getCardapio(idCardapio.value, idRestaurante.value)
   await getProdutos()
-  await getCategorias(idRestaurante)
+
 })
 
 const removeEventsWrapper = ref(false)
 
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
+
+
+// // Executa a função getCardapio toda vez que entrar na rota
+// router.beforeResolve(async (to, from, next) => {
+//   console.log('entrou na rota', to, from)
+//   await getCardapio(idCardapio, idRestaurante)
+//   await getCategorias(idRestaurante)
+
+//   next()
+// })
 </script>
 
 <style lang="sass" scoped>

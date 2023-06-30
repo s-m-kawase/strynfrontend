@@ -42,6 +42,12 @@ export default route(function (/* { store, ssrContext } */) {
     const haveRefresh = auth.user.refresh
     const haveToken = auth.user.access
 
+    const dadosRestaurante = JSON.parse(
+      localStorage.getItem('dados_restaurante')
+    )
+
+    console.log('jhow')
+
     if (paginasObrigatorias && !haveRefresh && !haveToken) {
       next({ path: '/login' })
     } else if (to.fullPath === '/login' && haveRefresh) {

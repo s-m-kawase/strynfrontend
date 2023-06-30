@@ -1,8 +1,9 @@
 import { defineStore } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
-import { set } from 'date-fns'
 import { NotifyError } from 'boot/Notify'
+import { format, parse } from 'date-fns'
+import { da } from 'date-fns/locale'
 
 export const useFinanceiroStore = defineStore('financeiroStore', () => {
   const { URLS } = api.defaults
@@ -24,7 +25,6 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
   }
 
   async function getTabelaFinanceiro(mesano) {
-    console.log(mesano, 'mesano')
     try {
       const { data } = await api.post(`${URLS.pagamentos}financeiro_tabela/`, {
         mesano,
@@ -53,16 +53,19 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
     }
   }
 
-  async function getTotalVendas() {
+  async function getTotalVendas(mesano) {
     try {
-      const { data } = await api.get(
-        `${URLS.pagamentos}financeiro_total_de_venda/`
+      const { data } = await api.post(
+        `${URLS.pagamentos}financeiro_total_de_venda/`,
+        {
+          mesano,
+        }
       )
-      setDadosTabelaPorDia(data)
+      setTotalVendas(data)
       return data
     } catch (err) {
       console.log(err)
-      NotifyError('Erro ao obter tabela por dia', err)
+      NotifyError('Erro ao obter total de vendas', err)
     }
   }
 
@@ -78,6 +81,10 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
     dadosTabelaPorDia.value = value
   }
 
+  async function setTotalVendas(value) {
+    totalVendas.value = value[0].total_de_vendas
+  }
+
   return {
     temRepasse,
     getMeses,
@@ -88,5 +95,6 @@ export const useFinanceiroStore = defineStore('financeiroStore', () => {
     getTabelaFinanceiro,
     getTabelaFinanceiroPorDia,
     getTotalVendas,
+    totalVendas,
   }
 })

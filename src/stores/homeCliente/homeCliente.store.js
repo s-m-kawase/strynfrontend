@@ -7,6 +7,7 @@ import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
 
+
 export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const { URLS } = api.defaults
 
@@ -20,14 +21,15 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const produtosPorCategoria = ref([])
   const initialResult = ref('')
 
+  const idRestaurante = ref(0)
+  const idCardapio = ref(0)
+
   /**
    * @summary Computed que retorna o ultimo cardapio
    */
   const ultimoCardapio = computed(() => {
-    console.log(cardapios.value)
     const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
     const ultimoCardapioId = Math.max(...cardapioIds)
-    console.log(ultimoCardapioId)
     const ultimoCardapio = cardapios.value.find(
       (cardapio) => cardapio.id === ultimoCardapioId
     )
@@ -66,10 +68,14 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   })
 
   async function getCardapio(id_cardapio, id_restaurante) {
+    console.log(id_cardapio, id_restaurante)
     try {
       const { data } = await api.get(
-        `${URLS.cardapios}?cardapio=${id_cardapio}&restaurante=${id_restaurante}`
+        `${URLS.cardapio_com_ordem}?cardapio=${id_cardapio}&restaurante=${id_restaurante}`
       )
+      setCardapios(data.results)
+      idCardapio.value = id_cardapio
+      idRestaurante.value = id_restaurante
       return data
     } catch (err) {
       console.log(err)
@@ -234,5 +240,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     cardapios,
     ultimoCardapio,
     getCardapio,
+    idCardapio,
+    idRestaurante,
   }
 })

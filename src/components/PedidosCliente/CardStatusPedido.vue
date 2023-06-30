@@ -34,9 +34,10 @@
         {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }} min
       </p>
       <q-linear-progress
-      indeterminate
+      :indeterminate="status_pedido_obj.indeterminate"
         :color="status_pedido_obj.cor_barra"
         class="rounded-md mt-12"
+        :value="status_pedido_obj.indeterminate ? null : 1"
       />
       <OButton
         size="md"
@@ -91,6 +92,7 @@ const status_pedido_obj = ref({
   texto: '',
   cor_texto: '',
   cor_barra: '',
+  indeterminate: false,
 })
 
 
@@ -113,6 +115,7 @@ watch(
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
         cor_barra: '',
+        indeterminate: true,
       }
     } else if (props.status_pedido === 'Aguardando Pagamento Mesa') {
       status_pedido_obj.value = {
@@ -121,6 +124,7 @@ watch(
         texto: 'Aguarde o garçom para realizar o pagamento',
         cor_texto: 'cor-aguardando-pagamento-mesa',
         cor_barra: 'orange-status',
+        indeterminate: true,
       
       }
     } else if (props.status_pedido === 'Pago') {
@@ -130,6 +134,7 @@ watch(
         texto: 'Aguarde o restaurante aceitar seu pedido.',
         cor_texto: 'cor-aguardando-pagamento-mesa',
         cor_barra: 'orange-status',
+        indeterminate: false,
       
       }
     }
@@ -144,6 +149,7 @@ watch(
           'Seu pedido foi cancelado, o estorno do seu pagamento será realizado.',
         cor_texto: 'cor-status-cancelado',
         cor_barra: 'cancelado-status',
+        indeterminate: false,
       }
     }
   },

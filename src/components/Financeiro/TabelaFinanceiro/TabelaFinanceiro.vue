@@ -8,9 +8,7 @@
         <q-td key="recebidos_pela_operadora" :props="props">
           <p class="mr-64">R$ {{ props.row.recebidos_pela_operadora }}</p>
         </q-td>
-        <!--<q-td key="taxas" :props="props">
-          <p class="mr-64">R$ {{ props.row.taxas }}</p>
-        </q-td> -->
+
         <q-td key="incentivo" :props="props">
           <p class="mr-64">R$ {{ props.row.incentivo }}</p>
         </q-td>
@@ -54,20 +52,14 @@ import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store.js'
 import oButton from 'src/components/Button/OButton.vue'
 import OTable from 'src/components/Table/OTable.vue'
-import OBadge from 'src/components/Badge/OBadge.vue'
-import OInput from 'src/components/Input/OInput.vue'
-import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
+import { NotifyError } from 'boot/Notify'
 
 const $q = useQuasar()
 
-
-
 const { getTabelaFinanceiroPorDia } = useFinanceiroStore()
-const { dadosTabelaPorDia, dadosTabela } = storeToRefs(useFinanceiroStore()) 
+const { dadosTabelaPorDia, dadosTabela } = storeToRefs(useFinanceiroStore())
 
 const openFinancaViewModal = inject('openFinancaViewModal')
-
-
 
 const columns = [
   {
@@ -204,21 +196,15 @@ const rows = [
 
 async function handleClickOpenFinancaViewModal(data_criacao) {
   await getTabelaFinanceiroPorDia(data_criacao)
-  if(dadosTabelaPorDia.value.length > 0){
+
+  if (dadosTabelaPorDia.value.length > 0) {
     await openFinancaViewModal()
-    
-  }else{
-    $q.notify({
-      message: 'Não há dados para essa data',
-      color: 'negative',
-      icon: 'warning',
-    })
+    return
   }
-
-
+  NotifyError('Não há dados para essa data')
 }
 
-onMounted(() => {
+onMounted(async () => {
   // setStatusVenda()
 })
 </script>
