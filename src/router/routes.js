@@ -25,11 +25,11 @@ const routes = [
   {
     path: '/',
     component: LayoutAdministrativoVue,
-    redirect: '/home',
+    redirect: '/admin',
     children: [
       {
         name: 'home',
-        path: '/home',
+        path: '/admin',
         component: PageHome,
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'home' }],
@@ -111,7 +111,7 @@ const routes = [
         path: '/cliente/cardapio',
         component: PageHomeCliente,
         meta: {
-          breadcrumbs: [{ label: 'Home', name: 'cardapio' }],
+          breadcrumbs: [{ label: 'Home', name: 'home-cliente' }],
         },
       },
       {

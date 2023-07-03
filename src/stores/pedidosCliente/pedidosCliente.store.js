@@ -94,7 +94,7 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = true
         const { data } = await api.post(URLS.pedidos, {
           restaurante: restaurante.value?.id,
-          cliente: cliente.value?.id,
+          // cliente: cliente.value?.id,
           status_pedido: 'Sacola',
         })
         if (data) {
