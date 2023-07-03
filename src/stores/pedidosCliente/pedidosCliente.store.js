@@ -38,6 +38,7 @@ export const usePedidosClientesStore = defineStore(
       try {
         isLoading.value = true
         const { data } = await api.get(`${URLS.pedidos}?page_size=999/?loading`)
+        console.log(data)
         setPedidosCliente(data.results)
       } catch (err) {
         return err

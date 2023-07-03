@@ -103,13 +103,15 @@ const routes = [
       cardapio: route.query.cardapio,
       restaurante: route.query.restaurante,
     }),
+    redirect: '/cliente/cardapio',
+
     children: [
       {
-        name: 'home-cliente',
-        path: '/cliente',
+        name: 'cardapio',
+        path: '/cliente/cardapio',
         component: PageHomeCliente,
         meta: {
-          breadcrumbs: [{ label: 'Home', name: 'home-cliente' }],
+          breadcrumbs: [{ label: 'Home', name: 'cardapio' }],
         },
       },
       {

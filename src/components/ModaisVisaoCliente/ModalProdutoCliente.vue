@@ -49,7 +49,7 @@
                 <p class="text-neutral-75 text-paragraph-4">Tempo estimado</p>
                 <p
                   class="text-neutral-80 text-paragraph-3"
-                  v-if="state.data.restaurante.tempo_estimado_read"
+                  v-if="state.data.restaurante?.tempo_estimado_read"
                 >
                   {{ state.data.restaurante?.tempo_estimado_read[0].tempo }}
                 </p>
