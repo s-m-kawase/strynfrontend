@@ -50,6 +50,13 @@ const menuList = [
     show: true,
   },
   {
+    title: 'Gerador de QR Code',
+    nivel: 0,
+    icon: 'qr_code',
+    href: '/qr-code',
+    show: true,
+  },
+  {
     title: 'Design System',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-design',
