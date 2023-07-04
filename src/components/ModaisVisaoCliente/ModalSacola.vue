@@ -42,11 +42,13 @@
 import { storeToRefs } from 'pinia'
 import { inject, ref, onMounted, provide } from 'vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import OButton from 'components/Button/OButton.vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import SacolaResumo from 'src/components/Sacola/SacolaResumo.vue'
 import NaoEncontrado from 'src/components/NaoEncontrado/NaoEncontrado.vue'
+
 
 const {
   removerPedidoAtual,
@@ -56,12 +58,14 @@ const {
 } = useSacolaStore()
 const { getPedidoAtual } = usePedidosClientesStore()
 const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
+const {restauranteAtual} = storeToRefs(useHomeClienteStore())
 
 const { sacola } = storeToRefs(useSacolaStore())
 
 provide('pedidoAtual', pedidoAtual)
 provide('isLoading', isLoading)
 provide('sacola', sacola)
+provide ('restauranteAtual', restauranteAtual)
 
 const props = defineProps({
   /**

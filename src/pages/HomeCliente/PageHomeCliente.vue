@@ -5,10 +5,11 @@
       reveal
       class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
     >
-      <BgHeaderMobile :capa="restaurante?.baner" />
+
+      <BgHeaderMobile :capa="restauranteAtual?.baner" />
 
       <div class="-mt-48">
-        <TheIntroducao :restaurante="restaurante" :loading="!isLoading" />
+        <TheIntroducao :restaurante="restauranteAtual" :loading="!isLoading" />
       </div>
     </q-header>
 
@@ -140,11 +141,15 @@ const { modalProduto } = inject('modalProduto')
 const { getCategorias } = useCategoriasStore()
 const { getProdutos, getCardapio } = useHomeClienteStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
-const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestaurante } = storeToRefs(
+const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestaurante, restauranteAtual } = storeToRefs(
   useHomeClienteStore()
 )
 
-
+const props = defineProps({
+  cardapio: {type:Number, required:true},
+  restaurante: {type:Number, required:true},
+  mesa: {type:Number, required:true},
+})
 
 const { getRandomInt } = GLOBAL
 
@@ -167,18 +172,19 @@ provide('ultimoCardapio', ultimoCardapio.value)
 
 
 function refresh(done) {
-  setTimeout(() => {
-    getCardapio(idCardapio.value, idRestaurante.value)
-    getProdutos()
-    getCategorias(idRestaurante.value)
+  setTimeout( () => {
+    requests()
     done()
   }, 1000)
 }
+async function requests() {
+  await getCategorias(props.restaurante)
+  await getCardapio(props.cardapio, props.restaurante)
+  await getProdutos()
+} 
 
 onMounted(async () => {
-  await getCategorias(idRestaurante.value)
-  await getCardapio(idCardapio.value, idRestaurante.value)
-  await getProdutos()
+ await  requests()
 
 })
 

@@ -20,6 +20,7 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const cardapios = ref([])
   const produtosPorCategoria = ref([])
   const initialResult = ref('')
+  const restauranteAtual = ref(null)
 
   const idRestaurante = ref(0)
   const idCardapio = ref(0)
@@ -73,9 +74,12 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
       const { data } = await api.get(
         `${URLS.cardapio_com_ordem}?cardapio=${id_cardapio}&restaurante=${id_restaurante}`
       )
+
       setCardapios(data.results)
       idCardapio.value = id_cardapio
       idRestaurante.value = id_restaurante
+      restauranteAtual.value = data.results[0].restaurante_read
+
       return data
     } catch (err) {
       console.log(err)
@@ -242,5 +246,6 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
     getCardapio,
     idCardapio,
     idRestaurante,
+    restauranteAtual,
   }
 })

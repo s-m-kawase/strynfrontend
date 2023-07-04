@@ -67,6 +67,7 @@ const pedidoAtual = inject('pedidoAtual')
 const sacola = inject('sacola')
 const isLoading = inject('isLoading')
 const { modalProdutoClienteView } = inject('modalProdutoClienteView')
+const restauranteAtual = inject('restauranteAtual');
 
 const emit = defineEmits([
   'openModalPagamento',
@@ -89,7 +90,7 @@ function handleClickModalProduto(id, id_item_cardapio, event) {
   if (!event.target.closest('.q-btn')) {
     modalProdutoClienteView.open({
       data: {
-        restaurante: pedidoAtual.value.restaurante_read,
+        restaurante: restauranteAtual.id,
         id_item_pedido: itemPedido.id,
         id_produto: id_item_cardapio,
         itemPedido,
