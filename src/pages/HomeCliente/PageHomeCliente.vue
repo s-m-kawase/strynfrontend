@@ -145,7 +145,11 @@ const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestauran
   useHomeClienteStore()
 )
 
-
+const props = defineProps({
+  cardapio: {type:Number, required:true},
+  restaurante: {type:Number, required:true},
+  mesa: {type:Number, required:true},
+})
 
 const { getRandomInt } = GLOBAL
 
@@ -168,18 +172,19 @@ provide('ultimoCardapio', ultimoCardapio.value)
 
 
 function refresh(done) {
-  setTimeout(() => {
-    getCardapio(idCardapio.value, idRestaurante.value)
-    getProdutos()
-    getCategorias(idRestaurante.value)
+  setTimeout( () => {
+    requests()
     done()
   }, 1000)
 }
+async function requests() {
+  await getCategorias(props.restaurante)
+  await getCardapio(props.cardapio, props.restaurante)
+  await getProdutos()
+} 
 
 onMounted(async () => {
-  await getCategorias(idRestaurante.value)
-  await getCardapio(idCardapio.value, idRestaurante.value)
-  await getProdutos()
+ await  requests()
 
 })
 

@@ -43,13 +43,13 @@
         title="Início"
         name="inicio"
         icon="svguse:/icons.svg#icon-home"
-        :to="`/cliente/?cardapio=${idCardapio}&restaurante=${idRestaurante}`"
+        :to="{name: 'cardapio-cliente',  params: $route.params }"
       />
       <ItemMenu
         title="Pedidos"
         name="pedidos"
         icon="svguse:/icons.svg#icon-order"
-        to="/cliente/pedidos"
+        :to="{name: 'pedidos-cliente', params: $route.params }"
 
       />
       <!-- <ItemMenu
@@ -80,6 +80,7 @@ import GLOBAL from 'utils/GLOBAL'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 
 const {idRestaurante, idCardapio} = storeToRefs(useHomeClienteStore())
+
 
 
 const { FMoney } = GLOBAL

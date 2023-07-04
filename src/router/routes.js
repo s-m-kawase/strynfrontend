@@ -13,13 +13,21 @@ import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
-import PageSucesso from 'src/pages/Sucesso/PageSucesso.vue'
-import { inject } from 'vue'
-
-const modalMeusDados = inject('modalMeusDados')
-
-// import PageSelecioneMesa from 'src/components/ModaisVisaoCliente/ModalSacolaPagamento.vue'
+import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
+import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
 import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
+import { inject, ref } from 'vue'
+
+import { useMesaStore } from 'stores/useMesa.store'
+
+const mesaValor = ref('')
+
+function needAllParams(arr) {
+  return function (to) {
+    const verif = arr.every((i) => !!to.params[i])
+    return verif ? true : { name: '404' }
+  }
+}
 
 const routes = [
   {
@@ -28,11 +36,11 @@ const routes = [
     redirect: '/admin',
     children: [
       {
-        name: 'home',
+        name: 'admin',
         path: '/admin',
         component: PageHome,
         meta: {
-          breadcrumbs: [{ label: 'Home', name: 'home' }],
+          breadcrumbs: [{ label: 'Admin', name: 'admin' }],
         },
       },
       {
@@ -41,7 +49,7 @@ const routes = [
         component: PageCardapio,
         meta: {
           breadcrumbs: [
-            { label: 'Home', name: 'home' },
+            { label: 'Admin', name: 'admin' },
             { label: 'Cardápio', name: 'cardapio' },
           ],
         },
@@ -52,7 +60,7 @@ const routes = [
         component: PagePedidos,
         meta: {
           breadcrumbs: [
-            { label: 'Home', name: 'home' },
+            { label: 'Admin', name: 'admin' },
             { label: 'Pedidos', name: 'pedidos' },
           ],
         },
@@ -63,7 +71,7 @@ const routes = [
         component: PageFinanceiro,
         meta: {
           breadcrumbs: [
-            { label: 'Home', name: 'home' },
+            { label: 'Admin', name: 'admin' },
             { label: 'Financeiro', name: 'financeiro' },
           ],
         },
@@ -74,7 +82,7 @@ const routes = [
         component: PageGestorPedidos,
         meta: {
           breadcrumbs: [
-            { label: 'Home', name: 'home' },
+            { label: 'Admin', name: 'admin' },
             { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
           ],
         },
@@ -85,7 +93,7 @@ const routes = [
         component: PageCozinha,
         meta: {
           breadcrumbs: [
-            { label: 'Home', name: 'home' },
+            { label: 'Admin', name: 'admin' },
             { label: 'Cozinha', name: 'cozinha' },
           ],
         },
@@ -97,99 +105,129 @@ const routes = [
    * Rotas da visão do cliente
    */
   {
-    path: '/cliente',
+    path: '/cliente/:cardapio/:restaurante/:mesa?',
     component: LayoutCliente,
-    props: (route) => ({
-      cardapio: route.query.cardapio,
-      restaurante: route.query.restaurante,
-    }),
-    redirect: '/cliente/cardapio',
+    meta: { public: true },
+    redirect: (route) => ({ name: 'cardapio-cliente', params: route.params }),
 
     children: [
       {
-        name: 'cardapio',
-        path: '/cliente/cardapio',
+        name: 'cardapio-cliente',
+        path: 'cardapio',
         component: PageHomeCliente,
-        meta: {
-          breadcrumbs: [{ label: 'Home', name: 'home-cliente' }],
-        },
-      },
-      {
-        path: '/cliente/formapagamento',
-        name: 'formapagamento',
-        component: SelecionarFormaPagamento,
-        meta: {
-          breadcrumbs: [
-            { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
-          ],
+        beforeEnter: [
+          needAllParams(['cardapio', 'restaurante', 'mesa']),
+          (to, from, next) => {
+            const mesaStore = useMesaStore()
+            mesaValor.value = mesaStore.encodeMesa(to.params.mesa)
+            next()
+          },
+        ],
 
-          title: 'Produto',
-        },
-      },
-      {
-        path: '/cliente/busca',
-        name: 'busca',
-        component: PageBusca,
         meta: {
-          breadcrumbs: [{ label: '', name: 'Busca' }],
+          breadcrumbs: [{ label: 'Home', name: 'cardapio-cliente' }],
+          public: true,
+        },
 
-          title: 'Buscar',
+        props: (route) => {
+          return {
+            cardapio: Number(route.params.cardapio),
+            restaurante: Number(route.params.restaurante),
+            mesa: Number(mesaValor.value),
+          }
         },
       },
+      // {
+      //   path: '/cliente/formapagamento',
+      //   name: 'formapagamento',
+      //   component: SelecionarFormaPagamento,
+      //   meta: {
+      //     breadcrumbs: [
+      //       { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
+      //     ],
+
+      //     title: 'Produto',
+
+      //   },
+      // },
+      // {
+      //   path: '/cliente/busca',
+      //   name: 'busca',
+      //   component: PageBusca,
+      //   meta: {
+      //     breadcrumbs: [{ label: '', name: 'Busca' }],
+
+      //     title: 'Buscar',
+      //   },
+      // },
       {
-        path: '/cliente/pedidos/:tab?',
+        path: 'pedidos/:tab?',
         name: 'pedidos-cliente',
         component: PagePedidosCliente,
         meta: {
           breadcrumbs: [{ label: '', name: 'Pedidos' }],
-
           title: 'Pedidos',
+          public: true,
+        },
+        props: (route) => {
+          return {
+            cardapio: Number(route.params.cardapio),
+            restaurante: Number(route.params.restaurante),
+            mesa: Number(route.params.mesa),
+          }
         },
       },
-      {
-        path: '/cliente/perfil',
-        name: 'pefil',
-        component: PagePerfilCliente,
-        meta: {
-          breadcrumbs: [{ label: '', name: 'Perfil' }],
 
-          title: 'Perfil',
-        },
-        children: [
-          {
-            path: '/cliente/perfil/meus-dados',
-            name: 'meus-dados',
-            component: PagePerfilCliente,
-            meta: {
-              title: 'Meus Dados',
-            },
-          },
-        ],
-      },
-
-      {
-        path: '/cliente/sucesso',
-        name: 'sucesso',
-        component: PageSucesso,
-        meta: {
-          breadcrumbs: [{ label: '', name: 'Perfil' }],
-
-          title: 'Sucesso',
-        },
-      },
+      // {
+      //   path: '/perfil',
+      //   name: 'pefil',
+      //   component: PagePerfilCliente,
+      //   meta: {
+      //     breadcrumbs: [{ label: '', name: 'Perfil' }],
+      //     title: 'Perfil',
+      //   },
+      //   children: [
+      //     {
+      //       path: '/perfil/meus-dados',
+      //       name: 'meus-dados',
+      //       component: PagePerfilCliente,
+      //       meta: {
+      //         title: 'Meus Dados',
+      //       },
+      //     },
+      //   ],
+      // },
     ],
+  },
+
+  {
+    path: '/qr-code',
+    name: 'generate-qr-code',
+    component: PageGeneratorQRCode,
+    meta: {
+      breadcrumbs: [{ label: 'QR Code', name: 'qr-code' }],
+      title: 'QR Code',
+    },
   },
 
   {
     path: '/login',
     name: 'login',
     component: PageLogin,
-    // meta: { transition: 'slide-right' },
+    meta: { transition: 'slide-right', public: true },
   },
 
   {
     path: '/design-system',
     component: DesignSystem,
+  },
+  {
+    path: '/:pathMatch(.*)*',
+    name: '404',
+    component: BlankPage,
+    meta: {
+      public: true,
+    },
   },
 ]
 

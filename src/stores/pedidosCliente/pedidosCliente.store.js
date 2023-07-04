@@ -92,11 +92,14 @@ export const usePedidosClientesStore = defineStore(
       console.log(restaurante.value?.id)
       try {
         isLoading.value = true
-        const { data } = await api.post(URLS.pedidos, {
-          restaurante: restaurante.value?.id,
-          // cliente: cliente.value?.id,
-          status_pedido: 'Sacola',
-        })
+       const clienteLogado = { cliente: cliente.value?.id }
+       const cliente_nao_identificado = { cliente: crypto.randomUUID() }
+       const { data } = await api.post(URLS.pedidos, {
+         restaurante: restaurante.value?.id,
+         ...(clienteLogado.cliente ? clienteLogado : cliente_nao_identificado),
+         // [cliente ? 'cliente' : 'cliente_nao_identificado']: isLogged ? cliente.id : crypto.randomUUID(),
+         status_pedido: 'Sacola',
+       })
         if (data) {
           idPedido.value = data.id
           saveCookie(idPedido.value)

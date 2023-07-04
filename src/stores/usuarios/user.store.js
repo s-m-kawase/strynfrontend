@@ -1,13 +1,15 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { api } from 'src/boot/axios'
+import { API_URL, api } from 'src/boot/axios'
 import { useAxios } from '@vueuse/integrations/useAxios'
 import { useUsuarioStore } from './usuarios.store'
+import { Cookies } from 'quasar'
+import axios from 'axios'
 
 const { URLS } = api.defaults
 
 export const useUserStore = defineStore('userStore', () => {
-  const user = ref()
+  const user = ref({ id: null })
   const isLoading = ref(false)
   const usuarios = useUsuarioStore()
   const userProfile = ref({})
@@ -21,16 +23,24 @@ export const useUserStore = defineStore('userStore', () => {
   async function getUser() {
     isLoading.value = true
     user.value = []
-
-    const { data, error } = await useAxios(URLS.user, { method: 'GET' }, api)
+    const TOKEN = Cookies.get('NDT_TOKEN')
 
     try {
-      setUser(data.value)
-      // necessario pois a foto do user
-      // esta em usersFoto
-      return data.value
+      const { data } = await axios.get(URLS.user, {
+        baseURL: API_URL,
+        headers: {
+          Authorization: `Bearer ${TOKEN}`,
+        },
+      })
+      if (data) {
+        setUser(data)
+        // getProfile()
+        return data
+      } else {
+        return Promise.reject()
+      }
     } catch (e) {
-      return error
+      return e
     } finally {
       isLoading.value = false
     }
