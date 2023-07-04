@@ -6,7 +6,7 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { Notify } from 'quasar'
 import GLOBAL from 'src/utils/GLOBAL'
-
+import { id } from 'date-fns/locale'
 
 export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   const { URLS } = api.defaults
