@@ -17,8 +17,9 @@ import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
 import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
 import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
 import { inject, ref } from 'vue'
+import { decode } from 'utils/crypto'
 
-import { useMesaStore } from 'stores/useMesa.store'
+// import { useMesaStore } from 'stores/useMesa.store'
 
 const mesaValor = ref('')
 
@@ -117,11 +118,11 @@ const routes = [
         component: PageHomeCliente,
         beforeEnter: [
           needAllParams(['cardapio', 'restaurante', 'mesa']),
-          (to, from, next) => {
-            const mesaStore = useMesaStore()
-            mesaValor.value = mesaStore.encodeMesa(to.params.mesa)
-            next()
-          },
+          // (to, from, next) => {
+          //   const mesaStore = useMesaStore()
+          //   mesaValor.value = mesaStore.encodeMesa(to.params.mesa)
+          //   next()
+          // },
         ],
 
         meta: {
@@ -133,7 +134,7 @@ const routes = [
           return {
             cardapio: Number(route.params.cardapio),
             restaurante: Number(route.params.restaurante),
-            mesa: Number(mesaValor.value),
+            mesa: Number(decode(route.params.mesa)),
           }
         },
       },

@@ -20,19 +20,17 @@ import QrCreator from 'qr-creator'
 import { ref, computed } from 'vue'
 import OButton from 'components/Button/OButton.vue'
 import OInput from 'components/Input/OInput.vue'
-import { useMesaStore } from 'stores/useMesa.store'
+import { encode } from 'utils/crypto'
 
-const { decodeMesa } = useMesaStore()
 
 const mesa_input = ref('')
 const qrCodeContainer =  document.querySelector('#qr-code');
-
 const link = computed(() => {
   const base = window.location.origin
-  const restaurante = 7
-  const cardapio = 5
-  const mesa = decodeMesa(mesa_input.value)
-  return `${base}/cliente/${restaurante}/${cardapio}/${mesa}/cardapio`
+  const restaurante = 5
+  const cardapio = 7
+  const mesa = encode(mesa_input.value)
+  return `${base}/cliente/${cardapio}/${restaurante}/${mesa}/cardapio`
 })
 
 function onClick() {
