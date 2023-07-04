@@ -106,7 +106,7 @@ const routes = [
    * Rotas da visão do cliente
    */
   {
-    path: '/cliente/:cardapio/:restaurante/:mesa?',
+    path: '/cliente/:cardapio/:restaurante',
     component: LayoutCliente,
     meta: { public: true },
     redirect: (route) => ({ name: 'cardapio-cliente', params: route.params }),
@@ -117,12 +117,7 @@ const routes = [
         path: 'cardapio',
         component: PageHomeCliente,
         beforeEnter: [
-          needAllParams(['cardapio', 'restaurante', 'mesa']),
-          // (to, from, next) => {
-          //   const mesaStore = useMesaStore()
-          //   mesaValor.value = mesaStore.encodeMesa(to.params.mesa)
-          //   next()
-          // },
+          needAllParams(['cardapio', 'restaurante']),
         ],
 
         meta: {
@@ -132,9 +127,8 @@ const routes = [
 
         props: (route) => {
           return {
-            cardapio: Number(route.params.cardapio),
-            restaurante: Number(route.params.restaurante),
-            mesa: Number(decode(route.params.mesa)),
+            cardapio: Number(decode(route.params.cardapio)),
+            restaurante: Number(decode(route.params.restaurante)),
           }
         },
       },
@@ -174,7 +168,6 @@ const routes = [
           return {
             cardapio: Number(route.params.cardapio),
             restaurante: Number(route.params.restaurante),
-            mesa: Number(route.params.mesa),
           }
         },
       },

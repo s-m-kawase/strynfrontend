@@ -1,9 +1,9 @@
 <template>
-  <div v-if='!isLoading'>
+  <div v-if="!isLoading">
     <StoreHeader></StoreHeader>
     <div class="main-container">
-      <TabLink class="md:mt-48 mt-0"/>
-      <TheAcompanhamento class=" mt-16"></TheAcompanhamento>
+      <TabLink class="md:mt-48 mt-0" />
+      <TheAcompanhamento class="mt-16"></TheAcompanhamento>
       <TheDesempenho :dadosHome="dadosHome" class="mt-16"></TheDesempenho>
     </div>
   </div>
@@ -14,8 +14,7 @@
     :open="openModalPhotoUpload"
     :close="closeModalPhotoUpload"
   />
-  </template>
-  
+</template>
 
 <script setup>
 import { onMounted, ref,provide, inject } from 'vue'
@@ -36,15 +35,14 @@ const {restaurante } = storeToRefs(useRestauranteStore())
 const {dadosHome, isLoading} = storeToRefs(useHomeAdministrativaStore())
 const {pegarDadosHome } = useHomeAdministrativaStore()
 
+
 const foto = ref(null);
 
 provide('restaurante', restaurante)
 
 provide('dadosHome', dadosHome)
 
-function handleHandle(foto){
-  console.log(foto,'awsdasdasdasdasdasd')
-}
+
 
 const {
   state: stateModalPhotoUpload,
@@ -74,7 +72,6 @@ onMounted(async()=>{
 
 
 })
-
 </script>
 
 <style lang="sass">
@@ -88,5 +85,4 @@ body
   margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
-  
 </style>

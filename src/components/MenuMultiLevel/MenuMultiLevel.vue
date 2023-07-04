@@ -12,14 +12,12 @@
 
     <section>
       <q-list class="Nv0-ul" tag="ul">
-        
         <MenuLi
           v-for="(Nv0, index) in props.menu"
           :key="Nv0.title + index"
           :data="Nv0"
           :sidebar="sidebar"
-          :to="Nv0.href"
-          @Nv0Click="() => handleClick(true)"
+          @Nv0Click="() => handleClick(true, Nv0)"
           @click="(e) => Nv0HandleClick(e, Nv0)"
           :showHeader="showHeader"
         >
@@ -48,8 +46,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch, onUnmounted } from 'vue'
-import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate } from 'vue-router'
+import { onMounted, ref, watch, onUnmounted, nextTick } from 'vue'
+import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 import MenuLogo from './MenuLogo.vue'
 import MenuLi from './MenuLi.vue'
@@ -59,11 +57,14 @@ import logoAnimation from 'src/utils/animation/logo'
 
 import { useMenuStore } from 'src/stores/menu/menu.store'
 import { storeToRefs } from 'pinia'
+import { encode } from 'utils/crypto'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
 
 const { handleUpdateState } = useMenuStore()
 const { state } = storeToRefs(useMenuStore())
+const {ultimoCardapio} = storeToRefs(useCardapioStore())
 
-const router = useRoute()
+
 
 const liProps = (obj) => {
   if (obj.external) {
@@ -175,26 +176,53 @@ function handleMouseEnter() {
   })
 }
 
+function pathTo(i) {
+  const params = i?.params || {}
+  const opts = i?.opts || {}
+  console.log({name:i.name});
+
+  if(i.name === 'cardapio-cliente') {
+    params.cardapio = encode(ultimoCardapio.value?.id)
+    params.restaurante = encode(ultimoCardapio.value?.restaurante)
+
+  }
+
+  const obj =  {
+    name: i.name,
+    params,
+    ...opts,
+  }
+
+  return obj
+}
+
 function handleMouseLeave() {
   if (state.value.open || state.value.passive) return
   handleUpdateState({
     hover: false,
   })
 }
+const router = useRouter()
 
-function handleClick(val) {
-  console.log(state.value)
+async function handleClick(val, Nv0) {
+
   if (state.value.passive) return
-  // state.value.open = val
-
+  
   handleUpdateState({
     open: val,
   })
+
+  if(Nv0){
+    router.push(pathTo(Nv0))
+  }
+
+
+
 }
 
 function Nv0HandleClick({ currentTarget }, Nv0) {
-  if (Nv0.href) {
-    GLOBAL.debounce(0, handleClick, 'sideTime')(false)
+  if (Nv0.name) {
+    GLOBAL.debounce(0, handleClick, 'sideTime')(false, Nv0)
   }
   toggleActiveOnLis(currentTarget)
 }
