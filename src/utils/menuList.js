@@ -3,7 +3,7 @@ const menuList = [
     title: 'Home',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-home-house-price-chart-analytics',
-    href: '/home',
+    href: '/admin',
     show: true,
   },
   {
@@ -47,6 +47,13 @@ const menuList = [
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-mobile',
     href: '/cliente',
+    show: true,
+  },
+  {
+    title: 'Gerador de QR Code',
+    nivel: 0,
+    icon: 'qr_code',
+    href: '/qr-code',
     show: true,
   },
   {
