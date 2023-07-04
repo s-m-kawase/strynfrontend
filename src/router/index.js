@@ -1,5 +1,10 @@
 import { route } from 'quasar/wrappers'
-import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from 'vue-router'
+import {
+  createRouter,
+  createMemoryHistory,
+  createWebHistory,
+  createWebHashHistory,
+} from 'vue-router'
 import routes from './routes'
 import { useAuthStore } from 'src/stores/auth.store'
 import emitter from 'src/boot/emitter'
@@ -30,7 +35,7 @@ export default route(function (/* { store, ssrContext } */) {
 
     const isLogin = to.name === 'login'
     const goToLogin = { name: 'login', query: { redirect: to.fullPath } }
-
+    	console.log({to, from})
     // ta indo pra login passou logout na query
     if (isLogin && to.query.logout) return true
     // se ta no login e tem usuario
@@ -76,4 +81,3 @@ export default route(function (/* { store, ssrContext } */) {
 
   return Router
 })
-

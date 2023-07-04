@@ -1,39 +1,60 @@
 <template>
   <div class="flex flex-col h-screen w-screen justify-center items-center">
-    <h1 class="text-neutral-100 text-title-2">Gere aqui seu QR Code</h1>
+    <h1 class="text-neutral-100 text-title-2">QR Code da sua loja</h1>
     <div
       id="qr-code"
       class="w-[300px] h-[300px] border border-neutral-30 rounded-generic mt-40"
     ></div>
-    <div class="flex flex-col mt-32 gap-16 max-w-[300px] w-full">
-      <p v-if="mesa_input.length">{{ link }}</p>
-      <OInput label="Digite o número da mesa" size="lg" v-model="mesa_input"></OInput>
-      <OButton :disable="!mesa_input.length" size="lg" @click="onClick" icon-right="qr_code_2" primary class="w-full">
-        Gerar Link</OButton
+    <div class="flex flex-col mt-32 gap-16 w-[300px]">
+      <q-item
+        clickable
+        class="flex-col min-h-[100px] items-center text-neutral-80 rounded-md"
+        @click="copy"
+
       >
+        <p class="text-paragraph-1">Copiar Link</p>
+        <span class="text-headline-4" >
+          {{ link }}
+        </span>
+      </q-item>
     </div>
   </div>
+  {{ ultimoCardapio }}
+  
 </template>
 
 <script setup>
 import QrCreator from 'qr-creator'
-import { ref, computed } from 'vue'
+import { ref, computed , onMounted} from 'vue'
 import OButton from 'components/Button/OButton.vue'
 import OInput from 'components/Input/OInput.vue'
 import { encode } from 'utils/crypto'
+import { copyToClipboard } from 'quasar'
+import { NotifySucess } from 'boot/Notify'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
+import { storeToRefs } from 'pinia'
 
+const {getCardapios} = useCardapioStore()
+
+
+const {ultimoCardapio} = storeToRefs(useCardapioStore());
 
 const mesa_input = ref('')
-const qrCodeContainer =  document.querySelector('#qr-code');
+
+
 const link = computed(() => {
   const base = window.location.origin
-  const restaurante = 5
-  const cardapio = 7
-  const mesa = encode(mesa_input.value)
-  return `${base}/cliente/${cardapio}/${restaurante}/${mesa}/cardapio`
+  const restaurante = encode(ultimoCardapio.value?.restaurante)
+  const cardapio = encode(ultimoCardapio.value?.id)
+  return `${base}/cliente/${cardapio}/${restaurante}/cardapio`
 })
 
-function onClick() {
+function copy() {
+  copyToClipboard(link.value)
+  NotifySucess('link copiado')
+}
+
+async function activate() {
   document.querySelector('#qr-code').innerHTML = ''
   QrCreator.render(
     {
@@ -46,8 +67,12 @@ function onClick() {
     },
     document.querySelector('#qr-code')
   )
-
 }
+onMounted (async () => {
+  await getCardapios()
+  await activate()
+  
+})
 </script>
 
 <style lang="scss" scoped></style>
