@@ -82,6 +82,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
 import { Cookies, useQuasar } from 'quasar'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import useUrlParams from 'composables/useUrlParams'
@@ -93,6 +94,7 @@ const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { getRestaurante } = useRestauranteStore()
+const { getCardapios } = useCardapioStore()
 
 const { restaurante } = storeToRefs(useRestauranteStore())
 const { produtos, idCardapio, idRestaurante } = storeToRefs(useHomeClienteStore())
@@ -257,9 +259,6 @@ function handleClickModalSacola(id) {
 }
 
 onMounted(async () => {
-  idCardapio.value  = route.query.cardapio
-  idRestaurante.value = route.query.restaurante
-  await getRestaurante(idRestaurante.value)
   await getCliente()
   const id = Number(Cookies.get('idPedido'))
   if (!id) return
