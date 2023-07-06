@@ -25,7 +25,7 @@ const api = axios.create({
     cardapios: 'cardapio/',
     item_pedido: 'item_pedido/',
     item_complemento: 'item_complemento/',
-    cliente: 'cliente/',
+    clientes: 'cliente/',
     cupom: 'cupom/',
     pagamentos: 'pagamento/',
   },

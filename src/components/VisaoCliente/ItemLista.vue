@@ -9,7 +9,7 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <q-btn class="border border-neutral-30 rounded-md p-6"  >
+        <q-btn class="border border-neutral-30 rounded-md p-6 botao-editar"  @click="(e) => $emit('click:open', id, id_item_cardapio,e)">
           <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
         </q-btn>
       </div>

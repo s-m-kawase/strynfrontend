@@ -41,7 +41,7 @@ const routes = [
         path: '/admin',
         component: PageHome,
         meta: {
-          breadcrumbs: [{ label: 'Admin', name: 'admin' }],
+          breadcrumbs: [{ label: 'Home', name: 'admin' }],
         },
       },
       {
@@ -50,7 +50,7 @@ const routes = [
         component: PageCardapio,
         meta: {
           breadcrumbs: [
-            { label: 'Admin', name: 'admin' },
+            { label: 'Home', name: 'admin' },
             { label: 'Cardápio', name: 'cardapio' },
           ],
         },
@@ -61,7 +61,7 @@ const routes = [
         component: PagePedidos,
         meta: {
           breadcrumbs: [
-            { label: 'Admin', name: 'admin' },
+            { label: 'Home', name: 'admin' },
             { label: 'Pedidos', name: 'pedidos' },
           ],
         },
@@ -72,7 +72,7 @@ const routes = [
         component: PageFinanceiro,
         meta: {
           breadcrumbs: [
-            { label: 'Admin', name: 'admin' },
+            { label: 'Home', name: 'admin' },
             { label: 'Financeiro', name: 'financeiro' },
           ],
         },
@@ -83,7 +83,7 @@ const routes = [
         component: PageGestorPedidos,
         meta: {
           breadcrumbs: [
-            { label: 'Admin', name: 'admin' },
+            { label: 'Home', name: 'admin' },
             { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
           ],
         },
@@ -94,7 +94,7 @@ const routes = [
         component: PageCozinha,
         meta: {
           breadcrumbs: [
-            { label: 'Admin', name: 'admin' },
+            { label: 'Home', name: 'admin' },
             { label: 'Cozinha', name: 'cozinha' },
           ],
         },

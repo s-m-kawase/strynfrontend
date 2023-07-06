@@ -3,7 +3,7 @@
     <o-input
       class="w-full md:col-span-4"
       size="lg"
-      placeholder="Número do pedido"
+      label="Número do pedido"
       type="text"
       required
       name="numero_pedido"

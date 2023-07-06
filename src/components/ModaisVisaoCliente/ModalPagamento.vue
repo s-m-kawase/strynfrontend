@@ -227,7 +227,7 @@ async function redirectToAndamentoTab() {
 
 async function submitPagamentoNaMesa() {
   try {
-    await api.patch(`pedido/${sacola.value.id}/`, {
+    await api.patch(`pedido/${sacola.value.id}/?hash=${sacola.value.hash_cliente}`, {
       numero_mesa: mesaSelecionada.value,
       status_pedido: 'Aguardando Pagamento Mesa',
     })

@@ -50,8 +50,8 @@
         name="pedidos"
         icon="svguse:/icons.svg#icon-order"
         :to="{name: 'pedidos-cliente', params: $route.params }"
-
       />
+
       <!-- <ItemMenu
         title="Buscar"
         name="buscar"
