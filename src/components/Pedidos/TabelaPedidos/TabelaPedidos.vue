@@ -49,7 +49,7 @@
               size="lg"
               square
               class="!p-8 text-14"
-              :style="{ 'background-color': `rgba(var(${colorDefine(props.row.status_pedido)}), 1)`}"
+              :class="colorClass(props.row.status_pedido)"
             >
               <template v-slot:content>
                 <p class="text-white"> {{ props.row.status_pedido }}</p>
@@ -152,27 +152,23 @@ const pagesNumber = computed(() =>
 )
 
 
-function colorDefine(status){
-  if (status === 'Aguardando Preparo') {
-    return '--cor-status-aguardando-preparo'
-  } else if (status === 'Em preparo') {
-    return '--cor-status-em-preparo'
-  } else if (status === 'Aguardando Pagamento Mesa') {
-    return '--cor-aguardando-pagamento-mesa'
-  } else if (
-    status === 'Concluído' ||
-    status === 'Pago'
-  ) {
-    return '--cor-status-concluido'
-  } else if (
-    status === 'Cancelado' ||
-    status === 'Estornado'
-  ) {
-    return '--cor-status-cancelado'
-  } else {
-    return '#fff'
-  }
 
+function colorClass(status) {
+  if (status === 'Aguardando Preparo') {
+    return 'tr-status-aguardando-preparo'
+  } else if (status === 'Em preparo') {
+    return 'tr-status-em-preparo'
+  } else if (status === 'Aguardando Pagamento Mesa') {
+    return 'tr-aguardando-pagamento-mesa'
+  } else if (status === 'Concluído' || status === 'Pago') {
+    return 'tr-status-concluido'
+  } else if (status === 'Cancelado' || status === 'Estornado') {
+    return 'tr-status-cancelado'
+  } else if (status === 'Sacola') {
+    return 'tr-status-sacola'
+  } else {
+    return ''
+  }
 }
 
 
@@ -198,5 +194,30 @@ tr
 
 .Concluido
   background: rgba(var(--alert-success), 1)
+  color: #fff
+
+
+.tr-status-aguardando-preparo
+  background-color: rgba(var(--cor-status-aguardando-preparo), 1)
+  color: #fff
+
+.tr-status-em-preparo
+  background-color: rgba(var(--cor-status-em-preparo), 1)
+  color: #fff
+
+.tr-aguardando-pagamento-mesa
+  background-color: rgba(var(--cor-aguardando-pagamento-mesa), 1)
+  color: #fff
+
+.tr-status-concluido
+  background-color: rgba(var(--cor-status-concluido), 1)
+  color: #fff
+
+.tr-status-cancelado
+  background-color: rgba(var(--cor-status-cancelado), 1)
+  color: #fff
+
+.tr-status-sacola
+  background-color: purple
   color: #fff
 </style>

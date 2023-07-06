@@ -16,13 +16,16 @@
       @remover_item="$emit('remover_item', item.id)"
       @click:open="handleClickModalProduto"
     />
-    <q-item clickable v-ripple to="/cliente" class="addItems">
+    <router-link :to="{name: 'cardapio-cliente',  params: $route.params }" @click="$emit('fechar-modal')">
+      <q-item clickable v-ripple  class="addItems">
       <q-item-section>
         <p class="text-primary-pure text-paragraph-3 !font-normal">
           Adicionar mais itens
         </p>
       </q-item-section>
     </q-item>
+    </router-link>
+
   </q-list>
 
   <q-footer
@@ -74,6 +77,7 @@ const emit = defineEmits([
   'increment',
   'decrement',
   'remover_item',
+  'fechar-modal',
 ])
 
 const setFoto = (imgPath) => {
@@ -87,7 +91,8 @@ const setFoto = (imgPath) => {
 
 function handleClickModalProduto(id, id_item_cardapio, event) {
   const itemPedido = pedidoAtual.value.itens_read.find((item) => item.id === id)
-  if (!event.target.closest('.q-btn')) {
+
+  if (!event.target.closest('.q-btn') || event.target.closest('.botao-editar')) {
     modalProdutoClienteView.open({
       data: {
         restaurante: restauranteAtual.id,

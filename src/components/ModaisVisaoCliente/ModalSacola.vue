@@ -25,6 +25,7 @@
           @increment="handleClickIncrement"
           @decrement="handleClickDecrement"
           @remover_item="handleClickRemoverItemPedido"
+          @fechar-modal="close"
         ></SacolaResumo>
         <q-page-container v-else-if="!sacola?.itens_read?.length && !isLoading">
           <NaoEncontrado

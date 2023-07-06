@@ -42,7 +42,7 @@
               secondary
               type="button"
               class="w-full"
-              to="/cliente"
+              :to="{name: 'cardapio-cliente',  params: $route.params }" 
               @click="close()"
             >
               <span class="text-paragraph-3 !font-normal">

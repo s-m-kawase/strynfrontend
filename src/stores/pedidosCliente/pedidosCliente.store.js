@@ -3,8 +3,10 @@ import { ref, computed, watch } from 'vue'
 import { api } from 'src/boot/axios'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
 import { Cookies } from 'quasar'
+
 export const usePedidosClientesStore = defineStore(
   'pedidosClientesStore',
   () => {
@@ -13,6 +15,7 @@ export const usePedidosClientesStore = defineStore(
     const singlePedidoCliente = ref(null)
     const isLoading = ref(false)
     const idPedido = ref(null)
+    const hashCliente = ref(null)
     const pedidoAtual = ref(null)
     const itemPedido = ref({
       itens: null,
@@ -23,9 +26,10 @@ export const usePedidosClientesStore = defineStore(
 
     const { cliente } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
+    const { idRestaurante } = storeToRefs(useHomeClienteStore())
 
-    function saveCookie(idPedido) {
-      Cookies.set('idPedido', idPedido, {
+    function saveCookie(key, value) {
+      Cookies.set(key, value, {
         expires: 1,
       })
     }
@@ -35,9 +39,16 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
+      console.log(hashCliente.value, 'hash')
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}?page_size=999/?loading`)
+        const { data } = await api.get(
+          `${URLS.pedidos}${
+            hashCliente.value
+              ? `?hash=${hashCliente.value}&page_size=999/?loading`
+              : '?page_size=999/?loading'
+          }`
+        )
         console.log(data)
         setPedidosCliente(data.results)
       } catch (err) {
@@ -70,10 +81,14 @@ export const usePedidosClientesStore = defineStore(
      * @returns
      */
     async function getPedidoAtual(id) {
-      console.log('getPedidoAtual', id)
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}/`)
+        const { data } = await api.get(
+          `${URLS.pedidos}${
+            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+          }`
+        )
+        console.log(data, 'data')
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -89,20 +104,30 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function novoPedido() {
-      console.log(restaurante.value?.id)
       try {
         isLoading.value = true
-       const clienteLogado = { cliente: cliente.value?.id }
-       const cliente_nao_identificado = { cliente: crypto.randomUUID() }
-       const { data } = await api.post(URLS.pedidos, {
-         restaurante: restaurante.value?.id,
-         ...(clienteLogado.cliente ? clienteLogado : cliente_nao_identificado),
-         // [cliente ? 'cliente' : 'cliente_nao_identificado']: isLogged ? cliente.id : crypto.randomUUID(),
-         status_pedido: 'Sacola',
-       })
+        const clienteLogado = { cliente: cliente.value?.id_cliente }
+        const cliente_nao_identificado = { cliente: crypto.randomUUID() }
+        if (!clienteLogado.cliente && !hashCliente.value) {
+          saveCookie(
+            'cliente_nao_identificado',
+            cliente_nao_identificado.cliente
+          )
+          hashCliente.value = cliente_nao_identificado.cliente
+        } 
+        const { data } = await api.post(URLS.pedidos, {
+          restaurante: idRestaurante.value,
+          cliente: clienteLogado.cliente,
+          status_pedido: 'Sacola',
+          cliente_identificado: !!clienteLogado.cliente,
+          hash_cliente: !clienteLogado.cliente
+            ? hashCliente.value
+            : null,
+        })
         if (data) {
           idPedido.value = data.id
-          saveCookie(idPedido.value)
+          saveCookie('id_pedido', idPedido.value)
+
         }
       } catch (err) {
         NotifyError('Erro ao criar pedido.', err)
@@ -139,15 +164,18 @@ export const usePedidosClientesStore = defineStore(
     }
 
     function setPedidoAtual(value) {
+      console.log(value, 'pedido atual')
       if (value.status_pedido === 'Sacola') {
         pedidoAtual.value = value
         idPedido.value = value.id
-        Cookies.get('idPedido') !== idPedido.value && saveCookie(idPedido.value)
-      } else {
-        pedidoAtual.value = null
-        idPedido.value = null
-        Cookies.remove('idPedido')
+        Cookies.get('id_pedido') !== idPedido.value &&
+          saveCookie('id_pedido', idPedido.value)
+        Cookies.get('cliente_nao_identificado') !== value.hash_cliente && saveCookie('cliente_nao_identificado', value.hash_cliente)
+        return
       }
+      pedidoAtual.value = null
+      idPedido.value = null
+      Cookies.remove('id_pedido')
     }
 
     /**
@@ -199,7 +227,9 @@ export const usePedidosClientesStore = defineStore(
     async function alterarStatusPedido(id, status) {
       try {
         isLoading.value = true
-        const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
+        const { data } = await api.patch(`${URLS.pedidos}${
+          hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+        }`, {
           status_pedido: status,
         })
         if (data) {
@@ -230,6 +260,7 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual,
       editarMesaPedido,
       alterarStatusPedido,
+      hashCliente,
     }
   }
 )

@@ -44,7 +44,7 @@
         secondary
         type="button"
         class="w-full mt-12"
-        to="/cliente"
+        :to="{name: 'cardapio-cliente',  params: $route.params }" 
       >
         <span class="text-paragraph-3 !font-normal">
           Ver cardápio completo

@@ -68,6 +68,9 @@ const columns = [
     label: 'Status',
     field: 'status',
     align: 'left',
+    sortable: true,
+    
+    
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
