@@ -193,14 +193,6 @@ const removeEventsWrapper = ref(false)
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
 
 
-// // Executa a função getCardapio toda vez que entrar na rota
-// router.beforeResolve(async (to, from, next) => {
-//   console.log('entrou na rota', to, from)
-//   await getCardapio(idCardapio, idRestaurante)
-//   await getCategorias(idRestaurante)
-
-//   next()
-// })
 </script>
 
 <style lang="sass" scoped>

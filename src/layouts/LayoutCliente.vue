@@ -91,7 +91,7 @@ const route = useRoute()
 
 const { getSearchParam } = useUrlParams()
 const { getPedidoAtual } = usePedidosClientesStore()
-const { idPedido, sacola } = storeToRefs(usePedidosClientesStore())
+const { idPedido, sacola, hashCliente } = storeToRefs(usePedidosClientesStore())
 const { getCliente } = useUsuarioStore()
 const { getRestaurante } = useRestauranteStore()
 const { getCardapios } = useCardapioStore()
@@ -259,10 +259,14 @@ function handleClickModalSacola(id) {
 }
 
 onMounted(async () => {
+console.log('20bd710c-f05e-44d2-879f-836243824a1b')
   await getCliente()
-  const id = Number(Cookies.get('idPedido'))
+  const id = Number(Cookies.get('id_pedido'))
+  const hash = Cookies.get('cliente_nao_identificado')
+  console.log(id, hash)
   if (!id) return
   idPedido.value = id
+  hashCliente.value = hash
   await getPedidoAtual(id)
 })
 </script>

@@ -17,7 +17,7 @@
 
       <div class="flex justify-between items-center mt-6">
         <p class="text-neutral-75 text-paragraph-3">
-          {{ total_taxa_servico_no_pedido?.porcentagem }}% - Taxa de atendimento
+          +{{ total_taxa_servico_no_pedido?.porcentagem }}% - Taxa de atendimento
         </p>
         <p class="text-neutral-100 text-title-9 ml-2">
           <span class="text-neutral-75 text-paragraph-4">R$</span>

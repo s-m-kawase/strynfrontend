@@ -27,8 +27,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   async function getCliente() {
     try {
-      const { data } = await api.get(URLS.cliente)
-      setCliente(data.results[0])
+      const { data } = await api.get(`${URLS.clientes}usuario_logado/`)
+      setCliente(data)
       return usuarios
     } catch (e) {
       console.log(e)

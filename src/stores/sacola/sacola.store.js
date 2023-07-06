@@ -249,7 +249,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       if (item.multiplicador_item_pedido >= 10) {
         return
       }
-      const { data } = await api.patch(`${URLS.item_pedido}${item.id}`, {
+      const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
         multiplicador_item_pedido: item.multiplicador_item_pedido + 1,
       })
       getPedidoAtual(idPedido.value)
@@ -272,7 +272,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
       if (item.multiplicador_item_pedido <= 1) {
         return
       }
-      const { data } = await api.patch(`${URLS.item_pedido}${item.id}`, {
+      const { data } = await api.patch(`${URLS.item_pedido}${item.id}/`, {
         multiplicador_item_pedido: item.multiplicador_item_pedido - 1,
       })
       getPedidoAtual(idPedido.value)
