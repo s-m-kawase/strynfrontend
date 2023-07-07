@@ -32,18 +32,18 @@ import { encode } from 'utils/crypto'
 import { copyToClipboard } from 'quasar'
 import { NotifySucess } from 'boot/Notify'
 import { useCardapioStore } from 'stores/cardapio/cardapio.store'
+import {useRestauranteStore} from 'stores/restaurante/restaurante.store'
 import { storeToRefs } from 'pinia'
 
 const {getCardapios} = useCardapioStore()
-
-
 const {ultimoCardapio} = storeToRefs(useCardapioStore());
+const {setLinkRestaurante} = useRestauranteStore()
 
-const mesa_input = ref('')
+const base = window.location.origin
+
 
 
 const link = computed(() => {
-  const base = window.location.origin
   const restaurante = encode(ultimoCardapio.value?.restaurante)
   const cardapio = encode(ultimoCardapio.value?.id)
   return `${base}/cliente/${cardapio}/${restaurante}/cardapio`
@@ -68,9 +68,17 @@ async function activate() {
     document.querySelector('#qr-code')
   )
 }
+
+async function definirLink(){
+  const restaurante = encode(ultimoCardapio.value?.restaurante)
+  const cardapio = encode(ultimoCardapio.value?.id)
+  const linkBackend = `${base}/cliente/${cardapio}/${restaurante}`
+  await setLinkRestaurante(linkBackend)
+}
 onMounted (async () => {
   await getCardapios()
   await activate()
+  await definirLink()
   
 })
 </script>
