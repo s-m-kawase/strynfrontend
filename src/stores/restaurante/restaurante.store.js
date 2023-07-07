@@ -66,10 +66,27 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
     }
   }
 
+  async function setLinkRestaurante(link) {
+    try {
+      const { data } = await api.patch(
+        `${URLS.restaurante}${restaurante.value?.id}/`,
+        {
+          link_restaurante: link,
+        }
+      )
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao definir link do restaurante', e)
+      return e
+    }
+  }
+
   return {
     restaurante,
     getRestaurante,
     trocarFotoAvatar,
     trocarFotoCapa,
+    setLinkRestaurante
   }
 })

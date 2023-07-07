@@ -204,9 +204,7 @@ async function handleClickOpenFinancaViewModal(data_criacao) {
   NotifyError('Não há dados para essa data')
 }
 
-onMounted(async () => {
-  // setStatusVenda()
-})
+
 </script>
 
 <style lang="sass">

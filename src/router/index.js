@@ -25,7 +25,6 @@ export default route(function (/* { store, ssrContext } */) {
   })
 
   Router.beforeEach(async (to, from) => {
-    console.log(to)
     emitter.emit('loader', 'stop')
 
     const authStore = useAuthStore()
@@ -35,7 +34,6 @@ export default route(function (/* { store, ssrContext } */) {
 
     const isLogin = to.name === 'login'
     const goToLogin = { name: 'login', query: { redirect: to.fullPath } }
-    	console.log({to, from})
     // ta indo pra login passou logout na query
     if (isLogin && to.query.logout) return true
     // se ta no login e tem usuario

@@ -39,7 +39,6 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
-   
       if(Object.keys(cliente.value).length === 0 && !hashCliente.value) return
       try {
         isLoading.value = true

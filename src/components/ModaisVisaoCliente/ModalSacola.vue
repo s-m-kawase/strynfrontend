@@ -18,7 +18,7 @@
           @click:close="close()"
           @click:limpar="handleClickRemoverTodosPedidos"
         />
-
+       
         <SacolaResumo
           v-if="sacola?.itens_read?.length"
           @openModalPagamento="handleClickModalPagamento"

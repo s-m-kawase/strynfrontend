@@ -23,90 +23,23 @@
 </template>
 
 <script setup>
-import { ref, inject, computed, watch } from 'vue'
+import { ref, inject, computed, watch, onMounted } from 'vue'
 import OSelect from 'src/components/Select/OSelect.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 import { parse, format } from 'date-fns'
 
-const mesesCorreto = [
-  {
-    January: 'Janeiro',
-  },
-  {
-    February: 'Fevereiro',
-  },
-  {
-    March: 'Março',
-  },
-  {
-    April: 'Abril',
-  },
-  {
-    May: 'Maio',
-  },
-  {
-    June: 'Junho',
-  },
-  {
-    July: 'Julho',
-  },
-  {
-    August: 'Agosto',
-  },
-  {
-    September: 'Setembro',
-  },
-  {
-    October: 'Outubro',
-  },
-  {
-    November: 'Novembro',
-  },
-  {
-    December: 'Dezembro',
-  },
-]
 
 const emits = defineEmits(['update:mesAtual'])
 
 const meses = inject('meses')
 
+const mesesArr = inject('mesesArr')
 
-
-const mesesArr = computed(() => {
-  const placeholder = {
-    id: 0,
-    periodo: 'Selecione um período',
-    nome_correto: 'Selecione um período',
-  }
-  const mapMeses = meses.value.map((mes) => {
-    const regex = /([A-Za-z]+)(\d+)/;
-    const match = mes.to_char.match(regex);
-    let month;
-    let year;
-    if(match){
-      month = match[1];
-      year = match[2];
-      const mesCorreto = mesesCorreto.find((mes) => mes[month])
-      return {
-        id: crypto.randomUUID(),
-        periodo: mes.to_char,
-        nome_correto: `${mesCorreto[month]} - ${year}`
-      }
-    }
-    return {
-      id: crypto.randomUUID(),
-      periodo: mes.to_char,
-      nome_correto: mes.to_char
-    }
-  })
-
-  const arr = [placeholder, ...mapMeses]
-
-  return arr
-})
 
 const props = defineProps(['mesAtual'])
+
+
+
 </script>
 
 <style scoped lang="sass">
