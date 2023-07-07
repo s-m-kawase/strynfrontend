@@ -20,10 +20,11 @@
       </div>
     </base-card>
     <base-card>
-      <h3 class="text-title-7 text-neutral-80">Repasses para hoje</h3>
+      <h3 class="text-title-7 text-neutral-80">Quantidade de vendas</h3>
       <div class="info">
-        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
-          <span class="text-paragraph-5 text-neutral-75">R$ </span>15.500,30
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="quantidadeVendasDoMes">
+       {{quantidadeVendasDoMes}}
+        
         </p>
         <p
           class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
@@ -34,10 +35,10 @@
       </div>
     </base-card>
     <base-card>
-      <h3 class="text-title-7 text-neutral-80">Repasses agendados</h3>
+      <h3 class="text-title-7 text-neutral-80">Ticket médio indicador</h3>
       <div class="info">
-        <p class="text-title-10 text-neutral-100 mt-12" v-if="temRepasse">
-          <span class="text-paragraph-5 text-neutral-75">R$ </span>15.500,30
+        <p class="text-title-10 text-neutral-100 mt-12" v-if="ticketMedioIndicador">
+          <span class="text-paragraph-5 text-neutral-75">R$ </span>{{FMoney(ticketMedioIndicador)}}
         </p>
         <p
           class="text-neutral-75 text-paragraph-5 mt-12 max-w-[7.8125rem]"
@@ -61,6 +62,8 @@ import GLOBAL from 'src/utils/GLOBAL'
 const { FMoney } = GLOBAL
 const temRepasse = inject('temRepasse')
 const totalVendas = inject('totalVendas')
+const quantidadeVendasDoMes = inject('quantidadeVendasDoMes')
+const ticketMedioIndicador = inject('ticketMedioIndicador')
 </script>
 
 

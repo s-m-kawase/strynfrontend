@@ -27,11 +27,14 @@ const { getCardapios } = useCardapioStore()
 
 const { ultimoCardapio } = storeToRefs(useCardapioStore())
 
+const {getRestaurante } = useRestauranteStore()
+
 provide('ultimoCardapio', ultimoCardapio)
 
 
 onMounted(async () => {
-    getCardapios()
+  await getRestaurante()
+  await getCardapios()
 
 })
 

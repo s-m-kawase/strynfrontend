@@ -1,4 +1,5 @@
 <template>
+  
   <q-dialog
     transition-show="slide-left"
     transition-hide="slide-right"
@@ -19,10 +20,12 @@
           @click:limpar="handleClickRemoverTodosPedidos"
         />
         <q-form ref="form" @submit.prevent="submitAForm">
+
           <q-list
             v-if="sacola"
             class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
+
             <ItemSacola
               subtitle="Nº da sua mesa"
               :title="mesaSelecionada"
@@ -87,6 +90,7 @@
             bordered
             class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
           >
+
             <q-item clickable v-ripple class="flex flex-col !p-0">
               <q-item-section class="!ml-0">
                 <OButton
@@ -165,6 +169,8 @@ const route = useRouter()
 const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
 const formaPagamento = ref(null)
+
+
 
 // const mesaSelecionada = inject('mesaSelecionada')
 

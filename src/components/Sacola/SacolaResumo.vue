@@ -1,4 +1,5 @@
 <template>
+  
   <q-list class="bg-white border-b border-b-neutral-30 mt-64">
     <ItemLista
       v-for="item in sacola?.itens_read"
@@ -22,9 +23,11 @@
         <p class="text-primary-pure text-paragraph-3 !font-normal">
           Adicionar mais itens
         </p>
+        
       </q-item-section>
     </q-item>
     </router-link>
+    
 
   </q-list>
 

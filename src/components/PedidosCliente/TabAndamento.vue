@@ -17,7 +17,7 @@
       />
     </q-tabs>
 
-    <template v-if="pedidoAtual">
+    <template v-if="!isLoading && pedidoAtual">
       <CardStatusPedido
         class="mt-12"
         :horario_atualizacao="pedidoAtual.data_atualizacao"
@@ -80,7 +80,7 @@
       </div> -->
     </template>
     <NaoEncontrado
-      v-else
+      v-else-if="!isLoading && !pedidosEmAndamento.length"
       :icon="'icon-bag-shopping-cross-delete'"
       text="Não há pedidos em andamento!"
     />

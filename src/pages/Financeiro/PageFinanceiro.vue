@@ -9,8 +9,8 @@
           <VisaoGeralFinanceiro />
         </div>
         <div class="bg-white border-t border-neutral-30 pt-28 pb-24 px-24">
-          <LancamentosPeriodoFinanceiro />
-          <div class="mt-16" v-if="!temRepasse">
+          <LancamentosPeriodoFinanceiro v-if="false" />
+          <div class="mt-16" v-if="dadosTabela">
             <TabelaFinanceiro />
           </div>
         </div>
@@ -35,31 +35,43 @@ import TabelaFinanceiro from 'src/components/Financeiro/TabelaFinanceiro/TabelaF
 import ModalFinanceiro from 'src/components/Financeiro/ModalFinanceiro/ModalFinanceiro.vue'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { useFinanceiroStore } from 'src/stores/financeiro/financeiro.store'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import { useRoute } from 'vue-router'
 
 const { openFinancaViewModal } = useModalStore()
-const {getMeses, getTabelaFinanceiro, getTotalVendas} = useFinanceiroStore()
+const {getMeses, getTabelaFinanceiro, getTotalVendas, getQuantidadeDeVendasMes, getTicketMedioIndicativo} = useFinanceiroStore()
 const { position, modalFinancaViewIsOpen } = storeToRefs(useModalStore())
-const { temRepasse, meses , dadosTabela, mesAtual, totalVendas} = storeToRefs(useFinanceiroStore())
+const { temRepasse, meses , dadosTabela, mesAtual, totalVendas, quantidadeVendasDoMes, ticketMedioIndicador, mesesArr} = storeToRefs(useFinanceiroStore())
+const {restaurante} = storeToRefs(useRestauranteStore())
 
 
 
 provide('openFinancaViewModal', openFinancaViewModal)
 provide('temRepasse', temRepasse)
 provide('meses', meses)
+provide('mesesArr', mesesArr)
 provide('dadosTabela', dadosTabela)
 provide('mesAtual', mesAtual)
 provide('totalVendas', totalVendas)
+provide('quantidadeVendasDoMes', quantidadeVendasDoMes)
+provide('ticketMedioIndicador', ticketMedioIndicador)
+
 
 watch(
  () => mesAtual.value,
  (v) => {
   if(v.id === 0) {
     dadosTabela.value = []
-    totalVendas.value = 0 
+    totalVendas.value = 0
+    quantidadeVendasDoMes.value = 0
+    ticketMedioIndicador.value = 0
+    
     return
   }
   getTabelaFinanceiro(v.periodo)
   getTotalVendas(v.periodo)
+  getQuantidadeDeVendasMes(v.periodo)
+  getTicketMedioIndicativo(v.periodo, restaurante.value?.id)
 
  }
 
@@ -67,6 +79,7 @@ watch(
 
 
 onMounted(async () => {
+  mesAtual.value = mesesArr.value[0]
   await getMeses()
 
 })

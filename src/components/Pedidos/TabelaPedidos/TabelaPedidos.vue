@@ -52,7 +52,7 @@
               :class="colorClass(props.row.status_pedido)"
             >
               <template v-slot:content>
-                <p class="text-white"> {{ props.row.status_pedido }}</p>
+                <p>{{ props.row.status_pedido }}</p>
               </template>
             </o-badge>
           </div>
@@ -187,37 +187,28 @@ tr
 .q-table__bottom--nodata
   max-height: 4rem
 
-.Cancelado
-  border-color: rgba(var(--alert-error), 1)
-  background: transparent
-  color: rgba(var(--alert-error), 1)
-
-.Concluido
-  background: rgba(var(--alert-success), 1)
-  color: #fff
-
 
 .tr-status-aguardando-preparo
-  background-color: rgba(var(--cor-status-aguardando-preparo), 1)
-  color: #fff
+  background-color: rgba(var(--cor-status-aguardando-preparo), .1)
+  color: rgba(var(--cor-status-aguardando-preparo), 1)
 
 .tr-status-em-preparo
-  background-color: rgba(var(--cor-status-em-preparo), 1)
-  color: #fff
+  background-color: rgba(var(--cor-status-em-preparo), .1)
+  color: rgba(var(--cor-status-em-preparo), 1)
 
 .tr-aguardando-pagamento-mesa
-  background-color: rgba(var(--cor-aguardando-pagamento-mesa), 1)
-  color: #fff
+  background-color: rgba(var(--cor-aguardando-pagamento-mesa), .1)
+  color: rgba(var(--cor-aguardando-pagamento-mesa), 1)
 
 .tr-status-concluido
-  background-color: rgba(var(--cor-status-concluido), 1)
-  color: #fff
+  background-color: rgba(var(--cor-status-concluido), .1)
+  color: rgba(var(--cor-status-concluido), 1)
 
 .tr-status-cancelado
-  background-color: rgba(var(--cor-status-cancelado), 1)
-  color: #fff
+  background-color: rgba(var(--cor-status-cancelado), .1)
+  color: rgba(var(--cor-status-cancelado), 1)
 
 .tr-status-sacola
-  background-color: purple
-  color: #fff
+ background-color: rgba(230,230,230, 1)
+
 </style>
