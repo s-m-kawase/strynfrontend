@@ -39,7 +39,8 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
-      console.log(hashCliente.value, 'hash')
+   
+      if(Object.keys(cliente.value).length === 0 && !hashCliente.value) return
       try {
         isLoading.value = true
         const { data } = await api.get(
@@ -65,7 +66,9 @@ export const usePedidosClientesStore = defineStore(
     async function getSinglePedidoCliente(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${id}`)
+        const { data } = await api.get(`${URLS.pedidos}${
+          hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+        }`)
         setSinglePedidoCliente(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)

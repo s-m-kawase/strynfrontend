@@ -39,6 +39,7 @@ import ModalPedidoCliente from 'components/ModaisVisaoCliente/ModalPedidoCliente
 import useModal from 'src/composables/useModal'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 import { useRouter, useRoute } from 'vue-router'
 
@@ -48,8 +49,10 @@ import GLOBAL from 'src/utils/GLOBAL'
 const { URLSearch } = GLOBAL
 
 const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
-const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente } =
+const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente, hashCliente } =
   storeToRefs(usePedidosClientesStore())
+
+const {cliente} = storeToRefs(useUsuarioStore())
 
 console.log(URLSearch)
 
@@ -85,7 +88,6 @@ provide('pedidosCliente', {
 
 onMounted(async () => {
   await getPedidosCliente()
-
   const url = new URL(window.location.href)
   const tabInURL = url.searchParams.get('tab')
   if (route.params.tab || tabInURL) {
