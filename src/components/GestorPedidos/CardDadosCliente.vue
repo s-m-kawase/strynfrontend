@@ -5,7 +5,7 @@
     </div>
     <div class="card-cliente-content">
       <div class="flex items-center">
-        <h3 class="text-paragraph-1 text-neutral-100">{{ cliente?.nome_cliente }}</h3>
+        <h3 class="text-paragraph-1 text-neutral-100">{{cliente ? cliente?.nome_cliente : 'Anônimo' }}</h3>
         <span
           class="block text-primary-pure ml-12 text-paragraph-8"
           v-if="false"
@@ -14,7 +14,7 @@
 
       </div>
       <p class="text-paragraph-2 text-neutral-100 mt-8">
-        {{ cliente.celular }}
+        {{ cliente?.celular }}
       </p>
     </div>
   </q-card>
