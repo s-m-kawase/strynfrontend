@@ -1,7 +1,7 @@
 <template>
   <q-pull-to-refresh @refresh="refresh">
     <q-header
-      v-if="!isLoading"
+      v-if="!isLoading && restauranteAtual"
       reveal
       class="mobile-header bg-neutral-10 lg:max-w-[350px] lg:mx-auto"
     >

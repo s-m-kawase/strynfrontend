@@ -14,7 +14,7 @@
         <div class="col-1">
           <span class="text-neutral-75 text-caps-3 block">Nome</span>
           <p class="text-paragraph-1 text-neutral-100">
-            {{ pedido.cliente_read.cliente?.nome_cliente }}
+            {{pedido.cliente_read.cliente ? pedido.cliente_read.cliente?.nome_cliente : 'Anônimo' }}
           </p>
         </div>
         <div class="col-2">
@@ -53,10 +53,6 @@
       >
     </q-card-actions>
     <CardToDo :itens_pedido="pedido.itens_read" />
-    <!-- <template v-if="pedido.itens_read">
-
-      <CardToDo v-for="item in pedido.itens_read" :key="item.id" :item="item" />
-    </template> -->
   </q-card>
 </template>
 
