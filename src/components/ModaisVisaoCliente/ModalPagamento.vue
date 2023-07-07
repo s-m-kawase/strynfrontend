@@ -211,7 +211,7 @@ const mesas = ref([
 async function stripeSubmit() {
   try {
     const { data } = await api.get(
-      `${process.env.API_URL}pedido/${sacola.value.id}/create_checkout_session/`
+      `${process.env.API_URL}pedido/${sacola.value.id}/?hash=${sacola.value.hash_cliente}/create_checkout_session/`
     )
     stripe.value.redirectToCheckout({
       sessionId: data.session_id,
