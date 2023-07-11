@@ -22,7 +22,7 @@
       </CardCharts>
       <CardCharts title="Vendas do Mês">
         <VendasDoMes :vendasPorMes="dadosHome.vendasPorMes" v-if="dadosHome.vendasPorMes.length" />
-        <NotFound v-else />s
+        <NotFound v-else />
       </CardCharts>
     </div>
   </OCard>

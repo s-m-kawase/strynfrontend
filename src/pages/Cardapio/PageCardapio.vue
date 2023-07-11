@@ -101,10 +101,6 @@ import ModalCategoriaEdit from 'src/components/ModaisVisaoAdm/ModalCategoriaEdit
 import ModalComplemento from 'src/components/ModaisVisaoAdm/ModalComplemento.vue'
 import ModalGrupoComplemento from 'src/components/ModaisVisaoAdm/ModalGrupoComplemento.vue'
 import ModalConfirm from 'components/ModaisVisaoCliente/ModalConfirm.vue'
-import TabelaCardapio from 'src/components/Cardapio/TabelaCardapio/TabelaCardapio.vue'
-import OButtonTable from 'src/components/ButtonTable/OButtonTable.vue'
-import { api } from 'boot/axios'
-import OButton from 'components/Button/OButton.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
 

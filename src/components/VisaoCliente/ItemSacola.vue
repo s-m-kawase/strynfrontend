@@ -28,6 +28,7 @@
 <script setup>
 import OButton from 'src/components/Button/OButton.vue'
 
+
 const props = defineProps({
   id: [Number, String],
   subtitle: String,
