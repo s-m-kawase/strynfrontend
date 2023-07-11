@@ -322,6 +322,22 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     }
   }
 
+  async function alterarMesaPedido(idPedido, numeroMesa, hashCliente){
+    console.log(idPedido, numeroMesa, hashCliente, 'alterarMesaPedido')
+    try{
+      await api.patch(
+        `${URLS.pedidos}${idPedido}/?hash=${hashCliente}`,
+        {
+          numero_mesa: numeroMesa,
+        }
+      )
+    }
+    catch(err){
+      NotifyError('Erro ao alterar mesa.', err)
+      console.log(err)
+    }
+  }
+
   return {
     sacola,
     setSacola,
@@ -335,5 +351,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     validarCupom,
     removerCupomDoPedido,
     cupomObj,
+    alterarMesaPedido
   }
 })
