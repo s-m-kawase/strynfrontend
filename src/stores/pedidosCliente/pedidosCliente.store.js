@@ -157,6 +157,8 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
+
+
     function setPedidosCliente(value) {
       pedidosCliente.value = value
     }
@@ -262,7 +264,7 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual,
       editarMesaPedido,
       alterarStatusPedido,
-      hashCliente,
+      hashCliente
     }
   }
 )

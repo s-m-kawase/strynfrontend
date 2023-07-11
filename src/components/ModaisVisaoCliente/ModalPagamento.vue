@@ -1,5 +1,4 @@
 <template>
-  
   <q-dialog
     transition-show="slide-left"
     transition-hide="slide-right"
@@ -20,12 +19,10 @@
           @click:limpar="handleClickRemoverTodosPedidos"
         />
         <q-form ref="form" @submit.prevent="submitAForm">
-
           <q-list
             v-if="sacola"
             class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
-
             <ItemSacola
               subtitle="Nº da sua mesa"
               :title="mesaSelecionada"
@@ -33,12 +30,7 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            <ItemSacola
-              v-if="sacola.restaurante_read"
-              subtitle="Tempo estimado"
-              :title="sacola?.restaurante_read?.tempo_estimado_read[0]?.tempo"
-              :showIcon="true"
-            />
+
             <CardResumoValores
               :subtotal="sacola.subtotal"
               :total_taxa_servico_no_pedido="
@@ -90,7 +82,6 @@
             bordered
             class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
           >
-
             <q-item clickable v-ripple class="flex flex-col !p-0">
               <q-item-section class="!ml-0">
                 <OButton
@@ -159,8 +150,13 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import AreaCupom from 'components/Pagamento/AreaCupom.vue'
-import { Cookies } from 'quasar'
+import { NotifyError } from 'boot/Notify'
+
+import { Cookies, useQuasar } from 'quasar'
+import ModalNumMesa from './ModalNumMesa.vue'
 const { removerPedidoAtual } = useSacolaStore()
+
+const $q = useQuasar()
 
 const cupom = ref('')
 
@@ -170,13 +166,11 @@ const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
 const formaPagamento = ref(null)
 
-
-
 // const mesaSelecionada = inject('mesaSelecionada')
 
-const {getPedidoAtual} = usePedidosClientesStore()
+const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom, removerCupomDoPedido } = useSacolaStore()
+const { validarCupom, removerCupomDoPedido, alterarMesaPedido } = useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 
 const props = defineProps({
@@ -211,12 +205,19 @@ const mesas = ref([
 async function stripeSubmit() {
   try {
     const { data } = await api.get(
-      `${process.env.API_URL}pedido/${sacola.value.id}/${sacola.value.hash_cliente ? `create_checkout_session/?hash=${sacola.value.hash_cliente}/` : 'create_checkout_session/'}`
+      `${process.env.API_URL}pedido/${sacola.value.id}/${
+        sacola.value.hash_cliente
+          ? `create_checkout_session/?hash=${sacola.value.hash_cliente}/`
+          : 'create_checkout_session/'
+      }`
     )
-    stripe.value.redirectToCheckout({
+    await alterarMesaPedido(sacola.value.id, mesaSelecionada.value, sacola.value.hash_cliente)
+    await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
     })
+    
   } catch (error) {
+    NotifyError('Erro ao criar sessão de pagamento', error)
     console.log(error)
   }
 }
@@ -233,16 +234,20 @@ async function redirectToAndamentoTab() {
 
 async function submitPagamentoNaMesa() {
   try {
-    await api.patch(`pedido/${sacola.value.id}/?hash=${sacola.value.hash_cliente}`, {
-      numero_mesa: mesaSelecionada.value,
-      status_pedido: 'Aguardando Pagamento Mesa',
-    })
+    const { data } = await api.patch(
+      `pedido/${sacola.value.id}/?hash=${sacola.value.hash_cliente}`,
+      {
+        numero_mesa: mesaSelecionada.value,
+        status_pedido: 'Aguardando Pagamento Mesa',
+      }
+    )
     await api.get(`pedido/${idPedido.value}/criar_pagamento_na_mesa/`)
     await props.close()
     await redirectToAndamentoTab()
     sacola.value = null
     idPedido.value = null
   } catch (error) {
+    NotifyError('Erro ao criar sessão de pagamento na mesa', error)
     console.log(error)
   }
 }
@@ -294,7 +299,26 @@ provide('sacola', sacola)
 setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
 
 function handleClickModalMesa() {
-  openModalSelecaoMesa()
+  // openModalSelecaoMesa()
+  $q.dialog({
+    title: 'Digite o número da mesa',
+    message: 'Por favor informe um nº entre 0 e 100.',
+    prompt: {
+      model: mesaSelecionada,
+      type: 'number',
+      min: 1,
+      max: 100,
+      step: 2,
+    },
+    cancel: true,
+    persistent: true,
+  })
+    // .onOk(async () => {
+    //   handleClickRemoveCategory(id)
+    // })
+    .onCancel(async () => {
+      mesaSelecionada.value = null
+    })
 }
 
 function handleClickFormaPagamento() {
@@ -325,7 +349,6 @@ onMounted(async () => {
   stripe.value = await stripePromise
   console.log(stripe.value)
 })
-
 
 function refresh(done) {
   setTimeout(() => {
