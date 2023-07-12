@@ -44,6 +44,9 @@ export const useAuthStore = defineStore('auth', () => {
       REFRESH_TOKEN &&
         Cookies.set('NDT_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
+      if(Cookies.get('cliente_nao_identificado')){
+        Cookies.remove('cliente_nao_identificado')
+      }
 
       return true
     } catch (e) {

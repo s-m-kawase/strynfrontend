@@ -25,7 +25,7 @@
           >
             <ItemSacola
               subtitle="Nº da sua mesa"
-              :title="mesaSelecionada"
+              :title="mesaSelecionada ? mesaSelecionada : '-'"
               :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'"
               :showIcon="false"
               @click:open="handleClickModalMesa"
@@ -89,7 +89,7 @@
                   primary
                   type="button"
                   class="w-full"
-                  v-if="!mesaSelecionada"
+                  v-if="!mesaSelecionada && ultimoCardapio.restaurante_read.num_obrigatorio"
                   @click="handleClickModalMesa"
                 >
                   <span class="text-paragraph-3 !font-normal">
@@ -138,6 +138,7 @@
 import { ref, onMounted, inject, provide } from 'vue'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
+import {useHomeClienteStore} from 'stores/homeCliente/homeCliente.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
@@ -166,12 +167,12 @@ const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
 const formaPagamento = ref(null)
 
-// const mesaSelecionada = inject('mesaSelecionada')
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
 const { validarCupom, removerCupomDoPedido, alterarMesaPedido } = useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
+const {ultimoCardapio} = storeToRefs(useHomeClienteStore())
 
 const props = defineProps({
   /**

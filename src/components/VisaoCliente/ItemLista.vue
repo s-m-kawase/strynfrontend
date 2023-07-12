@@ -1,5 +1,10 @@
 <template>
-  <q-item clickable v-ripple class="item-container border-b border-neutral-30"  @click="(e) => $emit('click:open', id, id_item_cardapio,e)">
+  <q-item
+    clickable
+    v-ripple
+    class="item-container border-b border-neutral-30"
+    @click="(e) => $emit('click:open', id, id_item_cardapio, e)"
+  >
     <q-avatar rounded class="w-[64px] h-[64px] overflow-hidden">
       <img :src="foto" class="w-full h-full object-cover" />
     </q-avatar>
@@ -9,9 +14,25 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <q-btn class="border border-neutral-30 rounded-md p-6 botao-editar"  @click="(e) => $emit('click:open', id, id_item_cardapio,e)">
-          <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
-        </q-btn>
+        <div class="actions">
+
+          <q-btn
+            color="neutral-30"
+            outline
+            class="rounded-md p-6 botao-editar mr-8"
+            @click="(e) => $emit('click:open', id, id_item_cardapio, e)"
+          >
+            <q-icon size="20px" name="svguse:/icons.svg#icon-editar"></q-icon>
+          </q-btn>
+          <q-btn
+            color="neutral-30"
+            outline
+            class="rounded-md p-6 botao-remover"
+            @click="(e) => $emit('remover_item', id, id_item_cardapio, e)"
+          >
+            <q-icon size="20px" name="delete" color="primary"> </q-icon>
+          </q-btn>
+        </div>
       </div>
       <template v-if="complementos">
         <p
@@ -21,11 +42,9 @@
         >
           {{ quantidade }}x {{ complemento }}
         </p>
-        <p
-          class="text-paragraph-3 text-neutral-75 mt-8" v-if="observacao">
+        <p class="text-paragraph-3 text-neutral-75 mt-8" v-if="observacao">
           Obs: {{ observacao }}
         </p>
-
       </template>
 
       <div class="flex justify-between items-end mt-12">
@@ -38,7 +57,7 @@
           :quantidade="quantidade"
           @increment="$emit('increment')"
           @decrement="$emit('decrement')"
-          @remover_item="$emit('remover_item')"
+      
         />
       </div>
     </q-item-section>
@@ -63,19 +82,20 @@ const props = defineProps({
   observacao: String,
 })
 
-const emit = defineEmits(['increment', 'decrement', 'remover_item', 'click:open'])
+const emit = defineEmits([
+  'increment',
+  'decrement',
+  'remover_item',
+  'click:open',
+])
 
 const complementosFiltrados = computed(() => {
   const complementosPorId = props.complementos.reduce((acc, complemento) => {
-    acc[complemento.id] = complemento;
-    return acc;
-  }, {});
-;
-  return Object.values(complementosPorId);
-});
-
-
-
+    acc[complemento.id] = complemento
+    return acc
+  }, {})
+  return Object.values(complementosPorId)
+})
 </script>
 
 <style lang="sass" scoped>
