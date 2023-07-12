@@ -3,12 +3,12 @@
     class="counter-wrapper border border-neutral-30"
     :class="{ 'shadow-lg': shadow }"
   >
-  <OButton size="sm" tertiary class="!py-0 px-20" @click.stop="$emit('decrement')" v-if="quantidade > 1">
-      <q-icon size="20px" name="remove"> </q-icon>
+  <OButton size="sm" tertiary class="!py-0 px-20" @click.stop="$emit('decrement')" :disable="quantidade <= 1">
+      <q-icon size="20px" name="remove" > </q-icon>
     </OButton>
-    <OButton v-else size="sm" tertiary class="!py-0 px-20" @click="$emit('remover_item')">
+    <!-- <OButton v-else size="sm" tertiary class="!py-0 px-20" @click="$emit('remover_item')">
       <q-icon size="20px" name="delete"> </q-icon>
-    </OButton>
+    </OButton> -->
     <p class="input-quantidade text-neutral-100 flex justify-center items-center w-full">{{ quantidade }}</p>
 
     <OButton size="sm" tertiary class="!py-0 px-20" @click.stop="$emit('increment')">
@@ -33,7 +33,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['increment', 'decrement, remover_item'])
+const emit = defineEmits(['increment', 'decrement'])
 
 // // const quantidadeItems = ref(1)
 // const incrementItem = () => {
