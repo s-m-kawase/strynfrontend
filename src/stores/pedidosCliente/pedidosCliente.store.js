@@ -49,7 +49,7 @@ export const usePedidosClientesStore = defineStore(
               : '?page_size=999/?loading'
           }`
         )
-        console.log(data)
+
         setPedidosCliente(data.results)
       } catch (err) {
         return err
@@ -90,7 +90,6 @@ export const usePedidosClientesStore = defineStore(
             hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
           }`
         )
-        console.log(data, 'data')
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -168,7 +167,6 @@ export const usePedidosClientesStore = defineStore(
     }
 
     function setPedidoAtual(value) {
-      console.log(value, 'pedido atual')
       if (value.status_pedido === 'Sacola') {
         pedidoAtual.value = value
         idPedido.value = value.id
