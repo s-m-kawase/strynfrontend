@@ -27,6 +27,7 @@
         </q-breadcrumbs>
         <q-space></q-space>
         <div class="flex gap-8 items-center" style="--neutral-100: var(--white)">
+         
           <OButton
             class="text-neutral-10 w-32 h-32 !p-0"
             tertiary
@@ -43,6 +44,7 @@
             </q-avatar>
             <BaseHeaderMenu></BaseHeaderMenu>
         </OButton>
+        
         </div>
       </template>
 

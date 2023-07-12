@@ -5,10 +5,10 @@
     </p> -->
     <q-separator />
     <q-list padding class="select-none min-w-[200px]">
-      <q-item tag="label">
+      <q-item tag="label" @click="logout">
         <q-item-section avatar class="flex items-center flex-row">
           <!-- <q-toggle v-model="darkMode"></q-toggle> -->
-          <p class="text-paragraph-5" @click="logout">Sair</p>
+          <p class="text-paragraph-5" >Sair</p>
         </q-item-section>
         <!-- <q-item-section avatar class="">
           <q-icon name="logout"></q-icon>

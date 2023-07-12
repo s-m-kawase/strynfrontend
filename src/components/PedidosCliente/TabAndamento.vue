@@ -88,7 +88,7 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, computed, watch, onUnmounted } from 'vue'
+import { ref, inject, onMounted, computed, watch} from 'vue'
 import { useRoute } from 'vue-router'
 import { addMinutes, format } from 'date-fns'
 import OButton from 'src/components/Button/OButton.vue'
@@ -99,6 +99,7 @@ import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { id } from 'date-fns/locale'
 
 const tab = ref('pedido-1')
 const pedidoAtual = ref(null)
@@ -118,6 +119,7 @@ async function handleClickTabPedido(idPedido) {
   pedidoAtual.value = pedidosCliente.value.find(
     (pedido) => pedido.id === idPedido
   )
+  console.log(idPedido)
 }
 
 const pedidosEmAndamento = computed(() => {
@@ -172,9 +174,20 @@ const atualizarPedidos = async () => {
 }
 
 
+watch(
+ () => pedidosEmAndamento.value,
+ (v) => {
+  handleClickTabPedido(v[0]?.id)
+ },
+  { immediate: true }
+
+)
+
+
 
 onMounted(async () => {
   await getPedidosCliente()
+
   if (pedidosEmAndamento.value.length > 0) {
     pedidoAtual.value = pedidosEmAndamento.value[0]
     setTempoEstimado()
