@@ -72,6 +72,7 @@ async function activate() {
 async function definirLink(){
   const restaurante = encode(ultimoCardapio.value?.restaurante)
   const cardapio = encode(ultimoCardapio.value?.id)
+  console.log(base)
   const linkBackend = `${base}/cliente/${cardapio}/${restaurante}`
   await setLinkRestaurante(linkBackend)
 }
