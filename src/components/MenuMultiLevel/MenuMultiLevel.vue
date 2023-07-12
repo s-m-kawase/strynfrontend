@@ -22,7 +22,7 @@
           :showHeader="showHeader"
         >
           <q-item-section v-if="Nv0.icon" avatar class="min-w-32 pl-10">
-            <q-icon size="24px" :name="Nv0.icon"></q-icon>
+            <q-icon size="24px" color="primary" :name="Nv0.icon"></q-icon>
           </q-item-section>
 
           <q-item-section class="Nv0-text">
