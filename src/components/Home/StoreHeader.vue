@@ -40,10 +40,13 @@
               />
             </div>
           </q-avatar>
-
-          <h1 class="ml-12 text-title-2 text-neutral-100 !font-light z-10">
+          <div class="flex items-center">
+            <h1 class="ml-12 text-title-2 text-neutral-100 !font-light z-10" >
             {{ restaurante?.nome ? restaurante.nome : '-' }}
           </h1>
+          <!-- <q-icon class="ml-12" size="24px" name="svguse:/icons.svg#icon-editar"></q-icon> -->
+          </div>
+         
         </div>
       </div>
     </div>
