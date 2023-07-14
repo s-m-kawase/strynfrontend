@@ -89,7 +89,7 @@
                   primary
                   type="button"
                   class="w-full"
-                  v-if="!mesaSelecionada && ultimoCardapio.restaurante_read.num_obrigatorio"
+                  v-if="!mesaSelecionada && ultimoCardapio?.restaurante_read.num_obrigatorio"
                   @click="handleClickModalMesa"
                 >
                   <span class="text-paragraph-3 !font-normal">

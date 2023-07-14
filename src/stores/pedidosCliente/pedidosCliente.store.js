@@ -39,7 +39,6 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
-      if(Object.keys(cliente.value).length === 0 && !hashCliente.value) return
       try {
         isLoading.value = true
         const { data } = await api.get(
@@ -65,9 +64,11 @@ export const usePedidosClientesStore = defineStore(
     async function getSinglePedidoCliente(id) {
       try {
         isLoading.value = true
-        const { data } = await api.get(`${URLS.pedidos}${
-          hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
-        }`)
+        const { data } = await api.get(
+          `${URLS.pedidos}${
+            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+          }`
+        )
         setSinglePedidoCliente(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -115,20 +116,17 @@ export const usePedidosClientesStore = defineStore(
             cliente_nao_identificado.cliente
           )
           hashCliente.value = cliente_nao_identificado.cliente
-        } 
+        }
         const { data } = await api.post(URLS.pedidos, {
           restaurante: idRestaurante.value,
           cliente: clienteLogado.cliente,
           status_pedido: 'Sacola',
           cliente_identificado: !!clienteLogado.cliente,
-          hash_cliente: !clienteLogado.cliente
-            ? hashCliente.value
-            : null,
+          hash_cliente: !clienteLogado.cliente ? hashCliente.value : null,
         })
         if (data) {
           idPedido.value = data.id
           saveCookie('id_pedido', idPedido.value)
-
         }
       } catch (err) {
         NotifyError('Erro ao criar pedido.', err)
@@ -156,8 +154,6 @@ export const usePedidosClientesStore = defineStore(
       }
     }
 
-
-
     function setPedidosCliente(value) {
       pedidosCliente.value = value
     }
@@ -172,7 +168,8 @@ export const usePedidosClientesStore = defineStore(
         idPedido.value = value.id
         Cookies.get('id_pedido') !== idPedido.value &&
           saveCookie('id_pedido', idPedido.value)
-        Cookies.get('cliente_nao_identificado') !== value.hash_cliente && saveCookie('cliente_nao_identificado', value.hash_cliente)
+        Cookies.get('cliente_nao_identificado') !== value.hash_cliente &&
+          saveCookie('cliente_nao_identificado', value.hash_cliente)
         return
       }
       pedidoAtual.value = null
@@ -229,11 +226,14 @@ export const usePedidosClientesStore = defineStore(
     async function alterarStatusPedido(id, status) {
       try {
         isLoading.value = true
-        const { data } = await api.patch(`${URLS.pedidos}${
-          hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
-        }`, {
-          status_pedido: status,
-        })
+        const { data } = await api.patch(
+          `${URLS.pedidos}${
+            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+          }`,
+          {
+            status_pedido: status,
+          }
+        )
         if (data) {
           if (status === 'Cancelado') {
             await reembolsarPedido(id)
@@ -262,7 +262,7 @@ export const usePedidosClientesStore = defineStore(
       pedidoAtual,
       editarMesaPedido,
       alterarStatusPedido,
-      hashCliente
+      hashCliente,
     }
   }
 )

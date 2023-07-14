@@ -40,6 +40,8 @@ import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.st
 
 const { modalPedidoCliente } = inject('modalPedidoCliente')
 
+const { getPedidosCliente} = usePedidosClientesStore()
+
 const props = defineProps({
   pedidosCliente: {
     type: Array,
@@ -71,6 +73,9 @@ async function handleModalPedidoCliente(id) {
 const temHistoricoPedidos = computed(() => {
   return Object.keys(props.pedidosPorMes).length > 0
 })
+
+
+
 </script>
 
 <style lang="scss" scoped></style>
