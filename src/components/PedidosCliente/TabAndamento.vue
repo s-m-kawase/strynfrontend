@@ -110,6 +110,8 @@ const interval = 5000
 
 const timer = ref(null)
 
+const route = useRoute()
+
 const { alterarStatusPedido } = usePedidosClientesStore()
 
 const { isLoading, getPedidosCliente, pedidosCliente } =
@@ -183,6 +185,14 @@ watch(
 
 )
 
+watch(
+ () => route.params ,
+ (v) => {
+
+  console.log(v)
+ }
+
+)
 
 
 onMounted(async () => {
@@ -190,7 +200,9 @@ onMounted(async () => {
 
   if (pedidosEmAndamento.value.length > 0) {
     pedidoAtual.value = pedidosEmAndamento.value[0]
+    
     setTempoEstimado()
+
   }
 
 })

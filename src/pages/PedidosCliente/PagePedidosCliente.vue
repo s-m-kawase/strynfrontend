@@ -92,6 +92,9 @@ onMounted(async () => {
   const tabInURL = url.searchParams.get('tab')
   if (route.params.tab || tabInURL) {
     tab.value = 'andamento'
+    await getPedidosCliente()
+
+    
   }
 })
 
