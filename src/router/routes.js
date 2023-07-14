@@ -16,6 +16,7 @@ import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
 import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
 import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
+import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
 import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
 
@@ -210,6 +211,7 @@ const routes = [
     component: PageLogin,
     meta: { transition: 'slide-right', public: true },
   },
+
 
   {
     path: '/design-system',

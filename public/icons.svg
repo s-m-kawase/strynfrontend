@@ -803,6 +803,13 @@
 <path fill="none" stroke="#d2af00" style="stroke: var(--color2, #d2af00)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M14.667 22c0 3.314-2.686 6-6 6s-6-2.686-6-6c0-3.314 2.686-6 6-6s6 2.686 6 6z"></path>
 </symbol>
 
+<symbol id="icon-usen-enter-login" viewBox="0 0 32 32">
+<path fill="none" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M4 18.667l2.667-2.667-2.667-2.667"></path>
+<path fill="none" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M19.333 12.667c0 1.841-1.492 3.333-3.333 3.333s-3.333-1.492-3.333-3.333c0-1.841 1.492-3.333 3.333-3.333s3.333 1.492 3.333 3.333z"></path>
+<path fill="none" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M10 21.333c0.529-1.214 1.727-1.999 3.052-2h5.896c1.324 0.001 2.523 0.786 3.052 2"></path>
+<path fill="none" stroke="#37f" style="stroke: var(--color1, #37f)" stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.3333" d="M5.245 22.666c2.979 4.813 8.791 7.066 14.236 5.517s9.201-6.523 9.201-12.183c0-5.661-3.756-10.635-9.201-12.183s-11.256 0.703-14.236 5.517"></path>
+</symbol>
+
 
 
 </svg>
