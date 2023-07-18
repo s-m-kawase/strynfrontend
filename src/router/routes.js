@@ -173,25 +173,31 @@ const routes = [
         },
       },
 
-      // {
-      //   path: '/perfil',
-      //   name: 'pefil',
-      //   component: PagePerfilCliente,
-      //   meta: {
-      //     breadcrumbs: [{ label: '', name: 'Perfil' }],
-      //     title: 'Perfil',
-      //   },
-      //   children: [
-      //     {
-      //       path: '/perfil/meus-dados',
-      //       name: 'meus-dados',
-      //       component: PagePerfilCliente,
-      //       meta: {
-      //         title: 'Meus Dados',
-      //       },
-      //     },
-      //   ],
-      // },
+      {
+        path: 'perfil',
+        name: 'pefil-cliente',
+        component: PagePerfilCliente,
+        meta: {
+          breadcrumbs: [{ label: '', name: 'Perfil' }],
+          title: 'Perfil',
+        },
+        children: [
+          {
+            path: 'perfil/meus-dados',
+            name: 'meus-dados',
+            component: PagePerfilCliente,
+            meta: {
+              title: 'Meus Dados',
+            },
+            props: (route) => {
+              return {
+                cardapio: Number(route.params.cardapio),
+                restaurante: Number(route.params.restaurante),
+              }
+            },
+          },
+        ],
+      },
     ],
   },
 
@@ -211,7 +217,12 @@ const routes = [
     component: PageLogin,
     meta: { transition: 'slide-right', public: true },
   },
-
+  {
+    path: '/cliente',
+    name: 'cliente',
+    component: PageClienteLogin,
+    meta: { transition: 'slide-right', public: true },
+  },
 
   {
     path: '/design-system',

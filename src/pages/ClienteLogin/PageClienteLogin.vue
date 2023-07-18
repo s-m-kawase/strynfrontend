@@ -1,59 +1,86 @@
 <template>
-  <q-layout class="grid place-items-center">
+  <q-layout class="grid min-h-screen">
     <div
       class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
     >
       <div class="img-wrapper relative overflow-hidden">
         <img class="w-full h-full object-cover" :src="imageLogin" />
       </div>
-      <div class="bg-white px-20 py-[1.375rem]">
+      <div class="bg-white px-20 py-[1.375rem] flex flex-col justify-center">
         <div class="login-header">
-          <div>
-            <q-icon  name="svguse:/icons.svg#icon-usen-enter-login">
-
-</q-icon>
+          <div
+            class="bg-primary-pure-10 w-32 h-32 grid place-items-center rounded-md"
+          >
+            <q-icon
+              name="svguse:/icons.svg#icon-usen-enter-login"
+              size="24px"
+            />
           </div>
-         
-          <h3 class="text-title-11 text-neutral-100 !font-medium">
+
+          <h3 class="text-title-11 text-neutral-100 !font-light mt-24">
             Faça login ou crie em sua conta
           </h3>
-          <OButton
-        :loading="load"
-        size="lg"
-        type="submit"
-        primary
-        class="w-full mt-40"
-        >Entrar na conta</OButton
-      >
         </div>
+
+        <OButton
+          :loading="load"
+          size="lg"
+          type="submit"
+          primary
+          class="w-full mt-24"
+          @click="handleTypeLogin('register')"
+          >Criar uma conta</OButton
+        >
+        <OButton
+          :loading="load"
+          size="lg"
+          type="submit"
+          secondary
+          class="w-full mt-16"
+          @click="handleTypeLogin('login')"
+          >Entrar</OButton
+        >
       </div>
     </div>
   </q-layout>
+  <ModalLogin
+    :state="stateModalLogin"
+    :open="openModalLogin"
+    :close="closeModalLogin"
+    @handleTypeLogin="handleTypeLogin"
+  />
+  <ModalRegister
+    :state="stateModalRegister"
+    :open="openModalRegister"
+    :close="closeModalRegister"
+    @handleTypeLogin="handleTypeLogin"
+  />
 </template>
 
 <script setup>
 import axios from 'axios'
-import { onMounted, ref, watch, nextTick } from 'vue'
+import { onMounted, ref, watch, nextTick, provide } from 'vue'
 import { useRouter } from 'vue-router'
 import { api } from 'src/boot/axios'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
+import useModal from 'src/composables/useModal'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
 import imageLogin from 'src/assets/img/bg-login.png'
+import ModalLogin from 'components/ModaisVisaoCliente/ModalLogin.vue'
+import ModalRegister from 'components/ModaisVisaoCliente/ModalRegister.vue'
 import gsap from 'gsap/dist/gsap'
+
 const { getUser } = useUserStore()
 
 const form = ref(null)
 const type = ref('password')
-const login = ref(null)
 const router = useRouter()
 const email = ref(null)
-const senha = ref(null)
 const formType = ref('login')
 const load = ref(false)
-const permanecerConectado = ref(true)
 const dev = process.env.development
 
 console.log(dev)
@@ -62,6 +89,17 @@ const typeLogin = ref('login')
 
 const handleTypeLogin = (type) => {
   typeLogin.value = type
+  if (type === 'login') {
+    if(stateModalRegister.value.open) {
+      closeModalRegister()
+    }
+    openModalLogin()
+  } else if (type === 'register') {
+    if(stateModalLogin.value.open) {
+      closeModalLogin()
+    }
+    openModalRegister()
+  }
 }
 
 const animationForm = () => {
@@ -96,23 +134,43 @@ watch(formType, async () => {
   animationForm()
 })
 
-onMounted(() => {
-  form.value.focus()
-  animationForm()
+const {
+  state: stateModalLogin,
+  open: openModalLogin,
+  close: closeModalLogin,
+  setState: setStateModalLogin,
+} = useModal()
+
+const {
+  state: stateModalRegister,
+  open: openModalRegister,
+  close: closeModalRegister,
+  setState: setStateModalRegister,
+} = useModal()
+
+provide('ModalLogin', {
+  ModalLogin: {
+    state: stateModalLogin,
+    open: openModalLogin,
+    close: closeModalLogin,
+    setState: setStateModalLogin,
+  },
 })
 
-async function onSubmit() {
-  load.value = true
-  const authStore = useAuthStore()
-  const logged = await authStore.login(data.value.login, data.value.senha)
-  if (logged) {
-    getUser()
-    router.push({ name: 'admin' })
-  }
+provide('ModalRegister', {
+  ModalRegister: {
+    state: stateModalRegister,
+    open: openModalRegister,
+    close: closeModalRegister,
+    setState: setStateModalRegister,
+  },
+})
 
-  // else form.value.isInvalid()
-  load.value = false
-}
+
 </script>
 
-<style lang="sass"></style>
+<style lang="sass" scoped>
+
+.login-container
+  grid-template-rows: repeat(2, 50vh)
+</style>

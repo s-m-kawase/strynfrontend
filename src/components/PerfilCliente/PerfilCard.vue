@@ -1,12 +1,20 @@
 <template>
   <q-card class="card-profile" clickable v-ripple>
     <q-card-section class="p-0 flex items-center">
-      <q-avatar size="80px">
+      <q-avatar size="80px" v-if="false">
         <img src="https://cdn.quasar.dev/img/avatar.png" />
       </q-avatar>
-      <div class="text ml-12">
+      <q-avatar size="80px" color="secondary">
+        <q-icon size="1.5rem" name="svguse:/icons.svg#icon-user" style="--color1: rgba(var(--primary-pure))" ></q-icon>
+      </q-avatar>
+      <div class="text ml-12" v-if="false">
         <h3 class="text-paragraph-2 text-neutral-100">Andrei Muniz</h3>
         <p class="text-primary-pure mt-12">Alterar foto de perfil</p>
+      </div>
+      <div class="text ml-24">
+        <router-link to="/cliente" class="text-paragraph-8 text-primary-pure">
+          Entre ou cadastrar
+        </router-link>
       </div>
     </q-card-section>
   </q-card>

@@ -30,6 +30,36 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
+            <q-item
+              class="border border-neutral-30 bg-white"
+            >
+              <q-item-section>
+                <p class="text-neutral-75 text-paragraph-4">Nome</p>
+                <o-input
+                  class="mt-4"
+                  size="md"
+                  type="text"
+                  name="name"
+                  color="primary"
+                  v-model="nome"
+                />
+              </q-item-section>
+            </q-item>
+            <q-item
+              class="border border-neutral-30 bg-white"
+            >
+              <q-item-section>
+                <p class="text-neutral-75 text-paragraph-4">Telefone</p>
+                <o-input
+                  class="mt-4"
+                  size="md"
+                  type="text"
+                  name="telefone"
+                  color="primary"
+                  v-model="telefone"
+                />
+              </q-item-section>
+            </q-item>
 
             <CardResumoValores
               :subtotal="sacola.subtotal"
@@ -89,7 +119,10 @@
                   primary
                   type="button"
                   class="w-full"
-                  v-if="!mesaSelecionada && ultimoCardapio?.restaurante_read.num_obrigatorio"
+                  v-if="
+                    !mesaSelecionada &&
+                    ultimoCardapio?.restaurante_read.num_obrigatorio
+                  "
                   @click="handleClickModalMesa"
                 >
                   <span class="text-paragraph-3 !font-normal">
@@ -138,7 +171,7 @@
 import { ref, onMounted, inject, provide } from 'vue'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
-import {useHomeClienteStore} from 'stores/homeCliente/homeCliente.store'
+import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
@@ -152,6 +185,7 @@ import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamen
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import AreaCupom from 'components/Pagamento/AreaCupom.vue'
 import { NotifyError } from 'boot/Notify'
+import OInput from 'src/components/Input/OInput.vue'
 
 import { Cookies, useQuasar } from 'quasar'
 import ModalNumMesa from './ModalNumMesa.vue'
@@ -167,12 +201,12 @@ const stripePromise = loadStripe(process.env.STRIPE_PUBLIC_KEY)
 const stripe = ref(null)
 const formaPagamento = ref(null)
 
-
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom, removerCupomDoPedido, alterarMesaPedido } = useSacolaStore()
+const { validarCupom, removerCupomDoPedido, alterarMesaPedido } =
+  useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
-const {ultimoCardapio} = storeToRefs(useHomeClienteStore())
+const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
 
 const props = defineProps({
   /**
@@ -203,6 +237,10 @@ const mesas = ref([
   },
 ])
 
+const nome = ref('')
+
+const telefone = ref('')
+
 async function stripeSubmit() {
   try {
     const { data } = await api.get(
@@ -212,11 +250,14 @@ async function stripeSubmit() {
           : 'create_checkout_session/'
       }`
     )
-    await alterarMesaPedido(sacola.value.id, mesaSelecionada.value, sacola.value.hash_cliente)
+    await alterarMesaPedido(
+      sacola.value.id,
+      mesaSelecionada.value,
+      sacola.value.hash_cliente
+    )
     await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
     })
-    
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento', error)
     console.log(error)

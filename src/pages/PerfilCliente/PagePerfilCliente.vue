@@ -5,18 +5,7 @@
       <div class="p-20">
         <PerfilCard />
         <q-list class="mt-12">
-          <ItemMenuPerfil
-            nome_menu="Notificações"
-            descricao_menu="Minha central de notificações"
-            @click="handleNotificacoes"
-          />
-          <ItemMenuPerfil
-            class="mt-6"
-            icon="icon-credit-cards"
-            nome_menu="Histórico de transação"
-            descricao_menu="Meu histórico de compras"
-            @click="handleClickModalHistorico"
-          />
+
           <ItemMenuPerfil
             class="mt-6"
             icon="icon-Documents"
