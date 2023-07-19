@@ -13,50 +13,83 @@
     <q-layout view="hHh lpr lFf" style="background-color: #fff">
       <HeaderMobile title="Cadastro" @click:close="close()" />
       <div class="mt-[84px] px-20">
-        <q-form
-          ref="form"
-          
-          @submit="onSubmit"
-          class="form-login"
-        >
-        <OInput v-model="data.nome_completo" size="lg" label="Nome Completo" ref="login">
+        <q-form ref="form" @submit="onSubmit" class="form-login">
+          <OInput
+            v-model="novoCliente.nome_cliente"
+            size="lg"
+            label="Nome Completo"
+            ref="login"
+          >
             <template v-slot:append>
               <q-icon
                 name="close"
-                @click="data.nome_completo = ''"
-                class="cursor-pointer"
-              />
-            </template>
-          </OInput>
-        <OInput v-model="data.cpf" size="lg" label="CPF" ref="login"  class="mt-24">
-            <template v-slot:append>
-              <q-icon
-                name="close"
-                @click="data.cpf = ''"
-                class="cursor-pointer"
-              />
-            </template>
-          </OInput>
-        <OInput v-model="data.telefone" size="lg" label="Telefone" ref="login" class="mt-24">
-            <template v-slot:append>
-              <q-icon
-                name="close"
-                @click="data.telefone = ''"
-                class="cursor-pointer"
-              />
-            </template>
-          </OInput>
-          <OInput v-model="data.login" size="lg" label="E-mail" ref="login" class="mt-24">
-            <template v-slot:append>
-              <q-icon
-                name="close"
-                @click="data.login = ''"
+                @click="novoCliente.nome_cliente = ''"
                 class="cursor-pointer"
               />
             </template>
           </OInput>
           <OInput
-            v-model="data.senha"
+            v-model="novoCliente.username"
+            size="lg"
+            label="Nome de usuário"
+            ref="login"
+            class="mt-24"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.username = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.cpf"
+            size="lg"
+            label="CPF"
+            ref="login"
+            class="mt-24"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.cpf = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.celular"
+            size="lg"
+            label="Telefone"
+            ref="login"
+            class="mt-24"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.celular = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.email"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            class="mt-24"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.email = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.password"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
@@ -79,7 +112,11 @@
           <div class="flex flex-col items-center mt-32">
             <p class="text-paragraph-6 text-neutral-75">
               Já tem uma conta?
-              <span class="text-primary-pure font-normal cursor-pointer" @click="$emit('handleTypeLogin','login')">Entrar</span>
+              <span
+                class="text-primary-pure font-normal cursor-pointer"
+                @click="$emit('handleTypeLogin', 'login')"
+                >Entrar</span
+              >
             </p>
           </div>
 
@@ -106,24 +143,25 @@ import { onMounted, ref, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { storeToRefs } from 'pinia'
 import { api } from 'src/boot/axios'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
-import OCheck from 'src/components/Checkbox/OCheck.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import gsap from 'gsap/dist/gsap'
 const { getUser } = useUserStore()
 
 const form = ref(null)
 const type = ref('password')
-const login = ref(null)
 const router = useRouter()
-const email = ref(null)
-const senha = ref(null)
 const formType = ref('login')
 const load = ref(false)
-const permanecerConectado = ref(true)
 const dev = process.env.development
+
+const { createUser } = useUsuarioStore()
+
+const { novoCliente } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -135,8 +173,6 @@ const props = defineProps({
   close: { type: Function, required: true },
   heightFooter: { type: Boolean, default: true },
 })
-
-console.log(dev)
 
 const typeLogin = ref('login')
 
@@ -161,22 +197,18 @@ const animationForm = () => {
     duration: 20,
   })
 }
-const data = ref({
-  nome_completo: '',
-  cpf: '',
-  telefone: '',
-  login: dev ? 'altamiro' : '',
-  senha: dev ? 'Novadata123' : '',
-
-})
 
 watch(formType, async () => {
   await nextTick()
-  data.value = {
-    login: '',
-    senha: '',
+  novoCliente.value = {
+    nome_cliente: '',
+    cpf: '',
+    celular: '',
+    email: '',
+    username: '',
+    password: '',
   }
-  email.value = ''
+
   animationForm()
 })
 
@@ -187,14 +219,10 @@ onMounted(() => {
 
 async function onSubmit() {
   load.value = true
-  const authStore = useAuthStore()
-  const logged = await authStore.login(data.value.login, data.value.senha)
-  if (logged) {
-    getUser()
-    router.push({ name: 'admin' })
-  }
-
-  // else form.value.isInvalid()
+  const usuario = await createUser()
+  if (usuario) {
+    router.push({ name: 'cliente' })
+  } else form.value.isInvalid()
   load.value = false
 }
 </script>

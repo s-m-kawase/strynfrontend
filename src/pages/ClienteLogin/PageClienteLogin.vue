@@ -73,7 +73,7 @@ import ModalLogin from 'components/ModaisVisaoCliente/ModalLogin.vue'
 import ModalRegister from 'components/ModaisVisaoCliente/ModalRegister.vue'
 import gsap from 'gsap/dist/gsap'
 
-const { getUser } = useUserStore()
+
 
 const form = ref(null)
 const type = ref('password')
@@ -121,6 +121,7 @@ const animationForm = () => {
 }
 const data = ref({
   login: dev ? 'altamiro' : '',
+  
   senha: dev ? 'Novadata123' : '',
 })
 
@@ -165,6 +166,8 @@ provide('ModalRegister', {
     setState: setStateModalRegister,
   },
 })
+
+setStateModalRegister({path: 'admin'})
 
 
 </script>

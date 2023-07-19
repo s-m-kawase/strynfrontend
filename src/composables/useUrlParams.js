@@ -30,6 +30,8 @@ export default function useUrlParams() {
         history.pushState(null, '', newPath)
     }
 
+
+
     return {
         hasSearchParam,
         getSearchParam,

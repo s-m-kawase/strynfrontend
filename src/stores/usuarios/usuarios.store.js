@@ -9,6 +9,15 @@ const { URLS } = api.defaults
 export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
   const cliente = ref({})
+  const novoCliente = ref({
+    nome_cliente: 'Jhow Mendes',
+    cpf: '88888888888',
+    celular: '21999999999',
+    email: 'jhow@gmail.com',
+    username:'jhow',
+    password: 'Novadata123',
+  
+  })
 
   async function getUsuarios() {
     try {
@@ -36,6 +45,29 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
+  async function createUser() {
+    try {
+      const { data } = await api.post(URLS.clientes, {
+        usuario:{
+          username: novoCliente.value.username,
+          password: novoCliente.value.password,
+        },
+        nome_cliente: novoCliente.value.nome_cliente,
+        cpf: novoCliente.value.cpf,
+        celular: novoCliente.value.celular,
+        email: novoCliente.value.email,
+
+      })
+
+
+      return data
+    } catch (e) {
+      console.log(e)
+      return e
+    }
+  }
+
+
   function setCliente(value) {
     cliente.value = value
   }
@@ -54,5 +86,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     usuarios,
     cliente,
     $reset,
+    createUser,
+    novoCliente
   }
 })

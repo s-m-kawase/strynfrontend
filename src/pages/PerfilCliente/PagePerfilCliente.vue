@@ -3,10 +3,10 @@
   <q-page-container>
     <q-page :padding="false">
       <div class="p-20">
-        <PerfilCard />
+        <PerfilCard :user="user" :cliente="cliente" />
         <q-list class="mt-12">
-
-          <ItemMenuPerfil
+          <template v-if="user && cliente">
+            <ItemMenuPerfil
             class="mt-6"
             icon="icon-Documents"
             nome_menu="Meus dados"
@@ -25,6 +25,8 @@
             />
             <ItemMenuPerfil class="mt-6" nome_menu="Sair" :mostrar_descricao="false" />
           </div>
+          </template>
+         
         </q-list>
       </div>
     </q-page>
@@ -32,10 +34,13 @@
 </template>
 
 <script setup>
-import { ref, inject } from 'vue'
+import { ref, inject,  provide } from 'vue'
+import { storeToRefs } from 'pinia'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import PerfilCard from 'src/components/PerfilCliente/PerfilCard.vue'
 import ItemMenuPerfil from 'src/components/PerfilCliente/ItemMenuPerfil.vue'
+import { useAuthStore } from 'stores/auth.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 
 const {modalNotificacoes} = inject('modalNotificacoes');
@@ -45,6 +50,10 @@ const {modalTermos} = inject('modalTermos');
 const {ModalHistorico} = inject('ModalHistorico');
 
 const {modalMeusDados} = inject('modalMeusDados');
+
+const { user } = storeToRefs(useAuthStore())
+
+const {cliente} = storeToRefs(useUsuarioStore());
 
 
 

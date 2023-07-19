@@ -23,7 +23,6 @@
 </template>
 
 <script setup>
-
 const props = defineProps({
   icon: {
     default: 'icon-bell-notifications',
