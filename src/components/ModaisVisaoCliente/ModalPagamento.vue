@@ -23,7 +23,8 @@
             v-if="sacola"
             class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
-            <ItemSacola
+            <ItemSacol
+              v-if="ultimoCardapio?.restaurante_read.num_obrigatorio"
               subtitle="Nº da sua mesa"
               :title="mesaSelecionada ? mesaSelecionada : '-'"
               :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'"
@@ -44,16 +45,17 @@
                   v-model="nome"
                 />
               </q-item-section>
+
             </q-item>
             <q-item
               class="border border-neutral-30 bg-white"
             >
               <q-item-section>
-                <p class="text-neutral-75 text-paragraph-4">Telefone</p>
+                <p class="text-neutral-75 text-paragraph-4">E-mail</p>
                 <o-input
                   class="mt-4"
                   size="md"
-                  type="text"
+                  type="email"
                   name="telefone"
                   color="primary"
                   v-model="telefone"

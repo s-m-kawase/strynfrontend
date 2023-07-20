@@ -1,29 +1,46 @@
 <template>
   <q-card class="card-cozinha" flat>
-    <q-card-section class="!p-16">
+    <q-card-section class="!p-16 rounded-t-md" :style="{backgroundColor: `rgba(var(${colorBadge}), 1)`}">
       <div class="flex items-center justify-between">
-        <h3 class="text-title-11 text-neutral-100">
-          Mesa {{ pedido.numero_mesa }}
-        </h3>
-        <o-badge size="sm" :bg="colorBadge">
-          <template v-slot:content>{{ pedido.status_pedido }}</template>
-        </o-badge>
-      </div>
-
-      <div class="flex items-center mt-12 justify-between">
         <div class="col-1">
-          <span class="text-neutral-75 text-caps-3 block">Nome</span>
-          <p class="text-paragraph-1 text-neutral-100">
-            {{pedido.cliente_read.cliente ? pedido.cliente_read.cliente?.nome_cliente : 'Anônimo' }}
+          <span class="title-section text-caps-3 block">Nome</span>
+          <p class="text-paragraph-1 text-white">
+            {{
+              pedido.cliente_read.cliente
+                ? pedido.cliente_read.cliente?.nome_cliente
+                : 'Anônimo'
+            }}
           </p>
         </div>
         <div class="col-2">
-          <span class="text-neutral-75 text-caps-3 block">Pedido</span>
-          <p class="text-paragraph-1 text-neutral-100 text-right">
+          <span class="title-section text-caps-3 block">Pedido</span>
+          <p class="text-paragraph-1 text-white text-right">
             #{{ pedido.id }}
           </p>
         </div>
       </div>
+
+      <div class="flex items-center justify-between mt-12">
+        <h3 class="text-title-11 text-white">
+          Mesa {{ pedido.numero_mesa }}
+        </h3>
+        <o-badge size="sm" :bg="colorBadge" :isCozinha="true">
+          <template v-slot:content>{{ pedido.status_pedido }}</template>
+        </o-badge>
+      </div>
+      <div class=" mt-12">
+        <p
+            class="text-white"
+            :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
+            v-if="
+              pedido?.status_pedido === 'Aguardando Preparo' ||
+              pedido?.status_pedido === 'Em preparo'
+            "
+          >
+            Entregar até {{ horarioEntrega }}
+          </p>
+      </div>
+      
     </q-card-section>
     <q-card-actions class="!px-8" vertical>
       <OButton
@@ -52,7 +69,7 @@
         >Começar</OButton
       >
     </q-card-actions>
-    <CardToDo :itens_pedido="pedido.itens_read" />
+    <CardToDo :itens_pedido="pedido.itens_read" class="rounded-b-md" />
   </q-card>
 </template>
 
@@ -71,7 +88,6 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['atualizar-status'])
-
 
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {
@@ -95,6 +111,9 @@ const colorBadge = computed(() => {
 </script>
 
 <style lang="sass" scoped>
+
+.title-section
+  color: rgba(255, 255, 255, 0.80)
 .card-cozinha
   // max-width: 200px
   width: 100%
