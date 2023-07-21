@@ -84,11 +84,12 @@ const openTempoPedidoModal = inject('openTempoPedidoModal')
 const modal = ref(null)
 
 const { inputsTempoPedido } = storeToRefs(useTempoPedidoStore())
+const {salvarTempoPedido} = useTempoPedidoStore()
 
 async function handleSubmit() {
   try {
     if (!inputsTempoPedido.value) return
-    // await novaCategoria(modal)
+    await salvarTempoPedido(inputsTempoPedido.value)
   } catch (err) {
     NotifyError(err.message)
   }
