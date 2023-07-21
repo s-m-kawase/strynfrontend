@@ -167,7 +167,9 @@ provide('ModalRegister', {
   },
 })
 
-setStateModalRegister({path: 'admin'})
+setStateModalLogin({name: 'login'})
+
+setStateModalRegister({name: 'register'})
 
 
 </script>

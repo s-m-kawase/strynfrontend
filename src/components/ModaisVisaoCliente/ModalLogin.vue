@@ -18,6 +18,7 @@
           v-if="typeLogin === 'login'"
           @submit="onSubmit"
           class="form-login"
+          :rules="[(val) => !!val || 'Campo Obrigatorio']"
         >
           <OInput v-model="data.login" size="lg" label="E-mail" ref="login">
             <template v-slot:append>
@@ -42,6 +43,7 @@
                 size="sm"
                 tertiary
                 icon="visibility"
+                :rules="[(val) => !!val || 'Campo Obrigatorio']"
                 @click="
                   type === 'password' ? (type = 'text') : (type = 'password')
                 "
@@ -107,7 +109,7 @@
 <script setup>
 import axios from 'axios'
 import { onMounted, ref, watch, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
 import { api } from 'src/boot/axios'
@@ -116,12 +118,14 @@ import OInput from 'src/components/Input/OInput.vue'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import gsap from 'gsap/dist/gsap'
+import { Cookies } from 'quasar'
 const { getUser } = useUserStore()
 
 const form = ref(null)
 const type = ref('password')
 const login = ref(null)
 const router = useRouter()
+const route = useRoute()
 const email = ref(null)
 const senha = ref(null)
 const formType = ref('login')
@@ -191,7 +195,9 @@ async function onSubmit() {
   const logged = await authStore.login(data.value.login, data.value.senha)
   if (logged) {
     getUser()
-    router.push({ name: 'admin' })
+    Cookies.remove('cliente_nao_identificado')
+    Cookies.remove('id_pedido')
+    router.push({ name: 'cardapio-cliente', params: route.params })
   }
 
   // else form.value.isInvalid()

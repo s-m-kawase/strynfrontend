@@ -1,5 +1,6 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import useUrlParams from './useUrlParams'
+import { de } from 'date-fns/locale'
 
 //
 export default function useModal() {
@@ -11,6 +12,7 @@ export default function useModal() {
     name: '',
     open: false,
     data: {},
+    action: '12',
     header: {
       title: '',
       subtitle: '',
@@ -19,6 +21,10 @@ export default function useModal() {
 
   const isOpen = computed(() => state.value.open)
   const haveName = computed(() => state.value.name)
+
+  const haveLogin = computed(() => state.value.action)
+
+  const haveRegister = computed(() => state.value.action)
 
   async function open(obj, callback) {
     if (callback) await callback()
@@ -49,10 +55,27 @@ export default function useModal() {
   watch(
     () => state.value.open,
     (isOpen) => {
+
       console.log(state.value.name)
-      isOpen && haveName.value
-        ? setSearchParam(state.value.name, state.value.id)
-        : deleteSearchParam(state.value.name)
+      // isOpen && haveName.value && state.value.id
+      //   ? setSearchParam(state.value.name, state.value.id)
+      //   : deleteSearchParam(state.value.name)
+      if (
+        isOpen &&
+        haveName.value &&
+        haveName.value !== 'login' &&
+        haveName.value !== 'register'
+      ) {
+        setSearchParam(state.value.name, state.value.id)
+      } else if (isOpen && state.value.name === 'login') {
+        setSearchParam(state.value.name, true)
+        deleteSearchParam('register')
+      } else if (isOpen && state.value.name === 'register') {
+        setSearchParam(state.value.name, true)
+        deleteSearchParam('login')
+      } else {
+        deleteSearchParam(state.value.name)
+      }
     }
   )
 

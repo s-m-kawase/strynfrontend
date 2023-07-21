@@ -2,6 +2,7 @@ import gsap from 'gsap/dist/gsap'
 import { Notify } from 'quasar'
 export default {
   URLSearch: new URLSearchParams(window.location.search),
+  BASE: new URL(window.location.origin),
 
   debounce: (time, fn, name) => {
     return (...args) => {

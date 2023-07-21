@@ -21,9 +21,9 @@
         <q-form ref="form" @submit.prevent="submitAForm">
           <q-list
             v-if="sacola"
-            class="border-b border-b-neutral-30 mt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
+            class="border-b border-b-neutral-30 pt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
-            <ItemSacol
+            <ItemSacola
               v-if="ultimoCardapio?.restaurante_read.num_obrigatorio"
               subtitle="Nº da sua mesa"
               :title="mesaSelecionada ? mesaSelecionada : '-'"
@@ -31,34 +31,25 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            <q-item
-              class="border border-neutral-30 bg-white"
-            >
+            <q-item class="border border-neutral-30 bg-white px-12 py-14">
               <q-item-section>
-                <p class="text-neutral-75 text-paragraph-4">Nome</p>
                 <o-input
-                  class="mt-4"
                   size="md"
                   type="text"
                   name="name"
+                  label="Nome"
                   color="primary"
                   v-model="nome"
                 />
-              </q-item-section>
 
-            </q-item>
-            <q-item
-              class="border border-neutral-30 bg-white"
-            >
-              <q-item-section>
-                <p class="text-neutral-75 text-paragraph-4">E-mail</p>
                 <o-input
-                  class="mt-4"
+                  class="mt-16"
                   size="md"
                   type="email"
-                  name="telefone"
+                  name="email"
+                  label="E-mail"
                   color="primary"
-                  v-model="telefone"
+                  v-model="email"
                 />
               </q-item-section>
             </q-item>
@@ -205,7 +196,7 @@ const formaPagamento = ref(null)
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom, removerCupomDoPedido, alterarMesaPedido } =
+const { validarCupom, removerCupomDoPedido, alterarDadosPedido } =
   useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
@@ -241,7 +232,7 @@ const mesas = ref([
 
 const nome = ref('')
 
-const telefone = ref('')
+const email = ref('')
 
 async function stripeSubmit() {
   try {
@@ -252,10 +243,12 @@ async function stripeSubmit() {
           : 'create_checkout_session/'
       }`
     )
-    await alterarMesaPedido(
+    await alterarDadosPedido(
       sacola.value.id,
       mesaSelecionada.value,
-      sacola.value.hash_cliente
+      sacola.value.hash_cliente,
+      nome.value,
+      email.value
     )
     await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
@@ -283,6 +276,8 @@ async function submitPagamentoNaMesa() {
       {
         numero_mesa: mesaSelecionada.value,
         status_pedido: 'Aguardando Pagamento Mesa',
+        nome_cliente: nome.value,
+        email_cliente: email.value,
       }
     )
     await api.get(`pedido/${idPedido.value}/criar_pagamento_na_mesa/`)

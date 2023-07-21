@@ -10,12 +10,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
   const cliente = ref({})
   const novoCliente = ref({
-    nome_cliente: 'Jhow Mendes',
-    cpf: '88888888888',
-    celular: '21999999999',
-    email: 'jhow@gmail.com',
-    username:'jhow',
-    password: 'Novadata123',
+    nome_cliente: '',
+    cpf: '',
+    celular: '',
+    email: '',
+    username:'',
+    password: '',
   
   })
 

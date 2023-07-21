@@ -5,7 +5,7 @@
       <div class="p-20">
         <PerfilCard :user="user" :cliente="cliente" />
         <q-list class="mt-12">
-          <template v-if="user && cliente">
+          <template v-if="user.access && cliente">
             <ItemMenuPerfil
             class="mt-6"
             icon="icon-Documents"
@@ -23,7 +23,7 @@
               :mostrar_descricao="false"
               @click="handleTermos"
             />
-            <ItemMenuPerfil class="mt-6" nome_menu="Sair" :mostrar_descricao="false" />
+            <ItemMenuPerfil class="mt-6" nome_menu="Sair" :mostrar_descricao="false" icon="icon-Exit" :is_red="true" @logout="handleClickLogout"  />
           </div>
           </template>
          
@@ -34,13 +34,20 @@
 </template>
 
 <script setup>
-import { ref, inject,  provide } from 'vue'
+import { ref, inject,  provide, onMounted } from 'vue'
 import { storeToRefs } from 'pinia'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import PerfilCard from 'src/components/PerfilCliente/PerfilCard.vue'
 import ItemMenuPerfil from 'src/components/PerfilCliente/ItemMenuPerfil.vue'
 import { useAuthStore } from 'stores/auth.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import {useRoute, useRouter} from 'vue-router'
+import { encode } from 'utils/crypto'
+
+
+const router = useRouter()
+
+const route = useRoute()
 
 
 const {modalNotificacoes} = inject('modalNotificacoes');
@@ -53,7 +60,11 @@ const {modalMeusDados} = inject('modalMeusDados');
 
 const { user } = storeToRefs(useAuthStore())
 
+const {getCliente} = useUsuarioStore()
+
 const {cliente} = storeToRefs(useUsuarioStore());
+
+const {logout} = useAuthStore();
 
 
 
@@ -73,4 +84,15 @@ const handleClickModalHistorico = () => {
 const handleClickModalMeusDados = () => {
   modalMeusDados.open()
 }
+
+
+function handleClickLogout(isRed) {
+  if(!isRed) return
+  logout()
+  router.push({ name: 'cardapio-cliente' })
+}
+
+onMounted(async () => {
+  await getCliente()
+})
 </script>

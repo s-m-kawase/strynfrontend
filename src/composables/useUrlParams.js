@@ -1,7 +1,10 @@
 import GLOBAL from 'src/utils/GLOBAL'
 
+
 //
-const { URLSearch } = GLOBAL
+const { URLSearch, BASE } = GLOBAL
+
+
 
 export default function useUrlParams() {
     const { pathname } = window.location
@@ -13,6 +16,7 @@ export default function useUrlParams() {
     function getSearchParam(param) {
         return URLSearch.get(param)
     }
+    
 
     function setSearchParam(key, value) {
         console.log({ key, value })

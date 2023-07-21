@@ -8,7 +8,7 @@
             {{
               pedido.cliente_read.cliente
                 ? pedido.cliente_read.cliente?.nome_cliente
-                : 'Anônimo'
+                : pedido.nome_cliente
             }}
           </p>
         </div>

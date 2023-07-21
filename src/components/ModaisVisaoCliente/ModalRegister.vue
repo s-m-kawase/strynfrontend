@@ -19,6 +19,8 @@
             size="lg"
             label="Nome Completo"
             ref="login"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            type="text"
           >
             <template v-slot:append>
               <q-icon
@@ -33,7 +35,9 @@
             size="lg"
             label="Nome de usuário"
             ref="login"
-            class="mt-24"
+            type="text"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            
           >
             <template v-slot:append>
               <q-icon
@@ -48,7 +52,8 @@
             size="lg"
             label="CPF"
             ref="login"
-            class="mt-24"
+            mask="###.###.###-##"
+            
           >
             <template v-slot:append>
               <q-icon
@@ -63,7 +68,8 @@
             size="lg"
             label="Telefone"
             ref="login"
-            class="mt-24"
+            class="mt-20"
+            mask="(##) #####-####"
           >
             <template v-slot:append>
               <q-icon
@@ -75,10 +81,12 @@
           </OInput>
           <OInput
             v-model="novoCliente.email"
+            type="email"
             size="lg"
             label="E-mail"
             ref="login"
-            class="mt-24"
+            class="mt-20"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template v-slot:append>
               <q-icon
@@ -90,11 +98,10 @@
           </OInput>
           <OInput
             v-model="novoCliente.password"
-            :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
             :type="type"
-            class="mt-24"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template #append>
               <OButton

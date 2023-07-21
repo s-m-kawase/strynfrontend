@@ -133,29 +133,8 @@ const routes = [
           }
         },
       },
-      // {
-      //   path: '/cliente/formapagamento',
-      //   name: 'formapagamento',
-      //   component: SelecionarFormaPagamento,
-      //   meta: {
-      //     breadcrumbs: [
-      //       { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
-      //     ],
 
-      //     title: 'Produto',
 
-      //   },
-      // },
-      // {
-      //   path: '/cliente/busca',
-      //   name: 'busca',
-      //   component: PageBusca,
-      //   meta: {
-      //     breadcrumbs: [{ label: '', name: 'Busca' }],
-
-      //     title: 'Buscar',
-      //   },
-      // },
       {
         path: 'pedidos/:tab?',
         name: 'pedidos-cliente',
@@ -198,6 +177,19 @@ const routes = [
           },
         ],
       },
+      {
+        path: 'bem-vindo',
+        name: 'cliente-login',
+        component: PageClienteLogin,
+        meta: { transition: 'slide-right', public: true },
+        props: (route) => {
+          return {
+            cardapio: Number(route.params.cardapio),
+            restaurante: Number(route.params.restaurante),
+          }
+        },
+
+      },
     ],
   },
 
@@ -217,12 +209,7 @@ const routes = [
     component: PageLogin,
     meta: { transition: 'slide-right', public: true },
   },
-  {
-    path: '/cliente',
-    name: 'cliente',
-    component: PageClienteLogin,
-    meta: { transition: 'slide-right', public: true },
-  },
+
 
   {
     path: '/design-system',
