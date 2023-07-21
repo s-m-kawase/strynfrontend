@@ -78,6 +78,7 @@ export const useUserStore = defineStore('userStore', () => {
     }
   }
 
+
   function setUser(value) {
     user.value = value
   }

@@ -133,29 +133,8 @@ const routes = [
           }
         },
       },
-      // {
-      //   path: '/cliente/formapagamento',
-      //   name: 'formapagamento',
-      //   component: SelecionarFormaPagamento,
-      //   meta: {
-      //     breadcrumbs: [
-      //       { label: 'Selecionar forma de pagamento', name: 'formapagamento' },
-      //     ],
 
-      //     title: 'Produto',
 
-      //   },
-      // },
-      // {
-      //   path: '/cliente/busca',
-      //   name: 'busca',
-      //   component: PageBusca,
-      //   meta: {
-      //     breadcrumbs: [{ label: '', name: 'Busca' }],
-
-      //     title: 'Buscar',
-      //   },
-      // },
       {
         path: 'pedidos/:tab?',
         name: 'pedidos-cliente',
@@ -173,25 +152,44 @@ const routes = [
         },
       },
 
-      // {
-      //   path: '/perfil',
-      //   name: 'pefil',
-      //   component: PagePerfilCliente,
-      //   meta: {
-      //     breadcrumbs: [{ label: '', name: 'Perfil' }],
-      //     title: 'Perfil',
-      //   },
-      //   children: [
-      //     {
-      //       path: '/perfil/meus-dados',
-      //       name: 'meus-dados',
-      //       component: PagePerfilCliente,
-      //       meta: {
-      //         title: 'Meus Dados',
-      //       },
-      //     },
-      //   ],
-      // },
+      {
+        path: 'perfil',
+        name: 'pefil-cliente',
+        component: PagePerfilCliente,
+        meta: {
+          breadcrumbs: [{ label: '', name: 'Perfil' }],
+          title: 'Perfil',
+        },
+        children: [
+          {
+            path: 'perfil/meus-dados',
+            name: 'meus-dados',
+            component: PagePerfilCliente,
+            meta: {
+              title: 'Meus Dados',
+            },
+            props: (route) => {
+              return {
+                cardapio: Number(route.params.cardapio),
+                restaurante: Number(route.params.restaurante),
+              }
+            },
+          },
+        ],
+      },
+      {
+        path: 'bem-vindo',
+        name: 'cliente-login',
+        component: PageClienteLogin,
+        meta: { transition: 'slide-right', public: true },
+        props: (route) => {
+          return {
+            cardapio: Number(route.params.cardapio),
+            restaurante: Number(route.params.restaurante),
+          }
+        },
+
+      },
     ],
   },
 

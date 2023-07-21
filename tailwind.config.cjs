@@ -133,7 +133,7 @@ module.exports = {
         md: { max: '912px' },
         // => @media (max-width: 912px) { ... }
 
-        sm: { max: '48rem' },
+        sm: { max: '768px' },
         // => @media (max-width: 768px) { ... }
 
         xs: { max: '599px' },

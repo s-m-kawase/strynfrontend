@@ -57,14 +57,14 @@
         name="buscar"
         icon="svguse:/icons.svg#icon-search"
         to="/cliente/busca"
-      />
+      /> -->
 
       <ItemMenu
         title="Perfil"
         name="perfil"
         icon="svguse:/icons.svg#icon-user"
-        to="/cliente/perfil"
-      /> -->
+        :to="{name: 'pefil-cliente', params: $route.params }"
+      /> 
     </q-tabs>
   </q-footer>
 </template>

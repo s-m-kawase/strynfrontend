@@ -11,7 +11,7 @@
       <q-item-label
         class="text-neutral-100"
         :class="$q.screen.lt.sm ? 'text-title-5' : 'text-title-4'"
-        >{{pedido?.cliente_read.cliente ? pedido?.cliente_read.cliente?.nome_cliente : 'Anônimo' }}</q-item-label
+        >{{pedido?.cliente_read.cliente ? pedido?.cliente_read.cliente?.nome_cliente : pedido.nome_cliente }}</q-item-label
       >
       <q-item-label caption>
         <div class="flex items-center flex-nowrap mt-10">

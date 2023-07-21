@@ -64,7 +64,8 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
       await setCategorias(data.results)
       return data.value
     } catch (e) {
-      NotifyError('Erro ao buscar categorias, tente novamente.')
+      // NotifyError('Erro ao buscar categorias, tente novamente.')
+      console.log('Erro ao buscar categorias, tente novamente.', e)
       return e
     }
   }

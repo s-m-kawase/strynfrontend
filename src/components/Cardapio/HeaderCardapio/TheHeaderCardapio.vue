@@ -1,23 +1,29 @@
 <template>
   <div class="bg-white p-24">
     <div class="flex items-center justify-between">
-      <div class="">
+      <div class="lg:mr-16">
         <div class="flex items-center">
           <q-icon
             size="1.5rem"
             name="svguse:/icons.svg#icon-menu-restaurant"
           ></q-icon>
-          <h1 class="text-title-2 titulo">{{ ultimoCardapio?.nome }}</h1>
+          <h1 class="text-title-3 titulo">{{ ultimoCardapio?.nome }}</h1>
         </div>
-        <p class="subtitulo text-title-6 mt-6 md:mb-16">
+        <p class="subtitulo text-paragraph-5 mt-6 md:mb-16 text-neutral-75">
           Este é o seu cardápio. Aqui você define quais itens os clientes vão
           poder pedir pelo Stryn.
         </p>
       </div>
-      <div class="xs:flex-1">
+      <div class="sm:flex-1 xs:block md2:flex">
         <OButton
           size="md"
-          class="md:!w-full"
+          class="sm:!w-full mr-8 xs:mr-0"
+          secondary 
+          @click="openTempoPedidoModal()"
+          >Tempo dos Pedidos</OButton>
+        <OButton
+          size="md"
+          class="sm:!w-full xs:mt-8 md:mt-0"
           primary
           @click="
             () => {
@@ -31,8 +37,8 @@
     </div>
 
     <div class="mt-32">
-      <div class="flex sm:flex-col gap-24 items-center">
-        <div class="select-box ">
+      <div class="flex sm:flex-col gap-24 lg:items-center">
+        <div class="select-box md:w-full md:max-w-full md:min-w-full min-w-[320px] max-w-[320px]">
           
           <o-select
             v-model="categoriaSelecionada"
@@ -43,7 +49,7 @@
             behavior="menu"
             label="Categorias"
             :dropdown-icon="`img: ${arrowSelect}`"
-            class="w-full mr-6 max-w-[320px]"
+            class="w-full mr-6 lg:max-w-[320px]"
             @update:model-value="
               $emit('categoriaSelecionada', categoriaSelecionada)
             "
@@ -64,7 +70,7 @@
           debounce="300"
           v-model="search"
           @update:model-value="$emit('search', search)"
-          placeholder="Search"
+          label="Busque por categoria, nome.."
           clearable
         >
           <template v-slot:prepend>
@@ -106,6 +112,7 @@ const {categoriaSelecionada} = storeToRefs(useCategoriasStore());
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
+const  openTempoPedidoModal =  inject('openTempoPedidoModal')
 const ultimoCardapio = inject('ultimoCardapio');
 
 const props = defineProps({
@@ -164,8 +171,6 @@ watch(
 
 .select-box
   display: flex
-  min-width: 320px
-  max-width: 320px
   flex-wrap: nowrap
   @media (max-width: 599px)
     display: grid
