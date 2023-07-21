@@ -38,6 +38,9 @@
   <CardDadosCliente
     class="mt-12"
     :cliente="pedidoDetalhe.cliente_read.cliente"
+    :nome_cliente="pedidoDetalhe.nome_cliente"
+    :email_cliente="pedidoDetalhe.email_cliente"
+    
   />
   <q-card flat class="card-mesa mt-12">
     <h3 class="text-neutral-75 text-paragraph-4">Nº da mesa</h3>

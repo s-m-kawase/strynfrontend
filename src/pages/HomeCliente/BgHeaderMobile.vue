@@ -11,7 +11,7 @@ import BackgroundHeader from 'src/assets/img/background-mobile.png'
 const emit = defineEmits(['tree-points-click'])
 
 const props = defineProps({
- capa: Object,
+ capa: [String, Object],
 })
 
 const tab = ref('quadro')

@@ -322,13 +322,15 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     }
   }
 
-  async function alterarMesaPedido(idPedido, numeroMesa, hashCliente){
+  async function alterarDadosPedido(idPedido, numeroMesa, hashCliente, nomeCliente, emailCliente){
     console.log(idPedido, numeroMesa, hashCliente, 'alterarMesaPedido')
     try{
       await api.patch(
         `${URLS.pedidos}${idPedido}/?hash=${hashCliente}`,
         {
           numero_mesa: numeroMesa,
+          nome_cliente: nomeCliente,
+          email_cliente: emailCliente
         }
       )
     }
@@ -351,6 +353,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     validarCupom,
     removerCupomDoPedido,
     cupomObj,
-    alterarMesaPedido
+    alterarDadosPedido
   }
 })

@@ -29,6 +29,8 @@ const slots = useSlots()
 const attrs = useAttrs()
 const $q = useQuasar()
 
+console.log(attrs)
+
 const styleChip = () => ({
   color: `${
     attrs.color
@@ -39,12 +41,12 @@ const styleChip = () => ({
         }`
       : `rgba(var(${attrs.bg}), 1)`
   }`,
-  background: `rgba(var(${attrs.bg}), 0.1)`,
+  background: `${attrs.isCozinha ? '#fff' : `rgba(var(${attrs.bg}), 0.1)` }`,
 })
 
 const styleBadge = {
-  background: `rgba(var(${attrs.bg}), 0.1)`,
-  color: `rgba(var(${attrs.color}), 1))`
+  background: `$rgba(var(${attrs.bg}), 0.1)`,
+  color: ` rgba(var(${attrs.color}), 1))`
 }
 </script>
 

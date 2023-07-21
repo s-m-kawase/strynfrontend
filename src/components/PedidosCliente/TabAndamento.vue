@@ -197,10 +197,8 @@ watch(
 
 onMounted(async () => {
   await getPedidosCliente()
-
   if (pedidosEmAndamento.value.length > 0) {
     pedidoAtual.value = pedidosEmAndamento.value[0]
-    
     setTempoEstimado()
 
   }

@@ -58,8 +58,8 @@
       :open="openModalHistorico"
       :close="closeModalHistorico"
     />
-
-    <FooterMobile @openModalSacola="handleClickModalSacola" />
+  
+    <FooterMobile @openModalSacola="handleClickModalSacola" v-if="route.name !== 'cliente-login'" />
   </q-layout>
 </template>
 

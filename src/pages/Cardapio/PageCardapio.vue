@@ -83,6 +83,12 @@
     :position="position"
     v-model="modalComplementoCreateIsOpen"
   />
+
+  <ModalTempoPedido
+    ref="modal"
+    :position="position"
+    v-model="modalTempoPedidoIsOpen"
+  />
 </template>
 
 <script setup>
@@ -103,6 +109,7 @@ import ModalGrupoComplemento from 'src/components/ModaisVisaoAdm/ModalGrupoCompl
 import ModalConfirm from 'components/ModaisVisaoCliente/ModalConfirm.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
+import ModalTempoPedido from 'components/ModaisVisaoAdm/ModalTempoPedido.vue'
 
 const $q = useQuasar()
 
@@ -133,6 +140,7 @@ const {
   openComplementoCreateModal,
   openGrupoModalComplemento,
   openCategoriaEditModal,
+  openTempoPedidoModal
 } = useModalStore()
 
 const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado } =
@@ -146,6 +154,7 @@ const {
   modalComplementoCreateIsOpen,
   modalGrupoComplementoIsOpen,
   modalCategoriaEditIsOpen,
+  modalTempoPedidoIsOpen
 } = storeToRefs(useModalStore())
 
 const options = ref([])
@@ -245,6 +254,7 @@ provide('openCategoriaCreateModal', openCategoriaCreateModal)
 provide('openComplementoCreateModal', openComplementoCreateModal)
 provide('openGrupoModalComplemento', openGrupoModalComplemento)
 provide('setProdutoEditado', setProdutoEditado)
+provide('openTempoPedidoModal', openTempoPedidoModal)
 
 onMounted(async () => {
   await getCardapios()
