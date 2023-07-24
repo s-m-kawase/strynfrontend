@@ -4,6 +4,7 @@ import { api } from 'src/boot/axios'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
+import { useAuthStore } from 'stores/auth.store'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
 import { Cookies } from 'quasar'
 
@@ -27,6 +28,7 @@ export const usePedidosClientesStore = defineStore(
     const { cliente } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
     const { idRestaurante } = storeToRefs(useHomeClienteStore())
+    const {user} = storeToRefs(useAuthStore())
 
     function saveCookie(key, value) {
       Cookies.set(key, value, {
@@ -88,12 +90,14 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = true
         const { data } = await api.get(
           `${URLS.pedidos}${
-            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+            hashCliente.value && !user.access  ? `${id}/?hash=${hashCliente.value}` : `${id}`
           }`
         )
+        console.log(data)
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
+        Cookies.remove('id_pedido')
         idPedido.value = null
         return err
       } finally {
