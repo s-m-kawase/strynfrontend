@@ -28,7 +28,6 @@ export default route(function (/* { store, ssrContext } */) {
     emitter.emit('loader', 'stop')
 
     const authStore = useAuthStore()
-
     const isPublic = to.meta?.public
     const haveToken = () => authStore.user.access
 

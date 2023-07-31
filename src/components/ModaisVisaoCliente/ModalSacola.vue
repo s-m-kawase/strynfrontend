@@ -60,7 +60,6 @@ const {
 const { getPedidoAtual } = usePedidosClientesStore()
 const { pedidoAtual, isLoading } = storeToRefs(usePedidosClientesStore())
 const {restauranteAtual} = storeToRefs(useHomeClienteStore())
-
 const { sacola } = storeToRefs(useSacolaStore())
 
 provide('pedidoAtual', pedidoAtual)
@@ -83,7 +82,7 @@ const { modalPagamento } = inject('modalPagamento')
 async function handleClickRemoverTodosPedidos() {
   if (!pedidoAtual.value) return
   await removerPedidoAtual(pedidoAtual.value.id)
-  props.close()
+  await props.close()
 }
 
 function handleClickModalPagamento() {

@@ -119,7 +119,10 @@ import OCheck from 'src/components/Checkbox/OCheck.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import gsap from 'gsap/dist/gsap'
 import { Cookies } from 'quasar'
+import { storeToRefs } from 'pinia'
+import { useSacolaStore } from 'stores/sacola/sacola.store'
 const { getUser } = useUserStore()
+const {sacola } = storeToRefs(useSacolaStore())
 
 const form = ref(null)
 const type = ref('password')
@@ -198,6 +201,8 @@ async function onSubmit() {
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
     router.push({ name: 'cardapio-cliente', params: route.params })
+    sacola.value = null
+
   }
 
   // else form.value.isInvalid()

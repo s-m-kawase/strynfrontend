@@ -251,7 +251,7 @@ provide('modalProdutoClienteView', {
   },
 })
 
-provide('sacola', { sacola })
+provide('sacola', sacola )
 provide('produtos', produtos)
 
 function handleClickModalSacola(id) {

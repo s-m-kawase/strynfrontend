@@ -19,6 +19,7 @@
           @click:limpar="handleClickRemoverTodosPedidos"
         />
         <q-form ref="form" @submit.prevent="submitAForm">
+ 
           <q-list
             v-if="sacola"
             class="border-b border-b-neutral-30 pt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
@@ -31,7 +32,7 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            <q-item class="border border-neutral-30 bg-white px-12 py-14">
+            <q-item class="border border-neutral-30 bg-white px-12 py-14" v-if="!user.access">
               <q-item-section>
                 <o-input
                   size="md"
@@ -182,7 +183,10 @@ import OInput from 'src/components/Input/OInput.vue'
 
 import { Cookies, useQuasar } from 'quasar'
 import ModalNumMesa from './ModalNumMesa.vue'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { useAuthStore } from 'stores/auth.store'
 const { removerPedidoAtual } = useSacolaStore()
+
 
 const $q = useQuasar()
 
@@ -200,6 +204,8 @@ const { validarCupom, removerCupomDoPedido, alterarDadosPedido } =
   useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
+const {cliente} = storeToRefs(useUsuarioStore())
+const { user } = storeToRefs(useAuthStore())
 
 const props = defineProps({
   /**
@@ -380,7 +386,7 @@ async function handleClickRemoverCupom(sacolaID) {
 }
 
 async function handleClickRemoverTodosPedidos() {
-  await removerPedidoAtual(sacola.value.id)
+
   await props.close()
 }
 
