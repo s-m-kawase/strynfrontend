@@ -45,6 +45,7 @@ import {useRoute, useRouter} from 'vue-router'
 import { encode } from 'utils/crypto'
 import { Cookies } from 'quasar'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 
 
 
@@ -69,6 +70,9 @@ const {logout} = useAuthStore();
 const {sacola} = storeToRefs(useSacolaStore());
 
 
+const {restauranteAtual} = storeToRefs(useHomeClienteStore());
+
+
 
 const handleNotificacoes = () => {
   modalNotificacoes.open()
@@ -91,10 +95,7 @@ const handleClickModalMeusDados = () => {
 async function handleClickLogout(isRed) {
   if(!isRed) return
   await logout()
-  await router.push({ name: 'cardapio-cliente' })
-  sacola.value = null
-
-  
+  window.location.href= `${restauranteAtual.value?.link_restaurante}`
 
 }
 

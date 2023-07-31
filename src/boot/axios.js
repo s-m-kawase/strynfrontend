@@ -3,8 +3,11 @@ import axios from 'axios'
 import { useAuthStore } from 'src/stores/auth.store'
 import { Cookies } from 'quasar'
 
+
+
 const API_URL = process.env.API_URL
 const TOKEN = Cookies.get('NDT_TOKEN')
+console.log(TOKEN, 'TOKEN')
 const axiosController = new AbortController()
 const api = axios.create({
   baseURL: API_URL,

@@ -1,7 +1,9 @@
-import { defineStore } from 'pinia'
+import { defineStore, storeToRefs } from 'pinia'
 import { api, axiosController } from 'src/boot/axios'
 import { nextTick, ref, watch } from 'vue'
 import { Cookies, Notify, LoadingBar } from 'quasar'
+import { useUsuarioStore } from './usuarios/usuarios.store'
+
 
 const tokenOpt = {
   secure: process.env.HTTPS_MODE,
@@ -19,6 +21,9 @@ export const useAuthStore = defineStore('auth', () => {
   const TOKEN = Cookies.get('NDT_TOKEN')
   const REFRESH_TOKEN = Cookies.get('NDT_REFRESH_TOKEN')
 
+  const {getCliente} = useUsuarioStore()
+  const {cliente} = storeToRefs(useUsuarioStore())
+
   const user = ref({
     access: TOKEN && TOKEN,
     refresh: REFRESH_TOKEN && REFRESH_TOKEN,
@@ -27,9 +32,13 @@ export const useAuthStore = defineStore('auth', () => {
   watch(
     () => user.value.access,
     () => {
+
       const TOKEN = user.value.access
+      if(!TOKEN) return
       api.defaults.headers.Authorization = `Bearer ${TOKEN}`
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
+      getCliente()
+
     }
   )
 
@@ -44,6 +53,7 @@ export const useAuthStore = defineStore('auth', () => {
       REFRESH_TOKEN &&
         Cookies.set('NDT_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
+
       if(Cookies.get('cliente_nao_identificado')){
         Cookies.remove('cliente_nao_identificado')
       }
@@ -80,12 +90,15 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
+    cliente.value = {}
     user.value = {}
     // axiosController.abort()
     LoadingBar.stop()
     Cookies.remove('NDT_REFRESH_TOKEN')
     Cookies.remove('NDT_TOKEN')
     Cookies.remove('id_pedido')
+
+
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }

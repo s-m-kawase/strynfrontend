@@ -4,16 +4,18 @@ import { defineStore, storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { NotifySucess, NotifyError } from 'boot/Notify'
 import { get } from '@vueuse/core'
+import { useAuthStore } from 'src/stores/auth.store'
 
 export const useSacolaStore = defineStore('sacolaStore', () => {
   const { URLS } = api.defaults
 
   const isLoading = ref(false)
-  const { novoPedido, getPedidoAtual } = usePedidosClientesStore()
-  const { idPedido, pedidoAtual } = storeToRefs(usePedidosClientesStore())
   const itensComplementosArr = ref([])
   const sacola = ref({})
   const cupomObj = ref(null)
+  const { novoPedido, getPedidoAtual } = usePedidosClientesStore()
+  const { idPedido, pedidoAtual, hashCliente } = storeToRefs(usePedidosClientesStore())
+  const {user} = storeToRefs(useAuthStore())
 
   /**
    * @description adiciona item na sacola e checa se já existe o item na sacola
@@ -191,9 +193,11 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   async function removerPedidoAtual(id) {
     try {
       isLoading.value = true
-      const { data } = await api.delete(`${URLS.pedidos}${id}`)
-      sessionStorage.removeItem('idPedido')
-      pedidoAtual.value = []
+      const { data } = await api.post(
+        `${URLS.pedidos}limpar_pedido/`,{
+          pk: id
+        });
+        sacola.value = null
     } catch (err) {
       console.log(err)
       NotifyError('Erro ao remover pedido.', err)

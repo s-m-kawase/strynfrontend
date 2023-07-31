@@ -32,7 +32,6 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            {{ user.access }}
             <q-item class="border border-neutral-30 bg-white px-12 py-14" v-if="!user.access">
               <q-item-section>
                 <o-input
@@ -387,7 +386,7 @@ async function handleClickRemoverCupom(sacolaID) {
 }
 
 async function handleClickRemoverTodosPedidos() {
-  await removerPedidoAtual(sacola.value.id)
+
   await props.close()
 }
 
