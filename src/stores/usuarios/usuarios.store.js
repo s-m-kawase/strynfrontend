@@ -19,6 +19,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   
   })
 
+  const errors = ref(null)
+
   async function getUsuarios() {
     try {
       const { data } = await api.get(URLS.fotoUsuario)
@@ -63,6 +65,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       return data
     } catch (e) {
       console.log(e)
+      errors.value = e.response.data
       return e
     }
   }
@@ -87,6 +90,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     cliente,
     $reset,
     createUser,
-    novoCliente
+    novoCliente,
+    errors
   }
 })

@@ -89,7 +89,7 @@
 
 <script setup>
 import { ref, inject, onMounted, computed, watch} from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { addMinutes, format } from 'date-fns'
 import OButton from 'src/components/Button/OButton.vue'
 import CardPagamento from 'src/components/Card/CardPagamento.vue'
@@ -99,29 +99,38 @@ import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
 import OLoading from 'components/OLoading/OLoading.vue'
 import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { id } from 'date-fns/locale'
+import ModalConfirm from 'src/components/ModaisVisaoCliente/ModalConfirm.vue'
+import { Cookies, useQuasar } from 'quasar'
+import { useAuthStore } from 'stores/auth.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { storeToRefs } from 'pinia'
 
+const $q = useQuasar()
 const tab = ref('pedido-1')
 const pedidoAtual = ref(null)
 const tempoEstimado = ref(null)
 const horarioPedido = ref(null)
 const tempoEstimadoRestauranteFormatado = ref(null)
-const interval = 5000
 
-const timer = ref(null)
+const { user } = useAuthStore()
+
+
 
 const route = useRoute()
 
+const router = useRouter()
+
+const {novoCliente} = storeToRefs(useUsuarioStore())
 const { alterarStatusPedido } = usePedidosClientesStore()
 
 const { isLoading, getPedidosCliente, pedidosCliente } =
   inject('pedidosCliente')
 
+
 async function handleClickTabPedido(idPedido) {
   pedidoAtual.value = pedidosCliente.value.find(
     (pedido) => pedido.id === idPedido
   )
-  console.log(idPedido)
 }
 
 const pedidosEmAndamento = computed(() => {
@@ -161,9 +170,10 @@ function setTempoEstimado() {
   tempoEstimadoRestauranteFormatado.value = tempoEstimadoRestaurante
 
   const dataAgora = new Date();
-const diferencaMilissegundos = dataAgora.getTime() - dataAtual.getTime();
-const diferencaMinutos = Math.floor(diferencaMilissegundos / 1000 / 60);
-console.log(diferencaMilissegundos)
+  const diferencaMilissegundos = dataAgora.getTime() - dataAtual.getTime();
+  const diferencaMinutos = Math.floor(diferencaMilissegundos / 1000 / 60);
+
+
   
 }
 
@@ -175,35 +185,58 @@ const atualizarPedidos = async () => {
   }
 }
 
+async function openModal() {
+  $q.dialog({
+    component: ModalConfirm,
+    componentProps: {
+      title: 'Pedido Efetuado com sucesso!',
+      text: '<p>Enquanto preparamos seu pedido, faça seu cadastro e facilite futuras compras conosco.</p> <p class="mt-16">Obrigado por escolher nosso restaurante. Sua satisfação é nossa prioridade! Bom apetite! 🥳🍔</p>',
+      confirmText: 'Cadastrar',
+      persistent: false,
+      cancel: true,
+    },
+  })
+  .onOk(() => {
+   handleClickLoginCliente()
+  })
+  .onCancel(() => {
+    debugger
+        console.log('>>>> Cancel')
+      })
+
+}
+
 
 watch(
- () => pedidosEmAndamento.value,
- (v) => {
-  handleClickTabPedido(v[0]?.id)
- },
+  () => pedidosEmAndamento.value,
+  (v) => {
+
+    handleClickTabPedido(v[0]?.id);
+  },
   { immediate: true }
+);
 
-)
 
-watch(
- () => route.params ,
- (v) => {
-
-  console.log(v)
- }
-
-)
+function handleClickLoginCliente(){
+  router.push({ name: 'cliente-login' })
+}
 
 
 onMounted(async () => {
   await getPedidosCliente()
+  const usuarioNovo = Cookies.get('usuario_novo') ? Cookies.get('usuario_novo') : null
+  if (usuarioNovo) {
+    openModal()
+  }
   if (pedidosEmAndamento.value.length > 0) {
     pedidoAtual.value = pedidosEmAndamento.value[0]
     setTempoEstimado()
-
   }
 
 })
+
+
+
 </script>
 
 <style lang="sass" scoped>

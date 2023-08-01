@@ -17,25 +17,26 @@
           <OButton
             size="md"
             secondary
-            @click="onDialogCancel"
+            @click="onCancelClick"
             class="dark:bg-d-neutral-40 dark:!border-transparent !px-14"
           >
             Cancelar
           </OButton>
           <OButton size="md" primary @click="onDialogOK" class="!px-14" :style="{background: buttonConfirmColor} ">
-            Confirmar
+           {{ confirmText }}
           </OButton>
         </div>
-      </div>
+    </div>
     </q-card>
   </q-dialog>
 </template>
 
 <script setup>
-import { useDialogPluginComponent } from 'quasar'
+import { Cookies, useDialogPluginComponent } from 'quasar'
 import OButton from 'src/components/Button/OButton.vue'
 
 const { dialogRef, onDialogOK, onDialogCancel } = useDialogPluginComponent()
+
 
 const props = defineProps({
   title: String,
@@ -48,8 +49,22 @@ const props = defineProps({
     type: String,
     default: 'rgba(var(--primary-pure),1)',
   },
+  confirmText: {
+    type: String,
+    default: 'Confirmar',
+  },
 
 })
+
+function onCancelClick() {
+  onDialogCancel()
+  const usuarioNovo = Cookies.get('usuario_novo')
+
+  if (usuarioNovo === 'true') {
+    console.log('usuarioNovo', usuarioNovo)
+    Cookies.remove('usuario_novo')
+  }
+}
 
 defineEmits([...useDialogPluginComponent.emits])
 </script>

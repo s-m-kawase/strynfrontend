@@ -76,7 +76,6 @@ function onDialogOK() {
 }
 
 async function handleClickPhotoChange(val) {
-  console.log(val)
   if (!val) return
   if (val && props.state.data.situationObj.situation === 'avatar') {
     await trocarFotoAvatar(val)
