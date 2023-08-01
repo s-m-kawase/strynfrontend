@@ -7,7 +7,7 @@
     <ModalSacola
       :state="stateModalSacola"
       :open="openModalSacola"
-      :close="closeModalSacola"
+      :close="closeModalSacola" 
     />
 
     <ModalPagamento
@@ -263,7 +263,6 @@ onMounted(async () => {
   await getPedidosCliente()
   const id = Number(Cookies.get('id_pedido'))
   const hash = Cookies.get('cliente_nao_identificado')
-  console.log(id, hash)
   hashCliente.value = hash
   if (!id) return
   idPedido.value = id

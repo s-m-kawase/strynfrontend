@@ -182,10 +182,8 @@ import { NotifyError } from 'boot/Notify'
 import OInput from 'src/components/Input/OInput.vue'
 
 import { Cookies, useQuasar } from 'quasar'
-import ModalNumMesa from './ModalNumMesa.vue'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useAuthStore } from 'stores/auth.store'
-const { removerPedidoAtual } = useSacolaStore()
 
 
 const $q = useQuasar()
@@ -303,6 +301,10 @@ async function submitAForm() {
   } else if (formaPagamento.value === 'Pagamento na mesa') {
     await submitPagamentoNaMesa()
   }
+  if(!user.value.access){
+    Cookies.set('usuario_novo', true)
+    
+  }
 }
 
 const {
@@ -392,7 +394,6 @@ async function handleClickRemoverTodosPedidos() {
 
 onMounted(async () => {
   stripe.value = await stripePromise
-  console.log(stripe.value)
 })
 
 function refresh(done) {

@@ -172,7 +172,6 @@ const emit = defineEmits([
 const imgPrato = ref()
 
 const getFoto = async (value) => {
-  console.log(value)
   imgPrato.value = value
   await nextTick()
   emit('update:foto', imgPrato.value)

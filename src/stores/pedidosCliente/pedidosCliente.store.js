@@ -93,7 +93,7 @@ export const usePedidosClientesStore = defineStore(
             hashCliente.value && !user.access  ? `${id}/?hash=${hashCliente.value}` : `${id}`
           }`
         )
-        console.log(data)
+
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)

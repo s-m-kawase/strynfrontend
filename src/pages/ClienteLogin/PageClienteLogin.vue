@@ -1,7 +1,7 @@
 <template>
-  <q-layout class="grid min-h-screen">
+  <q-layout class="grid min-h-screen ">
     <div
-      class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
+      class="login-container grid h-screen w-screen grid-cols-1 lg:max-w-[350px] lg:mx-auto"
     >
       <div class="img-wrapper relative overflow-hidden">
         <img class="w-full h-full object-cover" :src="imageLogin" />
@@ -39,6 +39,17 @@
           class="w-full mt-16"
           @click="handleTypeLogin('login')"
           >Entrar</OButton
+          
+        >
+        <OButton
+          :loading="load"
+          size="lg"
+          type="submit"
+          tertiary
+          class="w-full mt-16"
+          :to="{name: 'cardapio-cliente',  params: $route.params }"
+          >Continue sem logar</OButton
+          
         >
       </div>
     </div>
@@ -170,6 +181,7 @@ provide('ModalRegister', {
 setStateModalLogin({name: 'login'})
 
 setStateModalRegister({name: 'register'})
+
 
 
 </script>

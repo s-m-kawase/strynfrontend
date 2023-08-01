@@ -167,7 +167,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
 
   async function novoItemComplementoDoItemPedido(complemento, idItemPedido) {
     if (!complemento) return
-    console.log(complemento, ' complemento aqui')
     try {
       isLoading.value = true
       const { data } = await api.post(URLS.item_complemento, {
@@ -313,7 +312,6 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
   }
 
   async function removerCupomDoPedido(idPedido) {
-    console.log(idPedido, 'idPedido')
     try {
       const { data } = await api.post(`${URLS.cupom}remover_cupom/`, {
         pedido_id: idPedido,

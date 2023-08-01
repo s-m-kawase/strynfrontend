@@ -140,7 +140,7 @@ watch(
           pedido.status_pedido === 'Em preparo'
         )
       } else if (statusPedido.value === 'Cancelado') {
-        console.log(pedido.status_pedido, pedido)
+
 
         return (
           pedido.status_pedido === 'Cancelado' ||
