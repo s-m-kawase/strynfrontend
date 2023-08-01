@@ -69,7 +69,6 @@ export const useHomeClienteStore = defineStore('homeClienteStore', () => {
   })
 
   async function getCardapio(id_cardapio, id_restaurante) {
-    console.log(id_cardapio, id_restaurante)
     try {
       const { data } = await api.get(
         `${URLS.cardapio_com_ordem}?cardapio=${id_cardapio}&restaurante=${id_restaurante}`

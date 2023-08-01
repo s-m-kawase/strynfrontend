@@ -47,13 +47,13 @@
               />
             </template>
           </OInput>
+
           <OInput
             v-model="novoCliente.cpf"
             size="lg"
             label="CPF"
             ref="login"
             mask="###.###.###-##"
-            
           >
             <template v-slot:append>
               <q-icon
@@ -70,6 +70,7 @@
             ref="login"
             class="mt-20"
             mask="(##) #####-####"
+
           >
             <template v-slot:append>
               <q-icon
@@ -101,7 +102,7 @@
             size="lg"
             label="Senha"
             :type="type"
-            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            :rules="[(val) => !val ? 'Campo Obrigatorio' : errors?.password || errors?.password[0]]"
           >
             <template #append>
               <OButton
@@ -125,6 +126,9 @@
                 >Entrar</span
               >
             </p>
+            <template v-if="errors">
+            <p class="text-paragraph-6 text-alert-error-10" v-for="error in errors" :key="error">{{ error }}</p>
+          </template>
           </div>
 
           <q-footer
@@ -147,7 +151,7 @@
 <script setup>
 import axios from 'axios'
 import { onMounted, ref, watch, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter ,useRoute} from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
@@ -168,7 +172,9 @@ const dev = process.env.development
 
 const { createUser } = useUsuarioStore()
 
-const { novoCliente } = storeToRefs(useUsuarioStore())
+const route = useRoute()
+
+const { novoCliente, errors } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -185,6 +191,12 @@ const typeLogin = ref('login')
 
 const handleTypeLogin = (type) => {
   typeLogin.value = type
+}
+
+const validadeCpf = (val) => {
+  if (!val) return 'Campo Obrigatorio'
+  if (val.length < 14) return 'CPF invalido'
+  return true
 }
 
 const animationForm = () => {
@@ -219,6 +231,8 @@ watch(formType, async () => {
   animationForm()
 })
 
+
+
 onMounted(() => {
   form.value?.focus()
   animationForm()
@@ -227,8 +241,8 @@ onMounted(() => {
 async function onSubmit() {
   load.value = true
   const usuario = await createUser()
-  if (usuario) {
-    router.push({ name: 'cliente' })
+  if (usuario && errors.value.length === 0) {
+    router.push({ name: 'cliente-login' })
   } else form.value.isInvalid()
   load.value = false
 }

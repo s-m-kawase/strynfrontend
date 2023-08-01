@@ -122,7 +122,6 @@ const pedidos = ref(props.rows)
 watch(
   () => props.rows,
   () => {
-    console.log('PROPS', props.rows)
     pedidos.value = props.rows
   }
 )
@@ -130,7 +129,6 @@ watch(
 watch(
   () => props.columns,
   () => {
-    console.log('PROPS', props.columns)
     pedidos.value = props.columns
   }
 )

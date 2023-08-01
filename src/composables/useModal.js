@@ -33,7 +33,7 @@ export default function useModal() {
       open: true,
       ...obj,
     })
-    console.log('abriu')
+
   }
 
   function close(obj) {

@@ -52,11 +52,6 @@ const { getPedidosCliente, getSinglePedidoCliente } = usePedidosClientesStore()
 const { pedidosPorMes, pedidosCliente, isLoading, singlePedidoCliente, hashCliente } =
   storeToRefs(usePedidosClientesStore())
 
-const {cliente} = storeToRefs(useUsuarioStore())
-
-console.log(URLSearch)
-
-const router = useRouter()
 
 const route = useRoute()
 
@@ -93,6 +88,7 @@ onMounted(async () => {
   if (route.params.tab || tabInURL) {
     tab.value = 'andamento'
     await getPedidosCliente()
+    
 
     
   }

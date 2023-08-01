@@ -32,9 +32,14 @@ export const useAuthStore = defineStore('auth', () => {
   watch(
     () => user.value.access,
     () => {
-
+      debugger
       const TOKEN = user.value.access
-      if(!TOKEN) return
+      if(!TOKEN) {
+        Cookies.remove('NDT_TOKEN')
+        Cookies.remove('NDT_REFRESH_TOKEN')
+        Cookies.remove('id_pedido')
+        return
+      }
       api.defaults.headers.Authorization = `Bearer ${TOKEN}`
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
       getCliente()
@@ -46,7 +51,6 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const request = await api.post(`token/`, { password, username })
       user.value = request.data
-      console.log(request.data)
       const TOKEN = user.value.access
       const REFRESH_TOKEN = user.value.refresh
 
@@ -74,6 +78,7 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function refreshToken() {
+    debugger
     try {
       console.warn('Tentando atualizar o TOKEN')
       const { data } = await api.post(`token/refresh/`, {

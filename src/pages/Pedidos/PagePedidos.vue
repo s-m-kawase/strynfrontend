@@ -45,7 +45,6 @@ const idAtivo = ref(null)
 
 const $q = useQuasar()
 const handleOpenModal = (id) => {
-  console.log('HANDLE MODAL', id)
   idAtivo.value = id
   openPedidoViewModal()
 }
@@ -154,7 +153,6 @@ provide('openPedidoViewModal', openPedidoViewModal)
 
 onMounted(async () => {
   await getPedidos()
-  console.log('ORDERRR', pedidos)
 })
 </script>
 

@@ -91,11 +91,15 @@ const handleClickModalMeusDados = () => {
   modalMeusDados.open()
 }
 
+async function redirectOnLogout() {
+  window.location.href= `${restauranteAtual.value?.link_restaurante}`
+}
+
 
 async function handleClickLogout(isRed) {
   if(!isRed) return
   await logout()
-  window.location.href= `${restauranteAtual.value?.link_restaurante}`
+  await redirectOnLogout()
 
 }
 

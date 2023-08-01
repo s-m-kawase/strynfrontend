@@ -210,8 +210,6 @@ const handleUpload = (val) => {
   image.value = val[0]
   if (image.value) {
     imageInicial.value = URL.createObjectURL(image.value)
-    console.log(image.value)
-    console.log('imageFN', imageInicial.value)
     itemProduto.value.foto = image.value
   }
 }

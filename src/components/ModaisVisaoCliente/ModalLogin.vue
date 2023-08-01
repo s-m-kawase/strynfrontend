@@ -65,30 +65,7 @@
               <span class="text-primary-pure font-normal cursor-pointer" @click="$emit('handleTypeLogin','register')">Cadastrar</span>
             </p>
           </div>
-          <!-- <q-card class="!p-32 lg:w-[27.75rem] flex flex-col xs:m-8">
-          <a
-            href="#"
-            class="text-paragraph-3 mt-0 hover:underline text-neutral-80 dark:text-white/60"
-            @click="handleTypeLogin('resetPassword')"
-          >
-            Esqueceu sua senha?
-          </a>
-          <OCheck
-            size="md"
-            v-model="permanecerConectado"
-            label="Permanecer conectado"
-            class="mt-24 !text-neutral-60 dark:text-white/60"
-            style="--neutral-100: var(--neutral-80)"
-          ></OCheck>
-          <OButton
-            :loading="load"
-            size="lg"
-            type="submit"
-            primary
-            class="w-full mt-40"
-            >Entrar na conta</OButton
-          >
-        </q-card> -->
+         
           <q-footer
             class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
           >
