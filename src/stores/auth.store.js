@@ -62,6 +62,8 @@ export const useAuthStore = defineStore('auth', () => {
         Cookies.remove('cliente_nao_identificado')
       }
 
+      await getCliente()
+
       return true
     } catch (e) {
       console.log(e)

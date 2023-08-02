@@ -1,5 +1,5 @@
 <template>
-  <q-layout class="grid place-items-center">
+  <q-layout class="grid place-items-center" v-if="isDesktop">
     <div
       class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
     >
@@ -146,21 +146,106 @@
       </q-form>
     </div>
   </q-layout>
+  <q-layout class="grid min-h-screen" v-else>
+    <div
+      class="login-container grid h-screen w-screen grid-cols-1 lg:max-w-[350px] lg:mx-auto"
+    >
+      <div class="img-wrapper relative overflow-hidden">
+        <img class="w-full h-full object-cover" :src="imageLogin" />
+      </div>
+      <div class="bg-white px-20 py-[1.375rem] flex flex-col justify-center">
+        <div class="login-header">
+          <div
+            class="bg-primary-pure-10 w-32 h-32 grid place-items-center rounded-md"
+          >
+            <q-icon
+              name="svguse:/icons.svg#icon-usen-enter-login"
+              size="24px"
+            />
+          </div>
+
+          <h3 class="text-title-11 text-neutral-100 !font-light mt-24">
+            Faça login ou crie em sua conta
+          </h3>
+        </div>
+
+        <OButton
+          :loading="load"
+          size="lg"
+          type="submit"
+          primary
+          class="w-full mt-24"
+          @click="handleTypeLogin('register')"
+          >Criar uma conta</OButton
+        >
+        <OButton
+          :loading="load"
+          size="lg"
+          type="submit"
+          secondary
+          class="w-full mt-16"
+          @click="handleTypeLogin('login')"
+          >Entrar</OButton
+          
+        >
+
+        <OButton
+        v-if="$route.params.cardapio && $route.params.restaurante"
+          :loading="load"
+          size="lg"
+          type="submit"
+          tertiary
+          class="w-full mt-16"
+          :to="{name: 'cardapio-cliente',  params: $route.params }"
+          >Continue sem logar</OButton
+        >
+      </div>
+    </div>
+  </q-layout>
+  <ModalLogin v-if="!isDesktop"
+    :state="stateModalLogin"
+    :open="openModalLogin"
+    :close="closeModalLogin"
+    @handleTypeLogin="handleTypeLogin"
+  />
+  <ModalRegister v-if="!isDesktop"
+    :state="stateModalRegister"
+    :open="openModalRegister"
+    :close="closeModalRegister"
+    @handleTypeLogin="handleTypeLogin"
+  />
+  <ModalRecuperarSenha v-if="!isDesktop"
+    :state="stateModalRecoveryPassword"
+    :open="openModalRecoveryPassword"
+    :close="closeModalRecoveryPassword"
+    @handleTypeLogin="handleTypeLogin"
+  />
 </template>
 
 <script setup>
 import axios from 'axios'
-import { onMounted, ref, watch, nextTick } from 'vue'
-import { useRouter } from 'vue-router'
+import { onMounted, ref, watch, nextTick, computed, provide } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { api } from 'src/boot/axios'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
+import ModalLogin from 'components/ModaisVisaoCliente/ModalLogin.vue'
+import ModalRegister from 'components/ModaisVisaoCliente/ModalRegister.vue'
+import ModalRecuperarSenha from 'components/ModaisVisaoCliente/ModalRecuperarSenha.vue'
+import { useQuasar } from 'quasar'
 import imageLogin from 'src/assets/img/bg-login.png'
+import useModal from 'composables/useModal'
 import gsap from 'gsap/dist/gsap'
+
+
+const route = useRoute()
+
 const { getUser } = useUserStore()
+
+const $q = useQuasar()
 
 const form = ref(null)
 const type = ref('password')
@@ -175,10 +260,30 @@ const dev = process.env.development
 
 console.log(dev)
 
+
+const isDesktop = computed(() => $q.screen.gt.md)
+
 const typeLogin = ref('login')
 
 const handleTypeLogin = (type) => {
   typeLogin.value = type
+  if (type === 'login' && !isDesktop.value) {
+    if(stateModalRegister.value.open) {
+      closeModalRegister()
+    }
+    openModalLogin()
+  } else if (type === 'register' && !isDesktop.value) {
+    if(stateModalLogin.value.open) {
+      closeModalLogin()
+    }
+    openModalRegister()
+  }
+  else if (type === 'recoveryPassword' && !isDesktop.value) {
+    if(stateModalLogin.value.open) {
+      closeModalLogin()
+    }
+    openModalRecoveryPassword()
+  }
 }
 
 const animationForm = () => {
@@ -214,7 +319,7 @@ watch(formType, async () => {
 })
 
 onMounted(() => {
-  form.value.focus()
+  form.value?.focus()
   animationForm()
 })
 
@@ -230,6 +335,60 @@ async function onSubmit() {
   // else form.value.isInvalid()
   load.value = false
 }
+
+
+const {
+  state: stateModalLogin,
+  open: openModalLogin,
+  close: closeModalLogin,
+  setState: setStateModalLogin,
+} = useModal()
+
+const {
+  state: stateModalRegister,
+  open: openModalRegister,
+  close: closeModalRegister,
+  setState: setStateModalRegister,
+} = useModal()
+
+const {
+  state: stateModalRecoveryPassword,
+  open: openModalRecoveryPassword,
+  close: closeModalRecoveryPassword,
+  setState: setStateModalRecoveryPassword,
+} = useModal()
+
+provide('ModalLogin', {
+  ModalLogin: {
+    state: stateModalLogin,
+    open: openModalLogin,
+    close: closeModalLogin,
+    setState: setStateModalLogin,
+  },
+})
+
+provide('ModalRegister', {
+  ModalRegister: {
+    state: stateModalRegister,
+    open: openModalRegister,
+    close: closeModalRegister,
+    setState: setStateModalRegister,
+  },
+})
+
+
+provide('ModalRecoveryPassword', {
+  ModalRecoveryPassword: {
+    state: stateModalRecoveryPassword,
+    open: openModalRecoveryPassword,
+    close: closeModalRecoveryPassword,
+    setState: setStateModalRecoveryPassword,
+  },
+})
+
+setStateModalLogin({name: 'login'})
+
+setStateModalRegister({name: 'register'})
 </script>
 
 <style lang="sass"></style>

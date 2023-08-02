@@ -55,7 +55,7 @@
             <a
               href="#"
               class="text-paragraph-8 mt-0 hover:underline text-primary-pure"
-              @click="handleTypeLogin('resetPassword')"
+              @click="$emit('handleTypeLogin','recoveryPassword')"
             >
               Esqueceu sua senha?
             </a>
@@ -177,7 +177,12 @@ async function onSubmit() {
     getUser()
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
-    router.push({ name: 'cardapio-cliente', params: route.params })
+    if(route.params.cardapio){
+      router.push({ name: 'cardapio-cliente', params: route.params })
+    } else{
+      router.push({ name: 'admin' })
+    }
+
     sacola.value = null
 
   }

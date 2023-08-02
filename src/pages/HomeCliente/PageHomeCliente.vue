@@ -131,6 +131,7 @@ import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import {useRouter, useRoute} from 'vue-router'
 import useUrlParams from 'composables/useUrlParams'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 const {getSearchParam} =  useUrlParams()
 
@@ -144,6 +145,7 @@ const { restaurante } = storeToRefs(useRestauranteStore())
 const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestaurante, restauranteAtual } = storeToRefs(
   useHomeClienteStore()
 )
+const { getCliente } = useUsuarioStore()
 
 const props = defineProps({
   cardapio: {type:Number, required:true},
@@ -181,6 +183,7 @@ async function requests() {
   await getCategorias(props.restaurante)
   await getCardapio(props.cardapio, props.restaurante)
   await getProdutos()
+
 } 
 
 onMounted(async () => {

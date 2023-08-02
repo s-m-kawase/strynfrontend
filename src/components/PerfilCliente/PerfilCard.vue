@@ -12,7 +12,8 @@
         <p class="text-primary-pure mt-12">Alterar foto de perfil</p>
       </div>
       <div class="text ml-24" v-else>
-        <router-link :to="{name: 'cliente-login'}" class="text-paragraph-8 text-primary-pure">
+
+        <router-link :to="{name: 'login', params: route.params }" class="text-paragraph-8 text-primary-pure">
           Entre ou cadastrar
         </router-link>
       </div>
@@ -21,6 +22,10 @@
 </template>
 
 <script setup>
+
+import { useRoute } from 'vue-router';
+
+const route = useRoute();
 
 const props = defineProps({
   cliente: {

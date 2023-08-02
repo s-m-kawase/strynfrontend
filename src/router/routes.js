@@ -54,6 +54,7 @@ const routes = [
             { label: 'Home', name: 'admin' },
             { label: 'Cardápio', name: 'cardapio' },
           ],
+          isAdmin: true,
         },
       },
       {
@@ -76,6 +77,7 @@ const routes = [
             { label: 'Home', name: 'admin' },
             { label: 'Financeiro', name: 'financeiro' },
           ],
+          isAdmin: true,
         },
       },
       {
@@ -87,6 +89,7 @@ const routes = [
             { label: 'Home', name: 'admin' },
             { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
           ],
+          isAdmin: true,
         },
       },
       {
@@ -98,6 +101,7 @@ const routes = [
             { label: 'Home', name: 'admin' },
             { label: 'Cozinha', name: 'cozinha' },
           ],
+          isAdmin: true,
         },
       },
     ],
@@ -111,7 +115,6 @@ const routes = [
     component: LayoutCliente,
     meta: { public: true },
     redirect: (route) => ({ name: 'cardapio-cliente', params: route.params }),
-
     children: [
       {
         name: 'cardapio-cliente',
@@ -177,19 +180,7 @@ const routes = [
           },
         ],
       },
-      {
-        path: 'bem-vindo',
-        name: 'cliente-login',
-        component: PageClienteLogin,
-        meta: { transition: 'slide-right', public: true },
-        props: (route) => {
-          return {
-            cardapio: Number(route.params.cardapio),
-            restaurante: Number(route.params.restaurante),
-          }
-        },
 
-      },
     ],
   },
 
@@ -204,10 +195,16 @@ const routes = [
   },
 
   {
-    path: '/login',
+    path: '/login/:cardapio?/:restaurante?',
     name: 'login',
     component: PageLogin,
     meta: { transition: 'slide-right', public: true },
+    props: (route) => {
+      return {
+        cardapio: Number(route.params.cardapio),
+        restaurante: Number(route.params.restaurante),
+      }
+    },
   },
 
 
