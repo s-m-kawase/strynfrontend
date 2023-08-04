@@ -43,6 +43,7 @@ const routes = [
         component: PageHome,
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'admin' }],
+          isAdmin: true,
         },
       },
       {
@@ -66,6 +67,7 @@ const routes = [
             { label: 'Home', name: 'admin' },
             { label: 'Pedidos', name: 'pedidos' },
           ],
+          isAdmin: true,
         },
       },
       {

@@ -25,7 +25,7 @@ export const usePedidosClientesStore = defineStore(
       preco: null,
     })
 
-    const { cliente } = storeToRefs(useUsuarioStore())
+    const { usuarioLogado } = storeToRefs(useUsuarioStore())
     const { restaurante } = storeToRefs(useRestauranteStore())
     const { idRestaurante } = storeToRefs(useHomeClienteStore())
     const {user} = storeToRefs(useAuthStore())
@@ -41,6 +41,7 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
+      console.log(hashCliente.value)
       try {
         isLoading.value = true
         const { data } = await api.get(
@@ -111,10 +112,10 @@ export const usePedidosClientesStore = defineStore(
 
     async function novoPedido() {
       try {
+
         isLoading.value = true
-        const clienteLogado = { cliente: cliente.value?.id_cliente }
         const cliente_nao_identificado = { cliente: crypto.randomUUID() }
-        if (!clienteLogado.cliente && !hashCliente.value) {
+        if (!Object.values(usuarioLogado.value).length  && !hashCliente.value) {
           saveCookie(
             'cliente_nao_identificado',
             cliente_nao_identificado.cliente
@@ -123,10 +124,10 @@ export const usePedidosClientesStore = defineStore(
         }
         const { data } = await api.post(URLS.pedidos, {
           restaurante: idRestaurante.value,
-          cliente: clienteLogado.cliente,
+          cliente: usuarioLogado.value?.cliente?.id,
           status_pedido: 'Sacola',
-          cliente_identificado: !!clienteLogado.cliente,
-          hash_cliente: !clienteLogado.cliente ? hashCliente.value : null,
+          cliente_identificado: !!usuarioLogado.value?.cliente?.id,
+          hash_cliente: !usuarioLogado.value?.cliente?.id ? hashCliente.value : null,
         })
         if (data) {
           idPedido.value = data.id

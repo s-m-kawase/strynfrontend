@@ -145,7 +145,7 @@ const { restaurante } = storeToRefs(useRestauranteStore())
 const { categoriaComProdutos, ultimoCardapio, isLoading, idCardapio, idRestaurante, restauranteAtual } = storeToRefs(
   useHomeClienteStore()
 )
-const { getCliente } = useUsuarioStore()
+const { getUsuarioLogado } = useUsuarioStore()
 
 const props = defineProps({
   cardapio: {type:Number, required:true},

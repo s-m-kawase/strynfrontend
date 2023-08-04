@@ -1,9 +1,7 @@
-import { defineStore, storeToRefs } from 'pinia'
+import { defineStore } from 'pinia'
 import { api, axiosController } from 'src/boot/axios'
 import { nextTick, ref, watch } from 'vue'
 import { Cookies, Notify, LoadingBar } from 'quasar'
-import { useUsuarioStore } from './usuarios/usuarios.store'
-
 
 const tokenOpt = {
   secure: process.env.HTTPS_MODE,
@@ -21,9 +19,6 @@ export const useAuthStore = defineStore('auth', () => {
   const TOKEN = Cookies.get('NDT_TOKEN')
   const REFRESH_TOKEN = Cookies.get('NDT_REFRESH_TOKEN')
 
-  const {getCliente} = useUsuarioStore()
-  const {cliente} = storeToRefs(useUsuarioStore())
-
   const user = ref({
     access: TOKEN && TOKEN,
     refresh: REFRESH_TOKEN && REFRESH_TOKEN,
@@ -32,18 +27,9 @@ export const useAuthStore = defineStore('auth', () => {
   watch(
     () => user.value.access,
     () => {
-      debugger
       const TOKEN = user.value.access
-      if(!TOKEN) {
-        Cookies.remove('NDT_TOKEN')
-        Cookies.remove('NDT_REFRESH_TOKEN')
-        Cookies.remove('id_pedido')
-        return
-      }
       api.defaults.headers.Authorization = `Bearer ${TOKEN}`
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
-      getCliente()
-
     }
   )
 
@@ -51,6 +37,7 @@ export const useAuthStore = defineStore('auth', () => {
     try {
       const request = await api.post(`token/`, { password, username })
       user.value = request.data
+      console.log(request.data)
       const TOKEN = user.value.access
       const REFRESH_TOKEN = user.value.refresh
 
@@ -58,11 +45,8 @@ export const useAuthStore = defineStore('auth', () => {
         Cookies.set('NDT_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
 
-      if(Cookies.get('cliente_nao_identificado')){
+      Cookies.get('cliente_nao_identificado') &&
         Cookies.remove('cliente_nao_identificado')
-      }
-
-      await getCliente()
 
       return true
     } catch (e) {
@@ -80,7 +64,6 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function refreshToken() {
-    debugger
     try {
       console.warn('Tentando atualizar o TOKEN')
       const { data } = await api.post(`token/refresh/`, {
@@ -97,80 +80,14 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
-    cliente.value = {}
+    debugger
     user.value = {}
     // axiosController.abort()
     LoadingBar.stop()
     Cookies.remove('NDT_REFRESH_TOKEN')
     Cookies.remove('NDT_TOKEN')
     Cookies.remove('id_pedido')
-
-
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }
 })
-
-// api.interceptors.response.use(response => {
-//     return response;
-// }, (err: AxiosError) => {
-//     if (err.response.status === 401) {
-//         if (err.response.data?.code === 'token.expired') {
-//             const { 'nextauth.refreshToken': refreshToken } = parseCookies(ctx);
-//             const originalConfig = err.config;
-//             if (!isRefreshing) {
-//                 isRefreshing = true;
-//                 api.post('/user/refresh', { refreshToken }).then(response => {
-//                     const { refreshToken, token } = response.data;
-
-//                     setCookie(ctx, 'nextauth.token', token, {
-//                         // maxAge: 60 * 60 * 24 * 30, //30 days;
-//                         maxAge: 60 * 60,
-//                         path: '/'
-//                     })
-
-//                     setCookie(ctx, 'nextauth.refreshToken', refreshToken, {
-//                         // maxAge: 60 * 60 * 24 * 30, // 1 month
-//                         maxAge: 60 * 60,
-//                         path: '/'
-//                     })
-
-//                     api.defaults.headers['Authorization'] = `Bearer ${token}`;
-
-//                     failedRequestQueue.forEach(request => request.onSuccess(token));
-//                     failedRequestQueue = [];
-//                 }).catch(err => {
-//                     failedRequestQueue.forEach(request => request.onFailed(err));
-//                     failedRequestQueue = [];
-//                     if (process.browser) {
-//                         signOut();
-//                     }
-//                 }).finally(() => {
-//                     isRefreshing = false;
-//                 })
-//             }
-
-//             return new Promise((resolve, reject) => {
-//                 failedRequestQueue.push({
-//                     onSuccess: (token) => {
-//                         originalConfig.headers['Authorization'] = `Bearer ${token}`
-//                         resolve(api(originalConfig));
-//                     },
-//                     onFailed: (err) => {
-//                         reject(err);
-//                     }
-//                 })
-//             })
-
-//         } else {
-//
-//             if (process.browser) {
-//                 signOut();
-//             } else {
-//                 return Promise.reject(new AuthTokenError())
-//             }
-//         }
-//     }
-
-//     return Promise.reject(err);
-// })

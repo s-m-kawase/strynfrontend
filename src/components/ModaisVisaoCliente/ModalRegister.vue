@@ -241,9 +241,10 @@ onMounted(() => {
 async function onSubmit() {
   load.value = true
   const usuario = await createUser()
-  if (usuario && errors.value.length === 0) {
+  if (usuario && errors.value?.length === 0) {
     router.push({ name: 'cliente-login' })
-  } else form.value.isInvalid()
+  } 
+  // else form.value.isInvalid()
   load.value = false
 }
 </script>

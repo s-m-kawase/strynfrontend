@@ -98,8 +98,10 @@ import gsap from 'gsap/dist/gsap'
 import { Cookies } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 const { getUser } = useUserStore()
 const {sacola } = storeToRefs(useSacolaStore())
+const { usuarioLogado } = storeToRefs(useUsuarioStore())
 
 const form = ref(null)
 const type = ref('password')
@@ -169,7 +171,7 @@ onMounted(() => {
   animationForm()
 })
 
-async function onSubmit() {
+async function onSubmit() {  
   load.value = true
   const authStore = useAuthStore()
   const logged = await authStore.login(data.value.login, data.value.senha)
@@ -177,7 +179,7 @@ async function onSubmit() {
     getUser()
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
-    if(route.params.cardapio){
+    if(usuarioLogado.value?.cliente?.is_staff){
       router.push({ name: 'cardapio-cliente', params: route.params })
     } else{
       router.push({ name: 'admin' })

@@ -1,40 +1,44 @@
-import { route } from 'quasar/wrappers'
 import {
-  createRouter,
   createMemoryHistory,
-  createWebHistory,
+  createRouter,
   createWebHashHistory,
+  createWebHistory,
 } from 'vue-router'
+import { nextTick } from 'vue'
+import { route } from 'quasar/wrappers'
+import { useUserStore } from 'stores/usuarios/user.store'
 import routes from './routes'
-import { useAuthStore } from 'src/stores/auth.store'
 import emitter from 'src/boot/emitter'
-import { nextTick, provide } from 'vue'
-import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import { storeToRefs } from 'pinia'
+import { useUsuarioStore} from 'stores/usuarios/usuarios.store'
+import { useAuthStore } from 'src/stores/auth.store'
+
+
+const createHistory = process.env.SERVER
+  ? createMemoryHistory
+  : process.env.VUE_ROUTER_MODE === 'history'
+  ? createWebHistory
+  : createWebHashHistory
+
+const Router = createRouter({
+  scrollBehavior: () => ({ left: 0, top: 0 }),
+  routes,
+  history: createHistory(process.env.VUE_ROUTER_BASE),
+})
 
 export default route(function (/* { store, ssrContext } */) {
-  const createHistory = process.env.SERVER
-    ? createMemoryHistory
-    : process.env.VUE_ROUTER_MODE === 'history'
-    ? createWebHistory
-    : createWebHashHistory
-
-  const Router = createRouter({
-    scrollBehavior: () => ({ left: 0, top: 0 }),
-    routes,
-    history: createHistory(process.env.VUE_ROUTER_BASE),
-  })
-
   Router.beforeEach(async (to, from) => {
     emitter.emit('loader', 'stop')
-
+    const usuarioStore = useUsuarioStore()
     const authStore = useAuthStore()
-    const {cliente} = storeToRefs(useUsuarioStore())
+    
+    await usuarioStore.getUsuarioLogado()
     const isPublic = to.meta?.public
 
+    const isAdmin = to.meta?.isAdmin
+    
     const haveToken = () => authStore.user.access
-
-
+    const haveAdmin =  usuarioStore.usuarioLogado.usuario?.is_staff
+  
 
     const isLogin = to.name === 'login'
 
@@ -53,7 +57,6 @@ export default route(function (/* { store, ssrContext } */) {
     else return goToLogin
   })
 
-
-
   return Router
 })
+export { Router }

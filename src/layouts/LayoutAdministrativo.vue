@@ -21,6 +21,7 @@ import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import menuList from 'src/utils/menuList.js'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 
 const { getCardapios } = useCardapioStore()
@@ -28,11 +29,17 @@ const { getCardapios } = useCardapioStore()
 const { ultimoCardapio } = storeToRefs(useCardapioStore())
 
 const {getRestaurante } = useRestauranteStore()
+const { getUsuarioLogado } = useUsuarioStore()
+
+const { usuarioLogado } = storeToRefs(useUsuarioStore())
 
 provide('ultimoCardapio', ultimoCardapio)
 
+provide('usuarioLogado', usuarioLogado)
+
 
 onMounted(async () => {
+  await getUsuarioLogado()
   await getRestaurante()
   await getCardapios()
 

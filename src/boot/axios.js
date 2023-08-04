@@ -31,6 +31,7 @@ const api = axios.create({
     clientes: 'cliente/',
     cupom: 'cupom/',
     pagamentos: 'pagamento/',
+    usuarios: 'usuario/',
   },
 })
 
@@ -44,22 +45,22 @@ api.interceptors.request.use(
   }
 )
 
-// async function getToken(error) {
-//   const authStore = useAuthStore()
+async function getToken(error) {
+  const authStore = useAuthStore()
 
-//   if (error.response.status === 403) {
-//     console.warn(`TOKEN INVALIDO ou VAZIO ${error}`)
-//     await authStore.refreshToken()
-//     error.config.headers.Authorization = `Bearer ${authStore.user.access}`
-//     return await axios.request(error.config)
-//   } else {
-//     throw new Error(error)
-//   }
-// }
+  if (error.response.status === 403) {
+    console.warn(`TOKEN INVALIDO ou VAZIO ${error}`)
+    await authStore.refreshToken()
+    error.config.headers.Authorization = `Bearer ${authStore.user.access}`
+    return await axios.request(error.config)
+  } else {
+    throw new Error(error)
+  }
+}
 
-// api.interceptors.response.use(undefined, async function (error) {
-//   return await getToken(error)
-// })
+api.interceptors.response.use(undefined, async function (error) {
+  return await getToken(error)
+})
 
 // Add a request interceptor
 
