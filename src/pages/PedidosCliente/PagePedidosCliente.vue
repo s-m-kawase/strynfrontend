@@ -82,14 +82,11 @@ provide('pedidosCliente', {
 })
 
 onMounted(async () => {
-  await getPedidosCliente()
   const url = new URL(window.location.href)
   const tabInURL = url.searchParams.get('tab')
   if (route.params.tab || tabInURL) {
     tab.value = 'andamento'
     await getPedidosCliente()
-    
-
     
   }
 })

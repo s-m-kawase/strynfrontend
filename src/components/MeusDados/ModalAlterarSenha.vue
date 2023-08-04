@@ -15,10 +15,11 @@
       style="background-color: #ffff"
     >
       <HeaderMobile title="Senha" @click:close="close()" />
-      <q-page-container class="p-20 flex flex-col" >
+      <q-page-container class="px-20 flex flex-col h-full" >
   
 
           <OInput
+          class="mt-20"
             v-model="senhaAtual"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
@@ -82,7 +83,7 @@
             </template>
           </OInput>
           <OButton
-            class="w-full mt-auto"
+            class="w-full mt-auto mb-20"
             secondary
             size="lg"
             :loading="loading"

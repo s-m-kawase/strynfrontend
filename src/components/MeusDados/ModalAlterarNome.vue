@@ -13,10 +13,9 @@
   >
     <q-layout view="hHh lpr lFf" class="w-full" style="background-color: #fff">
       <HeaderMobile title="Nome" @click:close="close()" />
-      <q-page-container class="p-20 flex flex-col">
-
+      <q-page-container class="px-20  flex flex-col h-full">
           <o-input
-            class="w-full"
+            class="w-full mt-20"
             label="Nome"
             size="lg"
             v-model="nome"
@@ -26,7 +25,7 @@
           >
           </o-input>
           <OButton
-            class="w-full mt-auto"
+            class="w-full mt-auto mb-20"
             secondary
             size="lg"
             :loading="loading"
