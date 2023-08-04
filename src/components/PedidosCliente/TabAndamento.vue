@@ -200,7 +200,7 @@ async function openModal() {
    handleClickLoginCliente()
   })
   .onCancel(() => {
-    debugger
+
         console.log('>>>> Cancel')
       })
 

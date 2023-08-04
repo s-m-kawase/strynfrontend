@@ -30,6 +30,8 @@
             size="lg"
             :loading="loading"
             :disabled="loading"
+            @click="alterarNome"
+
           >
             Atualizar
           </OButton>
@@ -41,11 +43,18 @@
 </template>
 
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, watch } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import OInput from 'components/Input/OInput.vue'
 import OButton from 'components/Button/OButton.vue'
+import {useUsuarioStore} from 'stores/usuarios/usuarios.store'
+import { storeToRefs } from 'pinia'
+
+
+const {alterarNomeUsuario} = useUsuarioStore()
+
+const {usuarioLogado} = storeToRefs(useUsuarioStore())
 
 const sacola = inject('sacola')
 
@@ -63,7 +72,24 @@ const slide = 'snap-start'
 const nome = ref('')
 const loading = ref(false)
 
+
+watch(
+ () => usuarioLogado.value.cliente.nome,
+ (v) => {
+  console.log(v)
+    nome.value = v
+ },
+  { immediate: true }
+
+)
+
 const handleClickModalSacola = () => {
   sacola.open()
+}
+
+
+const alterarNome = async () => {
+  props.close()
+
 }
 </script>
