@@ -3,12 +3,14 @@ import { computed, ref } from 'vue'
 import { api } from 'src/boot/axios'
 // const BACKEND_URL = process.env.BACKEND_URL
 import { useUserStore } from './user.store'
+import { useAuthStore } from 'stores/auth.store'
 
-const { URLS } = api.defaults
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
+  const { URLS } = api.defaults
+
   const usuarios = ref([])
-  const cliente = ref({})
+  const usuarioLogado = ref({})
   const novoCliente = ref({
     nome_cliente: '',
     cpf: '',
@@ -18,6 +20,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     password: '',
   
   })
+
+
+  const authStore = useAuthStore()
+
+ 
 
   const errors = ref(null)
 
@@ -36,10 +43,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
-  async function getCliente() {
+  async function getUsuarioLogado() {
+    if(!authStore.user.access) return
     try {
-      const { data } = await api.get(`${URLS.clientes}usuario_logado/`)
-      setCliente(data)
+      const { data } = await api.get(`${URLS.usuarios}usuario_logado/`)
+      setUsuarioLogado(data)
       return usuarios
     } catch (e) {
       console.log(e)
@@ -71,8 +79,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
 
-  function setCliente(value) {
-    cliente.value = value
+  function setUsuarioLogado(value) {
+    usuarioLogado.value = value
   }
 
   function setUsuarios(value) {
@@ -83,11 +91,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     usuarios.value = []
   }
   return {
-    getCliente,
+    getUsuarioLogado,
     getUsuarios,
     setUsuarios,
     usuarios,
-    cliente,
+    usuarioLogado,
     $reset,
     createUser,
     novoCliente,

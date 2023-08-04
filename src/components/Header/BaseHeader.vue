@@ -27,7 +27,7 @@
         </q-breadcrumbs>
         <q-space></q-space>
         <div class="flex gap-8 items-center" style="--neutral-100: var(--white)">
-         
+         Bem vindo, {{ usuarioLogado?.usuario?.username }}
           <OButton
             class="text-neutral-10 w-32 h-32 !p-0"
             tertiary
@@ -54,15 +54,19 @@
 </template>
 
 <script setup>
+import { useRouter } from 'vue-router'
+import { useMenuStore } from 'src/stores/menu/menu.store'
+import { storeToRefs } from 'pinia'
+import { inject } from 'vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OButton from 'src/components/Button/OButton.vue'
 import BaseHeaderMenu from './BaseHeaderMenu.vue'
 import userPlaceholder from 'src/assets/img/user-placeholder.png'
-import { useRouter } from 'vue-router'
-import { useMenuStore } from 'src/stores/menu/menu.store'
-import { storeToRefs } from 'pinia'
+
 const { handleUpdateState } = useMenuStore()
 const { state } = storeToRefs(useMenuStore())
+
+const usuarioLogado = inject('usuarioLogado')
 
 const router = useRouter()
 const handleClick = () => {

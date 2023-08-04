@@ -76,7 +76,7 @@ const temHistoricoPedidos = computed(() => {
 
 
 onMounted(async () => {
-  await getPedidosCliente()
+  // await getPedidosCliente()
 })
 </script>
 

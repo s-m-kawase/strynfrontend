@@ -18,7 +18,6 @@
       <q-page-container >
         <q-list class="p-20">
           <ItemMenuPerfil
-            class="mt-6"
             nome_menu="Nome"
             @click="handleClickNome"
             icon="icon-single-user"
