@@ -19,15 +19,28 @@ import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacola
 import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
 import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import router from '.'
+
 
 // import { useMesaStore } from 'stores/useMesa.store'
 
-const mesaValor = ref('')
+
 
 function needAllParams(arr) {
   return function (to) {
     const verif = arr.every((i) => !!to.params[i])
     return verif ? true : { name: '404' }
+  }
+}
+async function ifSuperUser(route, from) {
+
+  const usuarioStore = useUsuarioStore()
+  if (!usuarioStore.usuarioLogado?.usuario?.id) await usuarioStore.getUsuarioLogado()
+  if (usuarioStore.usuarioLogado?.usuario.is_superuser) return true
+  else{
+
+    return { name: '404'}
   }
 }
 
@@ -36,6 +49,7 @@ const routes = [
     path: '/',
     component: LayoutAdministrativoVue,
     redirect: '/admin',
+    beforeEnter: [ifSuperUser],
     children: [
       {
         name: 'admin',

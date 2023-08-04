@@ -21,6 +21,7 @@
     "date-fns": "^2.30.0",
     "eslint-plugin-no-relative-import-paths": "^1.5.0",
     "gsap": "^3.11.3",
+    "js-cookie": "^3.0.5",
     "mitt": "^1.0.1",
     "pinia": "^2.0.28",
     "qr-creator": "^1.0.0",

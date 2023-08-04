@@ -52,13 +52,14 @@ import PerfilCard from 'src/components/PerfilCliente/PerfilCard.vue'
 import ItemMenuPerfil from 'src/components/PerfilCliente/ItemMenuPerfil.vue'
 import { useAuthStore } from 'stores/auth.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { encode } from 'utils/crypto'
 import { Cookies } from 'quasar'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 
 const router = useRouter()
+const route = useRoute()
 const { modalNotificacoes } = inject('modalNotificacoes')
 const { modalTermos } = inject('modalTermos')
 const { ModalHistorico } = inject('ModalHistorico')
@@ -89,11 +90,9 @@ const handleClickModalMeusDados = () => {
 
 
 function handleClickLogout(isRed) {
-
-  debugger
   const auth = useAuthStore()
   auth.logout()
-  router.push({ name: 'login'})
+  router.push({ name: 'login' , params: route.params })
 }
 
 onMounted(async () => {
