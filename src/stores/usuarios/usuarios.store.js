@@ -4,6 +4,7 @@ import { api } from 'src/boot/axios'
 // const BACKEND_URL = process.env.BACKEND_URL
 import { useUserStore } from './user.store'
 import { useAuthStore } from 'stores/auth.store'
+import { fi } from 'date-fns/locale'
 
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
@@ -21,6 +22,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   
   })
 
+  const isLoading = ref(false)
+
 
   const authStore = useAuthStore()
 
@@ -30,6 +33,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   async function getUsuarios() {
     try {
+      isLoading.value = true
       const { data } = await api.get(URLS.fotoUsuario)
       const usuarios = data.map((i) => {
         i.foto = i.profile?.foto
@@ -40,23 +44,29 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     } catch (e) {
       console.log(e)
       return e
+    } finally{
+      isLoading.value = false
     }
   }
 
   async function getUsuarioLogado() {
     if(!authStore.user.access) return
     try {
+      isLoading.value = true
       const { data } = await api.get(`${URLS.usuarios}usuario_logado/`)
       setUsuarioLogado(data)
-      return usuarios
+      return data
     } catch (e) {
       console.log(e)
       return e
+    } finally{
+      isLoading.value = false
     }
   }
 
   async function createUser() {
     try {
+      isLoading.value = true
       const { data } = await api.post(URLS.clientes, {
         usuario:{
           username: novoCliente.value.username,
@@ -68,15 +78,39 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         email: novoCliente.value.email,
 
       })
-
-
       return data
     } catch (e) {
       console.log(e)
       errors.value = e.response.data
       return e
+    }finally{
+      isLoading.value = false
     }
   }
+
+
+  async function alterarNomeUsuario(novoNome){
+    console.log(usuarioLogado.value.usuario.username)
+    try {
+      isLoading.value = true
+      const formData = new FormData()
+      formData.append('nome_cliente', novoNome)
+      formData.append('username', usuarioLogado.value.usuario.username)
+      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
+      {
+        headers: { 'Content-type': 'multipart/form-data' },
+      })
+      await getUsuarioLogado()
+      return data
+    } catch (e) {
+      console.log(e)
+      return e
+    } finally{
+      isLoading.value = false
+    }
+
+  }
+
 
 
   function setUsuarioLogado(value) {
@@ -99,6 +133,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     $reset,
     createUser,
     novoCliente,
-    errors
+    errors,
+    alterarNomeUsuario
   }
 })

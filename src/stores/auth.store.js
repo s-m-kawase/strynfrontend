@@ -2,15 +2,17 @@ import { defineStore } from 'pinia'
 import { api, axiosController } from 'src/boot/axios'
 import { nextTick, ref, watch } from 'vue'
 import { Cookies, Notify, LoadingBar } from 'quasar'
+import JsCookie from 'js-cookie'
 
 const tokenOpt = {
   secure: process.env.HTTPS_MODE,
   // expires: '30m 0',
-  // path: '/',
+  path: '/',
 }
 
 const refreshTokenOpt = {
   secure: process.env.HTTPS_MODE,
+  path: '/'
   // expires: '30m 0',
 }
 
@@ -80,13 +82,19 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
-    debugger
-    user.value = {}
+
+    user.value = {
+      access: null,
+      refresh: null,
+    }
+    await nextTick()
     // axiosController.abort()
     LoadingBar.stop()
-    Cookies.remove('NDT_REFRESH_TOKEN')
-    Cookies.remove('NDT_TOKEN')
-    Cookies.remove('id_pedido')
+    JsCookie.remove('NDT_REFRESH_TOKEN',{path: '/'})
+    JsCookie.remove('NDT_TOKEN', {path: '/'})
+    JsCookie.remove('id_pedido', {path: '/'})
+    await nextTick()
+    debugger
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }

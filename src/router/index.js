@@ -8,6 +8,7 @@ import { nextTick } from 'vue'
 import { route } from 'quasar/wrappers'
 import { useUserStore } from 'stores/usuarios/user.store'
 import routes from './routes'
+
 import emitter from 'src/boot/emitter'
 import { useUsuarioStore} from 'stores/usuarios/usuarios.store'
 import { useAuthStore } from 'src/stores/auth.store'
@@ -30,6 +31,7 @@ export default route(function (/* { store, ssrContext } */) {
     emitter.emit('loader', 'stop')
     const usuarioStore = useUsuarioStore()
     const authStore = useAuthStore()
+    
     
     await usuarioStore.getUsuarioLogado()
     const isPublic = to.meta?.public
