@@ -5,6 +5,7 @@ import { api } from 'src/boot/axios'
 import { useUserStore } from './user.store'
 import { useAuthStore } from 'stores/auth.store'
 import { fi } from 'date-fns/locale'
+import { NotifyError, NotifySucess } from 'boot/Notify'
 
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
@@ -89,21 +90,22 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
 
-  async function alterarNomeUsuario(novoNome){
+  async function putNomeUsuario(novoNome){
     console.log(usuarioLogado.value.usuario.username)
     try {
       isLoading.value = true
       const formData = new FormData()
       formData.append('nome_cliente', novoNome)
-      formData.append('username', usuarioLogado.value.usuario.username)
       const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
       {
         headers: { 'Content-type': 'multipart/form-data' },
       })
       await getUsuarioLogado()
+      NotifySucess('Nome alterado com sucesso')
       return data
     } catch (e) {
       console.log(e)
+     NotifyError('Erro ao alterar dado do usuário')
       return e
     } finally{
       isLoading.value = false
@@ -111,6 +113,49 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   }
 
+  async function putEmailUsuario(novoEmail){
+
+    try {
+      isLoading.value = true
+      const formData = new FormData()
+      formData.append('username', novoEmail)
+      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
+      {
+        headers: { 'Content-type': 'multipart/form-data' },
+      })
+      await getUsuarioLogado()
+      NotifySucess('Email alterado com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao alterar dado do usuário')
+      return e
+    } finally{
+      isLoading.value = false
+    }
+  }
+
+  async function trocarFotoPerfil(foto){
+    try {
+      isLoading.value = true
+      const formData = new FormData()
+      formData.append('foto', foto)
+      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
+      {
+        headers: { 'Content-type': 'multipart/form-data' },
+      })
+      await getUsuarioLogado()
+      NotifySucess('Foto alterada com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao alterar foto do usuário')
+      return e
+    } finally{
+      isLoading.value = false
+    }
+
+  }
 
 
   function setUsuarioLogado(value) {
@@ -134,6 +179,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     createUser,
     novoCliente,
     errors,
-    alterarNomeUsuario
+    putNomeUsuario,
+    putEmailUsuario,
+    trocarFotoPerfil
   }
 })

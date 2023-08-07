@@ -23,8 +23,7 @@
           :lazy-rules="true"
           :rules="[
             (val, rules) => rules.email(val) || 'Preencha um email valido',
-            (val) =>
-              val.length >= 25 || 'Por favor digite mais de 25 caracteres',
+            
           ]"
         >
         </o-input>
@@ -34,6 +33,7 @@
           size="lg"
           :loading="loading"
           :disabled="loading"
+          @click="alterarEmail"
         >
           Atualizar
         </OButton>
@@ -44,13 +44,17 @@
 </template>
 
 <script setup>
-import { inject, ref } from 'vue'
+import { inject, ref, watch } from 'vue'
 import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import FooterMobile from 'src/components/VisaoCliente/FooterMobile.vue'
 import ItemMenuPerfil from 'components/PerfilCliente/ItemMenuPerfil.vue'
 import OInput from 'components/Input/OInput.vue'
 import OButton from 'components/Button/OButton.vue'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { storeToRefs } from 'pinia'
 
+const { putEmailUsuario } = useUsuarioStore()
+const { usuarioLogado } = storeToRefs(useUsuarioStore())
 const sacola = inject('sacola')
 
 const props = defineProps({
@@ -69,5 +73,18 @@ const slide = 'snap-start'
 
 const handleClickModalSacola = () => {
   sacola.open()
+}
+
+watch(
+  () => usuarioLogado.value.usuario.email,
+  (v) => {
+    console.log(v)
+    email.value = v
+  },
+  { immediate: true }
+)
+
+const alterarEmail = async () => {
+  await putEmailUsuario(email.value)
 }
 </script>

@@ -20,7 +20,7 @@
           class="form-login"
           :rules="[(val) => !!val || 'Campo Obrigatorio']"
         >
-          <OInput v-model="data.login" size="lg" label="E-mail" ref="login">
+          <OInput v-model="data.login" size="lg" label="E-mail" ref="login" >
             <template v-slot:append>
               <q-icon
                 name="close"

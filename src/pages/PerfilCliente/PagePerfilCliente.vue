@@ -3,7 +3,13 @@
   <q-page-container>
     <q-page :padding="false">
       <div class="p-20">
-        <PerfilCard :user="user" :usuario_logado="usuarioLogado" />
+        <PerfilCard
+          :user="user"
+          :usuario_logado="usuarioLogado"
+          @trocar-avatar="
+            handleClickChangePic('perfil', 'Alterar foto de Avatar')
+          "
+        />
         <q-list class="mt-12">
           <template v-if="user.access && usuarioLogado">
             <ItemMenuPerfil
@@ -42,6 +48,11 @@
       </div>
     </q-page>
   </q-page-container>
+  <ModalPhotoUpload
+    :state="stateModalPhotoUpload"
+    :open="openModalPhotoUpload"
+    :close="closeModalPhotoUpload"
+  />
 </template>
 
 <script setup>
@@ -57,19 +68,50 @@ import { encode } from 'utils/crypto'
 import { Cookies } from 'quasar'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
+import ModalPhotoUpload from 'src/components/ModaisVisaoAdm/ModalPhotoUpload.vue'
+import useModal from 'composables/useModal'
 
 const router = useRouter()
 const route = useRoute()
+
+
 const { modalNotificacoes } = inject('modalNotificacoes')
 const { modalTermos } = inject('modalTermos')
 const { ModalHistorico } = inject('ModalHistorico')
 const { modalMeusDados } = inject('modalMeusDados')
+
 const { user } = storeToRefs(useAuthStore())
-const { getUsuarioLogado } = useUsuarioStore()
+const { getUsuarioLogado, trocarFotoPerfil } = useUsuarioStore()
 const { usuarioLogado } = storeToRefs(useUsuarioStore())
 const { restauranteAtual } = storeToRefs(useHomeClienteStore())
 
 
+
+const {
+  state: stateModalPhotoUpload,
+  open: openModalPhotoUpload,
+  close: closeModalPhotoUpload,
+  setState: setStateModalPhotoUpload,
+} = useModal()
+
+provide('modalPhotoUpload', {
+  modalPhotoUpload: {
+    state: stateModalPhotoUpload,
+    open: openModalPhotoUpload,
+    close: closeModalPhotoUpload,
+    setState: setStateModalPhotoUpload,
+  },
+})
+
+
+
+function handleClickChangePic(situation, texto) {
+  const situationObj = {
+    situation,
+    texto,
+  }
+  openModalPhotoUpload({ data: { situationObj } })
+}
 
 const handleNotificacoes = () => {
   modalNotificacoes.open()
@@ -87,12 +129,10 @@ const handleClickModalMeusDados = () => {
   modalMeusDados.open()
 }
 
-
-
 function handleClickLogout(isRed) {
   const auth = useAuthStore()
   auth.logout()
-  router.push({ name: 'login' , params: route.params })
+  router.push({ name: 'login', params: route.params })
 }
 
 onMounted(async () => {

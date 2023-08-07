@@ -52,7 +52,7 @@ import {useUsuarioStore} from 'stores/usuarios/usuarios.store'
 import { storeToRefs } from 'pinia'
 
 
-const {alterarNomeUsuario} = useUsuarioStore()
+const {putNomeUsuario} = useUsuarioStore()
 
 const {usuarioLogado} = storeToRefs(useUsuarioStore())
 
@@ -89,7 +89,7 @@ const handleClickModalSacola = () => {
 
 
 const alterarNome = async () => {
-  props.close()
+ await putNomeUsuario(nome.value)
 
 }
 </script>

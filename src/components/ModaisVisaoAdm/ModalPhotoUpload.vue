@@ -20,7 +20,7 @@
           color="primary"
           filled
           v-model="foto"
-          label="Arraste e jogue o arquivo aqui"
+          label="Selecionar arquivo de foto"
           accept=".jpg, image/*"
           @update:model-value="(val) => handleClickPhotoChange(val)"
         >
@@ -45,8 +45,11 @@ import { ref, inject } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { tr } from 'date-fns/locale'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 const { trocarFotoAvatar, trocarFotoCapa } = useRestauranteStore()
+
+const {trocarFotoPerfil} = useUsuarioStore()
 
 const props = defineProps({
   /**
@@ -83,6 +86,11 @@ async function handleClickPhotoChange(val) {
     foto.value = null
   } else if (val && props.state.data.situationObj.situation === 'capa') {
     await trocarFotoCapa(val)
+    props.close()
+    foto.value = null
+  } else if (val && props.state.data.situationObj.situation === 'perfil') {
+    const imagem = URL.createObjectURL(val)
+    await trocarFotoPerfil(imagem)
     props.close()
     foto.value = null
   }

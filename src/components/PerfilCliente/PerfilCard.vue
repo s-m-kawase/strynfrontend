@@ -1,9 +1,9 @@
 <template>
-  <q-card class="card-profile" clickable v-ripple>
-
+  <q-card class="card-profile" clickable v-ripple @click="$emit('trocar-avatar', 'perfil', 'Alterar foto de Perfil')">
     <q-card-section class="p-0 flex items-center">
+      {{ usuario_logado?.cliente }}
       <q-avatar size="80px" v-if="user.access && usuario_logado?.cliente">
-        <img src="https://cdn.quasar.dev/img/avatar.png" />
+        <img :src="usuario_logado?.cliente.foto" />
       </q-avatar>
       <q-avatar v-else size="80px" color="secondary">
         <q-icon size="1.5rem" name="svguse:/icons.svg#icon-user" style="--color1: rgba(var(--primary-pure))" ></q-icon>
@@ -25,6 +25,8 @@
 <script setup>
 
 import { useRoute } from 'vue-router';
+
+const emits = defineEmits(['trocar-avatar'])
 
 const route = useRoute();
 
