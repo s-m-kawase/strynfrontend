@@ -8,7 +8,6 @@
     class="!h-[calc(100vh_-_var(--q-footer-height))]"
     :model-value="state.open"
     @update:model-value="close()"
-    
 
   >
     <q-layout view="hHh lpr lFf" class="w-full" style="background-color: #fff">
@@ -28,8 +27,8 @@
             class="w-full mt-auto mb-20"
             secondary
             size="lg"
-            :loading="loading"
-            :disabled="loading"
+            :loading="isLoading"
+            :disabled="isLoading"
             @click="alterarNome"
 
           >
@@ -52,9 +51,8 @@ import {useUsuarioStore} from 'stores/usuarios/usuarios.store'
 import { storeToRefs } from 'pinia'
 
 
-const {alterarNomeUsuario} = useUsuarioStore()
-
-const {usuarioLogado} = storeToRefs(useUsuarioStore())
+const { putNomeUsuario } = useUsuarioStore()
+const { usuarioLogado, isLoading } = storeToRefs(useUsuarioStore())
 
 const sacola = inject('sacola')
 
@@ -89,7 +87,8 @@ const handleClickModalSacola = () => {
 
 
 const alterarNome = async () => {
-  props.close()
+ await putNomeUsuario(nome.value)
+
 
 }
 </script>
