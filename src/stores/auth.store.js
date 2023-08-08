@@ -94,7 +94,7 @@ export const useAuthStore = defineStore('auth', () => {
     JsCookie.remove('NDT_TOKEN', {path: '/'})
     JsCookie.remove('id_pedido', {path: '/'})
     await nextTick()
-    debugger
+    
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }
