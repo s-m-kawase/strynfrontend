@@ -23,6 +23,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   
   })
 
+
+  const senha = ref({
+    senha_atual: '',
+    nova_senha: '',
+  })
   const isLoading = ref(false)
 
 
@@ -139,7 +144,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     try {
       isLoading.value = true
       const formData = new FormData()
-      formData.append('foto', foto)
+      formData.append('foto_perfil', foto)
       const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
       {
         headers: { 'Content-type': 'multipart/form-data' },
@@ -155,6 +160,24 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       isLoading.value = false
     }
 
+  }
+
+  async function alterarSenhaUsuario(senhaAtual, senhaNova){
+    try {
+      isLoading.value = true
+      const {data} = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/alterar_senha/`,{
+        senha_atual: senhaAtual,
+        senha_nova: senhaNova,
+      })
+      NotifySucess('Senha alterada com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao alterar senha do usuário', e)
+      return e
+    } finally{
+      isLoading.value = false
+    }
   }
 
 
@@ -181,6 +204,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     errors,
     putNomeUsuario,
     putEmailUsuario,
-    trocarFotoPerfil
+    trocarFotoPerfil,
+    alterarSenhaUsuario,
+    isLoading
   }
 })

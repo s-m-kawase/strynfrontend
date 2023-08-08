@@ -12,31 +12,33 @@
     <q-layout view="hHh lpr lFf" class="w-full" style="background-color: #fff">
       <HeaderMobile title="E-mail" @click:close="close()" />
       <q-page-container class="px-20 flex flex-col h-full">
-        <o-input
-          class="w-full mt-20"
-          label="E-mail"
-          size="lg"
-          v-model="email"
-          type="email"
-          required
-          name="email"
-          :lazy-rules="true"
-          :rules="[
-            (val, rules) => rules.email(val) || 'Preencha um email valido',
-            
-          ]"
-        >
-        </o-input>
-        <OButton
-          class="w-full mt-auto mb-20"
-          secondary
-          size="lg"
-          :loading="loading"
-          :disabled="loading"
-          @click="alterarEmail"
-        >
+        <q-form class="flex flex-col h-full"> 
+          <o-input
+            class="w-full mt-20"
+            label="E-mail"
+            size="lg"
+            v-model="email"
+            type="email"
+            required
+            name="email"
+            :lazy-rules="true"
+            :rules="[
+              (val, rules) => rules.email(val) || 'Preencha um email valido',
+            ]"
+          >
+          </o-input>
+          <OButton
+            class="w-full mt-auto mb-20"
+            secondary
+            size="lg"
+            type="submit"
+            :loading="isLoading"
+            :disabled="isLoading"
+            @click="alterarEmail"
+          >
           Atualizar
-        </OButton>
+          </OButton>
+        </q-form>
       </q-page-container>
       <FooterMobile @openModalSacola="handleClickModalSacola" />
     </q-layout>
@@ -54,7 +56,7 @@ import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { storeToRefs } from 'pinia'
 
 const { putEmailUsuario } = useUsuarioStore()
-const { usuarioLogado } = storeToRefs(useUsuarioStore())
+const { usuarioLogado, isLoading } = storeToRefs(useUsuarioStore())
 const sacola = inject('sacola')
 
 const props = defineProps({
@@ -86,5 +88,6 @@ watch(
 
 const alterarEmail = async () => {
   await putEmailUsuario(email.value)
+
 }
 </script>

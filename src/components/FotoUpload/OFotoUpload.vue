@@ -65,7 +65,7 @@ const handleClickInLabel = () => {
 }
 </script>
 
-<style lang="sass">
+<style lang="sass" scoped>
 
 .input-image
     top: 50%

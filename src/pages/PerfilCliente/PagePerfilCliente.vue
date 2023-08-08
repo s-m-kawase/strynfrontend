@@ -6,9 +6,6 @@
         <PerfilCard
           :user="user"
           :usuario_logado="usuarioLogado"
-          @trocar-avatar="
-            handleClickChangePic('perfil', 'Alterar foto de Avatar')
-          "
         />
         <q-list class="mt-12">
           <template v-if="user.access && usuarioLogado">
@@ -48,10 +45,11 @@
       </div>
     </q-page>
   </q-page-container>
-  <ModalPhotoUpload
-    :state="stateModalPhotoUpload"
-    :open="openModalPhotoUpload"
-    :close="closeModalPhotoUpload"
+
+  <ModalAlterarFotoPerfil 
+    :state="stateModalAlterarFotoPerfil"
+    :open="openModalAlterarFotoPerfil"
+    :close="closeModalAlterarFotoPerfil"
   />
 </template>
 
@@ -70,6 +68,7 @@ import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 import ModalPhotoUpload from 'src/components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 import useModal from 'composables/useModal'
+import ModalAlterarFotoPerfil from 'src/components/ModaisVisaoCliente/ModalAlterarFotoPerfil.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -81,37 +80,33 @@ const { ModalHistorico } = inject('ModalHistorico')
 const { modalMeusDados } = inject('modalMeusDados')
 
 const { user } = storeToRefs(useAuthStore())
-const { getUsuarioLogado, trocarFotoPerfil } = useUsuarioStore()
-const { usuarioLogado } = storeToRefs(useUsuarioStore())
+const { getUsuarioLogado, trocarFotoPerfil, alterarSenhaUsuario } = useUsuarioStore()
+const { usuarioLogado, senha } = storeToRefs(useUsuarioStore())
 const { restauranteAtual } = storeToRefs(useHomeClienteStore())
 
 
 
 const {
-  state: stateModalPhotoUpload,
-  open: openModalPhotoUpload,
-  close: closeModalPhotoUpload,
-  setState: setStateModalPhotoUpload,
+  state: stateModalAlterarFotoPerfil,
+  open: openModalAlterarFotoPerfil,
+  close: closeModalAlterarFotoPerfil,
+  setState: setStateModalAlterarFotoPerfil,
 } = useModal()
 
-provide('modalPhotoUpload', {
-  modalPhotoUpload: {
-    state: stateModalPhotoUpload,
-    open: openModalPhotoUpload,
-    close: closeModalPhotoUpload,
-    setState: setStateModalPhotoUpload,
+provide('modalAlterarFotoPerfil', {
+  modalAlterarFotoPerfil: {
+    state: stateModalAlterarFotoPerfil,
+    open: openModalAlterarFotoPerfil,
+    close: closeModalAlterarFotoPerfil,
+    setState: setStateModalAlterarFotoPerfil,
   },
 })
 
+provide('trocarFotoPerfil', trocarFotoPerfil)
 
+provide('alterarSenhaUsuario', alterarSenhaUsuario)
 
-function handleClickChangePic(situation, texto) {
-  const situationObj = {
-    situation,
-    texto,
-  }
-  openModalPhotoUpload({ data: { situationObj } })
-}
+provide('senha', senha)
 
 const handleNotificacoes = () => {
   modalNotificacoes.open()
