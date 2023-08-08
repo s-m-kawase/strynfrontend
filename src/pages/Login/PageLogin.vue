@@ -29,6 +29,7 @@
             size="lg"
             label="E-mail"
             ref="login"
+            type="email"
           ></OInput>
 
           <OInput

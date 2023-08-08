@@ -3,7 +3,10 @@
   <q-page-container>
     <q-page :padding="false">
       <div class="p-20">
-        <PerfilCard :user="user" :usuario_logado="usuarioLogado" />
+        <PerfilCard
+          :user="user"
+          :usuario_logado="usuarioLogado"
+        />
         <q-list class="mt-12">
           <template v-if="user.access && usuarioLogado">
             <ItemMenuPerfil
@@ -42,6 +45,12 @@
       </div>
     </q-page>
   </q-page-container>
+
+  <ModalAlterarFotoPerfil 
+    :state="stateModalAlterarFotoPerfil"
+    :open="openModalAlterarFotoPerfil"
+    :close="closeModalAlterarFotoPerfil"
+  />
 </template>
 
 <script setup>
@@ -57,19 +66,47 @@ import { encode } from 'utils/crypto'
 import { Cookies } from 'quasar'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
+import ModalPhotoUpload from 'src/components/ModaisVisaoAdm/ModalPhotoUpload.vue'
+import useModal from 'composables/useModal'
+import ModalAlterarFotoPerfil from 'src/components/ModaisVisaoCliente/ModalAlterarFotoPerfil.vue'
 
 const router = useRouter()
 const route = useRoute()
+
+
 const { modalNotificacoes } = inject('modalNotificacoes')
 const { modalTermos } = inject('modalTermos')
 const { ModalHistorico } = inject('ModalHistorico')
 const { modalMeusDados } = inject('modalMeusDados')
+
 const { user } = storeToRefs(useAuthStore())
-const { getUsuarioLogado } = useUsuarioStore()
-const { usuarioLogado } = storeToRefs(useUsuarioStore())
+const { getUsuarioLogado, trocarFotoPerfil, alterarSenhaUsuario } = useUsuarioStore()
+const { usuarioLogado, senha } = storeToRefs(useUsuarioStore())
 const { restauranteAtual } = storeToRefs(useHomeClienteStore())
 
 
+
+const {
+  state: stateModalAlterarFotoPerfil,
+  open: openModalAlterarFotoPerfil,
+  close: closeModalAlterarFotoPerfil,
+  setState: setStateModalAlterarFotoPerfil,
+} = useModal()
+
+provide('modalAlterarFotoPerfil', {
+  modalAlterarFotoPerfil: {
+    state: stateModalAlterarFotoPerfil,
+    open: openModalAlterarFotoPerfil,
+    close: closeModalAlterarFotoPerfil,
+    setState: setStateModalAlterarFotoPerfil,
+  },
+})
+
+provide('trocarFotoPerfil', trocarFotoPerfil)
+
+provide('alterarSenhaUsuario', alterarSenhaUsuario)
+
+provide('senha', senha)
 
 const handleNotificacoes = () => {
   modalNotificacoes.open()
@@ -87,12 +124,10 @@ const handleClickModalMeusDados = () => {
   modalMeusDados.open()
 }
 
-
-
 function handleClickLogout(isRed) {
   const auth = useAuthStore()
   auth.logout()
-  router.push({ name: 'login' , params: route.params })
+  router.push({ name: 'login', params: route.params })
 }
 
 onMounted(async () => {
