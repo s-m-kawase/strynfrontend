@@ -72,10 +72,10 @@ const loading = ref(false)
 
 
 watch(
- () => usuarioLogado.value.cliente.nome,
+ () => usuarioLogado.value.cliente?.nome,
  (v) => {
-  console.log(v)
-    nome.value = v
+  if(!v) return
+  nome.value = v
  },
   { immediate: true }
 

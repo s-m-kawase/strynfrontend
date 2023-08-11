@@ -78,9 +78,9 @@ const handleClickModalSacola = () => {
 }
 
 watch(
-  () => usuarioLogado.value.usuario.email,
+  () => usuarioLogado.value.usuario?.email,
   (v) => {
-    console.log(v)
+    if (!v) return
     email.value = v
   },
   { immediate: true }

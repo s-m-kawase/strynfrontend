@@ -12,8 +12,15 @@
   >
     <q-layout view="hHh lpr lFf" style="background-color: #fff">
       <HeaderMobile title="Cadastro" @click:close="close()" />
-      <div class="mt-[84px] px-20">
-        <q-form ref="form" @submit="onSubmit" class="form-login">
+      <q-page-container class="px-20 flex flex-col h-full">
+        <q-form
+          ref="form"
+          autofocus
+          :rules="[(val) => !!val || 'Campo Obrigatorio']"
+  
+          class="form-login flex flex-col flex-nowrap h-full mt-24 mb-24"
+          @submit="onSubmit"
+        >
           <OInput
             v-model="novoCliente.nome_cliente"
             size="lg"
@@ -30,23 +37,6 @@
               />
             </template>
           </OInput>
-          <OInput
-            v-model="novoCliente.username"
-            size="lg"
-            label="Nome de usuário"
-            ref="login"
-            type="text"
-            :rules="[(val) => !!val || 'Campo Obrigatorio']"
-            
-          >
-            <template v-slot:append>
-              <q-icon
-                name="close"
-                @click="novoCliente.username = ''"
-                class="cursor-pointer"
-              />
-            </template>
-          </OInput>
 
           <OInput
             v-model="novoCliente.cpf"
@@ -54,6 +44,8 @@
             label="CPF"
             ref="login"
             mask="###.###.###-##"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            class="mt-8"
           >
             <template v-slot:append>
               <q-icon
@@ -68,9 +60,9 @@
             size="lg"
             label="Telefone"
             ref="login"
-            class="mt-20"
+            class="mt-8"
             mask="(##) #####-####"
-
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template v-slot:append>
               <q-icon
@@ -86,7 +78,7 @@
             size="lg"
             label="E-mail"
             ref="login"
-            class="mt-20"
+            class="mt-8"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template v-slot:append>
@@ -101,8 +93,14 @@
             v-model="novoCliente.password"
             size="lg"
             label="Senha"
+            class="mt-8"
             :type="type"
-            :rules="[(val) => !val ? 'Campo Obrigatorio' : errors?.password || errors?.password[0]]"
+            :rules="[
+              (val) =>
+                !val
+                  ? 'Campo Obrigatorio'
+                  : errors?.password || errors?.password[0],
+            ]"
           >
             <template #append>
               <OButton
@@ -126,32 +124,26 @@
                 >Entrar</span
               >
             </p>
-            <template v-if="errors">
-            <p class="text-paragraph-6 text-alert-error-10" v-for="error in errors" :key="error">{{ error }}</p>
-          </template>
           </div>
-
-          <q-footer
-            class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
-          >
+          <div class="mt-auto pt-32">
             <OButton
-              :loading="load"
+              :loading="isLoading"
               size="lg"
               type="submit"
               primary
-              class="w-full mt-40"
+              class="w-full"
               >Criar sua conta</OButton
             >
-          </q-footer>
+          </div>
         </q-form>
-      </div>
+      </q-page-container>
     </q-layout>
   </q-dialog>
 </template>
 <script setup>
 import axios from 'axios'
 import { onMounted, ref, watch, nextTick } from 'vue'
-import { useRouter ,useRoute} from 'vue-router'
+import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
@@ -161,12 +153,13 @@ import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import gsap from 'gsap/dist/gsap'
+import { isObject } from '@vueuse/core'
 const { getUser } = useUserStore()
 
 const form = ref(null)
 const type = ref('password')
 const router = useRouter()
-const formType = ref('login')
+const formType = ref('register')
 const load = ref(false)
 const dev = process.env.development
 
@@ -174,7 +167,7 @@ const { createUser } = useUsuarioStore()
 
 const route = useRoute()
 
-const { novoCliente, errors } = storeToRefs(useUsuarioStore())
+const { novoCliente, errors,isLoading } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -187,7 +180,14 @@ const props = defineProps({
   heightFooter: { type: Boolean, default: true },
 })
 
-const typeLogin = ref('login')
+const typeLogin = ref('')
+
+watch(
+  () => props.state.open,
+  (v) => {
+    typeLogin.value = props.state.data.typeLogin
+  }
+)
 
 const handleTypeLogin = (type) => {
   typeLogin.value = type
@@ -231,21 +231,20 @@ watch(formType, async () => {
   animationForm()
 })
 
-
-
 onMounted(() => {
   form.value?.focus()
+
   animationForm()
 })
 
 async function onSubmit() {
-  load.value = true
   const usuario = await createUser()
-  if (usuario && errors.value?.length === 0) {
-    router.push({ name: 'cliente-login' })
+  if (usuario.success) {
+    await router.push({ name: 'login', params: route.params })
+    return
   } 
-  // else form.value.isInvalid()
-  load.value = false
+  form.value.focus()
+
 }
 </script>
 

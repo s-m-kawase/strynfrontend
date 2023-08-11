@@ -1,4 +1,5 @@
 <template>
+  
   <q-layout class="grid place-items-center" v-if="isDesktop">
     <div
       class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
@@ -30,6 +31,7 @@
             label="E-mail"
             ref="login"
             type="email"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
           ></OInput>
 
           <OInput
@@ -37,8 +39,8 @@
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
-            :type="type"
-            class="mt-24"
+          :type="type"
+            class="mt-8"
           >
             <template #append>
               <OButton
@@ -148,6 +150,7 @@
     </div>
   </q-layout>
   <q-layout class="grid min-h-screen" v-else>
+
     <div
       class="login-container grid h-screen w-screen grid-cols-1 lg:max-w-[350px] lg:mx-auto"
     >
@@ -203,6 +206,7 @@
       </div>
     </div>
   </q-layout>
+
   <ModalLogin v-if="!isDesktop"
     :state="stateModalLogin"
     :open="openModalLogin"
@@ -215,7 +219,7 @@
     :close="closeModalRegister"
     @handleTypeLogin="handleTypeLogin"
   />
-  <ModalRecuperarSenha v-if="!isDesktop"
+  <ModalRecoveryPassword v-if="!isDesktop"
     :state="stateModalRecoveryPassword"
     :open="openModalRecoveryPassword"
     :close="closeModalRecoveryPassword"
@@ -235,7 +239,7 @@ import OInput from 'src/components/Input/OInput.vue'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
 import ModalLogin from 'components/ModaisVisaoCliente/ModalLogin.vue'
 import ModalRegister from 'components/ModaisVisaoCliente/ModalRegister.vue'
-import ModalRecuperarSenha from 'components/ModaisVisaoCliente/ModalRecuperarSenha.vue'
+import ModalRecoveryPassword from 'components/ModaisVisaoCliente/ModalRecoveryPassword.vue'
 import { useQuasar } from 'quasar'
 import imageLogin from 'src/assets/img/bg-login.png'
 import useModal from 'composables/useModal'
@@ -319,6 +323,7 @@ watch(formType, async () => {
   animationForm()
 })
 
+
 onMounted(() => {
   form.value?.focus()
   animationForm()
@@ -387,9 +392,11 @@ provide('ModalRecoveryPassword', {
   },
 })
 
-setStateModalLogin({name: 'login'})
+setStateModalLogin({name: 'login', data:{typeLogin: 'login'}})
 
-setStateModalRegister({name: 'register'})
+setStateModalRegister({name: 'register', data:{typeLogin: 'register'}})
+
+setStateModalRecoveryPassword({name: 'recoveryPassword', data:{typeLogin: 'recoveryPassword'}})
 </script>
 
 <style lang="sass"></style>

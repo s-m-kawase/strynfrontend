@@ -23,14 +23,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   
   })
 
-
   const senha = ref({
     senha_atual: '',
     nova_senha: '',
   })
   const isLoading = ref(false)
-
-
   const authStore = useAuthStore()
 
  
@@ -49,6 +46,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       return usuarios
     } catch (e) {
       console.log(e)
+      NotifyError('Erro ao buscar usuários')
       return e
     } finally{
       isLoading.value = false
@@ -64,6 +62,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       return data
     } catch (e) {
       console.log(e)
+      isLoading.value = false
+      NotifyError('Erro ao buscar usuário logado')
       return e
     } finally{
       isLoading.value = false
@@ -71,25 +71,50 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function createUser() {
+
     try {
       isLoading.value = true
       const { data } = await api.post(URLS.clientes, {
-        usuario:{
-          username: novoCliente.value.username,
-          password: novoCliente.value.password,
-        },
+        username: novoCliente.value.email,
+        password: novoCliente.value.password,
         nome_cliente: novoCliente.value.nome_cliente,
         cpf: novoCliente.value.cpf,
         celular: novoCliente.value.celular,
         email: novoCliente.value.email,
-
       })
+      novoCliente.value = {
+        nome_cliente: '',
+        cpf: '',
+        celular: '',
+        email: '',
+        username: '',
+        password: '',
+      } 
+
       return data
     } catch (e) {
       console.log(e)
-      errors.value = e.response.data
+      NotifyError('Erro ao criar usuário')
+      isLoading.value = false
       return e
     }finally{
+      isLoading.value = false
+    }
+  }
+
+  async function solicitarRecuperacaoSenha(email) {
+    try {
+      isLoading.value = true
+      const { data } = await api.post(`v1/users/reset_password/`, {
+        email,
+      })  
+      NotifySucess('Email enviado com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao recuperar senha')
+      return e
+    } finally{
       isLoading.value = false
     }
   }
@@ -206,6 +231,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     putEmailUsuario,
     trocarFotoPerfil,
     alterarSenhaUsuario,
-    isLoading
+    isLoading,
+    solicitarRecuperacaoSenha
   }
 })

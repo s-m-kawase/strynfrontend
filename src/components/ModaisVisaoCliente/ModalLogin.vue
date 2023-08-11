@@ -12,15 +12,23 @@
   >
     <q-layout view="hHh lpr lFf" style="background-color: #fff">
       <HeaderMobile title="Entrar" @click:close="close()" />
-      <div class="mt-[84px] px-20">
+      <q-page-container class="px-20 flex flex-col h-full">
         <q-form
           ref="form"
           v-if="typeLogin === 'login'"
-          @submit="onSubmit"
-          class="form-login"
+          autofocus
+          class="form-login flex flex-col h-full flex-nowrap mt-24 mb-24"
           :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          @submit="onSubmit"
         >
-          <OInput v-model="data.login" size="lg" label="E-mail" ref="login" type="email" >
+          <OInput
+            v-model="data.login"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            type="email"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          >
             <template v-slot:append>
               <q-icon
                 name="close"
@@ -35,7 +43,7 @@
             size="lg"
             label="Senha"
             :type="type"
-            class="mt-16"
+            class="mt-8"
           >
             <template #append>
               <OButton
@@ -55,31 +63,33 @@
             <a
               href="#"
               class="text-paragraph-8 mt-0 hover:underline text-primary-pure"
-              @click="$emit('handleTypeLogin','recoveryPassword')"
+              @click="$emit('handleTypeLogin', 'recoveryPassword')"
             >
               Esqueceu sua senha?
             </a>
 
             <p class="text-paragraph-6 mt-16 text-neutral-75">
               Não tem uma conta?
-              <span class="text-primary-pure font-normal cursor-pointer" @click="$emit('handleTypeLogin','register')">Cadastrar</span>
+              <span
+                class="text-primary-pure font-normal cursor-pointer"
+                @click="$emit('handleTypeLogin', 'register')"
+                >Cadastrar</span
+              >
             </p>
           </div>
-         
-          <q-footer
-            class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
-          >
+          <div class="mt-auto  pt-32">
             <OButton
-              :loading="load"
-              size="lg"
-              type="submit"
-              primary
-              class="w-full mt-40"
-              >Entrar</OButton
-            >
-          </q-footer>
+            :loading="load"
+            size="lg"
+            type="submit"
+            primary
+            class="w-full"
+            >Entrar</OButton
+          >
+          </div>
+
         </q-form>
-      </div>
+      </q-page-container>
     </q-layout>
   </q-dialog>
 </template>
@@ -99,8 +109,10 @@ import { Cookies } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+
+
 const { getUser } = useUserStore()
-const {sacola } = storeToRefs(useSacolaStore())
+const { sacola } = storeToRefs(useSacolaStore())
 const { usuarioLogado } = storeToRefs(useUsuarioStore())
 
 const form = ref(null)
@@ -127,6 +139,7 @@ const props = defineProps({
 })
 
 console.log(dev)
+
 
 const typeLogin = ref('login')
 
@@ -171,25 +184,26 @@ onMounted(() => {
   animationForm()
 })
 
-async function onSubmit() {  
+async function onSubmit() {
+  debugger
   load.value = true
   const authStore = useAuthStore()
   const logged = await authStore.login(data.value.login, data.value.senha)
   if (logged) {
+    console.log(usuarioLogado.value.usuario)
     getUser()
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
-    if(usuarioLogado.value?.cliente?.is_staff){
+    if (!usuarioLogado.value?.usuario.is_staff) {
       router.push({ name: 'cardapio-cliente', params: route.params })
-    } else{
+    } else {
       router.push({ name: 'admin' })
     }
 
     sacola.value = null
-
   }
 
-  // else form.value.isInvalid()
+  else form.value.validate()
   load.value = false
 }
 </script>
