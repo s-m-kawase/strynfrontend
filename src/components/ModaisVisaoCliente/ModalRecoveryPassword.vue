@@ -137,7 +137,6 @@ watch(
 )
 
 const handleTypeLogin = (type) => {
-  debugger
   typeLogin.value = type
 }
 

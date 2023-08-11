@@ -184,8 +184,7 @@ onMounted(() => {
   animationForm()
 })
 
-async function onSubmit() {
-  debugger
+async function onSubmit() { 
   load.value = true
   const authStore = useAuthStore()
   const logged = await authStore.login(data.value.login, data.value.senha)
