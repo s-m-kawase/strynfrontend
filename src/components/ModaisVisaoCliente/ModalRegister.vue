@@ -240,7 +240,7 @@ onMounted(() => {
 async function onSubmit() {
   const usuario = await createUser()
   if (usuario.success) {
-    await router.push({ name: 'login', params: route.params })
+    await router.push({ name: 'login'})
     return
   } 
   form.value.focus()

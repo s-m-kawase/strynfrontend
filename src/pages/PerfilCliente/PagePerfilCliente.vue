@@ -70,6 +70,7 @@ import ModalPhotoUpload from 'src/components/ModaisVisaoAdm/ModalPhotoUpload.vue
 import useModal from 'composables/useModal'
 import ModalAlterarFotoPerfil from 'src/components/ModaisVisaoCliente/ModalAlterarFotoPerfil.vue'
 
+
 const router = useRouter()
 const route = useRoute()
 

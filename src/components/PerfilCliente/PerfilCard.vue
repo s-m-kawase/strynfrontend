@@ -25,20 +25,17 @@
         <p class="text-primary-pure mt-12">Alterar foto de perfil</p>
       </div>
       <div class="text ml-24" v-else>
-        <router-link
-          :to="{ name: 'login', params: route.params }"
-          class="text-paragraph-8 text-primary-pure"
-        >
-          Entre ou cadastrar
-        </router-link>
+        <p class="text-paragraph-8 text-primary-pure">Entre ou cadastrar</p>
       </div>
     </q-card-section>
   </q-card>
 </template>
 
 <script setup>
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { computed, ref, inject } from 'vue'
+
+const router = useRouter()
 
 const emits = defineEmits(['trocar-avatar'])
 
@@ -60,17 +57,19 @@ const foto = computed(() => {
     return `http://localhost:8000${props.usuario_logado.cliente.foto}`
   } else if (!process.env.DEV && props.usuario_logado?.cliente?.foto) {
     return `${process.env.API_URL}${props.usuario_logado?.cliente?.foto}`
-}
+  }
   return 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg'
 })
 
-const {modalAlterarFotoPerfil} = inject('modalAlterarFotoPerfil')
+const { modalAlterarFotoPerfil } = inject('modalAlterarFotoPerfil')
 
 function handleClickChangePic() {
- modalAlterarFotoPerfil.open({data: {foto: foto.value}})
+  if (props.user.access && props.usuario_logado?.cliente) {
+    modalAlterarFotoPerfil.open({ data: { foto: foto.value } })
+  } else {
+    router.push({ name: 'login', params: route.params })
+  }
 }
-
-
 </script>
 
 <style scoped lang="sass">
