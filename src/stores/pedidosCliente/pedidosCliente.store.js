@@ -30,6 +30,7 @@ export const usePedidosClientesStore = defineStore(
     const { idRestaurante } = storeToRefs(useHomeClienteStore())
     const {user} = storeToRefs(useAuthStore())
 
+
     function saveCookie(key, value) {
       Cookies.set(key, value, {
         expires: 1,
@@ -41,18 +42,19 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
-      console.log(hashCliente.value)
+
       try {
         isLoading.value = true
         const { data } = await api.get(
           `${URLS.pedidos}${
-            hashCliente.value
-              ? `?hash=${hashCliente.value}&page_size=999/?loading`
+            hashCliente.value && usuarioLogado.value
+              ? `?hash_pedido=${hashCliente.value}&page_size=999&loading`
               : '?page_size=999/?loading'
           }`
         )
 
         setPedidosCliente(data.results)
+        console.log(data)
       } catch (err) {
         return err
       } finally {
@@ -69,7 +71,7 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = true
         const { data } = await api.get(
           `${URLS.pedidos}${
-            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+            hashCliente.value ? `${id}/?hash_pedido=${hashCliente.value}` : `${id}`
           }`
         )
         setSinglePedidoCliente(data)
@@ -91,10 +93,9 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = true
         const { data } = await api.get(
           `${URLS.pedidos}${
-            hashCliente.value && !user.access  ? `${id}/?hash=${hashCliente.value}` : `${id}`
+            hashCliente.value && !user.access  ? `${id}/?hash_pedido=${hashCliente.value}` : `${id}`
           }`
         )
-
         setPedidoAtual(data)
       } catch (err) {
         NotifyError('Erro ao carregar pedido.', err)
@@ -111,6 +112,7 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function novoPedido() {
+      debugger
       try {
 
         isLoading.value = true
@@ -233,7 +235,7 @@ export const usePedidosClientesStore = defineStore(
         isLoading.value = true
         const { data } = await api.patch(
           `${URLS.pedidos}${
-            hashCliente.value ? `${id}/?hash=${hashCliente.value}` : `${id}`
+            hashCliente.value ? `${id}/?hash_pedido=${hashCliente.value}` : `${id}`
           }`,
           {
             status_pedido: status,

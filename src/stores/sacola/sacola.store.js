@@ -328,7 +328,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     console.log(idPedido, numeroMesa, hashCliente, 'alterarMesaPedido')
     try{
       await api.patch(
-        `${URLS.pedidos}${idPedido}/?hash=${hashCliente}`,
+        `${URLS.pedidos}${idPedido}/?hash_pedido=${hashCliente}`,
         {
           numero_mesa: numeroMesa,
           nome_cliente: nomeCliente,

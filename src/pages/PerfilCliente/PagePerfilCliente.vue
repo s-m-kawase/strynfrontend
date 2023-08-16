@@ -128,7 +128,8 @@ const handleClickModalMeusDados = () => {
 function handleClickLogout(isRed) {
   const auth = useAuthStore()
   auth.logout()
-  router.push({ name: 'login', params: route.params })
+  window.location.reload()
+  // router.push({ name: 'login', params: route.params })
 }
 
 onMounted(async () => {

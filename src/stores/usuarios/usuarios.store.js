@@ -6,6 +6,7 @@ import { useUserStore } from './user.store'
 import { useAuthStore } from 'stores/auth.store'
 import { fi } from 'date-fns/locale'
 import { NotifyError, NotifySucess } from 'boot/Notify'
+import { Cookies } from 'quasar'
 
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
@@ -81,6 +82,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         cpf: novoCliente.value.cpf,
         celular: novoCliente.value.celular,
         email: novoCliente.value.email,
+        hash: Cookies.get('cliente_nao_identificado'),
       })
       novoCliente.value = {
         nome_cliente: '',
