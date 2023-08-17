@@ -65,12 +65,17 @@ export default function useModal() {
         haveName.value &&
         haveName.value !== 'login' &&
         haveName.value !== 'register'
+        && haveName.value !== 'recoveryPassword'
+        
       ) {
         setSearchParam(state.value.name, state.value.id)
       } else if (isOpen && state.value.name === 'login') {
         setSearchParam(state.value.name, true)
         deleteSearchParam('register')
       } else if (isOpen && state.value.name === 'register') {
+        setSearchParam(state.value.name, true)
+        deleteSearchParam('login')
+      } else if(isOpen && state.value.name === 'recoveryPassword') {
         setSearchParam(state.value.name, true)
         deleteSearchParam('login')
       } else {

@@ -243,7 +243,7 @@ async function stripeSubmit() {
     const { data } = await api.get(
       `${process.env.API_URL}pedido/${sacola.value.id}/${
         sacola.value.hash_cliente
-          ? `create_checkout_session/?hash=${sacola.value.hash_cliente}/`
+          ? `create_checkout_session/?hash_pedido=${sacola.value.hash_cliente}/`
           : 'create_checkout_session/'
       }`
     )
@@ -276,7 +276,7 @@ async function redirectToAndamentoTab() {
 async function submitPagamentoNaMesa() {
   try {
     const { data } = await api.patch(
-      `pedido/${sacola.value.id}/?hash=${sacola.value.hash_cliente}`,
+      `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
       {
         numero_mesa: mesaSelecionada.value,
         status_pedido: 'Aguardando Pagamento Mesa',

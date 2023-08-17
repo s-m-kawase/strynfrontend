@@ -5,7 +5,7 @@
     transition-duration="250"
     :seamless="false"
     :maximized="true"
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
   >
@@ -78,9 +78,9 @@ const handleClickModalSacola = () => {
 }
 
 watch(
-  () => usuarioLogado.value.usuario.email,
+  () => usuarioLogado.value.usuario?.email,
   (v) => {
-    console.log(v)
+    if (!v) return
     email.value = v
   },
   { immediate: true }

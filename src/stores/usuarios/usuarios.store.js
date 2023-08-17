@@ -6,7 +6,7 @@ import { useUserStore } from './user.store'
 import { useAuthStore } from 'stores/auth.store'
 import { fi } from 'date-fns/locale'
 import { NotifyError, NotifySucess } from 'boot/Notify'
-
+import { Cookies } from 'quasar'
 
 export const useUsuarioStore = defineStore('usuarioStore', () => {
   const { URLS } = api.defaults
@@ -18,22 +18,16 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     cpf: '',
     celular: '',
     email: '',
-    username:'',
+    username: '',
     password: '',
-  
   })
-
 
   const senha = ref({
     senha_atual: '',
     nova_senha: '',
   })
   const isLoading = ref(false)
-
-
   const authStore = useAuthStore()
-
- 
 
   const errors = ref(null)
 
@@ -49,14 +43,15 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       return usuarios
     } catch (e) {
       console.log(e)
+      NotifyError('Erro ao buscar usuários')
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
   }
 
   async function getUsuarioLogado() {
-    if(!authStore.user.access) return
+    if (!authStore.user.access) return
     try {
       isLoading.value = true
       const { data } = await api.get(`${URLS.usuarios}usuario_logado/`)
@@ -64,8 +59,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       return data
     } catch (e) {
       console.log(e)
+      isLoading.value = false
+      NotifyError('Erro ao buscar usuário logado')
+
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
   }
@@ -74,60 +72,87 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     try {
       isLoading.value = true
       const { data } = await api.post(URLS.clientes, {
-        usuario:{
-          username: novoCliente.value.username,
-          password: novoCliente.value.password,
-        },
+        username: novoCliente.value.email,
+        password: novoCliente.value.password,
         nome_cliente: novoCliente.value.nome_cliente,
         cpf: novoCliente.value.cpf,
         celular: novoCliente.value.celular,
         email: novoCliente.value.email,
-
+        hash: Cookies.get('cliente_nao_identificado'),
       })
+      novoCliente.value = {
+        nome_cliente: '',
+        cpf: '',
+        celular: '',
+        email: '',
+        username: '',
+        password: '',
+      }
+
       return data
-    } catch (e) {
-      console.log(e)
-      errors.value = e.response.data
-      return e
-    }finally{
+    } catch (error) {
+      console.log(error)
+      NotifyError('Erro ao criar usuário')
+      isLoading.value = false
+    } finally {
       isLoading.value = false
     }
   }
 
+  async function solicitarRecuperacaoSenha(email) {
+    try {
+      isLoading.value = true
+      const { data } = await api.post(`v1/users/reset_password/`, {
+        email,
+      })
+      NotifySucess('Email enviado com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao recuperar senha')
+      return e
+    } finally {
+      isLoading.value = false
+    }
+  }
 
-  async function putNomeUsuario(novoNome){
+  async function putNomeUsuario(novoNome) {
     console.log(usuarioLogado.value.usuario.username)
     try {
       isLoading.value = true
       const formData = new FormData()
       formData.append('nome_cliente', novoNome)
-      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
-      {
-        headers: { 'Content-type': 'multipart/form-data' },
-      })
+      const { data } = await api.put(
+        `${URLS.usuarios}${usuarioLogado.value.usuario.id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
       await getUsuarioLogado()
       NotifySucess('Nome alterado com sucesso')
       return data
     } catch (e) {
       console.log(e)
-     NotifyError('Erro ao alterar dado do usuário')
+      NotifyError('Erro ao alterar dado do usuário')
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
-
   }
 
-  async function putEmailUsuario(novoEmail){
-
+  async function putEmailUsuario(novoEmail) {
     try {
       isLoading.value = true
       const formData = new FormData()
       formData.append('username', novoEmail)
-      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
-      {
-        headers: { 'Content-type': 'multipart/form-data' },
-      })
+      const { data } = await api.put(
+        `${URLS.usuarios}${usuarioLogado.value.usuario.id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
       await getUsuarioLogado()
       NotifySucess('Email alterado com sucesso')
       return data
@@ -135,20 +160,23 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       console.log(e)
       NotifyError('Erro ao alterar dado do usuário')
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
   }
 
-  async function trocarFotoPerfil(foto){
+  async function trocarFotoPerfil(foto) {
     try {
       isLoading.value = true
       const formData = new FormData()
       formData.append('foto_perfil', foto)
-      const { data } = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/`, formData,
-      {
-        headers: { 'Content-type': 'multipart/form-data' },
-      })
+      const { data } = await api.put(
+        `${URLS.usuarios}${usuarioLogado.value.usuario.id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
       await getUsuarioLogado()
       NotifySucess('Foto alterada com sucesso')
       return data
@@ -156,30 +184,31 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       console.log(e)
       NotifyError('Erro ao alterar foto do usuário')
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
-
   }
 
-  async function alterarSenhaUsuario(senhaAtual, senhaNova){
+  async function alterarSenhaUsuario(senhaAtual, senhaNova) {
     try {
       isLoading.value = true
-      const {data} = await api.put(`${URLS.usuarios}${usuarioLogado.value.usuario.id}/alterar_senha/`,{
-        senha_atual: senhaAtual,
-        senha_nova: senhaNova,
-      })
+      const { data } = await api.put(
+        `${URLS.usuarios}${usuarioLogado.value.usuario.id}/alterar_senha/`,
+        {
+          senha_atual: senhaAtual,
+          senha_nova: senhaNova,
+        }
+      )
       NotifySucess('Senha alterada com sucesso')
       return data
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao alterar senha do usuário', e)
       return e
-    } finally{
+    } finally {
       isLoading.value = false
     }
   }
-
 
   function setUsuarioLogado(value) {
     usuarioLogado.value = value
@@ -206,6 +235,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     putEmailUsuario,
     trocarFotoPerfil,
     alterarSenhaUsuario,
-    isLoading
+    isLoading,
+    solicitarRecuperacaoSenha,
   }
 })

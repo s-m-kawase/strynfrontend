@@ -5,7 +5,7 @@
     transition-duration="250"
     :seamless="false"
     :maximized="true"
-    class="!h-[calc(100vh_-_var(--q-footer-height))]"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
     :model-value="state.open"
     @update:model-value="close()"
 
@@ -72,10 +72,10 @@ const loading = ref(false)
 
 
 watch(
- () => usuarioLogado.value.cliente.nome,
+ () => usuarioLogado.value.cliente?.nome,
  (v) => {
-  console.log(v)
-    nome.value = v
+  if(!v) return
+  nome.value = v
  },
   { immediate: true }
 
