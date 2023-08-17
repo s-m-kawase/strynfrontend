@@ -13,7 +13,6 @@
         <q-td key="item" :props="props">
           <div class="flex flex-nowrap gap-8 items-center">
             <div class="img-prato flex-shrink-0 w-[5.25rem] !rounded-md">
-              {{ props.row.foto  }}
               <q-img
                 :src="props.row.foto ? props.row.foto : imgPlaceholder"
                 spinner-color="primary"

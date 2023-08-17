@@ -112,7 +112,6 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function novoPedido() {
-      debugger
       try {
 
         isLoading.value = true
