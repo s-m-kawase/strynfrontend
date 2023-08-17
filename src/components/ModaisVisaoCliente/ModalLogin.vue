@@ -193,7 +193,7 @@ async function onSubmit() {
     getUser()
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
-    if (!usuarioLogado.value?.usuario.is_staff) {
+    if (!usuarioLogado.value?.usuario?.is_staff) {
       router.push({ name: 'cardapio-cliente', params: route.params })
     } else {
       router.push({ name: 'admin' })

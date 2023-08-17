@@ -218,7 +218,7 @@ watch(
 
 
 function handleClickLoginCliente(){
-  router.push({ name: 'cliente-login' })
+  router.push({ name: 'login', params: route.params })
 }
 
 

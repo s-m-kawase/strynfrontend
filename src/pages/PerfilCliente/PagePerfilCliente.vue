@@ -70,6 +70,7 @@ import ModalPhotoUpload from 'src/components/ModaisVisaoAdm/ModalPhotoUpload.vue
 import useModal from 'composables/useModal'
 import ModalAlterarFotoPerfil from 'src/components/ModaisVisaoCliente/ModalAlterarFotoPerfil.vue'
 
+
 const router = useRouter()
 const route = useRoute()
 
@@ -127,7 +128,8 @@ const handleClickModalMeusDados = () => {
 function handleClickLogout(isRed) {
   const auth = useAuthStore()
   auth.logout()
-  router.push({ name: 'login', params: route.params })
+  window.location.reload()
+  // router.push({ name: 'login', params: route.params })
 }
 
 onMounted(async () => {

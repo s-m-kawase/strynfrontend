@@ -16,7 +16,7 @@
     text="Nenhum pedido disponível"
   >
     <div class="btn-container mt-32 flex justify-center">
-      <router-link to="/cliente">
+      <router-link :to="{name: 'cardapio-cliente',  params: $route.params }" >
         <OButton size="md" secondary type="button">
           <span class="text-paragraph-3 !font-normal">
             Ver cardápio completo
