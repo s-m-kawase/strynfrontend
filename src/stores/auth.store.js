@@ -27,9 +27,9 @@ export const useAuthStore = defineStore('auth', () => {
   })
 
   watch(
-    () => user.value.access,
+    () => user.value?.access,
     () => {
-      const TOKEN = user.value.access
+      const TOKEN = user.value?.access
       api.defaults.headers.Authorization = `Bearer ${TOKEN}`
       TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
     }
@@ -40,8 +40,8 @@ export const useAuthStore = defineStore('auth', () => {
       const request = await api.post(`token/`, { password, username })
       user.value = request.data
       console.log(request.data)
-      const TOKEN = user.value.access
-      const REFRESH_TOKEN = user.value.refresh
+      const TOKEN = user.value?.access
+      const REFRESH_TOKEN = user.value?.refresh
 
       REFRESH_TOKEN &&
         Cookies.set('NDT_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)

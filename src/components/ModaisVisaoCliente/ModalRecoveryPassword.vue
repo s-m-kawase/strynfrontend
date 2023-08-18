@@ -180,6 +180,9 @@ onMounted(() => {
 
 async function onSubmit() {
  await solicitarRecuperacaoSenha(email.value);
+
+  console.log(solicitarRecuperacaoSenha(email.value))
+
  await handleTypeLogin('emailSent');
 
 form.value.focus()

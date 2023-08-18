@@ -238,11 +238,13 @@ onMounted(() => {
 })
 
 async function onSubmit() {
+  
   const usuario = await createUser()
-  if (usuario.success) {
+  if (usuario?.success) {
     emits('handleTypeLogin', 'login')
     return
   } 
+
   form.value.focus()
 
 }
