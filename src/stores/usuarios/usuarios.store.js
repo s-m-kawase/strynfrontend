@@ -68,7 +68,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
-  async function createUser() {
+  async function createUser() {    
     try {
       isLoading.value = true
       const { data } = await api.post(URLS.clientes, {
@@ -100,16 +100,20 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function solicitarRecuperacaoSenha(email) {
+
     try {
       isLoading.value = true
       const { data } = await api.post(`v1/users/reset_password/`, {
         email,
       })
       NotifySucess('Email enviado com sucesso')
+      console.log(data)
+      errors.value = null
       return data
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao recuperar senha')
+      errors.value = e
       return e
     } finally {
       isLoading.value = false
