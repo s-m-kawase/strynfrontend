@@ -35,6 +35,20 @@ const api = axios.create({
   },
 })
 
+/**
+ * quando response der errado faz uma tentativa de refresh token
+ */
+let tentativas = 0
+async function tokenRefresh(error) {
+  let token
+  while (tentativas >= 1) {
+    tentativas++
+    token = await getToken(error)
+  }
+  if (!token) return error
+}
+
+
 api.interceptors.request.use(
   function (config) {
     window._url_method = config.method
@@ -45,22 +59,23 @@ api.interceptors.request.use(
   }
 )
 
+/**
+ * Tenta atualizar o TOKEN pelo REFRESH
+ */
 async function getToken(error) {
   const authStore = useAuthStore()
 
-  if (error.response.status === 403) {
+  try {
     console.warn(`TOKEN INVALIDO ou VAZIO ${error}`)
     await authStore.refreshToken()
     error.config.headers.Authorization = `Bearer ${authStore.user.access}`
     return await axios.request(error.config)
-  } else {
-    throw new Error(error)
+  } catch (e) {
+    console.warn(`TOKEN Reject ${error}`)
+    throw Promise.reject(error)
   }
 }
-
-api.interceptors.response.use(undefined, async function (error) {
-  return await getToken(error)
-})
+api.interceptors.response.use(undefined, tokenRefresh)
 
 // Add a request interceptor
 

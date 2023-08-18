@@ -1,5 +1,4 @@
 <template>
-  
   <q-layout class="grid place-items-center" v-if="isDesktop">
     <div
       class="login-container grid grid-cols-2 h-screen w-screen md:grid-cols-1"
@@ -39,7 +38,7 @@
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
             size="lg"
             label="Senha"
-          :type="type"
+            :type="type"
             class="mt-8"
           >
             <template #append>
@@ -83,6 +82,7 @@
       <q-form
         ref="form"
         v-if="typeLogin === 'resetPassword'"
+        @submit="onSubmitReveryPassword"
         class="mx-auto my-auto form-login"
       >
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
@@ -104,7 +104,6 @@
             type="submit"
             primary
             class="w-full mt-40"
-            @click="handleTypeLogin('emailSent')"
             >Redefinir senha</OButton
           >
           <OButton
@@ -150,7 +149,6 @@
     </div>
   </q-layout>
   <q-layout class="grid min-h-screen" v-else>
-
     <div
       class="login-container grid h-screen w-screen grid-cols-1 lg:max-w-[350px] lg:mx-auto"
     >
@@ -190,36 +188,38 @@
           class="w-full mt-16"
           @click="handleTypeLogin('login')"
           >Entrar</OButton
-          
         >
 
         <OButton
-        v-if="$route.params.cardapio && $route.params.restaurante"
+          v-if="$route.params.cardapio && $route.params.restaurante"
           :loading="load"
           size="lg"
           type="submit"
           tertiary
           class="w-full mt-16"
-          :to="{name: 'cardapio-cliente',  params: $route.params }"
+          :to="{ name: 'cardapio-cliente', params: $route.params }"
           >Continue sem logar</OButton
         >
       </div>
     </div>
   </q-layout>
 
-  <ModalLogin v-if="!isDesktop"
+  <ModalLogin
+    v-if="!isDesktop"
     :state="stateModalLogin"
     :open="openModalLogin"
     :close="closeModalLogin"
     @handleTypeLogin="handleTypeLogin"
   />
-  <ModalRegister v-if="!isDesktop"
+  <ModalRegister
+    v-if="!isDesktop"
     :state="stateModalRegister"
     :open="openModalRegister"
     :close="closeModalRegister"
     @handleTypeLogin="handleTypeLogin"
   />
-  <ModalRecoveryPassword v-if="!isDesktop"
+  <ModalRecoveryPassword
+    v-if="!isDesktop"
     :state="stateModalRecoveryPassword"
     :open="openModalRecoveryPassword"
     :close="closeModalRecoveryPassword"
@@ -244,11 +244,18 @@ import { useQuasar } from 'quasar'
 import imageLogin from 'src/assets/img/bg-login.png'
 import useModal from 'composables/useModal'
 import gsap from 'gsap/dist/gsap'
-
+import { storeToRefs } from 'pinia'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 
 const route = useRoute()
 
 const { getUser } = useUserStore()
+
+const {solicitarRecuperacaoSenha} = useUsuarioStore()
+
+const {errors} = storeToRefs(useUsuarioStore())
+
+
 
 const $q = useQuasar()
 
@@ -263,9 +270,6 @@ const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
 
-console.log(dev)
-
-
 const isDesktop = computed(() => $q.screen.gt.md)
 
 const typeLogin = ref('login')
@@ -273,18 +277,17 @@ const typeLogin = ref('login')
 const handleTypeLogin = (type) => {
   typeLogin.value = type
   if (type === 'login' && !isDesktop.value) {
-    if(stateModalRegister.value.open) {
+    if (stateModalRegister.value.open) {
       closeModalRegister()
     }
     openModalLogin()
   } else if (type === 'register' && !isDesktop.value) {
-    if(stateModalLogin.value.open) {
+    if (stateModalLogin.value.open) {
       closeModalLogin()
     }
     openModalRegister()
-  }
-  else if (type === 'recoveryPassword' && !isDesktop.value) {
-    if(stateModalLogin.value.open) {
+  } else if (type === 'recoveryPassword' && !isDesktop.value) {
+    if (stateModalLogin.value.open) {
       closeModalLogin()
     }
     openModalRecoveryPassword()
@@ -323,7 +326,6 @@ watch(formType, async () => {
   animationForm()
 })
 
-
 onMounted(() => {
   form.value?.focus()
   animationForm()
@@ -334,7 +336,7 @@ async function onSubmit() {
   const authStore = useAuthStore()
   const logged = await authStore.login(data.value.login, data.value.senha)
   if (logged) {
-     getUser()
+    getUser()
     router.push({ name: 'admin' })
   }
 
@@ -342,6 +344,16 @@ async function onSubmit() {
   load.value = false
 }
 
+async function onSubmitReveryPassword() {
+  await solicitarRecuperacaoSenha(email.value)
+  const haveError = await errors.value
+  if (!haveError) {
+    await handleTypeLogin('emailSent')
+    return
+  }
+
+  form.value.focus()
+}
 
 const {
   state: stateModalLogin,
@@ -382,7 +394,6 @@ provide('ModalRegister', {
   },
 })
 
-
 provide('ModalRecoveryPassword', {
   ModalRecoveryPassword: {
     state: stateModalRecoveryPassword,
@@ -392,11 +403,14 @@ provide('ModalRecoveryPassword', {
   },
 })
 
-setStateModalLogin({name: 'login', data:{typeLogin: 'login'}})
+setStateModalLogin({ name: 'login', data: { typeLogin: 'login' } })
 
-setStateModalRegister({name: 'register', data:{typeLogin: 'register'}})
+setStateModalRegister({ name: 'register', data: { typeLogin: 'register' } })
 
-setStateModalRecoveryPassword({name: 'recoveryPassword', data:{typeLogin: 'recoveryPassword'}})
+setStateModalRecoveryPassword({
+  name: 'recoveryPassword',
+  data: { typeLogin: 'recoveryPassword' },
+})
 </script>
 
 <style lang="sass"></style>
