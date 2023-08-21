@@ -48,9 +48,6 @@
   {{ colorBadge }}
 </template>
 
-{ subtotal: 100,00, taxa_servico: { porcentagem_taxa: 0.1, total_taxa: 10,00 },
-total: 110,00 }
-
 <script setup>
 import { ref, onMounted, watch, onUnmounted } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'
@@ -60,6 +57,8 @@ import 'vue3-carousel/dist/carousel.css'
 import OButton from 'components/Button/OButton.vue'
 import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
@@ -69,10 +68,27 @@ const { alterarStatusPedido, getPedidosCozinha } = useCozinhaStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
+const { restaurante } = storeToRefs(useRestauranteStore())
+
+const { getRestaurante } = useRestauranteStore()
+
 const horarioAtualizacao = ref('')
 
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
+
+
+function converterHoraParaMinutos(tempoString) {
+  const tempoArray = tempoString.split(':');
+
+  const horas = parseInt(tempoArray[0], 10);
+  const minutos = parseInt(tempoArray[1], 10);
+  const segundos = parseInt(tempoArray[2], 10);
+
+  const minutosTotais = horas * 60 + minutos;
+
+  return minutosTotais;
+}
 
 /**
  * @summary Busca todos os pedidos do cliente
@@ -84,6 +100,38 @@ async function atualizarPedidos() {
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+
+  // checar quanto tempo passou desde a última atualização
+
+  const pedidos = pedidosCozinha.value.forEach((pedido) => {
+    const ultimaAtualizacaoStatus = new Date(pedido.data_atualizacao)
+    // Defina os horários como objetos Date
+    const startTime = new Date(ultimaAtualizacaoStatus)
+    const endTime = new Date()
+
+    // Calcule a diferença em milissegundos
+    const timeDifferenceInMillis = endTime - startTime
+
+    // Converta a diferença para minutos
+    const timeDifferenceInMinutes = timeDifferenceInMillis / (1000 * 60)
+
+    console.log('Diferença em minutos:', timeDifferenceInMinutes)
+    // console.log(converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal))
+    console.log(converterHoraParaMinutos(pedido.restaurante_read.tempo_medio))
+
+    if(timeDifferenceInMinutes < converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)) {
+      console.log('Pedido no prazo')
+    } else if(timeDifferenceInMinutes < converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)) {
+      console.log('Pedido no tempo médio')
+    } else {
+      console.log('Pedido atrasado')
+    }
+
+
+
+  })
+
+  // se não, não fazer nada
 }
 
 const settings = {
@@ -116,7 +164,6 @@ const settings = {
   },
 }
 
-
 const pedidos = ref([])
 const activeTab = ref('Na fila')
 
@@ -140,8 +187,6 @@ watch(
           pedido.status_pedido === 'Em preparo'
         )
       } else if (statusPedido.value === 'Cancelado') {
-
-
         return (
           pedido.status_pedido === 'Cancelado' ||
           pedido.status_pedido === 'Estornado'
@@ -184,8 +229,9 @@ onUnmounted(() => {
   stopAPICalls()
 })
 
-onMounted(() => {
-  atualizarPedidos()
+onMounted(async () => {
+  await getRestaurante()
+  await atualizarPedidos()
   statusPedido.value = activeTab.value
   startAPICalls()
 })

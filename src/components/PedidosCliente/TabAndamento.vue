@@ -155,6 +155,7 @@ async function handleClickCancelarPedido(id, status) {
 
 
 function setTempoEstimado() {
+  if (!pedidoAtual.value.restaurante_read.tempo_estimado_read) return
   const tempoEstimadoRestaurante = Number(
     pedidoAtual.value.restaurante_read.tempo_estimado_read[0].tempo.replace(
       'minutos',

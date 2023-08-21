@@ -74,11 +74,12 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import OBadge from 'components/Badge/OBadge.vue'
 import OButton from 'components/Button/OButton.vue'
 import CardToDo from 'components/Cozinha/CardToDo.vue'
 import { debounce } from 'quasar'
+
 
 const props = defineProps({
   pedido: {
@@ -88,6 +89,17 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['atualizar-status'])
+
+
+watch(
+ () => props.pedido.status_pedido,
+ (v) => {
+  if(v === 'Aguardando Preparo') {
+    console.log('Aguardando Preparo');
+  }
+ }
+
+)
 
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {

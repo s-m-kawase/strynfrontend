@@ -3,6 +3,7 @@ import { api, axiosController } from 'src/boot/axios'
 import { nextTick, ref, watch } from 'vue'
 import { Cookies, Notify, LoadingBar } from 'quasar'
 import JsCookie from 'js-cookie'
+import { NotifyError } from 'boot/Notify'
 
 const tokenOpt = {
   secure: process.env.HTTPS_MODE,
@@ -12,7 +13,7 @@ const tokenOpt = {
 
 const refreshTokenOpt = {
   secure: process.env.HTTPS_MODE,
-  path: '/'
+  path: '/',
   // expires: '30m 0',
 }
 
@@ -49,20 +50,13 @@ export const useAuthStore = defineStore('auth', () => {
 
       Cookies.get('cliente_nao_identificado') &&
         Cookies.remove('cliente_nao_identificado')
-      
+
       Cookies.get('usuario_novo') && Cookies.remove('usuario_novo')
 
       return true
     } catch (e) {
       console.log(e)
-      Notify.create({
-        type: 'error',
-        message: `Usuario ou senha invalidos`,
-        position: 'top-right',
-        timeout: 1000,
-        html: true,
-      })
-
+      NotifyError('Usuario ou senha invalidos')
       return false
     }
   }
@@ -84,7 +78,6 @@ export const useAuthStore = defineStore('auth', () => {
   }
 
   async function logout() {
-
     user.value = {
       access: null,
       refresh: null,
@@ -92,11 +85,10 @@ export const useAuthStore = defineStore('auth', () => {
     await nextTick()
     // axiosController.abort()
     LoadingBar.stop()
-    JsCookie.remove('NDT_REFRESH_TOKEN',{path: '/'})
-    JsCookie.remove('NDT_TOKEN', {path: '/'})
-    JsCookie.remove('id_pedido', {path: '/'})
+    JsCookie.remove('NDT_REFRESH_TOKEN', { path: '/' })
+    JsCookie.remove('NDT_TOKEN', { path: '/' })
+    JsCookie.remove('id_pedido', { path: '/' })
     await nextTick()
-    
   }
 
   return { user, returnUrl, login, logout, refreshToken, TOKEN }

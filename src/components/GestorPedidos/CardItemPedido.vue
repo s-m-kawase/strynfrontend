@@ -8,6 +8,7 @@
     @click="$emit('cliquePedido', pedido.id)"
   >
     <q-item-section>
+
       <q-item-label
         class="text-neutral-100"
         :class="$q.screen.lt.sm ? 'text-title-5' : 'text-title-4'"
@@ -84,7 +85,8 @@ const colorBadge = computed(() => {
 
 
 function setHorarioEntrega(){
-  const tempoEstimadoRestaurante = Number(props.pedido.restaurante_read.tempo_estimado_read[0].tempo.replace('minutos', ''));
+  if(!props.pedido.restaurante_read?.tempo_estimado_read?.length) return
+  const tempoEstimadoRestaurante = Number(props.pedido.restaurante_read?.tempo_estimado_read[0]?.tempo.replace('minutos', ''));
   const dataAtual = new Date(props.pedido.data_atualizacao)
     const novaDataHora = addMinutes(dataAtual, tempoEstimadoRestaurante )
     const formatoLocal = 'HH:mm'

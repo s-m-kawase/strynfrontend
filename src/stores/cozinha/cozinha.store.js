@@ -2,6 +2,7 @@ import { defineStore, storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { NotifyError } from 'boot/Notify'
+import {useRestauranteStore} from 'stores/restaurante/restaurante.store.js'
 
 export const useCozinhaStore = defineStore('CozinhaStore', () => {
   const { URLS } = api.defaults
@@ -10,6 +11,8 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
   const pedidosCozinha = ref(null)
 
   const statusPedido = ref('')
+
+  const {restaurante} = storeToRefs(useRestauranteStore())
 
   async function reembolsarPedido(id) {
     try {
@@ -52,7 +55,8 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
   async function getPedidosCozinha() {
     try {
       isLoading.value = true
-      const { data } = await api.get(`${URLS.pedidos}?page_size=999`)
+      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`)
+      console.log(data)
       setPedidosCozinha(data.results)
     } catch (err) {
       return err

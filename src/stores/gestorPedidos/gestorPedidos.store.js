@@ -1,9 +1,11 @@
-import { defineStore } from 'pinia'
+import { defineStore, storeToRefs } from 'pinia'
 import { ref, onMounted } from 'vue'
 import { api } from 'src/boot/axios'
 import { format } from 'date-fns'
 import { NotifyError, NotifySucess } from 'boot/Notify'
-import { get } from '@vueuse/core'
+
+import {useRestauranteStore} from 'stores/restaurante/restaurante.store.js'
+
 
 export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   const { URLS } = api.defaults
@@ -11,12 +13,14 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   const pedidoDetalhe = ref(null)
   const isLoading = ref(false)
 
+  const {restaurante} = storeToRefs(useRestauranteStore())
+
   const activeId = ref(null)
 
   async function getPedidos() {
     try {
       isLoading.value = true
-      const { data } = await api.get(`${URLS.pedidos}?page_size=999`)
+      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`)
       setPedidos(data.results)
       isLoading.value = false
     } catch (err) {
