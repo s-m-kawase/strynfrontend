@@ -33,6 +33,7 @@ import ModalPedido from 'src/components/ModaisVisaoAdm/ModalPedido.vue'
 
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useQuasar, exportFile } from 'quasar'
 
 const { openPedidoViewModal } = useModalStore()
@@ -40,6 +41,10 @@ const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
 const { getPedidos } = usePedidosStore()
 const { isLoading, pedidos } = storeToRefs(usePedidosStore())
+
+const { restaurante } = storeToRefs(useRestauranteStore())
+
+const {getRestaurante} = useRestauranteStore()
 
 const idAtivo = ref(null)
 
@@ -148,11 +153,12 @@ const exportTable = () => {
   }
 }
 
-getPedidos()
+
 provide('openPedidoViewModal', openPedidoViewModal)
 
 onMounted(async () => {
-  await getPedidos()
+  await getRestaurante()
+  await getPedidos(restaurante.value.id)
 })
 </script>
 

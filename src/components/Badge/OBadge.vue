@@ -29,7 +29,6 @@ const slots = useSlots()
 const attrs = useAttrs()
 const $q = useQuasar()
 
-console.log(attrs)
 
 const styleChip = () => ({
   color: `${
