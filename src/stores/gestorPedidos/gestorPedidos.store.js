@@ -74,11 +74,12 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     }
   }
 
-  async function alterarStatusPedido(id, status) {
+  async function alterarStatusPedido(id, status, horario_atualizacao) {
     try {
       isLoading.value = true
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
+        hora_status_aguardando_preparo: status === 'Aguardando Preparo' ? horario_atualizacao : null
       })
       if (data) {
         if (status === 'Cancelado') {
@@ -86,6 +87,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
           getPedidos()
           return
         }
+
         getPedidos()
       }
     } catch (err) {
@@ -104,5 +106,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     pedidoDetalhe,
     alterarStatusPedido,
     activeId,
+
   }
 })

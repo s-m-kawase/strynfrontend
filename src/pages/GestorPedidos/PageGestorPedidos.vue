@@ -85,7 +85,7 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
-  await alterarStatusPedido(id, status)
+  await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 
 }
 

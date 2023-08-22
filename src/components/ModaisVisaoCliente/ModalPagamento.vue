@@ -22,7 +22,7 @@
  
           <q-list
             v-if="sacola"
-            class="border-b border-b-neutral-30 pt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
+            class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
             <ItemSacola
               v-if="ultimoCardapio?.restaurante_read.num_obrigatorio"

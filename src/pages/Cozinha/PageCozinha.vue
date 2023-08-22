@@ -36,8 +36,10 @@
         <Carousel v-bind="settings">
           <Slide v-for="pedido in pedidos" :key="pedido.id">
             <CardCozinha
+              :horarioEntrega="horarioEntrega"
               :pedido="pedido"
               class="w-full"
+              :situacaoPedido="situacaoPedido"
               @atualizar-status="handleClickButtonPedido"
             />
           </Slide>
@@ -49,7 +51,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch, onUnmounted } from 'vue'
+import { ref, onMounted, watch, onUnmounted, provide } from 'vue'
 import CardCozinha from 'components/Cozinha/CardCozinha.vue'
 import { Carousel, Navigation, Slide } from 'vue3-carousel'
 import { useCozinhaStore } from 'stores/cozinha/cozinha.store'
@@ -77,17 +79,60 @@ const horarioAtualizacao = ref('')
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
+const situacaoPedido = ref(null)
+
+const horarioEntrega = ref(null)
 
 function converterHoraParaMinutos(tempoString) {
-  const tempoArray = tempoString.split(':');
+  const tempoArray = tempoString.split(':')
 
-  const horas = parseInt(tempoArray[0], 10);
-  const minutos = parseInt(tempoArray[1], 10);
-  const segundos = parseInt(tempoArray[2], 10);
+  const horas = parseInt(tempoArray[0], 10)
+  const minutos = parseInt(tempoArray[1], 10)
+  const segundos = parseInt(tempoArray[2], 10)
 
-  const minutosTotais = horas * 60 + minutos;
+  const minutosTotais = horas * 60 + minutos
 
-  return minutosTotais;
+  return minutosTotais
+}
+
+provide('converterHoraParaMinutos', converterHoraParaMinutos)
+
+async function gerirHorarioPedidos(arrPedidos) {
+  // checar quanto tempo passou desde a última atualização
+  const pedidos = arrPedidos.forEach((pedido, index) => {
+    console.log(pedido.status_pedido)
+    if (
+      pedido.status_pedido === 'Aguardando Preparo' ||
+      pedido.status_pedido === 'Em preparo'
+    ) {
+      const ultimaAtualizacaoStatus = new Date(
+        pedido.hora_status_aguardando_preparo
+      )
+      // Defina os horários como objetos Date
+      const startTime = new Date(ultimaAtualizacaoStatus)
+      const endTime = new Date()
+      // Calcule a diferença em milissegundos
+      const timeDifferenceInMillis = endTime - startTime
+      // Converta a diferença para minutos
+      const timeDifferenceInMinutes = timeDifferenceInMillis / (1000 * 60)
+
+      if (
+        timeDifferenceInMinutes <
+        converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
+      ) {
+        situacaoPedido.value = 'tempo_ideal'
+      } else if (
+        timeDifferenceInMinutes <
+        converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
+      ) {
+        situacaoPedido.value = 'tempo_medio'
+      } else {
+        situacaoPedido.value = 'tempo_limite'
+      }
+    }
+  })
+
+  // se não, não fazer nada
 }
 
 /**
@@ -100,38 +145,7 @@ async function atualizarPedidos() {
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
-
-  // checar quanto tempo passou desde a última atualização
-
-  const pedidos = pedidosCozinha.value.forEach((pedido) => {
-    const ultimaAtualizacaoStatus = new Date(pedido.data_atualizacao)
-    // Defina os horários como objetos Date
-    const startTime = new Date(ultimaAtualizacaoStatus)
-    const endTime = new Date()
-
-    // Calcule a diferença em milissegundos
-    const timeDifferenceInMillis = endTime - startTime
-
-    // Converta a diferença para minutos
-    const timeDifferenceInMinutes = timeDifferenceInMillis / (1000 * 60)
-
-    console.log('Diferença em minutos:', timeDifferenceInMinutes)
-    // console.log(converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal))
-    console.log(converterHoraParaMinutos(pedido.restaurante_read.tempo_medio))
-
-    if(timeDifferenceInMinutes < converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)) {
-      console.log('Pedido no prazo')
-    } else if(timeDifferenceInMinutes < converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)) {
-      console.log('Pedido no tempo médio')
-    } else {
-      console.log('Pedido atrasado')
-    }
-
-
-
-  })
-
-  // se não, não fazer nada
+  await gerirHorarioPedidos(pedidos.value)
 }
 
 const settings = {
