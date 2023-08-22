@@ -39,7 +39,7 @@
               :horarioEntrega="horarioEntrega"
               :pedido="pedido"
               class="w-full"
-              :situacaoPedido="situacaoPedido"
+              :situacaoPedido="pedido.situacaoPedido"
               @atualizar-status="handleClickButtonPedido"
             />
           </Slide>
@@ -47,7 +47,7 @@
       </div>
     </div>
   </div>
-  {{ colorBadge }}
+
 </template>
 
 <script setup>
@@ -120,14 +120,17 @@ async function gerirHorarioPedidos(arrPedidos) {
         timeDifferenceInMinutes <
         converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
       ) {
+        arrPedidos[index].situacaoPedido = 'tempo_ideal'
         situacaoPedido.value = 'tempo_ideal'
       } else if (
         timeDifferenceInMinutes <
         converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
       ) {
         situacaoPedido.value = 'tempo_medio'
+        arrPedidos[index].situacaoPedido = 'tempo_medio'
       } else {
         situacaoPedido.value = 'tempo_limite'
+        arrPedidos[index].situacaoPedido = 'tempo_limite'
       }
     }
   })

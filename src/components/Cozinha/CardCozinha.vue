@@ -1,5 +1,6 @@
 <template>
   <q-card class="card-cozinha" flat>
+
     <q-card-section
       class="!p-16 rounded-t-md"
       :style="{ backgroundColor: `rgba(${colorBadge}, 1)` }"

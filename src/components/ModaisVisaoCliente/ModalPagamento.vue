@@ -295,6 +295,14 @@ async function submitPagamentoNaMesa() {
   }
 }
 
+function resetValues (){
+  mesaSelecionada.value = null
+  formaPagamento.value = null
+  nome.value = ''
+  email.value = ''
+  cupom.value = ''
+}
+
 async function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
@@ -303,8 +311,9 @@ async function submitAForm() {
   }
   if(!user.value.access){
     Cookies.set('usuario_novo', true)
-    
   }
+
+  resetValues()
 }
 
 const {
