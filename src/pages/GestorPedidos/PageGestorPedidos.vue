@@ -59,13 +59,16 @@ import BaseCard from 'components/Card/BaseCard.vue'
 import CardItemPedido from 'components/GestorPedidos/CardItemPedido.vue'
 import PedidoDetalhes from 'components/GestorPedidos/PedidoDetalhes.vue'
 import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
-import { usePedidosStore } from 'stores/pedidos/pedidos.store'
+import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
 
 const { pedidos, isLoading, activeId, pedidoDetalhe } = storeToRefs(useGestorPedidosStore())
 
 const { getPedidos, alterarStatusPedido } = useGestorPedidosStore()
+const {getRestaurante} = useRestauranteStore()
+
+const {restaurante} = storeToRefs(useRestauranteStore())
 
 const active = ref(false)
 provide('pedidos', pedidos)
@@ -82,15 +85,15 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
-  await alterarStatusPedido(id, status)
+  await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 
 }
 
 const horarioAtualizacao = ref('')
 
 
-async function atualizarPedidos() {
-  await getPedidos()
+async function atualizarPedidos(idRestaurante) {
+  await getPedidos(idRestaurante)
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
@@ -110,6 +113,7 @@ onUnmounted(() => {
 })
 
 onMounted(async () => {
+  await getRestaurante()
   await atualizarPedidos()
   startAPICalls()
 })

@@ -27,16 +27,18 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     { value: 'Estornado', label: 'Estornado' },
   ])
 
-  async function getPedidos() {
+  async function getPedidos(idRestaurante) {
     const filter = pedidosFilter.value
     dataInicial.value = filter.data_inicial
     dataFinal.value = filter.data_final
     try {
       isLoading.value = true
       const { data } = await api.get(
-        `${URLS.pedidos}?search=${filter.search || ''}&status_pedido=${
-          filter.status_pedido || ''
-        }&data_inicial=${filter.data_inicial}&data_final=${filter.data_final}`
+        `${URLS.pedidos}?restaurante=${idRestaurante}&search=${
+          filter.search || ''
+        }&status_pedido=${filter.status_pedido || ''}&data_inicial=${
+          filter.data_inicial
+        }&data_final=${filter.data_final}`
       )
 
       setPedidos(data.results)

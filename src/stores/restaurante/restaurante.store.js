@@ -12,7 +12,6 @@ export const useRestauranteStore = defineStore('restauranteStore', () => {
       const { data } = await api.get(
         `${id ? `${URLS.restaurante}?restaurante=${id}` : URLS.restaurante}`
       )
-      console.log(data)
       const isArray = Array.isArray(data.results)
       setRestaurante(isArray ? data.results[0] : data)
       return data.value

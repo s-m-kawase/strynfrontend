@@ -8,6 +8,7 @@
     @click="$emit('cliquePedido', pedido.id)"
   >
     <q-item-section>
+
       <q-item-label
         class="text-neutral-100"
         :class="$q.screen.lt.sm ? 'text-title-5' : 'text-title-4'"
@@ -46,6 +47,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 
 import OBadge from 'src/components/Badge/OBadge.vue'
 import { addMinutes, format } from 'date-fns'
+import { ca } from 'date-fns/locale';
 
 const props = defineProps({
   pedido: {
@@ -82,21 +84,34 @@ const colorBadge = computed(() => {
   }
 })
 
+function converterHoraParaMinutos(tempoString) {
+  const tempoArray = tempoString.split(':')
 
-function setHorarioEntrega(){
-  const tempoEstimadoRestaurante = Number(props.pedido.restaurante_read.tempo_estimado_read[0].tempo.replace('minutos', ''));
-  const dataAtual = new Date(props.pedido.data_atualizacao)
-    const novaDataHora = addMinutes(dataAtual, tempoEstimadoRestaurante )
-    const formatoLocal = 'HH:mm'
-    const novaDataHoraFormatada = format(novaDataHora, formatoLocal)
-    horarioEntrega.value = novaDataHoraFormatada
+  const horas = parseInt(tempoArray[0], 10)
+  const minutos = parseInt(tempoArray[1], 10)
+  const segundos = parseInt(tempoArray[2], 10)
+
+  const minutosTotais = horas * 60 + minutos
+
+  return minutosTotais
+}
+
+
+
+function calcularHorarioEntrega() {
+  const agora = new Date();
+  const tempoLimiteMili = converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) * 60 * 1000;
+  const horaStatusAguardandoPreparo = new Date(props.pedido.hora_status_aguardando_preparo);
+  const tempo = new Date(horaStatusAguardandoPreparo.getTime() + tempoLimiteMili);
+  const tempoFormatado = format(tempo, 'HH:mm');
+  horarioEntrega.value = tempoFormatado;
 }
 
 watch(
  () => props.pedido.status_pedido,
  (v) => {
     if(v === 'Aguardando Preparo' || v === 'Em preparo'){
-      setHorarioEntrega()
+      calcularHorarioEntrega()
     }
  }
 
@@ -105,7 +120,7 @@ watch(
 
 onMounted(() => {
   if(props.pedido.status_pedido === 'Aguardando Preparo' || props.pedido.status_pedido === 'Em preparo'){
-    setHorarioEntrega()
+    calcularHorarioEntrega()
   }
 })
 

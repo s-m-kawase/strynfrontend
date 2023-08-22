@@ -22,7 +22,7 @@
  
           <q-list
             v-if="sacola"
-            class="border-b border-b-neutral-30 pt-[76px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
+            class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
             <ItemSacola
               v-if="ultimoCardapio?.restaurante_read.num_obrigatorio"
@@ -295,6 +295,14 @@ async function submitPagamentoNaMesa() {
   }
 }
 
+function resetValues (){
+  mesaSelecionada.value = null
+  formaPagamento.value = null
+  nome.value = ''
+  email.value = ''
+  cupom.value = ''
+}
+
 async function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
@@ -303,8 +311,9 @@ async function submitAForm() {
   }
   if(!user.value.access){
     Cookies.set('usuario_novo', true)
-    
   }
+
+  resetValues()
 }
 
 const {

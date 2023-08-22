@@ -312,8 +312,8 @@ const animationForm = () => {
   })
 }
 const data = ref({
-  login: dev ? 'altamiro' : '',
-  senha: dev ? 'Novadata123' : '',
+  login: dev ? 'admin@novadata.com' : '',
+  senha: dev ? '123' : '',
 })
 
 watch(formType, async () => {

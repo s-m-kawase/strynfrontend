@@ -19,7 +19,6 @@ const styleObj = {
 
 const attrs = useAttrs()
 
-console.log(attrs)
 </script>
 
 <style lang="sass" scoped>

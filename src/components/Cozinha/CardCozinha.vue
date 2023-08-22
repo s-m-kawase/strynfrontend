@@ -1,6 +1,10 @@
 <template>
   <q-card class="card-cozinha" flat>
-    <q-card-section class="!p-16 rounded-t-md" :style="{backgroundColor: `rgba(var(${colorBadge}), 1)`}">
+
+    <q-card-section
+      class="!p-16 rounded-t-md"
+      :style="{ backgroundColor: `rgba(${colorBadge}, 1)` }"
+    >
       <div class="flex items-center justify-between">
         <div class="col-1">
           <span class="title-section text-caps-3 block">Nome</span>
@@ -14,33 +18,31 @@
         </div>
         <div class="col-2">
           <span class="title-section text-caps-3 block">Pedido</span>
-          <p class="text-paragraph-1 text-white text-right">
-            #{{ pedido.id }}
-          </p>
+          <p class="text-paragraph-1 text-white text-right">#{{ pedido.id }}</p>
         </div>
       </div>
 
       <div class="flex items-center justify-between mt-12">
-        <h3 class="text-title-11 text-white">
-          Mesa {{ pedido.numero_mesa }}
-        </h3>
-        <o-badge size="sm" :bg="colorBadge" :isCozinha="true">
-          <template v-slot:content>{{ pedido.status_pedido }}</template>
-        </o-badge>
+        <h3 class="text-title-11 text-white">Mesa {{ pedido.numero_mesa }}</h3>
+        <p class="text-paragraph-2" style="color: rgba(var(--white), 0.8)">
+          {{ pedido.status_pedido }}
+        </p>
+        <!-- <o-badge size="sm" :bg="colorBadge" :isCozinha="true">
+          <template v-slot:content></template>
+        </o-badge> -->
       </div>
-      <div class=" mt-12">
+      <div class="mt-12">
         <p
-            class="text-white"
-            :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
-            v-if="
-              pedido?.status_pedido === 'Aguardando Preparo' ||
-              pedido?.status_pedido === 'Em preparo'
-            "
-          >
-            Entregar até {{ horarioEntrega }}
-          </p>
+          class="text-white"
+          :class="$q.screen.lt.sm ? 'text-paragraph-2' : 'text-paragraph-1'"
+          v-if="
+            pedido?.status_pedido === 'Aguardando Preparo' ||
+            pedido?.status_pedido === 'Em preparo'
+          "
+        >
+          Entregar até {{ horarioEntrega }}
+        </p>
       </div>
-      
     </q-card-section>
     <q-card-actions class="!px-8" vertical>
       <OButton
@@ -74,39 +76,65 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, inject, onMounted } from 'vue'
 import OBadge from 'components/Badge/OBadge.vue'
 import OButton from 'components/Button/OButton.vue'
 import CardToDo from 'components/Cozinha/CardToDo.vue'
 import { debounce } from 'quasar'
+import {format} from 'date-fns'
 
 const props = defineProps({
   pedido: {
     type: Object,
     required: true,
   },
+  situacaoPedido: {
+    type: String,
+    required: true,
+  },
 })
+
+const horarioEntrega = ref(null)
+
+const converterHoraParaMinutos = inject('converterHoraParaMinutos')
 
 const emit = defineEmits(['atualizar-status'])
 
-const colorBadge = computed(() => {
-  if (props.pedido.status_pedido === 'Aguardando Preparo') {
-    return '--cor-status-aguardando-preparo'
-  } else if (props.pedido.status_pedido === 'Em preparo') {
-    return '--cor-status-em-preparo'
-  } else if (
-    props.pedido.status_pedido === 'Concluído' ||
-    props.pedido.status_pedido === 'Pago'
-  ) {
-    return '--cor-status-concluido'
-  } else if (
-    props.pedido.status_pedido === 'Cancelado' ||
-    props.pedido.status_pedido === 'Estornado'
-  ) {
-    return '--cor-status-cancelado'
-  } else {
-    return '#fff'
+watch(
+  () => props.pedido.status_pedido,
+  (v) => {
+    if (v === 'Aguardando Preparo') {
+      console.log('Aguardando Preparo')
+    }
   }
+)
+
+function calcularHorarioEntrega() {
+  const agora = new Date();
+  const tempoLimiteMili = converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) * 60 * 1000;
+  const horaStatusAguardandoPreparo = new Date(props.pedido.hora_status_aguardando_preparo);
+  const tempo = new Date(horaStatusAguardandoPreparo.getTime() + tempoLimiteMili);
+  const tempoFormatado = format(tempo, 'HH:mm');
+  horarioEntrega.value = tempoFormatado;
+}
+
+
+const colorBadge = computed(() => {
+  if (props.situacaoPedido === 'tempo_ideal' || props.pedido.status_pedido === 'Concluído') {
+    return '28, 192, 102'
+  } else if (props.situacaoPedido === 'tempo_medio') {
+    return '210, 175, 0'
+  } else if (props.situacaoPedido === 'tempo_limite' || props.pedido.status_pedido === 'Cancelado') {
+    return '236,53,57'
+  } 
+  
+  else {
+    return '209,209,209'
+  }
+})
+
+onMounted(()=>{
+  calcularHorarioEntrega()
 })
 </script>
 
