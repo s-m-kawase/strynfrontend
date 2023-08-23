@@ -2,7 +2,7 @@
   
   <q-item clickable v-ripple class="item-todo" :class="{
     'is-ok': item.item_pronto,
-
+    'disabled':  status_pedido !== 'Em preparo'
   }">
     <q-item-section side class="mr-8">
       <q-item-label class="item-todo_number text-paragraph-2 text-neutral-100"
@@ -35,6 +35,10 @@ const props = defineProps({
     type: Object,
     required: true,
   },
+  status_pedido: {
+    type: String,
+    required: true
+  }
 })
 
 console.log(props.item)
@@ -46,6 +50,10 @@ console.log(props.item)
   height: 3.25rem
   &:not(:first-child)
     border-bottom: 1px solid rgba(var(--neutral-30),1)
+
+  &.disabled
+    pointer-events: none
+    opacity: .5
   &.is-ok
 
     .item-todo_title, .item-todo_number

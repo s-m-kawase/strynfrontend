@@ -68,6 +68,7 @@
       >
     </q-card-actions>
     <CardToDo
+      :status_pedido="pedido.status_pedido"
       :itens_pedido="pedido.itens_read"
       class="rounded-b-md"
       @atualizar-item-pedido="(id, status)=>$emit('atualizar-item-pedido', id, status)"
