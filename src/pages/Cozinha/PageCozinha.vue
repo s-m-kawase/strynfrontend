@@ -41,7 +41,8 @@
               class="w-full"
               :situacaoPedido="pedido.situacaoPedido"
               @atualizar-status="handleClickButtonPedido"
-              @atualizar-item-pedido="handleClickStatusItemPedido"
+              @atualizar-item-pedido="(id, status)=> handleClickStatusItemPedido
+              (pedido, id, status)"
             />
           </Slide>
         </Carousel>
@@ -83,6 +84,9 @@ const horarioEntrega = ref(null)
 
 const pedidos = ref([])
 const activeTab = ref('Na fila')
+
+
+const habilitado = ref(false)
 
 const settings = {
   itemsToShow: 1.2,
@@ -247,8 +251,8 @@ watch(
 )
 
 
-async function handleClickStatusItemPedido(id, status){
-
+async function handleClickStatusItemPedido(pedido,id, status){
+  if(pedido.status_pedido === 'Aguardando Preparo') return
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
