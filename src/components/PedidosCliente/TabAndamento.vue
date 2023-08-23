@@ -18,9 +18,11 @@
     </q-tabs>
 
     <template v-if="!isLoading && pedidoAtual">
+
       <CardStatusPedido
         class="mt-12"
-        :horario_atualizacao="pedidoAtual.data_atualizacao"
+        :horario_atualizacao="pedidoAtual.hora_status_aguardando_preparo"
+        :tempo_limite="pedidoAtual.restaurante_read.tempo_limite"
         :status_pedido="pedidoAtual.status_pedido"
         :tempo_estimado="tempoEstimado"
         :horario_pedido="horarioPedido"
@@ -63,21 +65,7 @@
         class="mt-6"
         :forma_pagamento="pedidoAtual.pagamentos_read[0]?.pagamento"
       />
-      <!-- <div
-        class="btn-container mt-12 flex justify-center"
-        v-if="pedidoAtual.status_pedido !== 'Estornado'"
-      >
-        <OButton
-          size="md"
-          tertiary
-          type="button"
-          @click="handleClickCancelarPedido(pedidoAtual.id, 'Cancelado')"
-        >
-          <span class="text-paragraph-3 !font-normal text-alert-error">
-            Cancelar Pedido
-          </span>
-        </OButton>
-      </div> -->
+
     </template>
     <NaoEncontrado
       v-else-if="!isLoading && !pedidosEmAndamento.length"
