@@ -1,6 +1,5 @@
 <template>
   <q-card class="card-cozinha" flat>
-
     <q-card-section
       class="!p-16 rounded-t-md"
       :style="{ backgroundColor: `rgba(${colorBadge}, 1)` }"
@@ -27,9 +26,6 @@
         <p class="text-paragraph-2" style="color: rgba(var(--white), 0.8)">
           {{ pedido.status_pedido }}
         </p>
-        <!-- <o-badge size="sm" :bg="colorBadge" :isCozinha="true">
-          <template v-slot:content></template>
-        </o-badge> -->
       </div>
       <div class="mt-12">
         <p
@@ -71,7 +67,11 @@
         >Começar</OButton
       >
     </q-card-actions>
-    <CardToDo :itens_pedido="pedido.itens_read" class="rounded-b-md" />
+    <CardToDo
+      :itens_pedido="pedido.itens_read"
+      class="rounded-b-md"
+      @atualizar-item-pedido="(id, status)=>$emit('atualizar-item-pedido', id, status)"
+    />
   </q-card>
 </template>
 
@@ -81,7 +81,7 @@ import OBadge from 'components/Badge/OBadge.vue'
 import OButton from 'components/Button/OButton.vue'
 import CardToDo from 'components/Cozinha/CardToDo.vue'
 import { debounce } from 'quasar'
-import {format} from 'date-fns'
+import { format } from 'date-fns'
 
 const props = defineProps({
   pedido: {
@@ -90,7 +90,6 @@ const props = defineProps({
   },
   situacaoPedido: {
     type: String,
-    required: true,
   },
 })
 
@@ -110,30 +109,41 @@ watch(
 )
 
 function calcularHorarioEntrega() {
-  const agora = new Date();
-  const tempoLimiteMili = converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) * 60 * 1000;
-  const horaStatusAguardandoPreparo = new Date(props.pedido.hora_status_aguardando_preparo);
-  const tempo = new Date(horaStatusAguardandoPreparo.getTime() + tempoLimiteMili);
-  const tempoFormatado = format(tempo, 'HH:mm');
-  horarioEntrega.value = tempoFormatado;
+  const tempoLimiteMili =
+    converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) *
+    60 *
+    1000
+  const horaStatusAguardandoPreparo = new Date(
+    props.pedido.hora_status_aguardando_preparo
+  )
+  const tempo = new Date(
+    horaStatusAguardandoPreparo.getTime() + tempoLimiteMili
+  )
+  const tempoFormatado = format(tempo, 'HH:mm')
+  horarioEntrega.value = tempoFormatado
 }
 
-
 const colorBadge = computed(() => {
-  if (props.situacaoPedido === 'tempo_ideal' || props.pedido.status_pedido === 'Concluído') {
+  if (
+    props.situacaoPedido === 'tempo_ideal' ||
+    props.pedido.status_pedido === 'Concluído'
+  ) {
     return '28, 192, 102'
   } else if (props.situacaoPedido === 'tempo_medio') {
     return '210, 175, 0'
-  } else if (props.situacaoPedido === 'tempo_limite' || props.pedido.status_pedido === 'Cancelado') {
+  } else if (props.situacaoPedido === 'tempo_limite') {
+    return '236,141,53'
+  } else if (
+    props.situacaoPedido === 'tempo_atrasado' ||
+    props.pedido.status_pedido === 'Cancelado'
+  ) {
     return '236,53,57'
-  } 
-  
-  else {
-    return '209,209,209'
   }
+
+  return '209,209,209'
 })
 
-onMounted(()=>{
+onMounted(() => {
   calcularHorarioEntrega()
 })
 </script>
