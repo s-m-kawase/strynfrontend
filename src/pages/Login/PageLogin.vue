@@ -270,7 +270,7 @@ const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
 
-const isDesktop = computed(() => $q.screen.gt.md)
+const isDesktop = computed(() => $q.screen.gt.sm)
 
 const typeLogin = ref('login')
 
