@@ -29,7 +29,7 @@
             size="lg"
             label="E-mail"
             ref="login"
-            type="email"
+  
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
           ></OInput>
 
