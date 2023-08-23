@@ -41,13 +41,13 @@
               class="w-full"
               :situacaoPedido="pedido.situacaoPedido"
               @atualizar-status="handleClickButtonPedido"
+              @atualizar-item-pedido="handleClickStatusItemPedido"
             />
           </Slide>
         </Carousel>
       </div>
     </div>
   </div>
-
 </template>
 
 <script setup>
@@ -66,7 +66,7 @@ import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
 const { statusPedido, pedidosCozinha } = storeToRefs(useCozinhaStore())
 
-const { alterarStatusPedido, getPedidosCozinha } = useCozinhaStore()
+const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } = useCozinhaStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
@@ -79,77 +79,10 @@ const horarioAtualizacao = ref('')
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
-const situacaoPedido = ref(null)
-
 const horarioEntrega = ref(null)
 
-function converterHoraParaMinutos(tempoString) {
-  const tempoArray = tempoString.split(':')
-
-  const horas = parseInt(tempoArray[0], 10)
-  const minutos = parseInt(tempoArray[1], 10)
-  const segundos = parseInt(tempoArray[2], 10)
-
-  const minutosTotais = horas * 60 + minutos
-
-  return minutosTotais
-}
-
-provide('converterHoraParaMinutos', converterHoraParaMinutos)
-
-async function gerirHorarioPedidos(arrPedidos) {
-  // checar quanto tempo passou desde a última atualização
-  const pedidos = arrPedidos.forEach((pedido, index) => {
-    console.log(pedido.status_pedido)
-    if (
-      pedido.status_pedido === 'Aguardando Preparo' ||
-      pedido.status_pedido === 'Em preparo'
-    ) {
-      const ultimaAtualizacaoStatus = new Date(
-        pedido.hora_status_aguardando_preparo
-      )
-      // Defina os horários como objetos Date
-      const startTime = new Date(ultimaAtualizacaoStatus)
-      const endTime = new Date()
-      // Calcule a diferença em milissegundos
-      const timeDifferenceInMillis = endTime - startTime
-      // Converta a diferença para minutos
-      const timeDifferenceInMinutes = timeDifferenceInMillis / (1000 * 60)
-
-      if (
-        timeDifferenceInMinutes <
-        converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
-      ) {
-        arrPedidos[index].situacaoPedido = 'tempo_ideal'
-        situacaoPedido.value = 'tempo_ideal'
-      } else if (
-        timeDifferenceInMinutes <
-        converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
-      ) {
-        situacaoPedido.value = 'tempo_medio'
-        arrPedidos[index].situacaoPedido = 'tempo_medio'
-      } else {
-        situacaoPedido.value = 'tempo_limite'
-        arrPedidos[index].situacaoPedido = 'tempo_limite'
-      }
-    }
-  })
-
-  // se não, não fazer nada
-}
-
-/**
- * @summary Busca todos os pedidos do cliente
- */
-
-async function atualizarPedidos() {
-  await getPedidosCozinha()
-  const dataAtual = new Date()
-  const dataFormatada = format(dataAtual, 'dd/MM/yy')
-  const horarioFormatado = format(dataAtual, 'HH:mm:ss')
-  horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
-  await gerirHorarioPedidos(pedidos.value)
-}
+const pedidos = ref([])
+const activeTab = ref('Na fila')
 
 const settings = {
   itemsToShow: 1.2,
@@ -181,8 +114,80 @@ const settings = {
   },
 }
 
-const pedidos = ref([])
-const activeTab = ref('Na fila')
+/**
+ * @summary Converte o horário de entrega do pedido para minutos
+ * @param {String} tempoString
+ * @returns {Number} minutosTotais
+ */
+
+function converterHoraParaMinutos(tempoString) {
+  const tempoArray = tempoString.split(':')
+
+  const horas = parseInt(tempoArray[0], 10)
+  const minutos = parseInt(tempoArray[1], 10)
+  const segundos = parseInt(tempoArray[2], 10)
+
+  const minutosTotais = horas * 60 + minutos
+
+  return minutosTotais
+}
+
+/**
+ * @summary Gerencia o horário de entrega dos pedidos
+ * @param {Array} arrPedidos
+ */
+
+function gerirHorarioPedidos(arrPedidos) {
+  // checar quanto tempo passou desde a última atualização
+  const pedidos = arrPedidos.forEach((pedido, index) => {
+    if (
+      pedido.status_pedido === 'Aguardando Preparo' ||
+      pedido.status_pedido === 'Em preparo'
+    ) {
+      const ultimaAtualizacaoStatus = new Date(
+        pedido.hora_status_aguardando_preparo
+      )
+      // Defina os horários como objetos Date
+      const startTime = new Date(ultimaAtualizacaoStatus)
+      const endTime = new Date()
+      // Calcule a diferença em milissegundos
+      const timeDifferenceInMillis = endTime - startTime
+      // Converta a diferença para minutos
+      const timeDifferenceInMinutes = timeDifferenceInMillis / (1000 * 60)
+
+      if (
+        timeDifferenceInMinutes <
+        converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
+      ) {
+        arrPedidos[index].situacaoPedido = 'tempo_ideal'
+      } else if (
+        timeDifferenceInMinutes <
+        converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
+      ) {
+        arrPedidos[index].situacaoPedido = 'tempo_medio'
+      } else if (
+        timeDifferenceInMinutes <
+        converterHoraParaMinutos(pedido.restaurante_read.tempo_limite)
+      ) {
+        arrPedidos[index].situacaoPedido = 'tempo_limite'
+      } else {
+        arrPedidos[index].situacaoPedido = 'tempo_atrasado'
+      }
+    }
+  })
+}
+
+/**
+ * @summary Busca todos os pedidos do cliente
+ */
+
+async function atualizarPedidos() {
+  await getPedidosCozinha()
+  const dataAtual = new Date()
+  const dataFormatada = format(dataAtual, 'dd/MM/yy')
+  const horarioFormatado = format(dataAtual, 'HH:mm:ss')
+  horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+}
 
 function handleClickTab(tab) {
   activeTab.value = tab
@@ -192,6 +197,13 @@ function handleClickTab(tab) {
 async function handleClickButtonPedido(id, val) {
   alterarStatusPedido(id, val)
 }
+
+watch(
+  () => pedidos.value,
+  (v) => {
+    gerirHorarioPedidos(v)
+  }
+)
 
 watch(
   () => pedidosCozinha.value,
@@ -234,6 +246,15 @@ watch(
   }
 )
 
+
+async function handleClickStatusItemPedido(id, status){
+
+  await alterarStatusItemPedido(id, status)
+  await atualizarPedidos()
+}
+
+provide('converterHoraParaMinutos', converterHoraParaMinutos)
+
 const startAPICalls = () => {
   timer.value = setInterval(atualizarPedidos, interval)
 }
@@ -250,6 +271,7 @@ onMounted(async () => {
   await getRestaurante()
   await atualizarPedidos()
   statusPedido.value = activeTab.value
+
   startAPICalls()
 })
 </script>

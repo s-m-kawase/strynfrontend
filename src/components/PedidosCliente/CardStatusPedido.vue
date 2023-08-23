@@ -23,15 +23,15 @@
       ></q-icon>
     </div>
     <div class="card-status-pedido-content">
+
       <p
         class="text-neutral-80 text-paragraph-1 mt-4 inline-flex items-center"
         v-if="status_pedido_obj.dados_horario"
       >
-        {{ status_pedido_obj.dados_horario.horario_pedido }}
-        - {{ status_pedido_obj.dados_horario.tempo_estimado }}
-        <span class="text-paragraph-4 block text-neutral-60 mx-4">&#9632;</span>
 
-        {{ status_pedido_obj.dados_horario.tempo_estimado_minutos }} min
+
+      {{status_pedido_obj.dados_horario.tempo_estimado_horas}}
+
       </p>
       <q-linear-progress
       :indeterminate="status_pedido_obj.indeterminate"
@@ -58,7 +58,7 @@
 import { ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { setCssVar } from 'quasar'
-import { parse } from 'date-fns'
+import { addMinutes, format, parse } from 'date-fns'
 
 const progressoIntervalo = ref(null)
 
@@ -78,6 +78,12 @@ const props = defineProps({
   tempo_estimado_restaurante_formatado:{
     type: Number,
   },
+  tempo_limite: {
+    type: String,
+  },
+  horario_atualizacao:{
+    type: String,
+  }
 
 })
 
@@ -98,6 +104,31 @@ const status_pedido_obj = ref({
 
 const progress = ref(null)
 
+
+
+function converterHoraParaMinutos(tempoString) {
+  const tempoArray = tempoString.split(':')
+
+  const horas = parseInt(tempoArray[0], 10)
+  const minutos = parseInt(tempoArray[1], 10)
+  const segundos = parseInt(tempoArray[2], 10)
+
+  const minutosTotais = horas * 60 + minutos
+
+  return minutosTotais
+}
+
+const estimativaLimite = computed(() => {
+  const horario_atualizacao = new Date(props.horario_atualizacao)
+  const tempo_limite =  converterHoraParaMinutos(props.tempo_limite)
+
+  const estimatedDate = addMinutes( horario_atualizacao, tempo_limite);
+  const estimatedMinutes = format(estimatedDate, 'HH:mm')
+
+
+  return estimatedMinutes
+})
+
 watch(
   () => props.status_pedido,
   (v) => {
@@ -111,6 +142,7 @@ watch(
           horario_pedido: props.horario_pedido,
           tempo_estimado: props.tempo_estimado,
           tempo_estimado_minutos: props.tempo_estimado_restaurante_formatado,
+          tempo_estimado_horas: estimativaLimite
         },
         texto: 'Seu pedido está sendo preparado',
         cor_texto: 'text-neutral-75',
@@ -157,6 +189,7 @@ watch(
     immediate: true,
   }
 )
+
 
 
 </script>

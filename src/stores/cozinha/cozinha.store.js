@@ -65,6 +65,25 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     }
   }
 
+
+  async function alterarStatusItemPedido(id, status) {
+
+    try {
+      isLoading.value = true
+      const { data } = await api.put(`${URLS.item_pedido}${id}/`, {
+        item_pronto: !status
+      })
+
+      return data
+    } catch (err) {
+      NotifyError('Erro ao alterar status.', err)
+      console.log(err)
+    } finally {
+      isLoading.value = false
+    }
+
+  }
+
   function setPedidosCozinha(value) {
     pedidosCozinha.value = value
   }
@@ -74,5 +93,6 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     statusPedido,
     alterarStatusPedido,
     getPedidosCozinha,
+    alterarStatusItemPedido
   }
 })

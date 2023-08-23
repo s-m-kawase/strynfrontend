@@ -5,7 +5,7 @@
     >
       <h3 class="text-caps-3">A Preparar</h3>
     </div>
-    <ItemToDo v-for="item in itens_pedido" :key="item.id" :item="item" />
+    <ItemToDo v-for="item in itens_pedido" :key="item.id" :item="item" @click="$emit('atualizar-item-pedido', item.id, item.item_pronto)" />
   </q-list>
 </template>
 
@@ -20,6 +20,8 @@ const props = defineProps({
     required: true
   },
 })
+
+const emits = defineEmits(['atualizar-item-pedido'])
 
 </script>
 
