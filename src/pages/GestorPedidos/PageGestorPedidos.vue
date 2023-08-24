@@ -1,53 +1,60 @@
 <template>
   <div class="gestor-pedidos-page-container">
     <div class="main-container">
-      <div class="flex justify-end mb-32">
-        <OAtualizar
-          :horario-atualizacao="horarioAtualizacao"
-          @atualizar="atualizarPedidos"
-        />
-      </div>
-      <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
-        <section class="section-card col-1">
-          <div class="section-card-titulo" v-show="$q.screen.gt.md">
-            <q-icon
-              size="1.5rem"
-              name="svguse:/icons.svg#icon-menu-restaurant"
-            ></q-icon>
-            <h1 class="text-title-3 titulo">Lista de pedidos</h1>
-          </div>
-          <q-list class="mt-24">
-            <CardItemPedido
-              v-for="pedido in pedidos"
-              :pedido="pedido"
-              :key="pedido.id"
-              :active="pedido.id === activeId"
-              @cliquePedido="handleClickPedido"
-            />
-          </q-list>
-        </section>
-        <section class="section-card col-2" v-if="$q.screen.gt.sm">
-          <div class="section-card-titulo" v-if="pedidoDetalhe">
-            <q-icon
-              size="1.5rem"
-              name="svguse:/icons.svg#icon-search-text-loupe"
-            ></q-icon>
-            <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
-          </div>
-
-          <PedidoDetalhes
-            v-if="pedidoDetalhe"
-            :pedidoDetalhe="pedidoDetalhe"
-            @alterar-status="handleClickStatusPedido"
+      <template v-if="!loading.inicial">
+        <div class="flex justify-end mb-32">
+          <OAtualizar
+            :horario-atualizacao="horarioAtualizacao"
+            @atualizar="handleClickUpdatePedido"
+            :loading="loading.pedidos"
           />
-          <div class="flex flex-col h-full justify-center items-center" v-else>
-            <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
-          </div>
-          <!-- <q-inner-loading :showing="isLoading">
+        </div>
+        <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
+          <section class="section-card col-1">
+            <div class="section-card-titulo" v-show="$q.screen.gt.md">
+              <q-icon
+                size="1.5rem"
+                name="svguse:/icons.svg#icon-menu-restaurant"
+              ></q-icon>
+              <h1 class="text-title-3 titulo">Lista de pedidos</h1>
+            </div>
+            <q-list class="mt-24">
+              <CardItemPedido
+                v-for="pedido in pedidos"
+                :pedido="pedido"
+                :key="pedido.id"
+                :active="pedido.id === activeId"
+                @cliquePedido="handleClickPedido"
+              />
+            </q-list>
+          </section>
+          <section class="section-card col-2" v-if="$q.screen.gt.sm">
+            <div class="section-card-titulo" v-if="pedidoDetalhe">
+              <q-icon
+                size="1.5rem"
+                name="svguse:/icons.svg#icon-search-text-loupe"
+              ></q-icon>
+              <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
+            </div>
+
+            <PedidoDetalhes
+              v-if="pedidoDetalhe"
+              :pedidoDetalhe="pedidoDetalhe"
+              @alterar-status="handleClickStatusPedido"
+            />
+            <div
+              class="flex flex-col h-full justify-center items-center"
+              v-else
+            >
+              <p class="text-neutral-75 text-title-2">Selecione um pedido</p>
+            </div>
+            <!-- <q-inner-loading :showing="isLoading">
             <q-spinner color="primary" size="5rem" :thickness="3" />
           </q-inner-loading> -->
-        </section>
-      </div>
+          </section>
+        </div>
+      </template>
+      <LottieCozinha v-else />
     </div>
   </div>
 </template>
@@ -62,21 +69,22 @@ import { useGestorPedidosStore } from 'stores/gestorPedidos/gestorPedidos.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
+import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
-const { pedidos, isLoading, activeId, pedidoDetalhe } = storeToRefs(useGestorPedidosStore())
+const { pedidos, loading, activeId, pedidoDetalhe } = storeToRefs(
+  useGestorPedidosStore()
+)
 
 const { getPedidos, alterarStatusPedido } = useGestorPedidosStore()
-const {getRestaurante} = useRestauranteStore()
+const { getRestaurante } = useRestauranteStore()
 
-const {restaurante} = storeToRefs(useRestauranteStore())
+const { restaurante } = storeToRefs(useRestauranteStore())
 
 const active = ref(false)
 provide('pedidos', pedidos)
 
-
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
-
 
 
 async function handleClickPedido(id) {
@@ -86,11 +94,9 @@ async function handleClickPedido(id) {
 
 async function handleClickStatusPedido(id, status) {
   await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
-
 }
 
 const horarioAtualizacao = ref('')
-
 
 async function atualizarPedidos(idRestaurante) {
   await getPedidos(idRestaurante)
@@ -98,6 +104,12 @@ async function atualizarPedidos(idRestaurante) {
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+}
+
+async function handleClickUpdatePedido() {
+  loading.value.pedidos = true
+  await atualizarPedidos()
+  loading.value.pedidos = false
 }
 
 const startAPICalls = () => {
@@ -113,9 +125,11 @@ onUnmounted(() => {
 })
 
 onMounted(async () => {
+  loading.value.inicial = true
   await getRestaurante()
   await atualizarPedidos()
   startAPICalls()
+  loading.value.inicial = false
 })
 </script>
 

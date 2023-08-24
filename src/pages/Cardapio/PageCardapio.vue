@@ -2,7 +2,10 @@
   <BaseHeader></BaseHeader>
   <div class="cardapio-page-container pt-48">
     <div class="main-container">
-      <div class="border border-neutral-30 rounded-md overflow-hidden" v-if="!isLoading">
+      <div
+        class="border border-neutral-30 rounded-md overflow-hidden"
+        v-if="!loading.inicial"
+      >
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
           @search="searchTerm"
@@ -39,11 +42,9 @@
             />
           </template>
         </draggable>
-
       </div>
-      <q-inner-loading :showing="isLoading">
-        <q-spinner color="primary" size="5rem" :thickness="3" />
-      </q-inner-loading>
+
+      <LottieCozinha v-else />
     </div>
     <router-view />
   </div>
@@ -110,6 +111,7 @@ import ModalConfirm from 'components/ModaisVisaoCliente/ModalConfirm.vue'
 import { useQuasar } from 'quasar'
 import draggable from 'vuedraggable'
 import ModalTempoPedido from 'components/ModaisVisaoAdm/ModalTempoPedido.vue'
+import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
 const $q = useQuasar()
 
@@ -129,7 +131,7 @@ const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
   useCategoriasStore()
 )
 
-const { isLoading, categoriaComProdutos, ultimoCardapio } = storeToRefs(
+const {loading, categoriaComProdutos, ultimoCardapio } = storeToRefs(
   useCardapioStore()
 )
 
@@ -140,7 +142,7 @@ const {
   openComplementoCreateModal,
   openGrupoModalComplemento,
   openCategoriaEditModal,
-  openTempoPedidoModal
+  openTempoPedidoModal,
 } = useModalStore()
 
 const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado } =
@@ -154,7 +156,7 @@ const {
   modalComplementoCreateIsOpen,
   modalGrupoComplementoIsOpen,
   modalCategoriaEditIsOpen,
-  modalTempoPedidoIsOpen
+  modalTempoPedidoIsOpen,
 } = storeToRefs(useModalStore())
 
 const options = ref([])
@@ -257,11 +259,13 @@ provide('setProdutoEditado', setProdutoEditado)
 provide('openTempoPedidoModal', openTempoPedidoModal)
 
 onMounted(async () => {
+  loading.value.inicial = true
   await getCardapios()
   await getCategorias(ultimoCardapio.value?.id)
   await getProdutos()
   await getGrupoComplementos()
   setInitialValues()
+  loading.value.inicial = false
 })
 </script>
 

@@ -1,53 +1,59 @@
 <template>
   <div class="cozinha-page-container">
     <div class="main-container">
-      <div class="flex items-center justify-between mt-20">
-        <div class="tabs flex items-center">
-          <OButton
-            class="btn-tab mr-8"
-            size="md"
-            :class="{ ativo: activeTab === 'Na fila' }"
-            @click="handleClickTab('Na fila')"
-            >Na fila</OButton
-          >
-          <OButton
-            class="btn-tab mr-8"
-            size="md"
-            :class="{ ativo: activeTab === 'Concluído' }"
-            @click="handleClickTab('Concluído')"
-            >Concluídos</OButton
-          >
-          <OButton
-            class="btn-tab"
-            size="md"
-            :class="{ ativo: activeTab === 'Cancelado' }"
-            @click="handleClickTab('Cancelado')"
-            >Cancelados</OButton
-          >
-        </div>
-        <div class="ml-32 flex items-center">
-          <OAtualizar
-            :horario-atualizacao="horarioAtualizacao"
-            @atualizar="atualizarPedidos"
-          />
-        </div>
-      </div>
-      <div class="mt-24">
-        <Carousel v-bind="settings">
-          <Slide v-for="pedido in pedidos" :key="pedido.id">
-            <CardCozinha
-              :horarioEntrega="horarioEntrega"
-              :pedido="pedido"
-              class="w-full"
-              :situacaoPedido="pedido.situacaoPedido"
-              @atualizar-status="handleClickButtonPedido"
-              @atualizar-item-pedido="
-                (id, status) => handleClickStatusItemPedido(pedido, id, status)
-              "
+
+      <template v-if="!loading.inicial">
+        <div class="flex items-center justify-between mt-20">
+          <div class="tabs flex items-center">
+            <OButton
+              class="btn-tab mr-8"
+              size="md"
+              :class="{ ativo: activeTab === 'Na fila' }"
+              @click="handleClickTab('Na fila')"
+              >Na fila</OButton
+            >
+            <OButton
+              class="btn-tab mr-8"
+              size="md"
+              :class="{ ativo: activeTab === 'Concluído' }"
+              @click="handleClickTab('Concluído')"
+              >Concluídos</OButton
+            >
+            <OButton
+              class="btn-tab"
+              size="md"
+              :class="{ ativo: activeTab === 'Cancelado' }"
+              @click="handleClickTab('Cancelado')"
+              >Cancelados</OButton
+            >
+          </div>
+          <div class="ml-32 flex items-center">
+            <OAtualizar
+              :horario-atualizacao="horarioAtualizacao"
+              @atualizar="handleClickUpdatePedido"
+              :loading="loading.pedidosCozinha"
             />
-          </Slide>
-        </Carousel>
-      </div>
+          </div>
+        </div>
+        <div class="mt-24">
+          <Carousel v-bind="settings">
+            <Slide v-for="pedido in pedidos" :key="pedido.id">
+              <CardCozinha
+                :horarioEntrega="horarioEntrega"
+                :pedido="pedido"
+                class="w-full"
+                :situacaoPedido="pedido.situacaoPedido"
+                @atualizar-status="handleClickButtonPedido"
+                @atualizar-item-pedido="
+                  (id, status) =>
+                    handleClickStatusItemPedido(pedido, id, status)
+                "
+              />
+            </Slide>
+          </Carousel>
+        </div>
+      </template>
+      <LottieCozinha v-else/>
     </div>
   </div>
 </template>
@@ -63,23 +69,18 @@ import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import GLOBAL from 'utils/GLOBAL.js'
+import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
-const { statusPedido, pedidosCozinha } = storeToRefs(useCozinhaStore())
+const { statusPedido, pedidosCozinha, loading} = storeToRefs(useCozinhaStore())
 
-const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } =
+const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido} =
   useCozinhaStore()
 
-const { colorBadge } = storeToRefs(usePedidosClientesStore())
-
-const { restaurante } = storeToRefs(useRestauranteStore())
-
 const { getRestaurante } = useRestauranteStore()
-
 const horarioAtualizacao = ref('')
-
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
 
@@ -119,6 +120,8 @@ const settings = {
     },
   },
 }
+
+const isLoading = ref(false)
 
 /**
  * @summary Gerencia o horário de entrega dos pedidos
@@ -170,6 +173,7 @@ function gerirHorarioPedidos(arrPedidos) {
  */
 
 async function atualizarPedidos() {
+  
   await getPedidosCozinha()
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
@@ -183,7 +187,14 @@ function handleClickTab(tab) {
 }
 
 async function handleClickButtonPedido(id, val) {
-  alterarStatusPedido(id, val)
+  await alterarStatusPedido(id, val)
+
+}
+
+async function handleClickUpdatePedido() {
+  loading.value.pedidosCozinha = true
+  await atualizarPedidos()
+  loading.value.pedidosCozinha = false
 }
 
 watch(
@@ -240,7 +251,6 @@ async function handleClickStatusItemPedido(pedido, id, status) {
   await atualizarPedidos()
 }
 
-
 const startAPICalls = () => {
   timer.value = setInterval(atualizarPedidos, interval)
 }
@@ -254,9 +264,11 @@ onUnmounted(() => {
 })
 
 onMounted(async () => {
+  loading.value.inicial = true
   await getRestaurante()
   await atualizarPedidos()
   statusPedido.value = activeTab.value
+  loading.value.inicial = false
 
   startAPICalls()
 })
@@ -272,6 +284,7 @@ body
   // margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
   padding-bottom: var(--bottom-size) !important
+  padding-bottom: 0 !important
   padding-top: 3rem
   @media (max-width: 1023px)
     padding-top: 1.25rem

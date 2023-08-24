@@ -69,7 +69,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function createUser() {  
-  
+    
     try {
       isLoading.value = true
       const response = await api.post(URLS.clientes, {
@@ -92,10 +92,10 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
    
 
-      if(response.status !== 200){
-        NotifyError('Erro ao criar usuário')
-        throw new Error('Erro ao criar usuário')
-      }
+      // if(response.status !== 200){
+      //   NotifyError('Erro ao criar usuário')
+      //   throw new Error('Erro ao criar usuário')
+      // }
 
       return response
     } catch (error) {

@@ -1,9 +1,10 @@
 <template>
+  
   <div class="flex items-center">
     <p v-if="horarioAtualizacao" class="text-neutral-75 text-paragraph-2 mr-16">
       Última atualização: {{ horarioAtualizacao }}
     </p>
-    <OButton secondary class="btn-tab" size="md" @click="$emit('atualizar')"
+    <OButton secondary class="btn-tab" size="md" @click="$emit('atualizar')" :loading="loading"
       >Atualizar</OButton
     >
   </div>
@@ -18,5 +19,11 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  loading: {
+    type: Boolean,
+    default: false,
+  },
 })
+
+
 </script>
