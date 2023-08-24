@@ -146,5 +146,24 @@ export default {
     max = Math.floor(max)
     return Math.floor(Math.random() * (max - min + 1)) + min
   },
+
+/**
+ * @summary Converte o horário de entrega do pedido para minutos
+ * @param {String} tempoString
+ * @returns {Number} minutosTotais
+ */
+
+ converterHoraParaMinutos(tempoString) {
+  if(!tempoString) return 0
+  const tempoArray = tempoString.split(':')
+
+  const horas = parseInt(tempoArray[0], 10)
+  const minutos = parseInt(tempoArray[1], 10)
+  const segundos = parseInt(tempoArray[2], 10)
+
+  const minutosTotais = horas * 60 + minutos
+
+  return minutosTotais
+}
 }
 

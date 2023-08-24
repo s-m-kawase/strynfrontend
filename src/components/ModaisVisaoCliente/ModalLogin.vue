@@ -26,7 +26,7 @@
             size="lg"
             label="E-mail"
             ref="login"
-            type="email"
+            type="text"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template v-slot:append>
@@ -165,8 +165,8 @@ const animationForm = () => {
   })
 }
 const data = ref({
-  login: dev ? 'altamiro' : '',
-  senha: dev ? 'Novadata123' : '',
+  login: dev ? 'admin@novadata.com' : '',
+  senha: dev ? '123' : '',
 })
 
 watch(formType, async () => {
@@ -193,7 +193,8 @@ async function onSubmit() {
     getUser()
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
-    if (!usuarioLogado.value?.usuario?.is_staff) {
+    router.push({ name: 'admin' })
+    if (!usuarioLogado.value?.usuario?.is_staff && route.params.restaurante && route.params.cardapio) {
       router.push({ name: 'cardapio-cliente', params: route.params })
     } else {
       router.push({ name: 'admin' })
