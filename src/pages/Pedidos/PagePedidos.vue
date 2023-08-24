@@ -3,7 +3,7 @@
     class="pedidos-page-container pt-48"
   >
     <div class="main-container">
-      <div class="border border-neutral-30 rounded-md overflow-hidden">
+      <div class="border border-neutral-30 rounded-md overflow-hidden" v-if="!loading.inicial">
         <the-header-pedidos @exportar="exportTable" />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
           <TabelaPedidos
@@ -13,6 +13,7 @@
           />
         </div>
       </div>
+      <LottieCozinha v-else />
     </div>
   </div>
   <ModalPedido
@@ -35,12 +36,13 @@ import { useModalStore } from 'src/stores/modal/useModal.store'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useQuasar, exportFile } from 'quasar'
+import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
 const { openPedidoViewModal } = useModalStore()
 const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
 const { getPedidos } = usePedidosStore()
-const { isLoading, pedidos } = storeToRefs(usePedidosStore())
+const { loading, pedidos } = storeToRefs(usePedidosStore())
 
 const { restaurante } = storeToRefs(useRestauranteStore())
 
@@ -157,8 +159,10 @@ const exportTable = () => {
 provide('openPedidoViewModal', openPedidoViewModal)
 
 onMounted(async () => {
+  loading.value.inicial = true
   await getRestaurante()
   await getPedidos(restaurante.value.id)
+  loading.value.inicial = false
 })
 </script>
 

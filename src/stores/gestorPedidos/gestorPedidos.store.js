@@ -11,7 +11,11 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
   const { URLS } = api.defaults
   const pedidos = ref([])
   const pedidoDetalhe = ref(null)
-  const isLoading = ref(false)
+
+  const loading = ref({
+    inicial:false,
+    pedidos: false,
+  })
 
   const {restaurante} = storeToRefs(useRestauranteStore())
 
@@ -19,15 +23,11 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
 
   async function getPedidos() {
     try {
-      isLoading.value = true
       const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`)
       setPedidos(data.results)
-      isLoading.value = false
     } catch (err) {
       return err
-    } finally {
-      isLoading.value = false
-    }
+    } 
   }
 
   const getDetalhesPedidos = async (id) => {
@@ -59,7 +59,6 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
 
   async function reembolsarPedido(id) {
     try {
-      isLoading.value = true
       const { data } = await api.get(
         `${URLS.pedidos}${id}/solicitar_reembolso/`
       )
@@ -69,14 +68,11 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     } catch (err) {
       NotifyError('Erro ao reembolsar pedido.', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
-    }
+    } 
   }
 
   async function alterarStatusPedido(id, status, horario_atualizacao) {
     try {
-      isLoading.value = true
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
         hora_status_aguardando_preparo: status === 'Aguardando Preparo' ? horario_atualizacao : null
@@ -93,15 +89,13 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     } catch (err) {
       NotifyError('Erro ao alterar status.', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
-    }
+    } 
   }
 
   return {
     getPedidos,
     getDetalhesPedidos,
-    isLoading,
+    loading,
     pedidos,
     pedidoDetalhe,
     alterarStatusPedido,

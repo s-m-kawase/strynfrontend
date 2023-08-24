@@ -20,7 +20,6 @@
           <p class="text-paragraph-1 text-white text-right">#{{ pedido.id }}</p>
         </div>
       </div>
-
       <div class="flex items-center justify-between mt-12">
         <h3 class="text-title-11 text-white">Mesa {{ pedido.numero_mesa }}</h3>
         <p class="text-paragraph-2" style="color: rgba(var(--white), 0.8)">
@@ -56,6 +55,7 @@
         primary
         v-if="pedido.status_pedido === 'Em preparo'"
         @click="$emit('atualizar-status', pedido.id, 'Concluído')"
+        :disabled="!todosItensEstaoProntos"
         >Concluir pedido</OButton
       >
       <OButton
@@ -98,6 +98,11 @@ const props = defineProps({
 
 const horarioEntrega = ref(null)
 
+const todosItensEstaoProntos = computed(() => {
+  return props.pedido.itens_read.every(
+    (item) => item.item_pronto === true
+  )
+})
 
 const emit = defineEmits(['atualizar-status'])
 
@@ -109,6 +114,8 @@ watch(
     }
   }
 )
+
+
 
 function calcularHorarioEntrega() {
   const tempoLimiteMili =

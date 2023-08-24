@@ -2,9 +2,8 @@
   <q-layout view="hHh Lpr fFf" class="layout-home">
     <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
     <BaseHeader></BaseHeader>
-    <q-page-container
-      class="home-page-container"
-      style="padding-top: var(--top-size)"
+    <q-page-container 
+      style="padding-top: var(--top-size); margin-left: var(--Nv0-sidebar-width)"
     >
       <router-view />
     </q-page-container>

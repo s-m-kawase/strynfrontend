@@ -8,7 +8,10 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
   const pedidos = ref([])
   const dataInicial = ref('')
   const dataFinal = ref('')
-  const isLoading = ref(false)
+  const loading = ref({
+    inicial:false,
+    pedidos: false,
+  })
   const pedidosFilter = ref({
     status_pedido: '',
     search: '',
@@ -32,7 +35,6 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     dataInicial.value = filter.data_inicial
     dataFinal.value = filter.data_final
     try {
-      isLoading.value = true
       const { data } = await api.get(
         `${URLS.pedidos}?restaurante=${idRestaurante}&search=${
           filter.search || ''
@@ -44,8 +46,6 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
       setPedidos(data.results)
     } catch (err) {
       return err
-    } finally {
-      isLoading.value = false
     }
   }
 
@@ -64,7 +64,7 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
 
   return {
     getPedidos,
-    isLoading,
+    loading,
     pedidos,
     pedidosFilter,
     optionsStatusPedido,
