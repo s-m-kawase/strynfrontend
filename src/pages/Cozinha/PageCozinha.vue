@@ -41,8 +41,9 @@
               class="w-full"
               :situacaoPedido="pedido.situacaoPedido"
               @atualizar-status="handleClickButtonPedido"
-              @atualizar-item-pedido="(id, status)=> handleClickStatusItemPedido
-              (pedido, id, status)"
+              @atualizar-item-pedido="
+                (id, status) => handleClickStatusItemPedido(pedido, id, status)
+              "
             />
           </Slide>
         </Carousel>
@@ -61,13 +62,15 @@ import OButton from 'components/Button/OButton.vue'
 import { storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
+import GLOBAL from 'utils/GLOBAL.js'
 
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 
 const { statusPedido, pedidosCozinha } = storeToRefs(useCozinhaStore())
 
-const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } = useCozinhaStore()
+const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } =
+  useCozinhaStore()
 
 const { colorBadge } = storeToRefs(usePedidosClientesStore())
 
@@ -84,7 +87,6 @@ const horarioEntrega = ref(null)
 
 const pedidos = ref([])
 const activeTab = ref('Na fila')
-
 
 const habilitado = ref(false)
 
@@ -119,24 +121,6 @@ const settings = {
 }
 
 /**
- * @summary Converte o horário de entrega do pedido para minutos
- * @param {String} tempoString
- * @returns {Number} minutosTotais
- */
-
-function converterHoraParaMinutos(tempoString) {
-  const tempoArray = tempoString.split(':')
-
-  const horas = parseInt(tempoArray[0], 10)
-  const minutos = parseInt(tempoArray[1], 10)
-  const segundos = parseInt(tempoArray[2], 10)
-
-  const minutosTotais = horas * 60 + minutos
-
-  return minutosTotais
-}
-
-/**
  * @summary Gerencia o horário de entrega dos pedidos
  * @param {Array} arrPedidos
  */
@@ -161,17 +145,17 @@ function gerirHorarioPedidos(arrPedidos) {
 
       if (
         timeDifferenceInMinutes <
-        converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
+        GLOBAL.converterHoraParaMinutos(pedido.restaurante_read.tempo_ideal)
       ) {
         arrPedidos[index].situacaoPedido = 'tempo_ideal'
       } else if (
         timeDifferenceInMinutes <
-        converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
+        GLOBAL.converterHoraParaMinutos(pedido.restaurante_read.tempo_medio)
       ) {
         arrPedidos[index].situacaoPedido = 'tempo_medio'
       } else if (
         timeDifferenceInMinutes <
-        converterHoraParaMinutos(pedido.restaurante_read.tempo_limite)
+        GLOBAL.converterHoraParaMinutos(pedido.restaurante_read.tempo_limite)
       ) {
         arrPedidos[index].situacaoPedido = 'tempo_limite'
       } else {
@@ -250,14 +234,12 @@ watch(
   }
 )
 
-
-async function handleClickStatusItemPedido(pedido,id, status){
-  if(pedido.status_pedido === 'Aguardando Preparo') return
+async function handleClickStatusItemPedido(pedido, id, status) {
+  if (pedido.status_pedido === 'Aguardando Preparo') return
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
 
-provide('converterHoraParaMinutos', converterHoraParaMinutos)
 
 const startAPICalls = () => {
   timer.value = setInterval(atualizarPedidos, interval)

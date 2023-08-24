@@ -51,7 +51,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function getUsuarioLogado() {
-    if (!authStore.user.access) return
+    if (!authStore.user?.access) return
     try {
       isLoading.value = true
       const { data } = await api.get(`${URLS.usuarios}usuario_logado/`)
@@ -68,10 +68,11 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
-  async function createUser() {    
+  async function createUser() {  
+  
     try {
       isLoading.value = true
-      const { data } = await api.post(URLS.clientes, {
+      const response = await api.post(URLS.clientes, {
         username: novoCliente.value.email,
         password: novoCliente.value.password,
         nome_cliente: novoCliente.value.nome_cliente,
@@ -89,7 +90,14 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         password: '',
       }
 
-      return data
+   
+
+      if(response.status !== 200){
+        NotifyError('Erro ao criar usuário')
+        throw new Error('Erro ao criar usuário')
+      }
+
+      return response
     } catch (error) {
       console.log(error)
       NotifyError('Erro ao criar usuário')

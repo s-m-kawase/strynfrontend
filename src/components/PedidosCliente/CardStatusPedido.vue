@@ -59,6 +59,7 @@ import { ref, computed, watch, onUnmounted, onMounted } from 'vue'
 import OButton from 'src/components/Button/OButton.vue'
 import { setCssVar } from 'quasar'
 import { addMinutes, format, parse } from 'date-fns'
+import GLOBAL from 'utils/GLOBAL.js'
 
 const progressoIntervalo = ref(null)
 
@@ -106,21 +107,9 @@ const progress = ref(null)
 
 
 
-function converterHoraParaMinutos(tempoString) {
-  const tempoArray = tempoString.split(':')
-
-  const horas = parseInt(tempoArray[0], 10)
-  const minutos = parseInt(tempoArray[1], 10)
-  const segundos = parseInt(tempoArray[2], 10)
-
-  const minutosTotais = horas * 60 + minutos
-
-  return minutosTotais
-}
-
 const estimativaLimite = computed(() => {
   const horario_atualizacao = new Date(props.horario_atualizacao)
-  const tempo_limite =  converterHoraParaMinutos(props.tempo_limite)
+  const tempo_limite =  GLOBAL.converterHoraParaMinutos(props.tempo_limite)
 
   const estimatedDate = addMinutes( horario_atualizacao, tempo_limite);
   const estimatedMinutes = format(estimatedDate, 'HH:mm')

@@ -17,7 +17,6 @@
           ref="form"
           autofocus
           :rules="[(val) => !!val || 'Campo Obrigatorio']"
-  
           class="form-login flex flex-col flex-nowrap h-full mt-24 mb-24"
           @submit="onSubmit"
         >
@@ -167,7 +166,7 @@ const { createUser } = useUsuarioStore()
 
 const route = useRoute()
 
-const { novoCliente, errors,isLoading } = storeToRefs(useUsuarioStore())
+const { novoCliente, errors, isLoading } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -238,15 +237,13 @@ onMounted(() => {
 })
 
 async function onSubmit() {
-  
   const usuario = await createUser()
-  if (usuario?.success) {
-    emits('handleTypeLogin', 'login')
+  if (!usuario) {
+    form.value.focus()
     return
-  } 
+  }
 
-  form.value.focus()
-
+  emits('handleTypeLogin', 'login')
 }
 </script>
 
