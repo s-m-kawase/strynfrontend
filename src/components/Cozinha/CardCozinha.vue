@@ -83,6 +83,8 @@ import OButton from 'components/Button/OButton.vue'
 import CardToDo from 'components/Cozinha/CardToDo.vue'
 import { debounce } from 'quasar'
 import { format } from 'date-fns'
+import GLOBAL from 'utils/GLOBAL.js'
+
 
 const props = defineProps({
   pedido: {
@@ -96,7 +98,6 @@ const props = defineProps({
 
 const horarioEntrega = ref(null)
 
-const converterHoraParaMinutos = inject('converterHoraParaMinutos')
 
 const emit = defineEmits(['atualizar-status'])
 
@@ -111,7 +112,7 @@ watch(
 
 function calcularHorarioEntrega() {
   const tempoLimiteMili =
-    converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) *
+   GLOBAL.converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) *
     60 *
     1000
   const horaStatusAguardandoPreparo = new Date(
