@@ -11,7 +11,9 @@ export const useHomeAdministrativaStore = defineStore(
   () => {
     const { URLS } = api.defaults
 
-    const isLoading = ref(false)
+    const loading = ref({
+      inicial:false,
+    })
 
     const dadosHome = ref({
       pedidosHoje: null,
@@ -112,7 +114,6 @@ export const useHomeAdministrativaStore = defineStore(
 
     async function pegarDadosHome() {
       try {
-        isLoading.value = true
         // Ao mesmo tempo, aguarda a conclusão de todas as chamadas assíncronas
         await Promise.all([
           getTicketsHoje(),
@@ -126,11 +127,9 @@ export const useHomeAdministrativaStore = defineStore(
         ])
       } catch (error) {
         console.error('Ocorreu um erro ao obter os dados:', error)
-      } finally {
-        isLoading.value = false
-      }
+      } 
     }
 
-    return { dadosHome, pegarDadosHome, isLoading }
+    return { dadosHome, pegarDadosHome, loading }
   }
 )

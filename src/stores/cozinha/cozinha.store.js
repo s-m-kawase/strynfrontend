@@ -7,16 +7,19 @@ import {useRestauranteStore} from 'stores/restaurante/restaurante.store.js'
 export const useCozinhaStore = defineStore('CozinhaStore', () => {
   const { URLS } = api.defaults
 
-  const isLoading = ref(false)
+  const loading = ref({
+    inicial:false,
+    pedidosCozinha:false,
+  })
   const pedidosCozinha = ref(null)
-
   const statusPedido = ref('')
-
   const {restaurante} = storeToRefs(useRestauranteStore())
+
+
 
   async function reembolsarPedido(id) {
     try {
-      isLoading.value = true
+
       const { data } = await api.get(
         `${URLS.pedidos}${id}/solicitar_reembolso/`
       )
@@ -26,14 +29,11 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     } catch (err) {
       NotifyError('Erro ao reembolsar pedido.', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
-    }
+    } 
   }
 
   async function alterarStatusPedido(id, status) {
     try {
-      isLoading.value = true
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
       })
@@ -47,40 +47,31 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     } catch (err) {
       NotifyError('Erro ao alterar status.', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
-    }
+    } 
   }
 
   async function getPedidosCozinha() {
     try {
-      isLoading.value = true
-      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`)
-      console.log(data)
-      setPedidosCozinha(data.results)
+      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`);
+      setPedidosCozinha(data.results);
     } catch (err) {
-      return err
-    } finally {
-      isLoading.value = false
-    }
+      console.log(err);
+      return err;
+    } 
   }
+  
 
 
   async function alterarStatusItemPedido(id, status) {
-
     try {
-      isLoading.value = true
       const { data } = await api.put(`${URLS.item_pedido}${id}/`, {
         item_pronto: !status
       })
-
       return data
     } catch (err) {
       NotifyError('Erro ao alterar status.', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
-    }
+    } 
 
   }
 
@@ -93,6 +84,7 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     statusPedido,
     alterarStatusPedido,
     getPedidosCozinha,
-    alterarStatusItemPedido
+    alterarStatusItemPedido,
+    loading
   }
 })

@@ -12,6 +12,10 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const { categorias } = storeToRefs(useCategoriasStore())
   const { handleCategoria } = useCategoriasStore()
 
+  const loading = ref({
+    inicial:false,
+  })
+
   const isLoading = ref(false)
   const produtos = ref([])
   const gruposComplementos = ref([])
@@ -530,5 +534,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     getCardapios,
     cardapios,
     ultimoCardapio,
+    loading
   }
 })
