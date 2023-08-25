@@ -4,7 +4,7 @@
   >
     <div class="main-container">
       <div class="border border-neutral-30 rounded-md overflow-hidden" v-if="!loading.inicial">
-        <the-header-pedidos @exportar="exportTable" />
+        <the-header-pedidos @exportar="exportTable" @buscar-pedidos="handleClickBuscarPedidos" @limpar-filtros="handleClickLimparFiltroPedidos" />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
           <TabelaPedidos
             :rows="pedidos"
@@ -41,7 +41,7 @@ import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 const { openPedidoViewModal } = useModalStore()
 const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
-const { getPedidos } = usePedidosStore()
+const { getPedidos, clearFilterPedidos } = usePedidosStore()
 const { loading, pedidos } = storeToRefs(usePedidosStore())
 
 const { restaurante } = storeToRefs(useRestauranteStore())
@@ -108,38 +108,34 @@ const columns = [
   },
 ]
 
+const handleClickBuscarPedidos = async () => {
+  getPedidos(restaurante.value.id)
+}
+
+const handleClickLimparFiltroPedidos = async () => {
+  clearFilterPedidos()
+  getPedidos(restaurante.value.id)
+}
+
 function wrapCsvValue(val, formatFn, row) {
   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
-
-  formatted =
-    formatted === void 0 || formatted === null ? '' : String(formatted)
-
+  formatted = formatted === void 0 || formatted === null ? '' : String(formatted)
   formatted = formatted.split('"').join('""')
-  /**
-   * Excel accepts \n and \r in strings, but some other CSV parsers do not
-   * Uncomment the next two lines to escape new lines
-   */
-  // .split('\n').join('\\n')
-  // .split('\r').join('\\r')
-
   return `"${formatted}"`
 }
 const exportTable = () => {
-  // naive encoding to csv format
   const content = [columns.map((col) => wrapCsvValue(col.label))]
     .concat(
-      pedidos.value.map((row) =>
-        columns
-          .map((col) =>
-            wrapCsvValue(
-              typeof col.field === 'function'
-                ? col.field(row)
-                : row[col.field === void 0 ? col.name : col.field],
-              col.format,
-              row
-            )
-          )
+      pedidos.value.map((row) =>{
+        console.log(row)
+        return columns
+          .map((col) => {
+            const val = row[col.field]
+            return wrapCsvValue(val, col.format, row)
+          })
           .join(',')
+      }
+
       )
     )
     .join('\r\n')
@@ -154,6 +150,7 @@ const exportTable = () => {
     })
   }
 }
+
 
 
 provide('openPedidoViewModal', openPedidoViewModal)
