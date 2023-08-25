@@ -83,7 +83,7 @@
       size="lg"
       primary
       type="submit"
-      @click="getPedidos"
+      @click="()=> $emit('buscar-pedidos')"
       class="md:w-full !text-14 !px-28 !py-14"
       >Consultar</OButton
     >
@@ -99,12 +99,7 @@
       >Exportar pedidos</OButton
     >
     <OButton
-      @click="
-        () => {
-          clearFilterPedidos()
-          getPedidos()
-        }
-      "
+      @click="$emit('limpar-filtros')"
       size="lg"
       tertiary
       class="md:w-full !text-14 !px-28 !py-14"
@@ -124,6 +119,7 @@ import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 import arrowSelect from 'src/assets/img/arrow.svg'
 
 const { optionsStatusPedido, pedidosFilter } = storeToRefs(usePedidosStore())
-const { clearFilterPedidos, getPedidos } = usePedidosStore()
+
+const emits = ['exportar', 'buscar-pedidos', 'limpar-filtros']
 const modelSingle = ref('Todos')
 </script>
