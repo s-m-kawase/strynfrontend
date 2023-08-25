@@ -24,13 +24,13 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     { value: 'Aguardando Pagamento Mesa', label: 'Aguardando Pagamento Mesa' },
     { value: 'Pago', label: 'Pago' },
     { value: 'Aguardando Preparo', label: 'Aguardando Preparo' },
-    { value: 'Em Preparo', label: 'Em Preparo' },
+    { value: 'Em preparo', label: 'Em Preparo' },
     { value: 'Cancelado', label: 'Cancelado' },
     { value: 'Com erro', label: 'Com erro' },
-    { value: 'Estornado', label: 'Estornado' },
   ])
 
   async function getPedidos(idRestaurante) {
+    console.log(idRestaurante)
     const filter = pedidosFilter.value
     dataInicial.value = filter.data_inicial
     dataFinal.value = filter.data_final

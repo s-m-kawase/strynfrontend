@@ -43,8 +43,12 @@
             label="CPF"
             ref="login"
             mask="###.###.###-##"
-            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            lazy-rules
+            :rules="[
+              (val) => !!val || 'Campo Obrigatorio'
+            ]"
             class="mt-8"
+            :error="hasCPFError"
           >
             <template v-slot:append>
               <q-icon
@@ -53,6 +57,7 @@
                 class="cursor-pointer"
               />
             </template>
+            <template v-slot:error> {{ errorsObj.cpf }} </template>
           </OInput>
           <OInput
             v-model="novoCliente.celular"
@@ -78,7 +83,9 @@
             label="E-mail"
             ref="login"
             class="mt-8"
+            :error="hasEmailError"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            
           >
             <template v-slot:append>
               <q-icon
@@ -87,6 +94,7 @@
                 class="cursor-pointer"
               />
             </template>
+            <template v-slot:error> Esse E-mail já foi registrado. </template>
           </OInput>
           <OInput
             v-model="novoCliente.password"
@@ -94,12 +102,8 @@
             label="Senha"
             class="mt-8"
             :type="type"
-            :rules="[
-              (val) =>
-                !val
-                  ? 'Campo Obrigatorio'
-                  : errors?.password || errors?.password[0],
-            ]"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            :error="hasPasswordError"
           >
             <template #append>
               <OButton
@@ -113,6 +117,7 @@
               >
               </OButton>
             </template>
+            <template v-slot:error> {{ errorsObj.password }} </template>
           </OInput>
           <div class="flex flex-col items-center mt-32">
             <p class="text-paragraph-6 text-neutral-75">
@@ -124,6 +129,8 @@
               >
             </p>
           </div>
+
+
           <div class="mt-auto pt-32">
             <OButton
               :loading="isLoading"
@@ -141,7 +148,7 @@
 </template>
 <script setup>
 import axios from 'axios'
-import { onMounted, ref, watch, nextTick } from 'vue'
+import { onMounted, ref, watch, nextTick, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
@@ -162,11 +169,27 @@ const formType = ref('register')
 const load = ref(false)
 const dev = process.env.development
 
+
+const hasCPFError = computed (() => {
+  if(!errorsObj.value?.cpf) return false
+  return !!errorsObj.value.cpf?.length
+})
+
+const hasEmailError = computed (() => {
+  if(!errorsObj.value?.username) return false
+  return !!errorsObj.value.username?.length
+})
+
+const hasPasswordError = computed (() => {
+  if(!errorsObj.value?.password) return false
+  return !!errorsObj.value.password?.length
+})
+
 const { createUser } = useUsuarioStore()
 
 const route = useRoute()
 
-const { novoCliente, errors, isLoading } = storeToRefs(useUsuarioStore())
+const { novoCliente, errorsObj, isLoading } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -192,11 +215,7 @@ const handleTypeLogin = (type) => {
   typeLogin.value = type
 }
 
-const validadeCpf = (val) => {
-  if (!val) return 'Campo Obrigatorio'
-  if (val.length < 14) return 'CPF invalido'
-  return true
-}
+
 
 const animationForm = () => {
   gsap.set('.form-login', {
@@ -238,8 +257,10 @@ onMounted(() => {
 
 async function onSubmit() {
   const usuario = await createUser()
-  if (!usuario) {
-    form.value.focus()
+
+  console.log(usuario)
+  if (!usuario.data.success) {
+    // form.value.focus()
     return
   }
 

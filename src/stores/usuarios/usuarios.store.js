@@ -14,12 +14,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
   const usuarioLogado = ref({})
   const novoCliente = ref({
-    nome_cliente: '',
-    cpf: '',
-    celular: '',
-    email: '',
+    nome_cliente: 'Altamiro',
+    cpf: '88888888888',
+    celular: '21999999999',
+    email: 'altamiro@email.com',
     username: '',
-    password: '',
+    password: 'Novadata123',
   })
 
   const senha = ref({
@@ -28,8 +28,20 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   })
   const isLoading = ref(false)
   const authStore = useAuthStore()
+  
 
-  const errors = ref(null)
+  const errorsObj = ref()
+
+  function limparCamposRegistro(){
+    novoCliente.value = {
+      nome_cliente: '',
+      cpf: '',
+      celular: '',
+      email: '',
+      username: '',
+      password: '',
+    }
+  }
 
   async function getUsuarios() {
     try {
@@ -69,7 +81,6 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function createUser() {  
-    
     try {
       isLoading.value = true
       const response = await api.post(URLS.clientes, {
@@ -81,22 +92,14 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         email: novoCliente.value.email,
         hash: Cookies.get('cliente_nao_identificado'),
       })
-      novoCliente.value = {
-        nome_cliente: '',
-        cpf: '',
-        celular: '',
-        email: '',
-        username: '',
-        password: '',
+
+      if(!response.data.success){
+        errorsObj.value = response.data.error
+        NotifyError('Não foi possível se cadastrar. Verifique os campos')
+        return
       }
 
-   
-
-      // if(response.status !== 200){
-      //   NotifyError('Erro ao criar usuário')
-      //   throw new Error('Erro ao criar usuário')
-      // }
-
+      limparCamposRegistro()
       return response
     } catch (error) {
       console.log(error)
@@ -116,12 +119,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       })
       NotifySucess('Email enviado com sucesso')
       console.log(data)
-      errors.value = null
+      errorsObj.value = null
       return data
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao recuperar senha')
-      errors.value = e
+      errorsObj.value = e
       return e
     } finally {
       isLoading.value = false
@@ -242,7 +245,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     $reset,
     createUser,
     novoCliente,
-    errors,
+    errorsObj,
     putNomeUsuario,
     putEmailUsuario,
     trocarFotoPerfil,

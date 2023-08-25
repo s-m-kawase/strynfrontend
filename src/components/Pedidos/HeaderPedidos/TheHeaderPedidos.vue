@@ -14,7 +14,7 @@
         </p>
       </div>
     </div>
-    <the-filtro-pedidos @exportar="$emit('exportar')" />
+    <the-filtro-pedidos @exportar="$emit('exportar')" @buscar-pedidos="$emit('buscar-pedidos')" @limpar-filtros="$emit('limpar-filtros')"  />
   </div>
 </template>
 
