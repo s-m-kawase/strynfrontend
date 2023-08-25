@@ -81,7 +81,6 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function createUser() {  
-    debugger
     try {
       isLoading.value = true
       const response = await api.post(URLS.clientes, {
