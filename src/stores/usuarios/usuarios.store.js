@@ -114,13 +114,19 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
     try {
       isLoading.value = true
-      const { data } = await api.post(`v1/users/reset_password/`, {
+      const response = await api.post(`v1/users/reset_password/`, {
         email,
       })
+
+      console.log(response)
+      if(!response.data.success){
+        errorsObj.value = response.data.error
+        NotifyError('Não foi possível se cadastrar. Verifique os campos')
+        return
+      }
       NotifySucess('Email enviado com sucesso')
-      console.log(data)
       errorsObj.value = null
-      return data
+      return response.data
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao recuperar senha')

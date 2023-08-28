@@ -18,14 +18,20 @@
               ></q-icon>
               <h1 class="text-title-3 titulo">Lista de pedidos</h1>
             </div>
-            <q-list class="mt-24">
-              <CardItemPedido
-                v-for="pedido in pedidos"
-                :pedido="pedido"
-                :key="pedido.id"
-                :active="pedido.id === activeId"
-                @cliquePedido="handleClickPedido"
-              />
+            <q-list class="h-full">
+              <template v-if="pedidos.length">
+                <div class="mt-24">
+                  <CardItemPedido
+                    v-for="pedido in pedidos"
+                    :pedido="pedido"
+                    :key="pedido.id"
+                    :active="pedido.id === activeId"
+                    @cliquePedido="handleClickPedido"
+                  />
+                </div>
+              </template>
+
+              <NotFound v-else />
             </q-list>
           </section>
           <section class="section-card col-2" v-if="$q.screen.gt.sm">
@@ -70,6 +76,7 @@ import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
 import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
+import NotFound from 'components/NaoEncontrado/NotFound.vue'
 
 const { pedidos, loading, activeId, pedidoDetalhe } = storeToRefs(
   useGestorPedidosStore()
@@ -85,7 +92,6 @@ provide('pedidos', pedidos)
 
 const interval = 5000 // Intervalo de tempo em milissegundos
 const timer = ref(null)
-
 
 async function handleClickPedido(id) {
   activeId.value = id

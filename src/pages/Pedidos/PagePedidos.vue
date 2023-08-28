@@ -63,7 +63,7 @@ const columns = [
     required: true,
     label: 'Pedido',
     align: 'left',
-    field: (row) => row.name,
+    field: 'id',
     format: (val) => `${val}`,
     sortable: true,
   },
@@ -72,9 +72,9 @@ const columns = [
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'status',
     label: 'Status',
-    field: 'status',
     align: 'left',
     sortable: true,
+    field: 'status_pedido'
     
     
   },
@@ -82,21 +82,21 @@ const columns = [
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'incentivo_promocional',
     label: 'Incentivo promocional',
-    field: 'incentivo_promocional',
+    field: 'desconto',
     align: 'left',
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'valor_itens',
     label: 'Valor dos itens',
-    field: 'valor_itens',
+    field: 'subtotal' ,
     align: 'left',
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'total_pedido',
     label: 'Total de pedido',
-    field: 'total_pedido',
+    field: 'total',
     align: 'left',
   },
   {
@@ -127,9 +127,10 @@ const exportTable = () => {
   const content = [columns.map((col) => wrapCsvValue(col.label))]
     .concat(
       pedidos.value.map((row) =>{
-        console.log(row)
         return columns
           .map((col) => {
+
+            if(col.field === 'acoes') return ''
             const val = row[col.field]
             return wrapCsvValue(val, col.format, row)
           })

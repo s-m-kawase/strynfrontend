@@ -41,8 +41,6 @@ const {setLinkRestaurante} = useRestauranteStore()
 
 const base = window.location.origin
 
-
-
 const link = computed(() => {
   const restaurante = encode(ultimoCardapio.value?.restaurante)
   const cardapio = encode(ultimoCardapio.value?.id)
