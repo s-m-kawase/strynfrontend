@@ -275,12 +275,12 @@ onMounted(async () => {
 
 
 .layout-home_cliente
-  @media (min-width: 599px)
+  @media (min-width: 1023px)
     box-shadow: 0 2px 4px -1px #0003, 0 4px 5px #00000024, 0 1px 10px #0000001f
 
 .q-dialog.modal-mobile
   .q-dialog__inner,.q-dialog__backdrop
-    @media (min-width: 599px)
+    @media (min-width: 1023px)
       max-width: 350px
       margin: 0 auto
 </style>

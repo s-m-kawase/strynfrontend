@@ -14,12 +14,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
   const usuarioLogado = ref({})
   const novoCliente = ref({
-    nome_cliente: 'Altamiro',
-    cpf: '88888888888',
-    celular: '21999999999',
-    email: 'altamiro@email.com',
+    nome_cliente: '',
+    cpf: '',
+    celular: '',
+    email: '',
     username: '',
-    password: 'Novadata123',
+    password: '',
   })
 
   const senha = ref({
@@ -114,13 +114,17 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
     try {
       isLoading.value = true
-      const { data } = await api.post(`v1/users/reset_password/`, {
+      const response = await api.post(`v1/users/reset_password/`, {
         email,
       })
-      NotifySucess('Email enviado com sucesso')
-      console.log(data)
+
+      // if(!response.data.success){
+      //   errorsObj.value = response.data.error
+      //   NotifyError('Não foi possível concluir a solicitação')
+      //   return
+      // }
       errorsObj.value = null
-      return data
+      return response
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao recuperar senha')

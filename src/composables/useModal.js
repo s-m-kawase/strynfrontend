@@ -22,9 +22,9 @@ export default function useModal() {
   const isOpen = computed(() => state.value.open)
   const haveName = computed(() => state.value.name)
 
-  const haveLogin = computed(() => state.value.action)
+  // const haveLogin = computed(() => state.value.action)
 
-  const haveRegister = computed(() => state.value.action)
+  // const haveRegister = computed(() => state.value.action)
 
   async function open(obj, callback) {
     if (callback) await callback()
@@ -57,30 +57,31 @@ export default function useModal() {
     (isOpen) => {
 
       console.log(state.value.name)
-      // isOpen && haveName.value && state.value.id
-      //   ? setSearchParam(state.value.name, state.value.id)
-      //   : deleteSearchParam(state.value.name)
-      if (
-        isOpen &&
-        haveName.value &&
-        haveName.value !== 'login' &&
-        haveName.value !== 'register'
-        && haveName.value !== 'recoveryPassword'
+
+      isOpen && haveName.value
+        ? setSearchParam(state.value.name, state.value.id)
+        : deleteSearchParam(state.value.name)
+      // if (
+      //   isOpen &&
+      //   haveName.value &&
+      //   haveName.value !== 'login' &&
+      //   haveName.value !== 'register'
+      //   && haveName.value !== 'recoveryPassword'
         
-      ) {
-        setSearchParam(state.value.name, state.value.id)
-      } else if (isOpen && state.value.name === 'login') {
-        setSearchParam(state.value.name, true)
-        deleteSearchParam('register')
-      } else if (isOpen && state.value.name === 'register') {
-        setSearchParam(state.value.name, true)
-        deleteSearchParam('login')
-      } else if(isOpen && state.value.name === 'recoveryPassword') {
-        setSearchParam(state.value.name, true)
-        deleteSearchParam('login')
-      } else {
-        deleteSearchParam(state.value.name)
-      }
+      // ) {
+      //   setSearchParam(state.value.name, state.value.id)
+      // } else if (isOpen && state.value.name === 'login') {
+      //   setSearchParam(state.value.name, true)
+      //   deleteSearchParam('register')
+      // } else if (isOpen && state.value.name === 'register') {
+      //   setSearchParam(state.value.name, true)
+      //   deleteSearchParam('login')
+      // } else if(isOpen && state.value.name === 'recoveryPassword') {
+      //   setSearchParam(state.value.name, true)
+      //   deleteSearchParam('login')
+      // } else {
+      //   deleteSearchParam(state.value.name)
+      // }
     }
   )
 

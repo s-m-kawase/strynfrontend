@@ -39,6 +39,10 @@ export const useAuthStore = defineStore('auth', () => {
   async function login(username, password) {
     try {
       const request = await api.post(`token/`, { password, username })
+      if(!request.data){
+        throw new Error(request)
+    
+      }
       user.value = request.data
       console.log(request.data)
       const TOKEN = user.value?.access
@@ -56,7 +60,7 @@ export const useAuthStore = defineStore('auth', () => {
       return true
     } catch (e) {
       console.log(e)
-      NotifyError('Usuario ou senha invalidos')
+      NotifyError('Usuario ou senha incorretos')
       return false
     }
   }
@@ -67,10 +71,10 @@ export const useAuthStore = defineStore('auth', () => {
       const { data } = await api.post(`token/refresh/`, {
         refresh: user.value.refresh,
       })
-      user.value.access = data.access
+      user.value.access = data?.access
 
       console.warn('TOKEN Atualizado com sucesso')
-      return user.value.access
+      return user.value?.access
     } catch (e) {
       console.error('Erro ao atualizar o TOKEN')
       logout()

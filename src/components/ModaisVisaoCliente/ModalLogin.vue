@@ -11,14 +11,12 @@
     @update:model-value="close()"
   >
     <q-layout view="hHh lpr lFf" style="background-color: #fff">
-      <HeaderMobile title="Entrar" @click:close="close()" />
+      <HeaderMobile :title="tituloModal" @click:close="close()" />
       <q-page-container class="px-20 flex flex-col h-full">
         <q-form
           ref="form"
-          v-if="typeLogin === 'login'"
-          autofocus
+          v-if="typeScreen === 'login'"
           class="form-login flex flex-col h-full flex-nowrap mt-24 mb-24"
-          :rules="[(val) => !!val || 'Campo Obrigatorio']"
           @submit="onSubmit"
         >
           <OInput
@@ -60,60 +58,220 @@
             </template>
           </OInput>
           <div class="flex flex-col items-center">
-            <a
-              href="#"
+            <span
+          
               class="text-paragraph-8 mt-0 hover:underline text-primary-pure"
-              @click="$emit('handleTypeLogin', 'recoveryPassword')"
+              @click="handleTypeLogin('recoveryPassword')"
             >
               Esqueceu sua senha?
-            </a>
+          </span>
 
             <p class="text-paragraph-6 mt-16 text-neutral-75">
               Não tem uma conta?
               <span
                 class="text-primary-pure font-normal cursor-pointer"
-                @click="$emit('handleTypeLogin', 'register')"
+                @click="handleTypeLogin('register')"
                 >Cadastrar</span
               >
             </p>
           </div>
-          <div class="mt-auto  pt-32">
+          <div class="mt-auto pt-32">
             <OButton
-            :loading="load"
+              :loading="load"
+              size="lg"
+              type="submit"
+              primary
+              class="w-full"
+              >Entrar</OButton
+            >
+          </div>
+        </q-form>
+        <q-form
+          v-else-if="typeScreen === 'register'"
+          ref="form"
+          class="form-login flex flex-col flex-nowrap h-full mt-24 mb-24"
+          @submit="onSubmit"
+        >
+          <OInput
+            v-model="novoCliente.nome_cliente"
+            size="lg"
+            label="Nome Completo"
+            ref="login"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            type="text"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.nome_cliente = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+
+          <OInput
+            v-model="novoCliente.cpf"
+            size="lg"
+            label="CPF"
+            ref="login"
+            mask="###.###.###-##"
+            lazy-rules
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            class="mt-8"
+            :error="hasCPFError"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.cpf = ''"
+                class="cursor-pointer"
+              />
+            </template>
+            <template v-slot:error> {{ errorsObj.cpf }} </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.celular"
+            size="lg"
+            label="Telefone"
+            ref="login"
+            class="mt-8"
+            mask="(##) #####-####"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.celular = ''"
+                class="cursor-pointer"
+              />
+            </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.email"
+            type="email"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            class="mt-8"
+            :error="hasEmailError"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          >
+            <template v-slot:append>
+              <q-icon
+                name="close"
+                @click="novoCliente.email = ''"
+                class="cursor-pointer"
+              />
+            </template>
+            <template v-slot:error> Esse E-mail já foi registrado. </template>
+          </OInput>
+          <OInput
+            v-model="novoCliente.password"
+            size="lg"
+            label="Senha"
+            class="mt-8"
+            :type="type"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            :error="hasPasswordError"
+          >
+            <template #append>
+              <OButton
+                class="!w-32 !h-32 !p-0 !min-h-0"
+                size="sm"
+                tertiary
+                icon="visibility"
+                @click="
+                  type === 'password' ? (type = 'text') : (type = 'password')
+                "
+              >
+              </OButton>
+            </template>
+            <template v-slot:error> {{ errorsObj.password }} </template>
+          </OInput>
+          <div class="flex flex-col items-center mt-32">
+            <p class="text-paragraph-6 text-neutral-75">
+              Já tem uma conta?
+              <span
+                class="text-primary-pure font-normal cursor-pointer"
+                @click="handleTypeLogin('login')"
+                >Entrar</span
+              >
+            </p>
+          </div>
+
+          <div class="mt-auto pt-32">
+            <OButton
+              :loading="isLoading"
+              size="lg"
+              type="submit"
+              primary
+              class="w-full"
+              >Criar sua conta</OButton
+            >
+          </div>
+        </q-form>
+        <q-form
+          v-else-if="typeScreen === 'recoveryPassword'"
+          ref="form"
+          class="form-login flex flex-col h-full mt-24 mb-24"
+          @submit="onSubmit"
+        >
+          <OInput
+            v-model="email"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            type="email"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          >
+            <template v-slot:append>
+              <q-icon name="close" @click="email = ''" class="cursor-pointer" />
+            </template>
+          </OInput>
+          <OButton
+            :loading="isLoading"
             size="lg"
             type="submit"
             primary
-            class="w-full"
-            >Entrar</OButton
+            class="w-full mt-auto"
+            >Recuperar senha</OButton
           >
-          </div>
-
         </q-form>
+        <div
+          v-else-if="typeScreen === 'emailSent'"
+          class="flex flex-col h-full mt-24 flex-nowrap"
+        >
+          <q-icon size="7.5rem" name="svguse:/icons.svg#icon-mail"></q-icon>
+          <div class="mt-32">
+            <h1 class="text-title-2 text-neutral-100">
+              Por favor, verifique sua caixa de entrada de e-mail.
+            </h1>
+            <p class="text-paragraph-2 text-neutral-80 mt-12">
+              Você receberá as instruções de redefinição de senha se sua conta
+              estiver vinculada ao endereço de e-mail que você digitou
+            </p>
+          </div>
+        </div>
       </q-page-container>
     </q-layout>
   </q-dialog>
 </template>
 <script setup>
 import axios from 'axios'
-import { onMounted, ref, watch, nextTick } from 'vue'
+import { onMounted, ref, watch, nextTick, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
-import { api } from 'src/boot/axios'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
-import OCheck from 'src/components/Checkbox/OCheck.vue'
 import HeaderMobile from 'components/VisaoCliente/HeaderMobile.vue'
 import gsap from 'gsap/dist/gsap'
 import { Cookies } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
-import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import {useTelaLoginStore} from 'src/stores/tela_login.store'
 
-
-const { getUser } = useUserStore()
-const { sacola } = storeToRefs(useSacolaStore())
-const { usuarioLogado } = storeToRefs(useUsuarioStore())
 
 const form = ref(null)
 const type = ref('password')
@@ -122,10 +280,19 @@ const router = useRouter()
 const route = useRoute()
 const email = ref(null)
 const senha = ref(null)
-const formType = ref('login')
 const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
+
+const { getUser } = useUserStore()
+const { createUser, solicitarRecuperacaoSenha } = useUsuarioStore()
+const { sacola } = storeToRefs(useSacolaStore())
+const { novoCliente, errorsObj, isLoading, usuarioLogado } = storeToRefs(
+  useUsuarioStore()
+)
+const {setTypeScreen} = useTelaLoginStore()
+
+const {typeScreen} = storeToRefs(useTelaLoginStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -138,43 +305,58 @@ const props = defineProps({
   heightFooter: { type: Boolean, default: true },
 })
 
-console.log(dev)
-
-
-const typeLogin = ref('login')
-
 const handleTypeLogin = (type) => {
-  typeLogin.value = type
+  setTypeScreen(type)
 }
+
+
+
+const tituloModal = computed(() => {
+  if (typeScreen.value === 'login') return 'Entrar'
+  else if (typeScreen.value === 'register') return 'Cadastro'
+  else if (typeScreen.value === 'recoveryPassword') return 'Redefinir senha'
+  return ''
+})
+
+const hasCPFError = computed(() => {
+  if (!errorsObj.value?.cpf) return false
+  return !!errorsObj.value.cpf?.length
+})
+
+const hasEmailError = computed(() => {
+  if (!errorsObj.value?.username) return false
+  return !!errorsObj.value.username?.length
+})
+
+const hasPasswordError = computed(() => {
+  if (!errorsObj.value?.password) return false
+  return !!errorsObj.value.password?.length
+})
 
 const animationForm = () => {
   gsap.set('.form-login', {
     opacity: 0,
-    y: 90,
+    x: 90,
   })
   gsap.to('.form-login', {
     opacity: 1,
-    y: 0,
+    x: 0,
     ease: 'power1.out',
   })
-  gsap.to('.letras', {
-    rotate: 360,
-    repeat: -1,
-    ease: 'none',
-    duration: 20,
-  })
+
 }
 const data = ref({
   login: dev ? 'admin@novadata.com' : '',
   senha: dev ? '123' : '',
 })
 
-watch(formType, async () => {
+watch(typeScreen, async () => {
   await nextTick()
   data.value = {
     login: '',
     senha: '',
   }
+
   email.value = ''
   animationForm()
 })
@@ -184,7 +366,7 @@ onMounted(() => {
   animationForm()
 })
 
-async function onSubmit() { 
+async function onSubmitLogin() {
   load.value = true
   const authStore = useAuthStore()
   const logged = await authStore.login(data.value.login, data.value.senha)
@@ -194,17 +376,51 @@ async function onSubmit() {
     Cookies.remove('cliente_nao_identificado')
     Cookies.remove('id_pedido')
     router.push({ name: 'admin' })
-    if (!usuarioLogado.value?.usuario?.is_staff && route.params.restaurante && route.params.cardapio) {
+    if (
+      !usuarioLogado.value?.usuario?.is_staff &&
+      route.params.restaurante &&
+      route.params.cardapio
+    ) {
       router.push({ name: 'cardapio-cliente', params: route.params })
     } else {
       router.push({ name: 'admin' })
     }
 
     sacola.value = null
+  } else form.value.validate()
+  load.value = false
+}
+
+async function onSubmitRegister() {
+  const usuario = await createUser()
+
+  console.log(usuario)
+  if (!usuario.data.success) {
+    // form.value.focus()
+    return
   }
 
-  else form.value.validate()
-  load.value = false
+  emits('handleTypeLogin', 'login')
+}
+
+async function onSubmitRecoveyPassword() {
+  if (!email.value) return
+  const request = await solicitarRecuperacaoSenha(email.value)
+  if (request.status === 204) {
+    handleTypeLogin('emailSent')
+    return
+  }
+  form.value.focus()
+}
+
+async function onSubmit() {
+  if (typeScreen.value === 'login') {
+    onSubmitLogin()
+  } else if (typeScreen.value === 'register') {
+    onSubmitRegister()
+  } else if (typeScreen.value === 'recoveryPassword') {
+    onSubmitRecoveyPassword()
+  }
 }
 </script>
 

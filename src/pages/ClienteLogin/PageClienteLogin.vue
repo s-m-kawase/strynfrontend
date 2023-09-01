@@ -60,12 +60,12 @@
     :close="closeModalLogin"
     @handleTypeLogin="handleTypeLogin"
   />
-  <ModalRegister
+  <!-- <ModalRegister
     :state="stateModalRegister"
     :open="openModalRegister"
     :close="closeModalRegister"
     @handleTypeLogin="handleTypeLogin"
-  />
+  /> -->
 </template>
 
 <script setup>
@@ -96,21 +96,12 @@ const dev = process.env.development
 
 console.log(dev)
 
-const typeLogin = ref('login')
+
+const typeScreen = ref('login')
 
 const handleTypeLogin = (type) => {
-  typeLogin.value = type
-  if (type === 'login') {
-    if(stateModalRegister.value.open) {
-      closeModalRegister()
-    }
-    openModalLogin()
-  } else if (type === 'register') {
-    if(stateModalLogin.value.open) {
-      closeModalLogin()
-    }
-    openModalRegister()
-  }
+  typeScreen.value = type
+  openModalLogin({data: {typeScreen: typeScreen.value}})
 }
 
 const animationForm = () => {
@@ -153,12 +144,12 @@ const {
   setState: setStateModalLogin,
 } = useModal()
 
-const {
-  state: stateModalRegister,
-  open: openModalRegister,
-  close: closeModalRegister,
-  setState: setStateModalRegister,
-} = useModal()
+// const {
+//   state: stateModalRegister,
+//   open: openModalRegister,
+//   close: closeModalRegister,
+//   setState: setStateModalRegister,
+// } = useModal()
 
 provide('ModalLogin', {
   ModalLogin: {
@@ -169,18 +160,18 @@ provide('ModalLogin', {
   },
 })
 
-provide('ModalRegister', {
-  ModalRegister: {
-    state: stateModalRegister,
-    open: openModalRegister,
-    close: closeModalRegister,
-    setState: setStateModalRegister,
-  },
-})
+// provide('ModalRegister', {
+//   ModalRegister: {
+//     state: stateModalRegister,
+//     open: openModalRegister,
+//     close: closeModalRegister,
+//     setState: setStateModalRegister,
+//   },
+// })
 
 setStateModalLogin({name: 'login'})
 
-setStateModalRegister({name: 'register'})
+// setStateModalRegister({name: 'register'})
 
 
 

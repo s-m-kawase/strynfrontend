@@ -30,11 +30,7 @@
             :rules="[(val) => !!val || 'Campo Obrigatorio']"
           >
             <template v-slot:append>
-              <q-icon
-                name="close"
-                @click="email = ''"
-                class="cursor-pointer"
-              />
+              <q-icon name="close" @click="email = ''" class="cursor-pointer" />
             </template>
           </OInput>
           <OButton
@@ -71,6 +67,7 @@ import { onMounted, ref, watch, nextTick } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthStore } from 'src/stores/auth.store'
 import { useUserStore } from 'src/stores/usuarios/user.store'
+
 import { api } from 'src/boot/axios'
 import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
@@ -81,8 +78,8 @@ import { Cookies } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { store } from 'quasar/wrappers'
 const { usuarioLogado } = storeToRefs(useUsuarioStore())
-
 
 const form = ref(null)
 const type = ref('password')
@@ -98,7 +95,7 @@ const dev = process.env.development
 
 const { solicitarRecuperacaoSenha } = useUsuarioStore()
 
-const {isLoading } = storeToRefs(useUsuarioStore())
+const { isLoading } = storeToRefs(useUsuarioStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -124,7 +121,6 @@ watch(
     immediate: true,
   }
 )
-
 
 watch(
   () => props.state.open,
@@ -177,16 +173,14 @@ onMounted(() => {
   animationForm()
 })
 
-
 async function onSubmit() {
- await solicitarRecuperacaoSenha(email.value);
-
-  console.log(solicitarRecuperacaoSenha(email.value))
-
- await handleTypeLogin('emailSent');
-
-form.value.focus()
-
+  if (!email.value) return
+  const request = await solicitarRecuperacaoSenha(email.value)
+  if (request.status === 204) {
+    handleTypeLogin('emailSent')
+    return
+  }
+  form.value.focus()
 }
 </script>
 
