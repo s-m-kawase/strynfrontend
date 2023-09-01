@@ -87,9 +87,9 @@
       class="md:w-full !text-14 !px-28 !py-14"
       >Consultar</OButton
     >
-    <OButton size="lg" secondary class="md:w-full !text-14 !px-28 !py-14">
+    <!-- <OButton size="lg" secondary class="md:w-full !text-14 !px-28 !py-14">
       Mais filtros</OButton
-    >
+    > -->
 
     <OButton
       size="lg"

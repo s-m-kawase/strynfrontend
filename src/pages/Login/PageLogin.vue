@@ -9,7 +9,7 @@
 
       <q-form
         ref="form"
-        v-if="typeLogin === 'login'"
+        v-if="typeScreen === 'login'"
         @submit="onSubmit"
         class="mx-auto my-auto form-login"
       >
@@ -54,13 +54,13 @@
               </OButton>
             </template>
           </OInput>
-          <a
-            href="#"
+          <span
+
             class="text-paragraph-3 mt-0 hover:underline text-neutral-80 dark:text-white/60"
             @click="handleTypeLogin('resetPassword')"
           >
             Esqueceu sua senha?
-          </a>
+          </span>
           <OCheck
             size="md"
             v-model="permanecerConectado"
@@ -81,7 +81,7 @@
 
       <q-form
         ref="form"
-        v-if="typeLogin === 'resetPassword'"
+        v-if="typeScreen === 'resetPassword'"
         @submit="onSubmitReveryPassword"
         class="mx-auto my-auto form-login"
       >
@@ -96,7 +96,13 @@
             Preencha o campo abaixo que enviaremos uma nova senha para o seu
             e-mail.
           </p>
-          <OInput v-model="email" size="lg" label="E-mail" ref="login"></OInput>
+          <OInput
+            v-model="email"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          ></OInput>
 
           <OButton
             :loading="load"
@@ -120,7 +126,7 @@
 
       <q-form
         ref="form"
-        v-if="typeLogin === 'emailSent'"
+        v-if="typeScreen === 'emailSent'"
         class="mx-auto my-auto form-login"
       >
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
@@ -211,7 +217,7 @@
     :close="closeModalLogin"
     @handleTypeLogin="handleTypeLogin"
   />
-  <ModalRegister
+  <!-- <ModalRegister
     v-if="!isDesktop"
     :state="stateModalRegister"
     :open="openModalRegister"
@@ -224,7 +230,7 @@
     :open="openModalRecoveryPassword"
     :close="closeModalRecoveryPassword"
     @handleTypeLogin="handleTypeLogin"
-  />
+  /> -->
 </template>
 
 <script setup>
@@ -238,8 +244,7 @@ import OButton from 'src/components/Button/OButton.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import OCheck from 'src/components/Checkbox/OCheck.vue'
 import ModalLogin from 'components/ModaisVisaoCliente/ModalLogin.vue'
-import ModalRegister from 'components/ModaisVisaoCliente/ModalRegister.vue'
-import ModalRecoveryPassword from 'components/ModaisVisaoCliente/ModalRecoveryPassword.vue'
+import { useTelaLoginStore } from 'src/stores/tela_login.store'
 import { useQuasar } from 'quasar'
 import imageLogin from 'src/assets/img/bg-login.png'
 import useModal from 'composables/useModal'
@@ -251,11 +256,13 @@ const route = useRoute()
 
 const { getUser } = useUserStore()
 
-const {solicitarRecuperacaoSenha} = useUsuarioStore()
+const { solicitarRecuperacaoSenha } = useUsuarioStore()
 
-const {errors} = storeToRefs(useUsuarioStore())
+const { setTypeScreen } = useTelaLoginStore()
 
+const { typeScreen } = storeToRefs(useTelaLoginStore())
 
+const { errors } = storeToRefs(useUsuarioStore())
 
 const $q = useQuasar()
 
@@ -275,23 +282,9 @@ const isDesktop = computed(() => $q.screen.gt.sm)
 const typeLogin = ref('login')
 
 const handleTypeLogin = (type) => {
-  typeLogin.value = type
-  if (type === 'login' && !isDesktop.value) {
-    if (stateModalRegister.value.open) {
-      closeModalRegister()
-    }
-    openModalLogin()
-  } else if (type === 'register' && !isDesktop.value) {
-    if (stateModalLogin.value.open) {
-      closeModalLogin()
-    }
-    openModalRegister()
-  } else if (type === 'recoveryPassword' && !isDesktop.value) {
-    if (stateModalLogin.value.open) {
-      closeModalLogin()
-    }
-    openModalRecoveryPassword()
-  }
+  setTypeScreen(type)
+  if (isDesktop.value) return
+  openModalLogin({ data: { typeScreen: typeScreen.value } })
 }
 
 const animationForm = () => {
@@ -304,12 +297,7 @@ const animationForm = () => {
     y: 0,
     ease: 'power1.out',
   })
-  gsap.to('.letras', {
-    rotate: 360,
-    repeat: -1,
-    ease: 'none',
-    duration: 20,
-  })
+
 }
 const data = ref({
   login: dev ? 'admin@novadata.com' : '',
@@ -345,13 +333,12 @@ async function onSubmit() {
 }
 
 async function onSubmitReveryPassword() {
-  await solicitarRecuperacaoSenha(email.value)
-  const haveError = await errors.value
-  if (!haveError) {
-    await handleTypeLogin('emailSent')
+  if (!email.value) return
+  const request = await solicitarRecuperacaoSenha(email.value)
+  if (request.status === 204) {
+    handleTypeLogin('emailSent')
     return
   }
-
   form.value.focus()
 }
 
@@ -360,20 +347,6 @@ const {
   open: openModalLogin,
   close: closeModalLogin,
   setState: setStateModalLogin,
-} = useModal()
-
-const {
-  state: stateModalRegister,
-  open: openModalRegister,
-  close: closeModalRegister,
-  setState: setStateModalRegister,
-} = useModal()
-
-const {
-  state: stateModalRecoveryPassword,
-  open: openModalRecoveryPassword,
-  close: closeModalRecoveryPassword,
-  setState: setStateModalRecoveryPassword,
 } = useModal()
 
 provide('ModalLogin', {
@@ -385,31 +358,11 @@ provide('ModalLogin', {
   },
 })
 
-provide('ModalRegister', {
-  ModalRegister: {
-    state: stateModalRegister,
-    open: openModalRegister,
-    close: closeModalRegister,
-    setState: setStateModalRegister,
-  },
-})
 
-provide('ModalRecoveryPassword', {
-  ModalRecoveryPassword: {
-    state: stateModalRecoveryPassword,
-    open: openModalRecoveryPassword,
-    close: closeModalRecoveryPassword,
-    setState: setStateModalRecoveryPassword,
-  },
-})
 
-setStateModalLogin({ name: 'login', data: { typeLogin: 'login' } })
-
-setStateModalRegister({ name: 'register', data: { typeLogin: 'register' } })
-
-setStateModalRecoveryPassword({
-  name: 'recoveryPassword',
-  data: { typeLogin: 'recoveryPassword' },
+setStateModalLogin({
+  name: 'login',
+  data: { typeScreen: typeScreen.value },
 })
 </script>
 

@@ -14,12 +14,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   const usuarios = ref([])
   const usuarioLogado = ref({})
   const novoCliente = ref({
-    nome_cliente: 'Altamiro',
-    cpf: '88888888888',
-    celular: '21999999999',
-    email: 'altamiro@email.com',
+    nome_cliente: '',
+    cpf: '',
+    celular: '',
+    email: '',
     username: '',
-    password: 'Novadata123',
+    password: '',
   })
 
   const senha = ref({
@@ -118,15 +118,13 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         email,
       })
 
-      console.log(response)
-      if(!response.data.success){
-        errorsObj.value = response.data.error
-        NotifyError('Não foi possível se cadastrar. Verifique os campos')
-        return
-      }
-      NotifySucess('Email enviado com sucesso')
+      // if(!response.data.success){
+      //   errorsObj.value = response.data.error
+      //   NotifyError('Não foi possível concluir a solicitação')
+      //   return
+      // }
       errorsObj.value = null
-      return response.data
+      return response
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao recuperar senha')

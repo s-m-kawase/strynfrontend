@@ -68,7 +68,7 @@ async function getToken(error) {
   try {
     console.warn(`TOKEN INVALIDO ou VAZIO ${error}`)
     await authStore.refreshToken()
-    error.config.headers.Authorization = `Bearer ${authStore.user.access}`
+    error.config.headers.Authorization = `Bearer ${authStore.user?.access}`
     return await axios.request(error.config)
   } catch (e) {
     console.warn(`TOKEN Reject ${error}`)

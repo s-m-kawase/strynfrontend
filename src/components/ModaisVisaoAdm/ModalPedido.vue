@@ -99,7 +99,7 @@
             </ul>
           </section>
 
-          <section class="pt-24 px-24">
+          <!-- <section class="pt-24 px-24">
             <o-accordion class="overflow-hidden">
               <template v-slot:header>
                 <q-item-section>
@@ -132,7 +132,7 @@
                 </q-card-section>
               </q-card>
             </o-accordion>
-          </section>
+          </section> -->
         </q-scroll-area>
       </div>
       <q-form ref="form" class="flex flex-col flex-nowrap">
