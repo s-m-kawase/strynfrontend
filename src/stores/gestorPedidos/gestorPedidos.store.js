@@ -75,7 +75,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     try {
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
-        hora_status_aguardando_preparo: status === 'Aguardando Preparo' ? horario_atualizacao : null
+        hora_status_aguardando_preparo: status === 'Em preparo' ? horario_atualizacao : null
       })
       if (data) {
         if (status === 'Cancelado') {
