@@ -102,6 +102,22 @@ async function handleClickStatusPedido(id, status) {
   await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 }
 
+watch(
+  () => pedidoDetalhe.value?.status_pedido,
+  (v) => {
+    if (v === 'Pago') {
+      setTimeout(async () => {
+        await alterarStatusPedido(
+          pedidoDetalhe.value.id,
+          'Em preparo',
+          pedidoDetalhe.value.data_atualizacao
+        )
+      }, 2000)
+    }
+  },
+  { immediate: true, deep: true }
+)
+
 const horarioAtualizacao = ref('')
 
 async function atualizarPedidos(idRestaurante) {

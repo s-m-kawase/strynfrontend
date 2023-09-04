@@ -6,28 +6,25 @@
       class="flex-1"
       cancel
       @click="$emit('alterar-status', pedidoDetalhe.id, 'Cancelado')"
-      >{{
-        pedidoDetalhe.status_pedido === 'Aguardando Preparo'
-          ? 'Cancelar pedido'
-          : 'Recusar pedido'
-      }}</OButton
+      >
+      Cancelar pedido
+    </OButton
     >
     <OButton
       v-if="showButtonAccept"
       size="lg"
       class="flex-1"
       primary
-      @click="$emit('alterar-status', pedidoDetalhe.id, 'Aguardando Preparo')"
-      >Aceitar pedido</OButton
-    >
-    <OButton
+      @click="$emit('alterar-status', pedidoDetalhe.id, 'Pago')"
+      >Aceitar pedido</OButton>
+    <!-- <OButton
       v-if="showButtonConfirmPayment"
       size="lg"
       class="flex-1"
       primary
       @click="$emit('alterar-status', pedidoDetalhe.id, 'Pago')"
       >Confirmar Pagamento</OButton
-    >
+    > -->
   </q-card-actions>
   <CardDadosPedido
     class="mt-12"
@@ -83,7 +80,7 @@ const props = defineProps({
 const emits = defineEmits(['alterar-status'])
 
 const showButtonAccept = computed(() => {
-  if (['Pago'].includes(props.pedidoDetalhe.status_pedido)) {
+  if (['Aguardando Pagamento Mesa'].includes(props.pedidoDetalhe.status_pedido)) {
     return true
   }
   return false
@@ -95,7 +92,7 @@ const showCancelButton = computed(() => {
       'Pago',
       'Aguardando Pagamento Mesa',
       'Aguardando Preparo',
-      'Em Preparo',
+      'Em preparo',
     ].includes(props.pedidoDetalhe.status_pedido)
   ) {
     return true
@@ -103,20 +100,19 @@ const showCancelButton = computed(() => {
   return false
 })
 
-const showButtonConfirmPayment = computed(() => {
-  if (
-    ['Aguardando Pagamento Mesa'].includes(props.pedidoDetalhe.status_pedido)
-  ) {
-    return true
-  }
-  return false
-})
+// const showButtonConfirmPayment = computed(() => {
+//   if (
+//     ['Pago'].includes(props.pedidoDetalhe.status_pedido)
+//   ) {
+//     return true
+//   }
+//   return false
+// })
 
 const hasButtonToShow = computed(() => {
   if (
     showButtonAccept.value ||
-    showCancelButton.value ||
-    showButtonConfirmPayment.value
+    showCancelButton.value 
   ) {
     return true
   }

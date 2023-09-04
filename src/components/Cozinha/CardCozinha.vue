@@ -118,6 +118,7 @@ watch(
 
 
 function calcularHorarioEntrega() {
+  debugger
   const tempoLimiteMili =
    GLOBAL.converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) *
     60 *
