@@ -246,7 +246,7 @@ watch(
 )
 
 async function handleClickStatusItemPedido(pedido, id, status) {
-  if (pedido.status_pedido === 'Aguardando Preparo') return
+  if (pedido.status_pedido === 'Em preparo') return
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
