@@ -39,7 +39,7 @@ export default route(function (/* { store, ssrContext } */) {
     const isAdmin = to.meta?.isAdmin
     
     const haveToken = () => authStore.user?.access
-    const haveAdmin =  usuarioStore.usuarioLogado.usuario?.is_staff
+    const haveAdmin =  usuarioStore.usuarioLogado?.usuario?.is_staff
   
 
     const isLogin = to.name === 'login'

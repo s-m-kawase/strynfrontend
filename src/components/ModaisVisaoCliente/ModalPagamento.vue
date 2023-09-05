@@ -40,7 +40,11 @@
                   name="name"
                   label="Nome"
                   color="primary"
+                  ref="nomeRef"
+                  required
                   v-model="nome"
+                  
+                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
                 />
 
                 <o-input
@@ -50,7 +54,10 @@
                   name="email"
                   label="E-mail"
                   color="primary"
+                  required
+                  ref="emailRef"
                   v-model="email"
+                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
                 />
               </q-item-section>
             </q-item>
@@ -234,8 +241,10 @@ const mesas = ref([
   },
 ])
 
-const nome = ref('')
+const nomeRef = ref(null)
+const emailRef = ref(null)
 
+const nome = ref('')
 const email = ref('')
 
 async function stripeSubmit() {
@@ -304,6 +313,7 @@ function resetValues (){
 }
 
 async function submitAForm() {
+
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
