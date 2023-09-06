@@ -49,7 +49,7 @@
               class="w-full bg-white !min-w-[150px]"
               size="lg"
               type="text"
-              name="name"
+              name="preco"
               v-model="props.row.preco"
             >
             </o-input>
@@ -78,7 +78,6 @@
               setStatusVenda(props.row.id, props.row.status_venda)
             "
           >
-   
           </o-button-table>
         </q-td>
         <q-td key="acoes" :props="props">
@@ -86,26 +85,50 @@
             size="sm"
             secondary
             icon="sym_r_search"
-            class="shadow-sm !p-0 w-32 h-32 !text-24"
+            class="shadow-sm !p-0 w-32 h-32 !text-24 mr-8"
             @click="openProdutoEditModal(props.row.id)"
           >
-          <q-tooltip class="bg-primary-pure-10 text-primary-pure " anchor="top middle" self="bottom middle" :offset="[10, 10]">
-            Visualizar Produto
-            
+            <q-tooltip
+              class="bg-primary-pure-10 text-primary-pure"
+              anchor="top middle"
+              self="bottom middle"
+              :offset="[10, 10]"
+            >
+              Visualizar Produto
+            </q-tooltip>
+          </o-button>
+
+          <o-button
+            size="sm"
+            secondary
+            icon="sym_r_add"
+            class="shadow-sm !p-0 w-32 h-32 !text-24 mr-8"
+            @click="openGrupoModalComplemento(props.row.id)"
+          >
+            <q-tooltip
+              anchor="top middle"
+              self="bottom middle"
+              :offset="[10, 10]"
+              class="bg-primary-pure-10 text-primary-pure"
+            >
+              Complementos
             </q-tooltip>
           </o-button>
           <o-button
             size="sm"
             secondary
-            icon="sym_r_add"
-            class="shadow-sm !p-0 w-32 h-32 !text-24 ml-8"
-            @click="openGrupoModalComplemento(props.row.id)"
+            icon="sym_r_delete"
+            class="shadow-sm !p-0 w-32 h-32 !text-24 "
+            @click="$emit('click:deletar', props.row.id, props.row.nome)"
           >
-          <q-tooltip anchor="top middle" self="bottom middle" :offset="[10, 10]" class="bg-primary-pure-10 text-primary-pure">
-            Complementos
-            
-        </q-tooltip>
-             
+            <q-tooltip
+              class="bg-primary-pure-10 text-primary-pure"
+              anchor="top middle"
+              self="bottom middle"
+              :offset="[10, 10]"
+            >
+              Excluir Produto
+            </q-tooltip>
           </o-button>
         </q-td>
       </q-tr>
@@ -142,7 +165,7 @@ import imgPlaceholder from 'src/assets/img/placeholder.png'
 const { changeStatusProduto, changePrecoPromocional, isLoading } =
   useCardapioStore()
 const openProdutoEditModal = inject('openProdutoEditModal')
-const openGrupoModalComplemento = inject("openGrupoModalComplemento");
+const openGrupoModalComplemento = inject('openGrupoModalComplemento')
 
 const $q = useQuasar()
 
@@ -162,6 +185,8 @@ const props = defineProps({
     type: Array,
   },
 })
+
+const emits = defineEmits(['click:deletar'])
 
 const openModal = (id, preco) => {
   $q.dialog({
