@@ -89,6 +89,7 @@
         <TabelaCardapio
           :produtos_categoria="categoriaProduto"
           :categoria_com_produtos_filter="listaCategoriasProdutos"
+          @click:deletar="(id, nome)=>emit('click:deletar',id, nome)"
         />
       </div>
     </o-accordion>
@@ -119,7 +120,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['update:status_categoria', 'open-modal-edit', 'open-delete-modal'])
+const emit = defineEmits(['update:status_categoria', 'open-modal-edit', 'open-delete-modal', 'click:deletar'])
 
 
 </script>

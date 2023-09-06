@@ -112,7 +112,7 @@ watch(
           'Em preparo',
           pedidoDetalhe.value.data_atualizacao
         )
-      }, 2000)
+      }, 500)
     }
   },
   { immediate: true, deep: true }

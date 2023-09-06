@@ -458,6 +458,19 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  async function removerProdutoCardapio(id) {
+    try {
+      const { data } = await api.delete(`${URLS.itens_cardapio}${id}/`, {
+        method: 'DELETE',
+      })
+      return data
+    } catch (err) {
+      console.log(err)
+      NotifyError('Erro ao remover item, tente novamente.')
+
+    }
+  }
+
   /**
    * @summary limpa os campos de inputModels do Modal de produto
    */
@@ -534,6 +547,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     getCardapios,
     cardapios,
     ultimoCardapio,
-    loading
+    loading,
+    removerProdutoCardapio,
   }
 })

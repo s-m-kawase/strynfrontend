@@ -25,7 +25,6 @@
             class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
           >
             <ItemSacola
-              v-if="ultimoCardapio?.restaurante_read.num_obrigatorio"
               subtitle="Nº da sua mesa"
               :title="mesaSelecionada ? mesaSelecionada : '-'"
               :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'"
@@ -40,7 +39,11 @@
                   name="name"
                   label="Nome"
                   color="primary"
+                  ref="nomeRef"
+                  required
                   v-model="nome"
+                  
+                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
                 />
 
                 <o-input
@@ -50,7 +53,10 @@
                   name="email"
                   label="E-mail"
                   color="primary"
+                  required
+                  ref="emailRef"
                   v-model="email"
+                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
                 />
               </q-item-section>
             </q-item>
@@ -234,8 +240,10 @@ const mesas = ref([
   },
 ])
 
-const nome = ref('')
+const nomeRef = ref(null)
+const emailRef = ref(null)
 
+const nome = ref('')
 const email = ref('')
 
 async function stripeSubmit() {
@@ -304,6 +312,7 @@ function resetValues (){
 }
 
 async function submitAForm() {
+
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {

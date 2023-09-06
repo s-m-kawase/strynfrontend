@@ -8,11 +8,14 @@
     @click="$emit('cliquePedido', pedido.id)"
   >
     <q-item-section>
-
       <q-item-label
         class="text-neutral-100"
         :class="$q.screen.lt.sm ? 'text-title-5' : 'text-title-4'"
-        >{{pedido?.cliente_read.cliente ? pedido?.cliente_read.cliente?.nome_cliente : pedido.nome_cliente }}</q-item-label
+        >{{
+          pedido?.cliente_read.cliente
+            ? pedido?.cliente_read.cliente?.nome_cliente
+            : pedido.nome_cliente
+        }}</q-item-label
       >
       <q-item-label caption>
         <div class="flex items-center flex-nowrap mt-10">
@@ -35,7 +38,7 @@
     <q-item-section side top>
       <q-item-label caption>
         <o-badge size="sm" :bg="colorBadge">
-          <template v-slot:content>{{ pedido.status_pedido }}</template>
+          <template v-slot:content>{{ textoStatus }}</template>
         </o-badge>
       </q-item-label>
     </q-item-section>
@@ -47,7 +50,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 
 import OBadge from 'src/components/Badge/OBadge.vue'
 import { addMinutes, format } from 'date-fns'
-import { ca } from 'date-fns/locale';
+import { ca } from 'date-fns/locale'
 import GLOBAL from 'utils/GLOBAL.js'
 
 const props = defineProps({
@@ -61,19 +64,19 @@ const props = defineProps({
   },
 })
 
-const horarioEntrega = ref(null);
+const horarioEntrega = ref(null)
 
 const colorBadge = computed(() => {
   if (props.pedido.status_pedido === 'Aguardando Preparo') {
     return '--cor-status-aguardando-preparo'
-  } else if (props.pedido.status_pedido === 'Em preparo') {
+  } else if (
+    props.pedido.status_pedido === 'Em preparo' ||
+    props.pedido.status_pedido === 'Pago'
+  ) {
     return '--cor-status-em-preparo'
   } else if (props.pedido.status_pedido === 'Aguardando Pagamento Mesa') {
     return '--cor-aguardando-pagamento-mesa'
-  } else if (
-    props.pedido.status_pedido === 'Concluído' ||
-    props.pedido.status_pedido === 'Pago'
-  ) {
+  } else if (props.pedido.status_pedido === 'Concluído') {
     return '--cor-status-concluido'
   } else if (
     props.pedido.status_pedido === 'Cancelado' ||
@@ -85,36 +88,51 @@ const colorBadge = computed(() => {
   }
 })
 
-
-
-function calcularHorarioEntrega() {
-  const agora = new Date();
-  const tempoLimiteMili = GLOBAL.converterHoraParaMinutos(props.pedido.restaurante_read.tempo_limite) * 60 * 1000;
-  const horaStatusAguardandoPreparo = new Date(props.pedido.hora_status_aguardando_preparo);
-  const tempo = new Date(horaStatusAguardandoPreparo.getTime() + tempoLimiteMili);
-  const tempoFormatado = format(tempo, 'HH:mm');
-  horarioEntrega.value = tempoFormatado;
-}
-
-watch(
- () => props.pedido.status_pedido,
- (v) => {
-    if(v === 'Aguardando Preparo' || v === 'Em preparo'){
-      calcularHorarioEntrega()
-    }
- }
-
-
-)
-
-onMounted(() => {
-  if(props.pedido.status_pedido === 'Aguardando Preparo' || props.pedido.status_pedido === 'Em preparo'){
-    calcularHorarioEntrega()
+const textoStatus = computed(() => {
+  if (props.pedido.status_pedido === 'Aguardando Pagamento Mesa') {
+    return 'Aguardando Preparo'
+  } else if (props.pedido.status_pedido === 'Pago') {
+    return 'Em preparo'
+  } else {
+    return props.pedido.status_pedido
   }
 })
 
+function calcularHorarioEntrega() {
+  const agora = new Date()
+  const tempoLimiteMili =
+    GLOBAL.converterHoraParaMinutos(
+      props.pedido.restaurante_read.tempo_limite
+    ) *
+    60 *
+    1000
+  const horaStatusAguardandoPreparo = new Date(
+    props.pedido.hora_status_aguardando_preparo
+  )
+  const tempo = new Date(
+    horaStatusAguardandoPreparo.getTime() + tempoLimiteMili
+  )
+  const tempoFormatado = format(tempo, 'HH:mm')
+  horarioEntrega.value = tempoFormatado
+}
 
+watch(
+  () => props.pedido.status_pedido,
+  (v) => {
+    if (v === 'Aguardando Preparo' || v === 'Em preparo') {
+      calcularHorarioEntrega()
+    }
+  }
+)
 
+onMounted(() => {
+  if (
+    props.pedido.status_pedido === 'Aguardando Preparo' ||
+    props.pedido.status_pedido === 'Em preparo'
+  ) {
+    calcularHorarioEntrega()
+  }
+})
 </script>
 
 <style scoped lang="sass">
