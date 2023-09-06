@@ -81,8 +81,6 @@ import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
 
 const {idRestaurante, idCardapio} = storeToRefs(useHomeClienteStore())
 
-
-
 const { FMoney } = GLOBAL
 
 const { pedidoAtual } = storeToRefs(usePedidosClientesStore())
@@ -97,6 +95,7 @@ const props = defineProps({
     type: Boolean,
   },
 })
+
 const footerHeight = () =>
   footer.value.$el.getBoundingClientRect().height + 'px'
 

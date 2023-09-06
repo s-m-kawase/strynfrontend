@@ -104,7 +104,7 @@ const todosItensEstaoProntos = computed(() => {
   )
 })
 
-const emit = defineEmits(['atualizar-status'])
+const emit = defineEmits(['atualizar-status', 'atualizar-item-pedido'])
 
 watch(
   () => props.pedido.status_pedido,
