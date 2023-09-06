@@ -22,7 +22,7 @@
           <OInput
             v-model="data.login"
             size="lg"
-            label="E-mail"
+            label="Login"
             ref="login"
             type="text"
             :rules="[(val) => !!val || 'Campo Obrigatorio']"

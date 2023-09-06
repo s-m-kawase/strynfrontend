@@ -142,7 +142,7 @@ watch(
       status_pedido_obj.value = {
         icone: '',
         dados_horario: null,
-        texto: 'Aguarde o garçom para realizar o pagamento',
+        texto: 'Aguardando aprovação do pedido...',
         cor_texto: 'cor-aguardando-pagamento-mesa',
         cor_barra: 'orange-status',
         indeterminate: true,

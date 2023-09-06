@@ -39,6 +39,7 @@
               "
               @open-modal-edit="handleClickEditCategory"
               @open-delete-modal="openModalConfirmation"
+              @click:deletar="openModalDeleteProduct"
             />
           </template>
         </draggable>
@@ -145,7 +146,7 @@ const {
   openTempoPedidoModal,
 } = useModalStore()
 
-const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado } =
+const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado, removerProdutoCardapio } =
   useCardapioStore()
 
 const {
@@ -213,6 +214,23 @@ function openModalConfirmation(id, nomeCategoria) {
   })
     .onOk(async () => {
       handleClickRemoveCategory(id)
+    })
+    .onCancel(async () => {})
+}
+
+function openModalDeleteProduct(id, name){
+  $q.dialog({
+    component: ModalConfirm,
+    componentProps: {
+      title: 'Remover Item',
+      text: `Deseja remover o item ${name} do cardápio?`,
+      persistent: true,
+    },
+  })
+    .onOk(async () => {
+
+      await removerProdutoCardapio(id)
+      await getProdutos()
     })
     .onCancel(async () => {})
 }
