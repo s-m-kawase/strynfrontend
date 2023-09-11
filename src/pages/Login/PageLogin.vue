@@ -152,6 +152,50 @@
           >
         </q-card>
       </q-form>
+      <q-form
+        ref="form"
+        v-if="typeScreen === 'confirmPassword'"
+        @submit="onSubmitConfirmPassword"
+        class="mx-auto my-auto form-login"
+      >
+        <q-card class="!p-32 w-[27.75rem] flex flex-col">
+          <h3 class="text-title-2 text-primary-pure !font-medium">
+            Esqueci minha senha
+          </h3>
+
+          <p
+            class="mt-8 text-paragraph-1 text-neutral-80 mb-32 dark:text-white/60"
+          >
+            Preencha o campo abaixo que enviaremos uma nova senha para o seu
+            e-mail.
+          </p>
+          <OInput
+            v-model="email"
+            size="lg"
+            label="E-mail"
+            ref="login"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+          ></OInput>
+
+          <OButton
+            :loading="load"
+            size="lg"
+            type="submit"
+            primary
+            class="w-full mt-40"
+            >Redefinir senha</OButton
+          >
+          <OButton
+            :loading="load"
+            size="lg"
+            type="submit"
+            tertiary
+            class="w-full mt-8 !text-neutral-80"
+            @click="handleTypeLogin('login')"
+            >Voltar ao login</OButton
+          >
+        </q-card>
+      </q-form>
     </div>
   </q-layout>
   <q-layout class="grid min-h-screen" v-else>
