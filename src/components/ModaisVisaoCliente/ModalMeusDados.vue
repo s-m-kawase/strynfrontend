@@ -15,11 +15,17 @@
       style="background-color: #f8f9fa"
     >
       <HeaderMobile title="Meus Dados" @click:close="close()" />
-      <q-page-container >
+      <q-page-container>
         <q-list class="p-20">
           <ItemMenuPerfil
             nome_menu="Nome"
             @click="handleClickNome"
+            icon="icon-single-user"
+          />
+          <ItemMenuPerfil
+          class="mt-6"
+            nome_menu="Usuário"
+            @click="handleClickUsername"
             icon="icon-single-user"
           />
           <ItemMenuPerfil
@@ -45,6 +51,11 @@
     :open="openModalAlterarNome"
     :close="closeModalAlterarNome"
   />
+  <ModalAlterarUsername
+    :state="stateModalAlterarUsername"
+    :open="openModalAlterarUsername"
+    :close="closeModalAlterarUsername"
+  />
   <ModalAlterarEmail
     :state="stateModalAlterarEmail"
     :open="openModalAlterarEmail"
@@ -66,6 +77,7 @@ import ItemMenuPerfil from 'components/PerfilCliente/ItemMenuPerfil.vue'
 import ModalAlterarNome from 'components/MeusDados/ModalAlterarNome.vue'
 import ModalAlterarEmail from 'components/MeusDados/ModalAlterarEmail.vue'
 import ModalModalAlterarSenha from 'components/MeusDados/ModalAlterarSenha.vue'
+import ModalAlterarUsername from 'components/MeusDados/ModalAlterarUsername.vue'
 
 const props = defineProps({
   /**
@@ -97,6 +109,13 @@ const {
   setState: setStateModalAlterarSenha,
 } = useModal()
 
+const {
+  state: stateModalAlterarUsername,
+  open: openModalAlterarUsername,
+  close: closeModalAlterarUsername,
+  setState: setStateModalAlterarUsername,
+} = useModal()
+
 provide('modalAlterarNome', {
   modalAlterarNome: {
     state: stateModalAlterarNome,
@@ -122,6 +141,15 @@ provide('modalAlterarSenha', {
   },
 })
 
+provide('modalAlterarUsername', {
+  modalAlterarUsername: {
+    state: stateModalAlterarUsername,
+    open: openModalAlterarUsername,
+    close: closeModalAlterarUsername,
+    setState: setStateModalAlterarUsername,
+  },
+})
+
 const modalSacola = inject('modalSacola')
 
 const handleClickNome = () => {
@@ -134,6 +162,10 @@ const handleClickEmail = () => {
 
 const handleClickSenha = () => {
   openModalAlterarSenha()
+}
+
+const handleClickUsername = () => {
+  openModalAlterarUsername()
 }
 
 const handleClickModalSacola = () => {

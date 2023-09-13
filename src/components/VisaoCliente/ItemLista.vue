@@ -14,7 +14,7 @@
         <h4 class="text-title-9 text-neutral-100">
           {{ title }}
         </h4>
-        <div class="actions">
+        <div class="actions flex items-center flex-nowrap">
 
           <q-btn
             color="neutral-30"

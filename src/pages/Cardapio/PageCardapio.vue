@@ -6,6 +6,7 @@
         class="border border-neutral-30 rounded-md overflow-hidden"
         v-if="!loading.inicial"
       >
+ 
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
           @search="searchTerm"
@@ -164,7 +165,9 @@ const options = ref([])
 const termoBusca = ref('')
 
 const setInitialValues = () => {
+
   options.value = categorias.value
+
 }
 
 function searchTerm(val) {

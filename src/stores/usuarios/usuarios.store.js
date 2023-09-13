@@ -164,7 +164,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     try {
       isLoading.value = true
       const formData = new FormData()
-      formData.append('username', novoEmail)
+      formData.append('email', novoEmail)
       const { data } = await api.put(
         `${URLS.usuarios}${usuarioLogado.value.usuario.id}/`,
         formData,
@@ -174,6 +174,30 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
       )
       await getUsuarioLogado()
       NotifySucess('Email alterado com sucesso')
+      return data
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao alterar dado do usuário')
+      return e
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  async function alterarUserName(novoUsername) {
+    try {
+      isLoading.value = true
+      const formData = new FormData()
+      formData.append('username', novoUsername)
+      const { data } = await api.put(
+        `${URLS.usuarios}${usuarioLogado.value.usuario.id}/`,
+        formData,
+        {
+          headers: { 'Content-type': 'multipart/form-data' },
+        }
+      )
+      await getUsuarioLogado()
+      NotifySucess('Username alterado com sucesso')
       return data
     } catch (e) {
       console.log(e)
@@ -256,5 +280,6 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     alterarSenhaUsuario,
     isLoading,
     solicitarRecuperacaoSenha,
+    alterarUserName
   }
 })
