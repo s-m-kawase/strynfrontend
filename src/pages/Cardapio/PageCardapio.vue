@@ -6,7 +6,7 @@
         class="border border-neutral-30 rounded-md overflow-hidden"
         v-if="!loading.inicial"
       >
-      {{ options }}
+ 
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
           @search="searchTerm"
