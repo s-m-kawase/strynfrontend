@@ -55,6 +55,7 @@
     ref="modal"
     :position="position"
     v-model="modalProdutoCreateIsOpen"
+    @submit-new-item="handleSubmitNewItem"
   />
 
   <ModalProdutoEdit
@@ -167,6 +168,14 @@ const termoBusca = ref('')
 const setInitialValues = () => {
 
   options.value = categorias.value
+
+}
+
+async function handleSubmitNewItem() {
+  await getProdutos()
+  await getGrupoComplementos()
+  await getCategorias(ultimoCardapio.value.id)
+  console.log(ultimoCardapio.value.id)
 
 }
 

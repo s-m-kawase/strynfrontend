@@ -288,10 +288,11 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
       const { data } = await api.post(URLS.itens_cardapio, formData, {
         headers: { 'Content-type': 'multipart/form-data' },
       })
+
+      console.log(data)
       produtos.value.unshift(data)
       handleCategoria(categoriaAtual)
       modal.value.dialogRef.hide()
-
       NotifySucess('Produto cadastrado com sucesso.')
       return data
     } catch (e) {
