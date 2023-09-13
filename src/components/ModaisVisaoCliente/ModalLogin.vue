@@ -59,12 +59,11 @@
           </OInput>
           <div class="flex flex-col items-center">
             <span
-          
               class="text-paragraph-8 mt-0 hover:underline text-primary-pure"
               @click="handleTypeLogin('recoveryPassword')"
             >
               Esqueceu sua senha?
-          </span>
+            </span>
 
             <p class="text-paragraph-6 mt-16 text-neutral-75">
               Não tem uma conta?
@@ -270,8 +269,7 @@ import gsap from 'gsap/dist/gsap'
 import { Cookies } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { useSacolaStore } from 'stores/sacola/sacola.store'
-import {useTelaLoginStore} from 'src/stores/tela_login.store'
-
+import { useTelaLoginStore } from 'src/stores/tela_login.store'
 
 const form = ref(null)
 const type = ref('password')
@@ -290,9 +288,9 @@ const { sacola } = storeToRefs(useSacolaStore())
 const { novoCliente, errorsObj, isLoading, usuarioLogado } = storeToRefs(
   useUsuarioStore()
 )
-const {setTypeScreen} = useTelaLoginStore()
+const { setTypeScreen } = useTelaLoginStore()
 
-const {typeScreen} = storeToRefs(useTelaLoginStore())
+const { typeScreen } = storeToRefs(useTelaLoginStore())
 
 const emits = defineEmits(['handleTypeLogin'])
 const props = defineProps({
@@ -308,8 +306,6 @@ const props = defineProps({
 const handleTypeLogin = (type) => {
   setTypeScreen(type)
 }
-
-
 
 const tituloModal = computed(() => {
   if (typeScreen.value === 'login') return 'Entrar'
@@ -343,7 +339,6 @@ const animationForm = () => {
     x: 0,
     ease: 'power1.out',
   })
-
 }
 const data = ref({
   login: dev ? 'admin@novadata.com' : '',
