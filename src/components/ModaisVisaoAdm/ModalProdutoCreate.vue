@@ -35,7 +35,7 @@
 </template>
 
 <script setup>
-import { ref} from 'vue'
+import { ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
@@ -46,10 +46,9 @@ import ModalProdutoCreateInputs from './ModalProdutoCreateInputs.vue'
 import { useCategoriasStore } from 'stores/categorias/categorias.store'
 import { NotifyError } from 'boot/Notify'
 
-
 const { inputModels, gruposComplementos } = storeToRefs(useCardapioStore())
 const { setNovoProduto, clearInputModels } = useCardapioStore()
-const {handleCategoria} = useCategoriasStore();
+const { handleCategoria } = useCategoriasStore()
 const tab = ref('detalhes')
 
 const modal = ref(null)
@@ -58,13 +57,24 @@ defineProps({
   position: String,
 })
 
-function submitNewItem() {
-  
-  try{
+const emits = defineEmits(['submit-new-item'])
+
+async function submitNewItem() {
+  try {
+    // console.log(inputModels.value)
     handleCategoria(inputModels.value.categoria)
-    setNovoProduto(inputModels.value, inputModels.value.categoria, modal)
-  }
-  catch(err){
+
+    const dados = await setNovoProduto(
+      inputModels.value,
+      inputModels.value.categoria,
+      modal
+    )
+    // emitir evento
+    console.log(dados)
+    if (dados.categoria[0]) {
+      emits('submit-new-item', dados.categoria[0])
+    }
+  } catch (err) {
     NotifyError(err.message)
   }
 }

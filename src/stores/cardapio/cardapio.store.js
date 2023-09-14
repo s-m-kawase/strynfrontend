@@ -13,7 +13,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   const { handleCategoria } = useCategoriasStore()
 
   const loading = ref({
-    inicial:false,
+    inicial: false,
   })
 
   const isLoading = ref(false)
@@ -63,6 +63,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
    * @summary Computed que retorna o ultimo cardapio
    */
   const ultimoCardapio = computed(() => {
+
     const cardapioIds = cardapios.value.map((cardapio) => cardapio.id)
     const ultimoCardapioId = Math.max(...cardapioIds)
     const ultimoCardapio = cardapios.value.find(
@@ -139,7 +140,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
         method: 'GET',
       })
       await setProdutos(data.results, id)
-      initialResult.value = data.results
+      initialResult.value = await data.results
       return data
     } catch (err) {
       return err
@@ -271,32 +272,46 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   }
 
   async function setNovoProduto(obj, categoriaAtual, modal) {
-
     const formData = new FormData()
     formData.append('categoria', obj.categoria.id)
-    obj.grupo_complemento &&
+    if (obj.grupo_complemento) {
       formData.append(
         'grupo_complemento',
         obj.grupo_complemento.map((item) => item.id)
       )
+    }
     formData.append('nome', obj.nome)
     formData.append('descricao', obj.descricao)
-    formData.append('preco', obj.preco.replace(',', '.'))
-    if (obj.foto) formData.append('foto', obj.foto)
+
+    const preco = obj.preco.replace(/\./g, '').replace(',', '.')
+
+    if (isNaN(preco)) {
+      NotifyError('Preço inválido. Certifique-se de que seja um número válido.')
+      return
+    }
+
+    formData.append('preco', preco)
+
+    if (obj.foto) {
+      formData.append('foto', obj.foto)
+    }
+
     formData.append('tamanho_fome', obj.tamanho_fome)
+
     try {
       const { data } = await api.post(URLS.itens_cardapio, formData, {
         headers: { 'Content-type': 'multipart/form-data' },
       })
+
+      console.log(data)
       produtos.value.unshift(data)
       handleCategoria(categoriaAtual)
       modal.value.dialogRef.hide()
-
       NotifySucess('Produto cadastrado com sucesso.')
       return data
     } catch (e) {
       NotifyError('Erro ao cadastrar produto, tente novamente.')
-      return data
+      return null // Retorne null ou algum valor padrão em caso de erro
     }
   }
 
@@ -467,7 +482,6 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     } catch (err) {
       console.log(err)
       NotifyError('Erro ao remover item, tente novamente.')
-
     }
   }
 

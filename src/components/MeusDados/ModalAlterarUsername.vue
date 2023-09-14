@@ -70,7 +70,6 @@ const loading = ref(false)
 watch(
   () => usuarioLogado.value.usuario?.username,
   (v) => {
-    console.log(v)
     if (!v) return
     username.value = v
   },
