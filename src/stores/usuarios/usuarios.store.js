@@ -28,11 +28,10 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   })
   const isLoading = ref(false)
   const authStore = useAuthStore()
-  
 
   const errorsObj = ref()
 
-  function limparCamposRegistro(){
+  function limparCamposRegistro() {
     novoCliente.value = {
       nome_cliente: '',
       cpf: '',
@@ -80,7 +79,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
-  async function createUser() {  
+  async function createUser() {
     try {
       isLoading.value = true
       const response = await api.post(URLS.clientes, {
@@ -93,7 +92,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
         hash: Cookies.get('cliente_nao_identificado'),
       })
 
-      if(!response.data.success){
+      if (!response.data.success) {
         errorsObj.value = response.data.error
         NotifyError('Não foi possível se cadastrar. Verifique os campos')
         return
@@ -111,7 +110,6 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   }
 
   async function solicitarRecuperacaoSenha(email) {
-
     try {
       isLoading.value = true
       const response = await api.post(`v1/users/reset_password/`, {
@@ -253,6 +251,28 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     }
   }
 
+  async function redefinirSenhaUsuario(uid, token, newPassword, reNewPassword) {
+    try {
+      const response = await api.post(
+        `v1/users/reset_password_confirm/`,
+        {
+          uid,
+          token,
+          new_password: newPassword,
+          re_new_password: reNewPassword,
+        }
+
+      )
+      return response
+    } catch (e) {
+      console.log(e)
+      NotifyError('Erro ao redefinir senha do usuário', e)
+      return e
+    } finally {
+      isLoading.value = false
+    }
+  }
+
   function setUsuarioLogado(value) {
     usuarioLogado.value = value
   }
@@ -280,6 +300,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     alterarSenhaUsuario,
     isLoading,
     solicitarRecuperacaoSenha,
-    alterarUserName
+    alterarUserName,
+    redefinirSenhaUsuario
   }
 })
