@@ -214,13 +214,26 @@ const routes = [
     path: '/login/:cardapio?/:restaurante?',
     name: 'login',
     component: PageLogin,
-    meta: { transition: 'slide-right', public: true },
+    meta: { transition: 'slide-right', public: true, typeScreen: 'login' },
     props: (route) => {
       return {
         cardapio: Number(route.params.cardapio),
         restaurante: Number(route.params.restaurante),
       }
     },
+  },
+
+  {
+    path: '/login/password/reset/confirm/:uid/:token/:cardapio?/:restaurante?',
+    name: 'password-reset-confirm',
+    component: PageLogin, // Replace with the actual component for password reset confirmation
+    meta: { transition: 'slide-right', public: true, typeScreen: 'newPassword' },
+    props: (route) => {
+      return {
+        cardapio: Number(route.params.cardapio),
+        restaurante: Number(route.params.restaurante),
+      }
+    }
   },
 
 
