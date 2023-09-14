@@ -236,6 +236,7 @@
             >Recuperar senha</OButton
           >
         </q-form>
+
         <div
           v-else-if="typeScreen === 'emailSent'"
           class="flex flex-col h-full mt-24 flex-nowrap"
@@ -251,6 +252,64 @@
             </p>
           </div>
         </div>
+        <q-form
+          v-else-if="typeScreen === 'newPassword'"
+          ref="form"
+          class="form-login flex flex-col h-full mt-24 mb-24"
+          @submit="onSubmitNewPassword"
+        >
+          <OInput
+            v-model="novaSenha"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            size="lg"
+            label="Nova senha"
+            :type="type"
+            class="mt-8"
+          >
+            <template #append>
+              <OButton
+                class="!w-32 !h-32 !p-0 !min-h-0"
+                size="sm"
+                tertiary
+                icon="visibility"
+                @click="
+                  type === 'password' ? (type = 'text') : (type = 'password')
+                "
+              >
+              </OButton>
+            </template>
+          </OInput>
+
+          <OInput
+            v-model="confirmarSenha"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            size="lg"
+            label="Confirmar senha"
+            :type="type"
+            class="mt-8"
+          >
+            <template #append>
+              <OButton
+                class="!w-32 !h-32 !p-0 !min-h-0"
+                size="sm"
+                tertiary
+                icon="visibility"
+                @click="
+                  type === 'password' ? (type = 'text') : (type = 'password')
+                "
+              >
+              </OButton>
+            </template>
+          </OInput>
+          <OButton
+            :loading="isLoading"
+            size="lg"
+            type="submit"
+            primary
+            class="w-full mt-auto"
+            >Redefinir senha</OButton
+          >
+        </q-form>
       </q-page-container>
     </q-layout>
   </q-dialog>
@@ -281,9 +340,13 @@ const senha = ref(null)
 const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
+const novaSenha = ref(null)
+const confirmarSenha = ref(null)
+const { uid, token } = route.params
 
 const { getUser } = useUserStore()
-const { createUser, solicitarRecuperacaoSenha } = useUsuarioStore()
+const { createUser, solicitarRecuperacaoSenha, redefinirSenhaUsuario } =
+  useUsuarioStore()
 const { sacola } = storeToRefs(useSacolaStore())
 const { novoCliente, errorsObj, isLoading, usuarioLogado } = storeToRefs(
   useUsuarioStore()
@@ -311,6 +374,8 @@ const tituloModal = computed(() => {
   if (typeScreen.value === 'login') return 'Entrar'
   else if (typeScreen.value === 'register') return 'Cadastro'
   else if (typeScreen.value === 'recoveryPassword') return 'Redefinir senha'
+  else if (typeScreen.value === 'newPassword') return 'Nova senha'
+  else
   return ''
 })
 
@@ -359,6 +424,7 @@ watch(typeScreen, async () => {
 onMounted(() => {
   form.value?.focus()
   animationForm()
+
 })
 
 async function onSubmitLogin() {
@@ -387,6 +453,7 @@ async function onSubmitLogin() {
 }
 
 async function onSubmitRegister() {
+  load.value = true
   const usuario = await createUser()
 
   console.log(usuario)
@@ -396,15 +463,45 @@ async function onSubmitRegister() {
   }
 
   emits('handleTypeLogin', 'login')
+  load.value = false
 }
 
 async function onSubmitRecoveyPassword() {
   if (!email.value) return
+  load.value = true
   const request = await solicitarRecuperacaoSenha(email.value)
   if (request.status === 204) {
+    load.value = false
     handleTypeLogin('emailSent')
     return
   }
+
+  form.value.focus()
+}
+
+async function onSubmitNewPassword() {
+  if (!novaSenha.value || !confirmarSenha.value) return
+  load.value = true
+  const request = await redefinirSenhaUsuario(
+    uid,
+    token,
+    novaSenha.value,
+    confirmarSenha.value
+  )
+  if (request.status === 204) {
+    load.value = false
+    handleTypeLogin('login')
+    router.push({
+      name: 'login',
+      params: {
+        cardapio: route.params?.cardapio,
+        restaurante: route.params?.restaurante,
+      },
+    })
+
+    return
+  }
+  
   form.value.focus()
 }
 

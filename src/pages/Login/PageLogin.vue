@@ -55,7 +55,6 @@
             </template>
           </OInput>
           <span
-
             class="text-paragraph-3 mt-0 hover:underline text-neutral-80 dark:text-white/60"
             @click="handleTypeLogin('resetPassword')"
           >
@@ -154,8 +153,8 @@
       </q-form>
       <q-form
         ref="form"
-        v-if="typeScreen === 'confirmPassword'"
-        @submit="onSubmitConfirmPassword"
+        v-if="typeScreen === 'recoveryPassword'"
+        @submit="onSubmitReveryPassword"
         class="mx-auto my-auto form-login"
       >
         <q-card class="!p-32 w-[27.75rem] flex flex-col">
@@ -193,6 +192,75 @@
             class="w-full mt-8 !text-neutral-80"
             @click="handleTypeLogin('login')"
             >Voltar ao login</OButton
+          >
+        </q-card>
+      </q-form>
+      <q-form
+        ref="form"
+        v-if="typeScreen === 'newPassword'"
+        @submit="onSubmitNewPassword"
+        class="mx-auto my-auto form-login"
+      >
+        <q-card class="!p-32 lg:w-[27.75rem] flex flex-col xs:m-8">
+          <h3 class="text-title-2 text-primary-pure !font-medium">
+            Alterar senha
+          </h3>
+
+          <p
+            class="mt-8 text-paragraph-1 text-neutral-80 mb-32 dark:text-white/60"
+          >
+            Insira sua nova senha.
+          </p>
+          <OInput
+            v-model="novaSenha"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            size="lg"
+            label="Nova senha"
+            :type="type"
+            class="mt-8"
+          >
+            <template #append>
+              <OButton
+                class="!w-32 !h-32 !p-0 !min-h-0"
+                size="sm"
+                tertiary
+                icon="visibility"
+                @click="
+                  type === 'password' ? (type = 'text') : (type = 'password')
+                "
+              >
+              </OButton>
+            </template>
+          </OInput>
+
+          <OInput
+            v-model="confirmarSenha"
+            :rules="[(val) => !!val || 'Campo Obrigatorio']"
+            size="lg"
+            label="Confirmar senha"
+            :type="type"
+            class="mt-8"
+          >
+            <template #append>
+              <OButton
+                class="!w-32 !h-32 !p-0 !min-h-0"
+                size="sm"
+                tertiary
+                icon="visibility"
+                @click="
+                  type === 'password' ? (type = 'text') : (type = 'password')
+                "
+              >
+              </OButton>
+            </template>
+          </OInput>
+          <OButton
+            :loading="load"
+            size="lg"
+            type="submit"
+            primary
+            class="w-full mt-40"
+            >Redefinir Senha</OButton
           >
         </q-card>
       </q-form>
@@ -300,7 +368,7 @@ const route = useRoute()
 
 const { getUser } = useUserStore()
 
-const { solicitarRecuperacaoSenha } = useUsuarioStore()
+const { solicitarRecuperacaoSenha, redefinirSenhaUsuario } = useUsuarioStore()
 
 const { setTypeScreen } = useTelaLoginStore()
 
@@ -320,6 +388,9 @@ const formType = ref('login')
 const load = ref(false)
 const permanecerConectado = ref(true)
 const dev = process.env.development
+const novaSenha = ref(null)
+const confirmarSenha = ref(null)
+const { uid, token } = route.params
 
 const isDesktop = computed(() => $q.screen.gt.sm)
 
@@ -341,7 +412,6 @@ const animationForm = () => {
     y: 0,
     ease: 'power1.out',
   })
-
 }
 const data = ref({
   login: dev ? 'admin@novadata.com' : '',
@@ -361,6 +431,9 @@ watch(formType, async () => {
 onMounted(() => {
   form.value?.focus()
   animationForm()
+  if (route.meta.typeScreen === 'newPassword') {
+    handleTypeLogin(route.meta.typeScreen)
+  }
 })
 
 async function onSubmit() {
@@ -378,11 +451,40 @@ async function onSubmit() {
 
 async function onSubmitReveryPassword() {
   if (!email.value) return
+  load.value = true
   const request = await solicitarRecuperacaoSenha(email.value)
   if (request.status === 204) {
+    load.value = false
     handleTypeLogin('emailSent')
     return
   }
+  load.value = false
+  form.value.focus()
+}
+
+async function onSubmitNewPassword() {
+  load.value = true
+  if (!novaSenha.value || !confirmarSenha.value) return
+  const request = await redefinirSenhaUsuario(
+    uid,
+    token,
+    novaSenha.value,
+    confirmarSenha.value
+  )
+  if (request.status === 204) {
+    load.value = false
+    handleTypeLogin('login')
+    router.push({
+      name: 'login',
+      params: {
+        cardapio: route.params?.cardapio,
+        restaurante: route.params?.restaurante,
+      },
+    })
+
+    return
+  }
+
   form.value.focus()
 }
 
@@ -401,8 +503,6 @@ provide('ModalLogin', {
     setState: setStateModalLogin,
   },
 })
-
-
 
 setStateModalLogin({
   name: 'login',
