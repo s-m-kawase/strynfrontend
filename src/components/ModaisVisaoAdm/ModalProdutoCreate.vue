@@ -61,6 +61,7 @@ const emits = defineEmits(['submit-new-item'])
 
 async function submitNewItem() {
   try {
+    // console.log(inputModels.value)
     handleCategoria(inputModels.value.categoria)
 
     const dados = await setNovoProduto(

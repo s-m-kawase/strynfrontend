@@ -57,11 +57,13 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    *
    */
   async function getCategorias(idCardapio) {
-  
     try {
-      const { data } = await api.get(`${URLS.categoria_cardapio}?cardapio=${idCardapio}`, {
-        method: 'GET',
-      })
+      const { data } = await api.get(
+        `${URLS.categoria_cardapio}?cardapio=${idCardapio}`,
+        {
+          method: 'GET',
+        }
+      )
       await setCategorias(data.results)
       return data.value
     } catch (e) {
@@ -149,11 +151,11 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   }
 
   function handleCategoria(value) {
+  
     let id
     let categoriaData
     if (Array.isArray(value)) {
       categoriaData = value[0]
-
       setCategoriaSelecionada(categoriaData)
     } else {
       categoriaData = value
@@ -193,12 +195,10 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   async function removerCategoria(id) {
     try {
       const { data } = await api.delete(`${URLS.categoria_cardapio}${id}`)
-      NotifySucess('Categoria removida com sucesso.')
       return true
     } catch (e) {
       console.log(e)
       NotifyError('Erro ao cadastrar categoria, tente novamente.')
-
       return false
     }
   }

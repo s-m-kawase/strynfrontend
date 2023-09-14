@@ -166,16 +166,15 @@ const options = ref([])
 const termoBusca = ref('')
 
 const setInitialValues = () => {
-
   options.value = categorias.value
 
 }
 
 async function handleSubmitNewItem() {
+  await getCardapios()
   await getProdutos()
-  await getGrupoComplementos()
   await getCategorias(ultimoCardapio.value.id)
-  console.log(ultimoCardapio.value.id)
+
 
 }
 
@@ -189,11 +188,9 @@ function setStatusCategoria({ id, status }) {
 
 async function handleClickRemoveCategory(id) {
   await removerCategoria(id)
+
   await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
-  await getGrupoComplementos()
-  setInitialValues()
-  setCategoriaSelecionada()
 }
 
 async function handleClickEditCategory(id) {
@@ -201,14 +198,10 @@ async function handleClickEditCategory(id) {
 }
 
 function handleDraggableEnd(evt) {
-  console.log(evt)
-
   const data = {
     id_cardapio: 0,
     ids_categorias: [],
   }
-  console.log(draggableList.value)
-
   data.id_cardapio = ultimoCardapio.value.id
   data.ids_categorias = draggableList.value.map((i) => i.categoria.categoria)
   sendActualOrderCategory('ordem_categoria_cardapio/alterar_ordem/', data)
@@ -256,6 +249,8 @@ watch(
   }
 )
 
+
+
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
@@ -265,12 +260,15 @@ const listaCategoriasProdutos = computed(() => {
   return categoriaComProdutos.value
 })
 
+
+
 watch(
   () => listaCategoriasProdutos.value,
   (v) => {
     draggableList.value = v
   }
 )
+
 
 const dragOptions = computed(() => ({
   animation: 400,
