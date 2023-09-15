@@ -172,8 +172,9 @@ const setInitialValues = () => {
 
 async function handleSubmitNewItem() {
   await getCardapios()
-  await getProdutos()
   await getCategorias(ultimoCardapio.value.id)
+  await getProdutos()
+
 
 
 }
@@ -188,7 +189,7 @@ function setStatusCategoria({ id, status }) {
 
 async function handleClickRemoveCategory(id) {
   await removerCategoria(id)
-
+  await getCardapios()
   await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
 }
