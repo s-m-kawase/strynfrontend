@@ -7,7 +7,7 @@
       class="rounded-[3px] overflow-hidden p-24 border-b border-neutral-30"
       expand-icon-toggle
       default-opened
-      v-if="categoriaProduto.produtos.length || categoriaSelecionada?.id !== 0"
+    
     >
       <template v-slot:header>
         <q-item-section>

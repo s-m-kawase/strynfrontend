@@ -87,11 +87,17 @@ const modal = ref(null)
 
 const { novaCategoria } = useCategoriasStore()
 const { inputsCategoria } = storeToRefs(useCategoriasStore())
+import { useCardapioStore } from 'stores/cardapio/cardapio.store'
+const {getCardapios} = useCardapioStore()
+
+const emits = defineEmits(['submit-new-category'])
 
 async function handleSubmit() {
   try {
     if (!inputsCategoria.value) return
     await novaCategoria(modal)
+    await getCardapios()
+    
   } catch (err) {
     NotifyError(err.message)
   }
