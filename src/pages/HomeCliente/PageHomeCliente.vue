@@ -180,7 +180,7 @@ function refresh(done) {
   }, 1000)
 }
 async function requests() {
-  await getCategorias(props.restaurante)
+  await getCategorias(props.cardapio)
   await getCardapio(props.cardapio, props.restaurante)
   await getProdutos()
 
