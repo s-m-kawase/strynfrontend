@@ -47,6 +47,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
   }
 
   async function setCategorias(value) {
+    console.log(value)
     categorias.value = [primeiraOpcaoSelect]
     categorias.value = [...categorias.value, ...value]
     categoriaSelecionada.value = categorias.value[0]
