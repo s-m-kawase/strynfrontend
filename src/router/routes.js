@@ -17,15 +17,13 @@ import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
 import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
 import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
 import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
+import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import router from '.'
 
-
 // import { useMesaStore } from 'stores/useMesa.store'
-
-
 
 function needAllParams(arr) {
   return function (to) {
@@ -34,13 +32,12 @@ function needAllParams(arr) {
   }
 }
 async function ifSuperUser(route, from) {
-
   const usuarioStore = useUsuarioStore()
-  if (!usuarioStore.usuarioLogado?.usuario?.id) await usuarioStore.getUsuarioLogado()
+  if (!usuarioStore.usuarioLogado?.usuario?.id)
+    await usuarioStore.getUsuarioLogado()
   if (usuarioStore.usuarioLogado?.usuario.is_superuser) return true
-  else{
-
-    return { name: '404'}
+  else {
+    return { name: '404' }
   }
 }
 
@@ -80,6 +77,18 @@ const routes = [
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Pedidos', name: 'pedidos' },
+          ],
+          isAdmin: true,
+        },
+      },
+      {
+        name: 'cupons',
+        path: '/cupons',
+        component: PageCupom,
+        meta: {
+          breadcrumbs: [
+            { label: 'Home', name: 'admin' },
+            { label: 'Cupons', name: 'cupons' },
           ],
           isAdmin: true,
         },
@@ -136,9 +145,7 @@ const routes = [
         name: 'cardapio-cliente',
         path: 'cardapio',
         component: PageHomeCliente,
-        beforeEnter: [
-          needAllParams(['cardapio', 'restaurante']),
-        ],
+        beforeEnter: [needAllParams(['cardapio', 'restaurante'])],
 
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'cardapio-cliente' }],
@@ -152,7 +159,6 @@ const routes = [
           }
         },
       },
-
 
       {
         path: 'pedidos/:tab?',
@@ -196,7 +202,6 @@ const routes = [
           },
         ],
       },
-
     ],
   },
 
@@ -227,15 +232,18 @@ const routes = [
     path: '/login/password/reset/confirm/:uid/:token/:cardapio?/:restaurante?',
     name: 'password-reset-confirm',
     component: PageLogin, // Replace with the actual component for password reset confirmation
-    meta: { transition: 'slide-right', public: true, typeScreen: 'newPassword' },
+    meta: {
+      transition: 'slide-right',
+      public: true,
+      typeScreen: 'newPassword',
+    },
     props: (route) => {
       return {
         cardapio: Number(route.params.cardapio),
         restaurante: Number(route.params.restaurante),
       }
-    }
+    },
   },
-
 
   {
     path: '/design-system',

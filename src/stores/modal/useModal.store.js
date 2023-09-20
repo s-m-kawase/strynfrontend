@@ -15,8 +15,9 @@ export const useModalStore = defineStore('modalStore', () => {
   const modalFinancaViewIsOpen = ref(false)
   const modalGrupoComplementoIsOpen = ref(false)
   const modalTempoPedidoIsOpen = ref(false)
+  const modalCupomCreateIsOpen = ref(false)
   const position = ref('right')
-  const situationModal = ref('')
+
 
   const { getItemProduto, itemProduto } = useCardapioStore()
 
@@ -60,6 +61,10 @@ export const useModalStore = defineStore('modalStore', () => {
     modalFinancaViewIsOpen.value = true
   }
 
+  const openCupomCreateModal = () => {
+    modalCupomCreateIsOpen.value = true
+  }
+
   return {
     position,
     modalProdutoCreateIsOpen,
@@ -80,5 +85,7 @@ export const useModalStore = defineStore('modalStore', () => {
     openGrupoModalComplemento,
     openTempoPedidoModal,
     modalTempoPedidoIsOpen,
+    modalCupomCreateIsOpen,
+    openCupomCreateModal
   }
 })
