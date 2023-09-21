@@ -16,6 +16,7 @@ export const useModalStore = defineStore('modalStore', () => {
   const modalGrupoComplementoIsOpen = ref(false)
   const modalTempoPedidoIsOpen = ref(false)
   const modalCupomCreateIsOpen = ref(false)
+  const modalCupomEditIsOpen = ref(false)
   const position = ref('right')
 
 
@@ -65,6 +66,10 @@ export const useModalStore = defineStore('modalStore', () => {
     modalCupomCreateIsOpen.value = true
   }
 
+  const openCupomEditModal = () => {
+    modalCupomEditIsOpen.value = true
+  }
+
   return {
     position,
     modalProdutoCreateIsOpen,
@@ -86,6 +91,8 @@ export const useModalStore = defineStore('modalStore', () => {
     openTempoPedidoModal,
     modalTempoPedidoIsOpen,
     modalCupomCreateIsOpen,
-    openCupomCreateModal
+    openCupomCreateModal,
+    modalCupomEditIsOpen,
+    openCupomEditModal,
   }
 })

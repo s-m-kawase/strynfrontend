@@ -33,7 +33,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
   const salvarCupom = async (cupom, idRestaurante) => {
     try {
       isLoading.value = true
-      const { data } = await api.patch(`${URLS.restaurante}${idRestaurante}/`, {
+      const { data } = await api.patch(`${URLS.cupom}/`, {
         nome: cupom.nome,
         desconto: cupom.desconto,
         validade: cupom.validade,
