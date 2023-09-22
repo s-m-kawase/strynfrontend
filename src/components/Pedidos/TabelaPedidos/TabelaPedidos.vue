@@ -108,7 +108,7 @@ import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
 
-const { optionsStatusPedido, dataInicial, dataFinal, isLoading } = storeToRefs(
+const {  dataInicial, dataFinal, isLoading } = storeToRefs(
   usePedidosStore()
 )
 
@@ -142,7 +142,7 @@ const pagination = ref({
   descending: false,
   page: 1,
   rowsPerPage: 3,
-  // rowsNumber: xx if getting data from a server
+
 })
 
 const pagesNumber = computed(() =>
