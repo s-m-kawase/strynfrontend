@@ -79,12 +79,12 @@
                 class="flex items-center justify-between border-dashed border-b border-neutral-50 py-6"
               >
                 <p class="text-paragraph-5 text-neutral-75">
-                  +{{ currentOrder.total_taxa_servico_no_pedido.porcentagem }}% -
+                  +{{ currentOrder?.total_taxa_servico_no_pedido?.porcentagem }}% -
                   Taxa de atendimento
                 </p>
                 <span class="block text-paragraph-5 text-neutral-75">{{
                   FMoney(
-                    currentOrder.total_taxa_servico_no_pedido.taxa_de_servico
+                    currentOrder?.total_taxa_servico_no_pedido?.taxa_de_servico
                   )
                 }}</span>
               </li>
@@ -93,7 +93,7 @@
               >
                 <p class="text-paragraph-2 text-neutral-100">Total</p>
                 <span class="block text-paragraph-2 text-neutral-75">{{
-                  GLOBAL.FMoney(currentOrder.total)
+                  GLOBAL.FMoney(currentOrder?.total)
                 }}</span>
               </li>
             </ul>

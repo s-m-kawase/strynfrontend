@@ -32,6 +32,7 @@ const api = axios.create({
     pagamentos: 'pagamento/',
     usuarios: 'usuario/',
     
+    
   },
 })
 

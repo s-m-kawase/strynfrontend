@@ -43,6 +43,13 @@ const menuList = [
     show: true,
   },
   {
+    title: 'Cupons',
+    nivel: 0,
+    icon: 'svguse:/icons.svg#icon-sale',
+    name: 'cupons',
+    show: true,
+  },
+  {
     title: 'Visão Cliente',
     nivel: 0,
     icon: 'svguse:/icons.svg#icon-mobile',
