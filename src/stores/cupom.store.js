@@ -6,50 +6,124 @@ import { NotifyError } from 'boot/Notify'
 const { URLS } = api.defaults
 
 export const useCupomStore = defineStore('cupomStore', () => {
-  const isLoading = ref(false)
+  const loading = ref({
+    inicial: false,
+    cupons: false,
+  })
   const inputsCupom = ref({
     nome: '',
-    desconto: '',
-    validade: '',
+    descricao: '',
+    porcentagem: '',
+    cod_cupom: '',
+    validado_ate: '',
   })
 
-  const salvarTempoPedido = async (tempoPedido, idRestaurante) => {
+  const cupons = ref(null)
+
+  const cupomEdit = ref(null)
+
+  const setCupons = (cuponsArr) => {
+    cupons.value = cuponsArr
+  }
+  
+  const setCupomEdit = (cupom) => {
+    cupomEdit.value = cupom
+  }
+
+
+
+  const getCupons = async (idRestaurante) => {
     try {
-      isLoading.value = true
-      const { data } = await api.patch(`${URLS.restaurante}${idRestaurante}/`, {
-        tempo_ideal: tempoPedido.tempo_ideal,
-        tempo_medio: tempoPedido.tempo_medio,
-        tempo_limite: tempoPedido.tempo_limite,
-      })
+      const { data } = await api.get(
+        `${URLS.cupom}?restaurante=${idRestaurante}`
+      )
+      setCupons(data.results)
       return data
     } catch (err) {
-      NotifyError('Erro ao salvar tempo de pedido', err)
+      NotifyError('Erro ao buscar cupons', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
+    }
+  }
+
+  const getCupom = async (idCupom) => {
+    try {
+      const { data } = await api.get(`${URLS.cupom}${idCupom}/`)
+      setCupomEdit(data)
+      return data
+    } catch (err) {
+      NotifyError('Erro ao buscar cupom', err)
+      console.log(err)
     }
   }
 
   const salvarCupom = async (cupom, idRestaurante) => {
     try {
-      isLoading.value = true
-      const { data } = await api.patch(`${URLS.cupom}/`, {
+      const { data } = await api.post(`${URLS.cupom}`, {
         nome: cupom.nome,
-        desconto: cupom.desconto,
-        validade: cupom.validade,
+        descricao: cupom.descricao,
+        porcentagem: cupom.porcentagem.replaceAll(',', '.'),
+        cod_cupom: cupom.cod_cupom,
+        validado_ate: cupom.validado_ate,
+        restaurante: idRestaurante,
       })
+
       return data
     } catch (err) {
       NotifyError('Erro ao salvar cupom', err)
       console.log(err)
-    } finally {
-      isLoading.value = false
+    }
+  }
+
+  const editCupom = async (cupom, idCupom) => {
+    try {
+      const { data } = await api.put(`${URLS.cupom}${idCupom}/`, {
+        nome: cupom.nome,
+        descricao: cupom.descricao,
+        porcentagem: cupom.porcentagem.replaceAll(',', '.'),
+        cod_cupom: cupom.cod_cupom,
+        validado_ate: cupom.validado_ate,
+      })
+
+      return data
+    } catch (err) {
+      NotifyError('Erro ao editar cupom', err)
+      console.log(err)
+    }
+
+
+  }
+
+  const deleteCupom = async (idCupom) => {
+    try{
+      const { data } = await api.delete(`${URLS.cupom}${idCupom}/`)
+      return data
+
+    }catch(err){
+      NotifyError('Erro ao deletar cupom', err)
+      console.log(err)
+    }
+  }
+
+  const clearInputsCupom = () => {
+    inputsCupom.value = {
+      nome: '',
+      descricao: '',
+      porcentagem: '',
+      cod_cupom: '',
+      validado_ate: '',
     }
   }
 
   return {
     inputsCupom,
     salvarCupom,
-    isLoading,
+    loading,
+    cupons,
+    getCupons,
+    getCupom,
+    cupomEdit,
+    deleteCupom,
+    editCupom,
+    clearInputsCupom
   }
 })

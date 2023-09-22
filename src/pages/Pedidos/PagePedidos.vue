@@ -1,10 +1,15 @@
 <template>
-  <div
-    class="pedidos-page-container pt-48"
-  >
+  <div class="pedidos-page-container pt-48">
     <div class="main-container">
-      <div class="border border-neutral-30 rounded-md overflow-hidden" v-if="!loading.inicial">
-        <the-header-pedidos @exportar="exportTable" @buscar-pedidos="handleClickBuscarPedidos" @limpar-filtros="handleClickLimparFiltroPedidos" />
+      <div
+        class="border border-neutral-30 rounded-md overflow-hidden"
+        v-if="!loading.inicial"
+      >
+        <the-header-pedidos
+          @exportar="exportTable"
+          @buscar-pedidos="handleClickBuscarPedidos"
+          @limpar-filtros="handleClickLimparFiltroPedidos"
+        />
         <div class="bg-white border-t border-neutral-30 py-28 pb-24 px-24">
           <TabelaPedidos
             :rows="pedidos"
@@ -20,7 +25,7 @@
     ref="modal"
     :position="position"
     v-model="modalPedidoViewIsOpen"
-  :id="idAtivo"
+    :id="idAtivo"
   />
   <!-- <router-link to="/"></router-link> -->
 </template>
@@ -46,7 +51,7 @@ const { loading, pedidos } = storeToRefs(usePedidosStore())
 
 const { restaurante } = storeToRefs(useRestauranteStore())
 
-const {getRestaurante} = useRestauranteStore()
+const { getRestaurante } = useRestauranteStore()
 
 const idAtivo = ref(null)
 
@@ -74,9 +79,7 @@ const columns = [
     label: 'Status',
     align: 'left',
     sortable: true,
-    field: 'status_pedido'
-    
-    
+    field: 'status_pedido',
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
@@ -89,7 +92,7 @@ const columns = [
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
     name: 'valor_itens',
     label: 'Valor dos itens',
-    field: 'subtotal' ,
+    field: 'subtotal',
     align: 'left',
   },
   {
@@ -119,25 +122,23 @@ const handleClickLimparFiltroPedidos = async () => {
 
 function wrapCsvValue(val, formatFn, row) {
   let formatted = formatFn !== void 0 ? formatFn(val, row) : val
-  formatted = formatted === void 0 || formatted === null ? '' : String(formatted)
+  formatted =
+    formatted === void 0 || formatted === null ? '' : String(formatted)
   formatted = formatted.split('"').join('""')
   return `"${formatted}"`
 }
 const exportTable = () => {
   const content = [columns.map((col) => wrapCsvValue(col.label))]
     .concat(
-      pedidos.value.map((row) =>{
+      pedidos.value.map((row) => {
         return columns
           .map((col) => {
-
-            if(col.field === 'acoes') return ''
+            if (col.field === 'acoes') return ''
             const val = row[col.field]
             return wrapCsvValue(val, col.format, row)
           })
           .join(',')
-      }
-
-      )
+      })
     )
     .join('\r\n')
 
@@ -151,8 +152,6 @@ const exportTable = () => {
     })
   }
 }
-
-
 
 provide('openPedidoViewModal', openPedidoViewModal)
 

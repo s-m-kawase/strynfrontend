@@ -22,7 +22,7 @@
           <q-scroll-area style="height: 100%">
             <div class="grid grid-cols-12 gap-16 mt-32">
               <o-input
-                class="w-full  col-span-6"
+                class="w-full col-span-4"
                 label="Nome"
                 size="lg"
                 type="text"
@@ -31,26 +31,44 @@
                 v-model="inputsCupom.nome"
               />
               <o-input
-                class="w-full col-span-3"
-                label="Desconto"
+                class="w-full col-span-4"
+                label="Cód. Cupom"
                 size="lg"
-                mask="###%"
                 type="text"
+                name="cod_cupom"
+                :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
+                v-model="inputsCupom.cod_cupom"
+              />
+
+              <o-input
+                class="w-full col-span-4"
+                label="Desconto (em %)"
+                size="lg"
+                type="type"
                 name="desconto"
                 :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
-                v-model="inputsCupom.desconto"
+                v-model="inputsCupom.porcentagem"
               />
               <o-input
-                class="w-full col-span-3"
-                label="Validade"
+                class="w-full col-span-6"
+                label="Descrição"
                 size="lg"
-                type="date"
-                mask="##/##/####"
-                name="validade"
+                type="text"
+                name="descricao"
                 :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
-                v-model="inputsCupom.validade"
+                v-model="inputsCupom.descricao"
               />
-   
+
+              <OInputDateTime
+                :data="inputsCupom.validado_ate"
+                size="lg"
+                label="Validade"
+                class="w-full col-span-6"
+                :input-props="{
+                  rules: [(val) => !!val || 'Campo Obrigatorio'],
+                }"
+                @update:date="(v) => (inputsCupom.validado_ate = v)"
+              />
             </div>
           </q-scroll-area>
         </div>
@@ -58,7 +76,9 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton size="lg" type="submit" primary :loading="isLoading">Cadastrar Cupom</OButton>
+          <OButton size="lg" type="submit" primary :loading="isLoading"
+            >Cadastrar Cupom</OButton
+          >
         </q-card-actions>
       </q-form>
     </o-card>
@@ -76,37 +96,28 @@ import ORadio from 'src/components/Radio/ORadio.vue'
 import { NotifyError } from 'boot/Notify'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useCupomStore } from 'stores/cupom.store.js'
-
+import OInputDateTime from 'src/components/Input/OInputDateTime.vue'
 
 const modal = ref(null)
 
 const { inputsCupom, isLoading } = storeToRefs(useCupomStore())
-const {salvarCupom} = useCupomStore()
-const { restaurante} = storeToRefs(useRestauranteStore())
-
+const { salvarCupom, getCupons, clearInputsCupom } = useCupomStore()
+const { restaurante } = storeToRefs(useRestauranteStore())
 
 async function handleSubmit() {
   try {
     if (!inputsCupom.value) return
-    await salvarCupom(inputsCupom.value, restaurante.value?.id)
-    await modal.value.dialogRef.hide()
+    const save = await salvarCupom(inputsCupom.value, restaurante.value?.id)
+    if (!save) {
+      throw new Error('Erro ao salvar cupom')
+    }
+    await getCupons(restaurante.value?.id)
+    modal.value.dialogRef.hide()
+    clearInputsCupom()
   } catch (err) {
-    NotifyError(err.message)
+    NotifyError('Erro ao salvar cupom', err)
   }
 }
-
-// watch(
-//  () => restaurante.value,
-//  (v) => {
-//   inputsTempoPedido.value = {
-//     tempo_ideal: v?.tempo_ideal,
-//     tempo_medio: v?.tempo_medio,
-//     tempo_limite: v?.tempo_limite
-//   }
-//  },
-//   { immediate: true }
-
-// )
 </script>
 
 <style lang="sass" scoped>

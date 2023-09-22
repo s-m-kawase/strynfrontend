@@ -1,5 +1,5 @@
 import gsap from 'gsap/dist/gsap'
-import { Notify } from 'quasar'
+import { Notify, date } from 'quasar'
 export default {
   URLSearch: new URLSearchParams(window.location.search),
   BASE: new URL(window.location.origin),
@@ -121,6 +121,37 @@ export default {
     })
       .format(value)
       .replace(',00', '')
+  },
+
+  FData(value, format = 'DD/MM/YYYY') {
+    if (date.isValid(value)) {
+      const dataFormatted = value.length > 10 ? value : value.replace('-', '/')
+      const data = date.formatDate(dataFormatted, format, {
+        days: [
+          'Domingo',
+          'Segunda',
+          'Terça',
+          'Quarta',
+          'Quinta',
+          'Sexta',
+          'Sábado',
+        ],
+      })
+      return data
+    } else {
+      return '-'
+    }
+  },
+
+  FDataAndTime(value) {
+    if (date.isValid(value)) {
+      const dataFormatted = value.length > 10 ? value : value.replace('-', '/')
+      const data = date.formatDate(dataFormatted, 'DD MMMM')
+      const time = date.formatDate(dataFormatted, 'HH[h] mm[m]')
+      return `${data} às ${time}`
+    } else {
+      return '-'
+    }
   },
 
   printErrors(errors) {
