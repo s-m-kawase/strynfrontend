@@ -15,13 +15,14 @@
         </p>
       </div>
 
-      <div class="flex justify-between items-center mt-6">
+      <div class="flex justify-between items-center mt-6" v-if="taxa_atendimento">
         <p class="text-neutral-75 text-paragraph-3">
-          +{{ total_taxa_servico_no_pedido?.porcentagem }}% - Taxa de atendimento
+          + Gorjeta Garçom
         </p>
         <p class="text-neutral-100 text-title-9 ml-2">
           <span class="text-neutral-75 text-paragraph-4">R$</span>
-          {{ FMoney(total_taxa_servico_no_pedido?.taxa_de_servico) }}
+          {{ taxa_atendimento }}
+
         </p>
       </div>
       <div class="flex justify-between items-center mt-6" v-if="cupom">
@@ -52,9 +53,7 @@ import { ref, computed } from 'vue'
 const { FMoney } = GLOBAL
 
 const props = defineProps({
-  total_taxa_servico_no_pedido: {
-    type: Object,
-  },
+
 
   subtotal: {
     type: Number,
@@ -66,6 +65,9 @@ const props = defineProps({
 
   total: {
     type: Number,
+  },
+  taxa_atendimento: {
+    type: [Number, String],
   },
 })
 

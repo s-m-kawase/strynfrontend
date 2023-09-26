@@ -22,10 +22,11 @@
           class="w-full"
           :loading="loading"
           :disabled="cupomObj?.cupom_valido"
+          @click="$emit('validar-cupom', sacola.id, cupom)"
         >
           <span
             class="text-paragraph-3 !font-normal"
-            @click="$emit('validar-cupom', sacola.id, cupom)"
+          
           >
             Validar</span
           >
