@@ -57,7 +57,7 @@
       <CardResumoValores
         class="mt-6"
         :subtotal="pedidoAtual.subtotal"
-        :total_taxa_servico_no_pedido="pedidoAtual.total_taxa_servico_no_pedido"
+        :taxa_atendimento="pedidoAtual?.taxa_de_atendimento"
         :cupom="pedidoAtual.cupom"
         :total="pedidoAtual.total"
       />

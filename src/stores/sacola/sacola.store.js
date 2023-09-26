@@ -332,12 +332,32 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         {
           numero_mesa: numeroMesa,
           nome_cliente: nomeCliente,
-          email_cliente: emailCliente
+          email_cliente: emailCliente,
+
         }
       )
     }
     catch(err){
       NotifyError('Erro ao alterar mesa.', err)
+      console.log(err)
+    }
+  }
+
+
+  async function adicionarTaxaAtendimento(idPedido, gorjeta, hashCliente){
+    console.log(idPedido, gorjeta, hashCliente, 'adicionarTaxaAtendimento')
+    try{
+      await api.patch(
+        `${URLS.pedidos}${idPedido}/?hash_pedido=${hashCliente}`,
+        {
+          pedido_id: idPedido.value,
+          taxa_de_atendimento: gorjeta,
+        }
+      )
+      await getPedidoAtual(idPedido)
+    }
+    catch(err){
+      NotifyError('Erro ao adicionar taxa de atendimento.', err)
       console.log(err)
     }
   }
@@ -355,6 +375,7 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
     validarCupom,
     removerCupomDoPedido,
     cupomObj,
-    alterarDadosPedido
+    alterarDadosPedido,
+    adicionarTaxaAtendimento
   }
 })

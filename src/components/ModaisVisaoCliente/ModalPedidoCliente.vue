@@ -61,9 +61,7 @@
         <CardResumoValores
           class="mt-6"
           :subtotal="singlePedidoCliente?.subtotal"
-          :total_taxa_servico_no_pedido="
-            singlePedidoCliente?.total_taxa_servico_no_pedido
-          "
+          :taxa_atendimento="singlePedidoCliente?.taxa_de_atendimento"
           :cupom="singlePedidoCliente?.cupom"
           :total="singlePedidoCliente?.total"
         />

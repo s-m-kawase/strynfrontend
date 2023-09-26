@@ -195,6 +195,11 @@ export default {
   const minutosTotais = horas * 60 + minutos
 
   return minutosTotais
-}
+},
+
+currencyIntlNotPrefix: (v) => {
+  const value = v
+  return new Intl.NumberFormat('pt', { style: 'currency', currency: 'BRL' }).format(v).replace('R$', '');
+},
 }
 
