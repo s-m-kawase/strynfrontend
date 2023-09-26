@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from 'src/boot/axios'
 import { ref } from 'vue'
-import { NotifyError } from 'boot/Notify'
+import { NotifyError, NotifySucess } from 'boot/Notify'
 
 const { URLS } = api.defaults
 
@@ -17,6 +17,15 @@ export const useCupomStore = defineStore('cupomStore', () => {
     cod_cupom: '',
     validado_ate: '',
   })
+  const inputsCupomEdit = ref({
+    nome: '',
+    descricao: '',
+    porcentagem: '',
+    cod_cupom: '',
+    validado_ate: '',
+  })
+
+  const errorsObj = ref(null)
 
   const cupons = ref(null)
 
@@ -25,12 +34,10 @@ export const useCupomStore = defineStore('cupomStore', () => {
   const setCupons = (cuponsArr) => {
     cupons.value = cuponsArr
   }
-  
+
   const setCupomEdit = (cupom) => {
     cupomEdit.value = cupom
   }
-
-
 
   const getCupons = async (idRestaurante) => {
     try {
@@ -58,7 +65,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
 
   const salvarCupom = async (cupom, idRestaurante) => {
     try {
-      const { data } = await api.post(`${URLS.cupom}`, {
+      const response = await api.post(`${URLS.cupom}`, {
         nome: cupom.nome,
         descricao: cupom.descricao,
         porcentagem: cupom.porcentagem.replaceAll(',', '.'),
@@ -67,7 +74,14 @@ export const useCupomStore = defineStore('cupomStore', () => {
         restaurante: idRestaurante,
       })
 
-      return data
+      if (!response.data.success) {
+        NotifyError(`Erro ao salvar: ${response.data.error}`)
+        return response.data
+      }
+
+      NotifySucess('Cupom salvo com sucesso!')
+
+      return response
     } catch (err) {
       NotifyError('Erro ao salvar cupom', err)
       console.log(err)
@@ -76,29 +90,25 @@ export const useCupomStore = defineStore('cupomStore', () => {
 
   const editCupom = async (cupom, idCupom) => {
     try {
-      const { data } = await api.put(`${URLS.cupom}${idCupom}/`, {
-        nome: cupom.nome,
-        descricao: cupom.descricao,
-        porcentagem: cupom.porcentagem.replaceAll(',', '.'),
-        cod_cupom: cupom.cod_cupom,
-        validado_ate: cupom.validado_ate,
-      })
+      const response = await api.patch(`${URLS.cupom}${idCupom}/`, cupom)
+      if (!response.data.success) {
+        NotifyError(`Erro ao salvar: ${response.data.error}`)
+        return response.data
+      }
 
-      return data
+      NotifySucess('Cupom editado com sucesso!')
+      return response
     } catch (err) {
       NotifyError('Erro ao editar cupom', err)
       console.log(err)
     }
-
-
   }
 
   const deleteCupom = async (idCupom) => {
-    try{
+    try {
       const { data } = await api.delete(`${URLS.cupom}${idCupom}/`)
       return data
-
-    }catch(err){
+    } catch (err) {
       NotifyError('Erro ao deletar cupom', err)
       console.log(err)
     }
@@ -124,6 +134,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
     cupomEdit,
     deleteCupom,
     editCupom,
-    clearInputsCupom
+    clearInputsCupom,
+    inputsCupomEdit,
   }
 })

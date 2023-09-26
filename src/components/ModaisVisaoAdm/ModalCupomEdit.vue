@@ -59,6 +59,8 @@
                 v-model="inputsCupom.descricao"
               />
 
+
+
               <OInputDateTime
                 :data="inputsCupom.validado_ate"
                 size="lg"
@@ -99,32 +101,42 @@ import { useCupomStore } from 'stores/cupom.store.js'
 
 const modal = ref(null)
 
-const { inputsCupom, isLoading, cupomEdit } = storeToRefs(useCupomStore())
+const { inputsCupom, inputsCupomEdit, isLoading, cupomEdit } = storeToRefs(
+  useCupomStore()
+)
 const { editCupom, getCupons, clearInputsCupom } = useCupomStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 
+
+
 async function handleSubmit() {
+  if (!inputsCupom.value) return
+  const camposAlterados = Object.keys(inputsCupom.value).reduce((acc, key) => {
+    if (inputsCupom.value[key] !== cupomEdit.value[key]) {
+      acc[key] = inputsCupom.value[key]
+    }
+    return acc
+  }, {})
   try {
-    if (!inputsCupom.value) return
-    const save = await editCupom(
-      inputsCupom.value,
+    const response = await editCupom(
+      camposAlterados,
       cupomEdit.value.id,
       restaurante.value?.id
     )
-    if (!save) {
-      throw new Error('Erro ao editar cupom')
+    if (response.data.success) {
+      getCupons(restaurante.value?.id)
+      clearInputsCupom()
+      modal.value.dialogRef.hide()
     }
-    await getCupons(restaurante.value?.id)
-    modal.value.dialogRef.hide()
-    clearInputsCupom()
   } catch (err) {
-    NotifyError('Erro ao editar cupom', err)
+    console.log(err)
   }
 }
 
 watch(
   () => cupomEdit.value,
   (v) => {
+
     if (!v) return
     inputsCupom.value = {
       nome: v.nome,

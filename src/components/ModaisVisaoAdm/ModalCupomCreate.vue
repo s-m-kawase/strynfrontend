@@ -105,17 +105,16 @@ const { salvarCupom, getCupons, clearInputsCupom } = useCupomStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 
 async function handleSubmit() {
+  if (!inputsCupom.value) return
   try {
-    if (!inputsCupom.value) return
-    const save = await salvarCupom(inputsCupom.value, restaurante.value?.id)
-    if (!save) {
-      throw new Error('Erro ao salvar cupom')
+    const response = await salvarCupom(inputsCupom.value, restaurante.value?.id)
+    if (response.data.success) {
+      getCupons(restaurante.value?.id)
+      clearInputsCupom()
+      modal.value.dialogRef.hide()
     }
-    await getCupons(restaurante.value?.id)
-    modal.value.dialogRef.hide()
-    clearInputsCupom()
   } catch (err) {
-    NotifyError('Erro ao salvar cupom', err)
+   console.log(err)
   }
 }
 </script>
