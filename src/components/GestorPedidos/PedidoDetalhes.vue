@@ -55,7 +55,8 @@
     :total="pedidoDetalhe.total"
     :subtotal="pedidoDetalhe.subtotal"
     :cupom="pedidoDetalhe.cupom"
-    :total_taxa_servico_no_pedido="pedidoDetalhe.total_taxa_servico_no_pedido"
+    :taxa_atendimento="pedidoDetalhe.taxa_de_atendimento"
+
     
   />
   <CardPagamento class="mt-12" :forma_pagamento="pedidoDetalhe.pagamentos_read[0]?.pagamento"  />

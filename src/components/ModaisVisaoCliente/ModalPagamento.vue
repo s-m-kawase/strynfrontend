@@ -19,7 +19,6 @@
           @click:limpar="handleClickRemoverTodosPedidos"
         />
         <q-form ref="form" @submit.prevent="submitAForm">
- 
           <q-list
             v-if="sacola"
             class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
@@ -31,10 +30,12 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            <q-item class="border border-neutral-30 bg-white px-12 py-14" v-if="!user.access">
+            <q-item class="border border-neutral-30 bg-white px-12 py-14">
               <q-item-section>
                 <o-input
+                  v-if="!user.access"
                   size="md"
+                  class="mb-16"
                   type="text"
                   name="name"
                   label="Nome"
@@ -42,12 +43,12 @@
                   ref="nomeRef"
                   required
                   v-model="nome"
-                  
-                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
+                  @rules=";[(val) => !!val || 'Campo Obrigatorio']"
                 />
 
                 <o-input
-                  class="mt-16"
+                  v-if="!user.access"
+                  class="mb-16"
                   size="md"
                   type="email"
                   name="email"
@@ -56,16 +57,43 @@
                   required
                   ref="emailRef"
                   v-model="email"
-                  @rules="[(val) => !!val || 'Campo Obrigatorio']"
+                  @rules=";[(val) => !!val || 'Campo Obrigatorio']"
                 />
+                <div class="grid grid-gorjeta">
+                  <o-input
+                    size="md"
+                    type="text"
+                    name="taxa_atendimento"
+                    label="Valor de gorjeta"
+                    color="primary"
+                    placeholder="R$"
+                    reverse-fill-mask
+                    mask="###.###.###.###.###,##"
+                    ref="taxaAtendimentoRef"
+                    v-model="taxa_atendimento"
+                  />
+                  <OButton
+                    primary
+                    size="md"
+                    type="button"
+                    class="w-full"
+                    :disabled="!taxa_atendimento"
+                    :loading="isLoading"
+                    @click="handleClickAddGorjeta(sacola.id)"
+                  >
+                    <span
+                      class="text-paragraph-3 !font-normal"
+                    >
+                      Adicionar</span
+                    >
+                  </OButton>
+                </div>
               </q-item-section>
             </q-item>
 
             <CardResumoValores
               :subtotal="sacola.subtotal"
-              :total_taxa_servico_no_pedido="
-                sacola.total_taxa_servico_no_pedido
-              "
+              :taxa_atendimento="taxa_atendimento"
               :cupom="sacola.cupom"
               :total="sacola.total"
             />
@@ -168,7 +196,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, inject, provide } from 'vue'
+import { ref, onMounted, inject, provide, watch } from 'vue'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
@@ -186,11 +214,11 @@ import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa
 import AreaCupom from 'components/Pagamento/AreaCupom.vue'
 import { NotifyError } from 'boot/Notify'
 import OInput from 'src/components/Input/OInput.vue'
+import GLOBAL from 'utils/GLOBAL.js'
 
 import { Cookies, useQuasar } from 'quasar'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useAuthStore } from 'stores/auth.store'
-
 
 const $q = useQuasar()
 
@@ -204,11 +232,11 @@ const formaPagamento = ref(null)
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom, removerCupomDoPedido, alterarDadosPedido } =
+const { validarCupom, removerCupomDoPedido, alterarDadosPedido, adicionarTaxaAtendimento } =
   useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
-const {cliente} = storeToRefs(useUsuarioStore())
+const { cliente } = storeToRefs(useUsuarioStore())
 const { user } = storeToRefs(useAuthStore())
 
 const props = defineProps({
@@ -242,9 +270,13 @@ const mesas = ref([
 
 const nomeRef = ref(null)
 const emailRef = ref(null)
+const taxaAtendimentoRef = ref(null)
 
 const nome = ref('')
 const email = ref('')
+const taxa_atendimento = ref(null)
+
+const { currencyIntlNotPrefix } = GLOBAL
 
 async function stripeSubmit() {
   try {
@@ -260,7 +292,7 @@ async function stripeSubmit() {
       mesaSelecionada.value,
       sacola.value.hash_cliente,
       nome.value,
-      email.value
+      email.value,
     )
     await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
@@ -283,6 +315,7 @@ async function redirectToAndamentoTab() {
 
 async function submitPagamentoNaMesa() {
   try {
+    console.log(taxa_atendimento.value)
     const { data } = await api.patch(
       `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
       {
@@ -303,7 +336,7 @@ async function submitPagamentoNaMesa() {
   }
 }
 
-function resetValues (){
+function resetValues() {
   mesaSelecionada.value = null
   formaPagamento.value = null
   nome.value = ''
@@ -312,13 +345,12 @@ function resetValues (){
 }
 
 async function submitAForm() {
-
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
     await submitPagamentoNaMesa()
   }
-  if(!user.value.access){
+  if (!user.value.access) {
     Cookies.set('usuario_novo', true)
   }
 
@@ -406,9 +438,24 @@ async function handleClickRemoverCupom(sacolaID) {
 }
 
 async function handleClickRemoverTodosPedidos() {
-
   await props.close()
 }
+
+async function handleClickAddGorjeta(sacolaID) {
+  await adicionarTaxaAtendimento(sacolaID, taxa_atendimento.value.replace(/\./g, '').replace(',', '.'), sacola.value.hash_cliente)
+}
+
+watch(
+ () => sacola.value,
+ (v) => {
+    if (v.taxa_de_atendimento) {
+      taxa_atendimento.value = v.taxa_de_atendimento
+    }
+  },
+  { immediate: true
+ }
+
+)
 
 onMounted(async () => {
   stripe.value = await stripePromise
@@ -420,6 +467,8 @@ function refresh(done) {
     done()
   }, 1000)
 }
+
+
 </script>
 
 <style lang="sass" scoped>
@@ -442,4 +491,9 @@ function refresh(done) {
     padding: .75rem
     display: flex
     align-items: center
+
+.grid-gorjeta
+  grid-template-columns: 1fr 5rem
+  gap: .375rem
+  
 </style>
