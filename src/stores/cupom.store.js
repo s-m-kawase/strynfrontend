@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { api } from 'src/boot/axios'
 import { ref } from 'vue'
-import { NotifyError } from 'boot/Notify'
+import { NotifyError, NotifySucess } from 'boot/Notify'
 
 const { URLS } = api.defaults
 
@@ -79,6 +79,8 @@ export const useCupomStore = defineStore('cupomStore', () => {
         return response.data
       }
 
+      NotifySucess('Cupom salvo com sucesso!')
+
       return response
     } catch (err) {
       NotifyError('Erro ao salvar cupom', err)
@@ -94,6 +96,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
         return response.data
       }
 
+      NotifySucess('Cupom editado com sucesso!')
       return response
     } catch (err) {
       NotifyError('Erro ao editar cupom', err)
