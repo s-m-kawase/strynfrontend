@@ -114,8 +114,9 @@ const history = useRefHistory(model, {
 watch(
   () => [model.value.data, model.value.hora],
   ([data, hora]) => {
+
     const dateTime = new Date(`${data} ${hora}`)
-    const dataFinal = date?.formatDate(dateTime)
+    const dataFinal = date?.formatDate(dateTime, 'YYYY-MM-DDTHH:mm:ss')
     emit('update:date', dataFinal)
     console.log(dataFinal)
   }
