@@ -30,10 +30,12 @@
               :showIcon="false"
               @click:open="handleClickModalMesa"
             />
-            <q-item class="border border-neutral-30 bg-white px-12 py-14">
+            <q-item
+              class="border border-neutral-30 bg-white px-12 py-14"
+              v-if="!user.access"
+            >
               <q-item-section>
                 <o-input
-                  v-if="!user.access"
                   size="md"
                   class="mb-16"
                   type="text"
@@ -47,7 +49,6 @@
                 />
 
                 <o-input
-                  v-if="!user.access"
                   class="mb-16"
                   size="md"
                   type="email"
@@ -59,35 +60,6 @@
                   v-model="email"
                   @rules=";[(val) => !!val || 'Campo Obrigatorio']"
                 />
-                <div class="grid grid-gorjeta">
-                  <o-input
-                    size="md"
-                    type="text"
-                    name="taxa_atendimento"
-                    label="Valor de gorjeta"
-                    color="primary"
-                    placeholder="R$"
-                    reverse-fill-mask
-                    mask="###.###.###.###.###,##"
-                    ref="taxaAtendimentoRef"
-                    v-model="taxa_atendimento"
-                  />
-                  <OButton
-                    primary
-                    size="md"
-                    type="button"
-                    class="w-full"
-                    :disabled="!taxa_atendimento"
-                    :loading="isLoading"
-                    @click="handleClickAddGorjeta(sacola.id)"
-                  >
-                    <span
-                      class="text-paragraph-3 !font-normal"
-                    >
-                      Adicionar</span
-                    >
-                  </OButton>
-                </div>
               </q-item-section>
             </q-item>
 
@@ -130,9 +102,14 @@
             <AreaCupom
               v-model:cupom="cupom"
               :loading="isLoading"
-              :cupom-obj="cupomObj"
               @validar-cupom="handleClickValidarCupom"
               @remover-cupom="handleClickRemoverCupom"
+            />
+            <AreaGorjeta
+              v-model:gorjeta="taxa_atendimento"
+              :taxa_atendimento="taxa_atendimento"
+              :loading="isLoading"
+              @adicionar-gorjeta="handleClickAddGorjeta"
             />
           </q-list>
 
@@ -212,6 +189,7 @@ import HeaderMobile from 'src/components/VisaoCliente/HeaderMobile.vue'
 import ModalFormaPagamento from 'components/ModaisVisaoCliente/ModalFormaPagamento.vue'
 import ModalSelecaoMesa from 'src/components/ModaisVisaoCliente/ModalSelecaoMesa.vue'
 import AreaCupom from 'components/Pagamento/AreaCupom.vue'
+import AreaGorjeta from 'components/Pagamento/AreaGorjeta.vue'
 import { NotifyError } from 'boot/Notify'
 import OInput from 'src/components/Input/OInput.vue'
 import GLOBAL from 'utils/GLOBAL.js'
@@ -232,8 +210,12 @@ const formaPagamento = ref(null)
 
 const { getPedidoAtual } = usePedidosClientesStore()
 const { idPedido } = storeToRefs(usePedidosClientesStore())
-const { validarCupom, removerCupomDoPedido, alterarDadosPedido, adicionarTaxaAtendimento } =
-  useSacolaStore()
+const {
+  validarCupom,
+  removerCupomDoPedido,
+  alterarDadosPedido,
+  adicionarTaxaAtendimento,
+} = useSacolaStore()
 const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
 const { cliente } = storeToRefs(useUsuarioStore())
@@ -292,7 +274,7 @@ async function stripeSubmit() {
       mesaSelecionada.value,
       sacola.value.hash_cliente,
       nome.value,
-      email.value,
+      email.value
     )
     await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
@@ -441,20 +423,22 @@ async function handleClickRemoverTodosPedidos() {
   await props.close()
 }
 
-async function handleClickAddGorjeta(sacolaID) {
-  await adicionarTaxaAtendimento(sacolaID, taxa_atendimento.value.replace(/\./g, '').replace(',', '.'), sacola.value.hash_cliente)
+async function handleClickAddGorjeta() {
+  await adicionarTaxaAtendimento(
+    sacola.value.id,
+    taxa_atendimento.value.replace(/\./g, '').replace(',', '.'),
+    sacola.value.hash_cliente
+  )
 }
 
 watch(
- () => sacola.value,
- (v) => {
+  () => sacola.value,
+  (v) => {
     if (v.taxa_de_atendimento) {
       taxa_atendimento.value = v.taxa_de_atendimento
     }
   },
-  { immediate: true
- }
-
+  { immediate: true }
 )
 
 onMounted(async () => {
@@ -467,8 +451,6 @@ function refresh(done) {
     done()
   }, 1000)
 }
-
-
 </script>
 
 <style lang="sass" scoped>
@@ -491,9 +473,4 @@ function refresh(done) {
     padding: .75rem
     display: flex
     align-items: center
-
-.grid-gorjeta
-  grid-template-columns: 1fr 5rem
-  gap: .375rem
-  
 </style>
