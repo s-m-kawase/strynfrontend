@@ -31,35 +31,52 @@
               @click:open="handleClickModalMesa"
             />
             <q-item
-              class="border border-neutral-30 bg-white px-12 py-14"
+              class="border border-neutral-30 bg-white !p-0"
               v-if="!user.access"
             >
               <q-item-section>
-                <o-input
-                  size="md"
-                  class="mb-16"
-                  type="text"
-                  name="name"
-                  label="Nome"
-                  color="primary"
-                  ref="nomeRef"
-                  required
-                  v-model="nome"
-                  @rules=";[(val) => !!val || 'Campo Obrigatorio']"
-                />
+                <div class="border-b border-b-neutral-30 border-dashed p-12">
+                  <h3 class="text-neutral-100 text-title-6">Dados cliente</h3>
+                </div>
+                <div class="p-12">
+                  <o-input
+                    size="md"
+                    class="mb-16"
+                    type="text"
+                    name="name"
+                    label="Nome"
+                    color="primary"
+                    ref="nomeRef"
+                    required
+                    v-model="dadosCliente.nome"
+                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                  />
 
-                <o-input
-                  class="mb-16"
-                  size="md"
-                  type="email"
-                  name="email"
-                  label="E-mail"
-                  color="primary"
-                  required
-                  ref="emailRef"
-                  v-model="email"
-                  @rules=";[(val) => !!val || 'Campo Obrigatorio']"
-                />
+                  <o-input
+                    size="md"
+                    type="email"
+                    name="email"
+                    label="E-mail"
+                    color="primary"
+                    required
+                    ref="emailRef"
+                    v-model="dadosCliente.email"
+                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                  />
+                  <o-input
+                    v-if="pagamentoNoPix"
+                    class="mt-16"
+                    size="md"
+                    type="text"
+                    name="cpf"
+                    label="CPF"
+                    color="primary"
+                    required
+                    mask="###.###.###-##"
+                    v-model="dadosCliente.cpf"
+                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                  />
+                </div>
               </q-item-section>
             </q-item>
 
@@ -173,7 +190,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, inject, provide, watch } from 'vue'
+import { ref, onMounted, inject, provide, watch, computed } from 'vue'
 import { loadStripe } from '@stripe/stripe-js'
 import { api } from 'boot/axios'
 import { useHomeClienteStore } from 'stores/homeCliente/homeCliente.store'
@@ -232,33 +249,33 @@ const props = defineProps({
 })
 const mesaSelecionada = ref(null)
 
-const mesas = ref([
-  {
-    id: 0,
-    nome: 'Mesa 1',
-    numero: 1,
-  },
-  {
-    id: 1,
-    nome: 'Mesa 2',
-    numero: 2,
-  },
-  {
-    id: 2,
-    nome: 'Mesa 3',
-    numero: 3,
-  },
-])
-
 const nomeRef = ref(null)
 const emailRef = ref(null)
 const taxaAtendimentoRef = ref(null)
+const dadosCliente = ref({
+  nome: '',
+  email: '',
+  cpf: '',
+})
 
-const nome = ref('')
-const email = ref('')
 const taxa_atendimento = ref(null)
 
-const { currencyIntlNotPrefix } = GLOBAL
+/**
+ * Função que redireciona para a tab de andamento ao finalizar o pedido
+ */
+async function redirectToAndamentoTab() {
+  await route.push({
+    push: `/cliente/pedidos/`,
+    name: 'pedidos-cliente',
+    params: {
+      tab: 'andamento',
+    },
+  })
+}
+
+/**
+ * Função que envia o pagamento via stripe
+ */
 
 async function stripeSubmit() {
   try {
@@ -273,8 +290,8 @@ async function stripeSubmit() {
       sacola.value.id,
       mesaSelecionada.value,
       sacola.value.hash_cliente,
-      nome.value,
-      email.value
+      dadosCliente.value.nome,
+      dadosCliente.value.email
     )
     await stripe.value.redirectToCheckout({
       sessionId: data.session_id,
@@ -285,15 +302,9 @@ async function stripeSubmit() {
   }
 }
 
-async function redirectToAndamentoTab() {
-  await route.push({
-    push: `/cliente/pedidos/`,
-    name: 'pedidos-cliente',
-    params: {
-      tab: 'andamento',
-    },
-  })
-}
+/**
+ * Função que envia o pagamento na mesa
+ */
 
 async function submitPagamentoNaMesa() {
   try {
@@ -303,8 +314,8 @@ async function submitPagamentoNaMesa() {
       {
         numero_mesa: mesaSelecionada.value,
         status_pedido: 'Aguardando Pagamento Mesa',
-        nome_cliente: nome.value,
-        email_cliente: email.value,
+        nome_cliente: dadosCliente.value.nome,
+        email_cliente: dadosCliente.value.email,
       }
     )
     await api.get(`pedido/${idPedido.value}/criar_pagamento_na_mesa/`)
@@ -318,19 +329,37 @@ async function submitPagamentoNaMesa() {
   }
 }
 
+/**
+ * Função que envia o pagamento via PIX
+ */
+
+async function submitPagamentoPIX() {
+  console.log('PIX')
+}
+
+/**
+ * Função que reseta os valores do formulário
+ */
+
 function resetValues() {
   mesaSelecionada.value = null
   formaPagamento.value = null
-  nome.value = ''
-  email.value = ''
+  dadosCliente.value.nome = ''
+  dadosCliente.value.email = ''
   cupom.value = ''
 }
+
+/**
+ * Função que é responsável por lidar com submit de acordo com cada situação de pagamento
+ */
 
 async function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
   } else if (formaPagamento.value === 'Pagamento na mesa') {
     await submitPagamentoNaMesa()
+  } else if (formaPagamento.value === 'Pagamento no PIX') {
+    await submitPagamentoPIX()
   }
   if (!user.value.access) {
     Cookies.set('usuario_novo', true)
@@ -353,32 +382,11 @@ const {
   setState: setStateModalSelecaoMesa,
 } = useModal()
 
-provide('modalFormaPagamento', {
-  modalFormaPagamento: {
-    state: stateModalFormaPagamento,
-    open: openModalFormaPagamento,
-    close: closeModalFormaPagamento,
-    setState: setStateModalFormaPagamento,
-  },
-})
-
-provide('modalSelecaoMesa', {
-  modalSelecaoMesa: {
-    state: stateModalSelecaoMesa,
-    open: openModalSelecaoMesa,
-    close: closeModalSelecaoMesa,
-    setState: setStateModalSelecaoMesa,
-  },
-})
-
-provide('formaPagamento', formaPagamento)
-
-provide('sacola', sacola)
-
-setStateModalSelecaoMesa({ data: { mesas: mesas.value } })
+/**
+ * Função que abre o modal de seleção de mesa
+ */
 
 function handleClickModalMesa() {
-  // openModalSelecaoMesa()
   $q.dialog({
     title: 'Digite o número da mesa',
     message: 'Por favor informe um nº entre 0 e 100.',
@@ -400,20 +408,40 @@ function handleClickModalMesa() {
     })
 }
 
+/**
+ * Função que abre o modal de forma de pagamento
+ */
+
 function handleClickFormaPagamento() {
   openModalFormaPagamento()
 }
+
+/**
+ * Função que seta a mesa selecionada
+ * @param {number} value
+ */
 
 async function handleMesaSelecionada(value) {
   mesaSelecionada.value = value
   closeModalSelecaoMesa()
 }
 
+/**
+ * Função que valida o cupom
+ * @param {number} sacolaID
+ * @param {string} cupomValue
+ */
+
 async function handleClickValidarCupom(sacolaID, cupomValue) {
   if (!cupomValue.length) return
   await validarCupom(sacolaID, cupomValue)
   cupom.value = ''
 }
+
+/**
+ * Função que remove o cupom do pedido
+ * @param {number} sacolaID
+ */
 
 async function handleClickRemoverCupom(sacolaID) {
   await removerCupomDoPedido(sacolaID)
@@ -423,6 +451,10 @@ async function handleClickRemoverTodosPedidos() {
   await props.close()
 }
 
+/**
+ * Função que adiciona a taxa de atendimento
+ */
+
 async function handleClickAddGorjeta() {
   await adicionarTaxaAtendimento(
     sacola.value.id,
@@ -431,6 +463,9 @@ async function handleClickAddGorjeta() {
   )
 }
 
+/**
+ * Função que atualiza o valor da taxa de atendimento ao carregar a sacola
+ */
 watch(
   () => sacola.value,
   (v) => {
@@ -440,6 +475,13 @@ watch(
   },
   { immediate: true }
 )
+
+const pagamentoNoPix = computed(() => {
+  if (formaPagamento.value === 'Pagamento no PIX') {
+    return true
+  }
+  return false
+})
 
 onMounted(async () => {
   stripe.value = await stripePromise
@@ -451,6 +493,28 @@ function refresh(done) {
     done()
   }, 1000)
 }
+
+provide('modalFormaPagamento', {
+  modalFormaPagamento: {
+    state: stateModalFormaPagamento,
+    open: openModalFormaPagamento,
+    close: closeModalFormaPagamento,
+    setState: setStateModalFormaPagamento,
+  },
+})
+
+provide('modalSelecaoMesa', {
+  modalSelecaoMesa: {
+    state: stateModalSelecaoMesa,
+    open: openModalSelecaoMesa,
+    close: closeModalSelecaoMesa,
+    setState: setStateModalSelecaoMesa,
+  },
+})
+
+provide('formaPagamento', formaPagamento)
+
+provide('sacola', sacola)
 </script>
 
 <style lang="sass" scoped>
