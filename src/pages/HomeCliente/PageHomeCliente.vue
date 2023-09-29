@@ -150,7 +150,7 @@ const { getUsuarioLogado } = useUsuarioStore()
 const props = defineProps({
   cardapio: {type:Number, required:true},
   restaurante: {type:Number, required:true},
-  mesa: {type:Number, required:true},
+
 })
 
 const { getRandomInt } = GLOBAL
