@@ -344,8 +344,10 @@ async function submitPagamentoPIX() {
         cpf: dadosCliente.value.cpf,
       }
     )
+      const urlCheckout = await api.get(`pedido/${idPedido.value}/criar_cobranca_asaas/`)
 
-    await api.get(`pedido/${idPedido.value}/criar_cobranca_asaas/`)
+      window.open(urlCheckout.checkout_url, '_blank')
+
     props.close()
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
