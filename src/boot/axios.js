@@ -6,7 +6,7 @@ import { Cookies } from 'quasar'
 
 
 const API_URL = process.env.API_URL
-const TOKEN = Cookies.get('NDT_TOKEN')
+const TOKEN = Cookies.get('STRYN_TOKEN')
 const axiosController = new AbortController()
 const api = axios.create({
   baseURL: API_URL,

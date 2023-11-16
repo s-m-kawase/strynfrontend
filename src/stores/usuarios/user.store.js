@@ -23,7 +23,7 @@ export const useUserStore = defineStore('userStore', () => {
   async function getUser() {
     isLoading.value = true
     user.value = []
-    const TOKEN = Cookies.get('NDT_TOKEN')
+    const TOKEN = Cookies.get('STRYN_TOKEN')
 
     try {
       const { data } = await axios.get(URLS.user, {

@@ -1,6 +1,6 @@
 <template>
-  <Transition name="fade">
-    <div class="animation-container">
+  <Transition name="fade" >
+    <div class="animation-container" v-if="loaded">
       <q-card
         v-show="loaded"
         class="w-[380px] h-[370px] flex flex-col items-center p-24"

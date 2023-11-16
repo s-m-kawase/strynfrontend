@@ -73,6 +73,7 @@
                     color="primary"
                     required
                     mask="###.###.###-##"
+                    unmasked-value
                     v-model="dadosCliente.cpf"
                     @rules=";[(val) => !!val || 'Campo Obrigatorio']"
                   />
@@ -334,7 +335,22 @@ async function submitPagamentoNaMesa() {
  */
 
 async function submitPagamentoPIX() {
-  console.log('PIX')
+  try {
+    const { data } = await api.patch(
+      `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
+      {
+        nome_cliente: dadosCliente.value.nome,
+        email_cliente: dadosCliente.value.email,
+        cpf: dadosCliente.value.cpf,
+      }
+    )
+
+    await api.get(`pedido/${idPedido.value}/criar_cobranca_asaas/`)
+    props.close()
+  } catch (error) {
+    NotifyError('Erro ao criar sessão de pagamento PIX', error)
+    console.log(error)
+  }
 }
 
 /**

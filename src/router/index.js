@@ -10,9 +10,8 @@ import { useUserStore } from 'stores/usuarios/user.store'
 import routes from './routes'
 
 import emitter from 'src/boot/emitter'
-import { useUsuarioStore} from 'stores/usuarios/usuarios.store'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { useAuthStore } from 'src/stores/auth.store'
-
 
 const createHistory = process.env.SERVER
   ? createMemoryHistory
@@ -31,16 +30,14 @@ export default route(function (/* { store, ssrContext } */) {
     emitter.emit('loader', 'stop')
     const usuarioStore = useUsuarioStore()
     const authStore = useAuthStore()
-    
-    
+
     await usuarioStore.getUsuarioLogado()
     const isPublic = to.meta?.public
 
     const isAdmin = to.meta?.isAdmin
-    
+
     const haveToken = () => authStore.user?.access
-    const haveAdmin =  usuarioStore.usuarioLogado?.usuario?.is_staff
-  
+    const haveAdmin = usuarioStore.usuarioLogado?.usuario?.is_staff
 
     const isLogin = to.name === 'login'
 

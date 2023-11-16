@@ -1,7 +1,7 @@
 <template>
   <Transition name="fade">
     <div
-      class="counter-wrapper border border-neutral-30 top-0 right-0 bg-white"
+      class="counter-wrapper border border-neutral-30 top-0 right-0 bg-white" v-if="value === 'cliente'"
     >
       <button
         type="button"
