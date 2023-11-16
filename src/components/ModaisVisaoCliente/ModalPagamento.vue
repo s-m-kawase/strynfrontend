@@ -348,7 +348,10 @@ async function getURLAsaas() {
       )
       throw new Error('Não foi possível criar a sessão de pagamento PIX')
     }
-    window.open(data.checkout_url)
+
+    window.location.href = data.checkout_url
+    sacola.value = null
+    idPedido.value = null
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
