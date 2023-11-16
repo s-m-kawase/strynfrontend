@@ -348,7 +348,7 @@ async function getURLAsaas() {
       )
       throw new Error('Não foi possível criar a sessão de pagamento PIX')
     }
-    window.open(data.checkout_url, '_blank')
+    window.open(data.checkout_url)
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
@@ -357,13 +357,14 @@ async function getURLAsaas() {
 
 async function submitPagamentoPIX() {
   try {
+    const dadosUsuario = {
+      nome: dadosCliente.value.nome,
+      email: dadosCliente.value.email,
+      cpf: dadosCliente.value.cpf,
+    }
     const { data } = await api.patch(
       `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
-      {
-        nome_cliente: dadosCliente.value.nome,
-        email_cliente: dadosCliente.value.email,
-        cpf: dadosCliente.value.cpf,
-      }
+      user.value.access ? dadosUsuario : null
     )
     await getURLAsaas()
     props.close()
