@@ -334,6 +334,16 @@ async function submitPagamentoNaMesa() {
  * Função que envia o pagamento via PIX
  */
 
+async function getURLAsaas(){
+  try{
+    const { data } = await api.get(`pedido/${sacola.value.id}/criar_cobranca_asaas/`)
+    if(data){
+      window.open(data.checkout_url, '_blank')
+    }
+
+  }
+}
+
 async function submitPagamentoPIX() {
   try {
     const { data } = await api.patch(
@@ -344,11 +354,8 @@ async function submitPagamentoPIX() {
         cpf: dadosCliente.value.cpf,
       }
     )
-      const urlCheckout = await api.get(`pedido/${idPedido.value}/criar_cobranca_asaas/`)
-
-      window.open(urlCheckout.checkout_url, '_blank')
-
-    props.close()
+    await getURLAsaas()
+    // props.close()
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
