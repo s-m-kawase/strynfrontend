@@ -337,7 +337,8 @@ async function submitPagamentoNaMesa() {
 async function getURLAsaas(){
   try{
     const { data } = await api.get(`pedido/${sacola.value.id}/criar_cobranca_asaas/`)
-    if(data){
+    console.log(data)
+    if(data.success){
       window.open(data.checkout_url, '_blank')
     }
 
