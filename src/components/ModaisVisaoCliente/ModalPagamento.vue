@@ -340,6 +340,14 @@ async function getURLAsaas() {
       `pedido/${sacola.value.id}/criar_cobranca_asaas/`
     )
     console.log(data)
+
+    if (!data.checkout_url) {
+      NotifyError(
+        'Erro ao criar sessão de pagamento PIX',
+        'Não foi possível criar a sessão de pagamento PIX'
+      )
+      throw new Error('Não foi possível criar a sessão de pagamento PIX')
+    }
     window.open(data.checkout_url, '_blank')
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
@@ -358,7 +366,7 @@ async function submitPagamentoPIX() {
       }
     )
     await getURLAsaas()
-    // props.close()
+    props.close()
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
