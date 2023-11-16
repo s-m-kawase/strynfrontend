@@ -341,6 +341,9 @@ async function getURLAsaas(){
       window.open(data.checkout_url, '_blank')
     }
 
+  }catch(error){
+    NotifyError('Erro ao criar sessão de pagamento PIX', error)
+    console.log(error)
   }
 }
 
