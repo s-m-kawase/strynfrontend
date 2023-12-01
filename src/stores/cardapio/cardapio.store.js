@@ -58,6 +58,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
   })
 
   const cardapios = ref([])
+  const cardapioSelecionado = ref(null)
 
   /**
    * @summary Computed que retorna o ultimo cardapio
@@ -69,6 +70,7 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     const ultimoCardapio = cardapios.value.find(
       (cardapio) => cardapio.id === ultimoCardapioId
     )
+    console.log(ultimoCardapio);
     return ultimoCardapio
   })
 
@@ -119,8 +121,27 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  async function getCardapiosById(id) {
+    try {
+      const { data } = await api.get(`${URLS.cardapio_com_ordem}${id}/`, {
+        method: 'GET',
+      })
+
+      setCardapioSelecionado(data)
+
+      console.log('selec', cardapioSelecionado.value);
+      return data
+    } catch (err) {
+      NotifyError('Erro ao pegar dados, tente novamente.')
+    }
+  }
+
   async function setCardapios(value) {
     cardapios.value = value
+  }
+
+  function setCardapioSelecionado(value) {
+    cardapioSelecionado.value = value
   }
 
   /**
@@ -486,6 +507,17 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     }
   }
 
+  async function handleCardapio() {
+    try {
+      const { data } = await api.get(URLS.cardapio_com_ordem, {
+        method: 'GET',
+      })
+      return data
+    } catch (err) {
+      NotifyError('Erro ao pegar dados, tente novamente.')
+    }
+  }
+
   /**
    * @summary limpa os campos de inputModels do Modal de produto
    */
@@ -564,5 +596,9 @@ export const useCardapioStore = defineStore('cardapioStore', () => {
     ultimoCardapio,
     loading,
     removerProdutoCardapio,
+    handleCardapio,
+    cardapioSelecionado,
+    setCardapioSelecionado,
+    getCardapiosById,
   }
 })

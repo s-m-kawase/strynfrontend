@@ -9,8 +9,10 @@
  
         <the-header-cardapio
           @categoriaSelecionada="handleCategoria"
+          @cardapioSelecionado="handleSelectedCardapio"
           @search="searchTerm"
           :options="options"
+          :cardapio-options="cardapioOpts"
         ></the-header-cardapio>
 
         <draggable
@@ -130,13 +132,18 @@ const {
   sendActualOrderCategory,
 } = useCategoriasStore()
 
-const { categorias, categoriaSelecionada, primeiraOpcaoSelect } = storeToRefs(
-  useCategoriasStore()
-)
+const {
+  categorias,
+  categoriaSelecionada,
+  primeiraOpcaoSelect
+} = storeToRefs(useCategoriasStore())
 
-const {loading, categoriaComProdutos, ultimoCardapio } = storeToRefs(
-  useCardapioStore()
-)
+const {
+  loading,
+  categoriaComProdutos,
+  ultimoCardapio,
+  cardapios
+} = storeToRefs(useCardapioStore())
 
 const {
   openProdutoCreateModal,
@@ -148,8 +155,15 @@ const {
   openTempoPedidoModal,
 } = useModalStore()
 
-const { getProdutos, getGrupoComplementos, getCardapios, setProdutoEditado, removerProdutoCardapio } =
-  useCardapioStore()
+const {
+  getProdutos,
+  getGrupoComplementos,
+  getCardapios,
+  setProdutoEditado,
+  removerProdutoCardapio,
+  getCardapiosById,
+  handleCardapio,
+} = useCardapioStore()
 
 const {
   position,
@@ -163,20 +177,33 @@ const {
 } = storeToRefs(useModalStore())
 
 const options = ref([])
+const cardapioOpts = ref([])
 const termoBusca = ref('')
 
 const setInitialValues = () => {
   options.value = categorias.value
+}
 
+async function getCardapiosBasedOnRestaurante() {
+  const res = await getCardapios()
+  cardapios.value = res.results
+  cardapioOpts.value = cardapios.value
+}
+
+async function handleSelectedCardapio(cardapio) {
+  console.log('dt', cardapio);
+  handleCardapio()
+  await getCardapiosById(cardapio.id)
+  await getProdutos()
+  await getCategorias(cardapio.id)
+
+  console.log(categorias.value);
 }
 
 async function handleSubmitNewItem() {
   await getCardapios()
   await getCategorias(ultimoCardapio.value.id)
   await getProdutos()
-
-
-
 }
 
 function searchTerm(val) {
@@ -250,8 +277,6 @@ watch(
   }
 )
 
-
-
 const listaCategoriasProdutos = computed(() => {
   if (categoriaSelecionada.value && categoriaSelecionada.value.id !== 0) {
     return categoriaComProdutos.value.filter(
@@ -290,9 +315,12 @@ provide('openTempoPedidoModal', openTempoPedidoModal)
 onMounted(async () => {
   loading.value.inicial = true
   await getCardapios()
+  // filter by cardapio selecionado
   await getCategorias(ultimoCardapio.value?.id)
+  // await getCategorias(ultimoCardapio.value?.id)
   await getProdutos()
   await getGrupoComplementos()
+  await getCardapiosBasedOnRestaurante()
   setInitialValues()
   loading.value.inicial = false
 })

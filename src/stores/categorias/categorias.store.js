@@ -57,6 +57,7 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
    *
    */
   async function getCategorias(idCardapio) {
+    console.log('idCardapio', idCardapio);
     try {
       const { data } = await api.get(
         `${URLS.categoria_cardapio}?cardapio=${idCardapio}`,

@@ -7,7 +7,9 @@
             size="1.5rem"
             name="svguse:/icons.svg#icon-menu-restaurant"
           ></q-icon>
-          <h1 class="text-title-3 titulo">{{ ultimoCardapio?.nome }}</h1>
+          <h1 class="text-title-3 titulo">
+            {{ selecionado }}
+          </h1>
         </div>
         <p class="subtitulo text-paragraph-5 mt-6 md:mb-16 text-neutral-75">
           Este é o seu cardápio. Aqui você define quais itens os clientes vão
@@ -31,15 +33,31 @@
               clearInputModels()
             }
           "
-          >Novo item ao cardápio</OButton
-        >
+          >
+            Novo item ao cardápio
+          </OButton>
       </div>
     </div>
 
     <div class="mt-32">
+      <div class="select-box md:w-full md:max-w-full md:min-w-full mb-10">
+        <o-select
+          v-model="cardapioSelecionado"
+          :options="cardapioOptions"
+          option-value="id"
+          option-label="nome"
+          size="lg"
+          behavior="menu"
+          label="Cardapios"
+          :dropdown-icon="`img: ${arrowSelect}`"
+          class="w-full mr-6 lg:max-w-[320px]"
+          @update:model-value="
+            $emit('cardapioSelecionado', cardapioSelecionado)
+          "
+        ></o-select>
+      </div>
       <div class="flex sm:flex-col gap-24 lg:items-center">
         <div class="select-box md:w-full md:max-w-full md:min-w-full min-w-[320px] max-w-[320px]">
-          
           <o-select
             v-model="categoriaSelecionada"
             :options="options"
@@ -93,7 +111,7 @@
 </template>
 
 <script setup>
-import { watch, inject } from 'vue'
+import { watch, inject, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useQuasar } from 'quasar'
 import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
@@ -103,20 +121,29 @@ import OSelect from 'src/components/Select/OSelect.vue'
 import OInput from 'src/components/Input/OInput.vue'
 import arrowSelect from 'src/assets/img/arrow.svg'
 
-const {produtos, search, initialResult } = storeToRefs(
+const { produtos, search, initialResult, cardapioSelecionado } = storeToRefs(
   useCardapioStore()
 )
 
-const {categoriaSelecionada} = storeToRefs(useCategoriasStore());
+const { categoriaSelecionada } = storeToRefs(useCategoriasStore());
 
 const { clearInputModels } = useCardapioStore()
 const openProdutoCreateModal = inject('openProdutoCreateModal')
 const openCategoriaCreateModal = inject('openCategoriaCreateModal')
-const  openTempoPedidoModal =  inject('openTempoPedidoModal')
+const openTempoPedidoModal =  inject('openTempoPedidoModal')
 const ultimoCardapio = inject('ultimoCardapio');
 
 const props = defineProps({
   options: Array,
+  cardapioOptions: Array,
+})
+
+const selecionado = computed(() => {
+  if (cardapioSelecionado.value) {
+    return cardapioSelecionado.value.nome
+  }
+
+  return ultimoCardapio.value?.nome
 })
 
 watch(
