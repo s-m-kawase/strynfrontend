@@ -42,14 +42,15 @@ export const usePedidosClientesStore = defineStore(
      */
 
     async function getPedidosCliente() {
-
+      console.log('user =>', usuarioLogado.value);
+      console.log('hash =>', hashCliente.value);
       try {
         isLoading.value = true
         const { data } = await api.get(
           `${URLS.pedidos}${
             hashCliente.value && usuarioLogado.value
               ? `?hash_pedido=${hashCliente.value}&page_size=999&loading`
-              : '?page_size=999/?loading'
+              : `?page_size=999/?&cliente=${usuarioLogado.value.cliente.id}&hash_pedido=${hashCliente.value}&loading`
           }`
         )
 
