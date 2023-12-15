@@ -83,7 +83,7 @@ const emits = defineEmits(['alterar-status'])
 const showButtonAccept = computed(() => {
   const status = [
     'Aguardando Pagamento Mesa',
-
+    'Aguardando Confirmação'
   ]
   console.log(props.pedidoDetalhe);
   if (status.includes(props.pedidoDetalhe.status_pedido)) {
@@ -96,6 +96,7 @@ const showCancelButton = computed(() => {
   const status = [
     'Pago',
     'Aguardando Pagamento Mesa',
+    'Aguardando Confirmação',
     'Aguardando Preparo',
     'Em preparo',
   ]
