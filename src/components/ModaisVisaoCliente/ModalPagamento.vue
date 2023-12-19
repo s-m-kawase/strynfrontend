@@ -3,7 +3,7 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
     :maximized="true"
     :class="{ 'height-footer': heightFooter }"
     class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
@@ -46,10 +46,9 @@
                     name="name"
                     label="Nome"
                     color="primary"
-                    ref="nomeRef"
                     required
                     v-model="dadosCliente.nome"
-                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
                   />
 
                   <o-input
@@ -61,7 +60,7 @@
                     required
                     ref="emailRef"
                     v-model="dadosCliente.email"
-                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
                   />
                   <o-input
                     v-if="pagamentoNoPix"
@@ -250,9 +249,11 @@ const props = defineProps({
 })
 const mesaSelecionada = ref(null)
 
-const nomeRef = ref(null)
-const emailRef = ref(null)
-const taxaAtendimentoRef = ref(null)
+const nomeRef = ref('')
+const emailRef = ref('')
+const taxaAtendimentoRef = ref()
+const dadoNome = ref('')
+
 const dadosCliente = ref({
   nome: '',
   email: '',
