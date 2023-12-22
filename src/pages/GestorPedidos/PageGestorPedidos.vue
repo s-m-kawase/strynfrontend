@@ -43,7 +43,6 @@
               <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
             </div>
 
-            {{ pedidoDetalhe }}
             <PedidoDetalhes
               v-if="pedidoDetalhe"
               :pedidoDetalhe="pedidoDetalhe"
