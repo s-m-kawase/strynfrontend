@@ -19,8 +19,8 @@ const refreshTokenOpt = {
 
 export const useAuthStore = defineStore('auth', () => {
   const returnUrl = ref('/')
-  const TOKEN = Cookies.get('NDT_TOKEN')
-  const REFRESH_TOKEN = Cookies.get('NDT_REFRESH_TOKEN')
+  const TOKEN = Cookies.get('STRYN_TOKEN')
+  const REFRESH_TOKEN = Cookies.get('STRYN_REFRESH_TOKEN')
 
   const user = ref({
     access: TOKEN && TOKEN,
@@ -32,7 +32,7 @@ export const useAuthStore = defineStore('auth', () => {
     () => {
       const TOKEN = user.value?.access
       api.defaults.headers.Authorization = `Bearer ${TOKEN}`
-      TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
+      TOKEN && Cookies.set('STRYN_TOKEN', TOKEN, tokenOpt)
     }
   )
 
@@ -49,8 +49,8 @@ export const useAuthStore = defineStore('auth', () => {
       const REFRESH_TOKEN = user.value?.refresh
 
       REFRESH_TOKEN &&
-        Cookies.set('NDT_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)
-      TOKEN && Cookies.set('NDT_TOKEN', TOKEN, tokenOpt)
+        Cookies.set('STRYN_REFRESH_TOKEN', REFRESH_TOKEN, refreshTokenOpt)
+      TOKEN && Cookies.set('STRYN_TOKEN', TOKEN, tokenOpt)
 
       Cookies.get('cliente_nao_identificado') &&
         Cookies.remove('cliente_nao_identificado')
@@ -89,8 +89,8 @@ export const useAuthStore = defineStore('auth', () => {
     await nextTick()
     // axiosController.abort()
     LoadingBar.stop()
-    JsCookie.remove('NDT_REFRESH_TOKEN', { path: '/' })
-    JsCookie.remove('NDT_TOKEN', { path: '/' })
+    JsCookie.remove('STRYN_REFRESH_TOKEN', { path: '/' })
+    JsCookie.remove('STRYN_TOKEN', { path: '/' })
     JsCookie.remove('id_pedido', { path: '/' })
     await nextTick()
   }

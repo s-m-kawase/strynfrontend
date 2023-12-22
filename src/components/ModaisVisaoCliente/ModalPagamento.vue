@@ -3,7 +3,7 @@
     transition-show="slide-left"
     transition-hide="slide-right"
     transition-duration="250"
-    :seamless="true"
+    :seamless="false"
     :maximized="true"
     :class="{ 'height-footer': heightFooter }"
     class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
@@ -46,10 +46,9 @@
                     name="name"
                     label="Nome"
                     color="primary"
-                    ref="nomeRef"
                     required
                     v-model="dadosCliente.nome"
-                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
                   />
 
                   <o-input
@@ -61,7 +60,7 @@
                     required
                     ref="emailRef"
                     v-model="dadosCliente.email"
-                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
+                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
                   />
                   <o-input
                     v-if="pagamentoNoPix"
@@ -73,6 +72,7 @@
                     color="primary"
                     required
                     mask="###.###.###-##"
+                    unmasked-value
                     v-model="dadosCliente.cpf"
                     @rules=";[(val) => !!val || 'Campo Obrigatorio']"
                   />
@@ -249,9 +249,11 @@ const props = defineProps({
 })
 const mesaSelecionada = ref(null)
 
-const nomeRef = ref(null)
-const emailRef = ref(null)
-const taxaAtendimentoRef = ref(null)
+const nomeRef = ref('')
+const emailRef = ref('')
+const taxaAtendimentoRef = ref()
+const dadoNome = ref('')
+
 const dadosCliente = ref({
   nome: '',
   email: '',
@@ -333,8 +335,47 @@ async function submitPagamentoNaMesa() {
  * Função que envia o pagamento via PIX
  */
 
+async function getURLAsaas() {
+  try {
+    const { data } = await api.get(
+      `pedido/${sacola.value.id}/criar_cobranca_asaas/`
+    )
+    console.log(data)
+
+    if (!data.checkout_url) {
+      NotifyError(
+        'Erro ao criar sessão de pagamento PIX',
+        'Não foi possível criar a sessão de pagamento PIX'
+      )
+      throw new Error('Não foi possível criar a sessão de pagamento PIX')
+    }
+
+    window.location.href = data.checkout_url
+    sacola.value = null
+    idPedido.value = null
+  } catch (error) {
+    NotifyError('Erro ao criar sessão de pagamento PIX', error)
+    console.log(error)
+  }
+}
+
 async function submitPagamentoPIX() {
-  console.log('PIX')
+  try {
+    const dadosUsuario = {
+      nome: dadosCliente.value.nome,
+      email: dadosCliente.value.email,
+      cpf: dadosCliente.value.cpf,
+    }
+    const { data } = await api.patch(
+      `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
+      user.value.access ? dadosUsuario : null
+    )
+    await getURLAsaas()
+    props.close()
+  } catch (error) {
+    NotifyError('Erro ao criar sessão de pagamento PIX', error)
+    console.log(error)
+  }
 }
 
 /**

@@ -99,6 +99,7 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
+  console.log('page gestor', id, status, pedidoDetalhe.value);
   await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 }
 
