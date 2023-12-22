@@ -1,5 +1,5 @@
 <template>
-  <q-card-actions class="mt-24 justify-end !px-0" v-if="hasButtonToShow">
+  <q-card-actions class="mt-24 justify-end !px-0">
     <OButton
       v-if="showCancelButton"
       size="lg"
