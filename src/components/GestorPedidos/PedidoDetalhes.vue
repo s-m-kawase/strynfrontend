@@ -81,30 +81,30 @@ const props = defineProps({
 const emits = defineEmits(['alterar-status'])
 
 const showButtonAccept = computed(() => {
-  // const status = [
-  //   'Aguardando Pagamento Mesa',
-  //   'Aguardando Confirmação'
-  // ]
-  // console.log('detalhess', props.pedidoDetalhe);
-  // if (status.includes(props.pedidoDetalhe.status_pedido)) {
-  //   return true
-  // }
-  return true
+  const status = [
+    'Aguardando Pagamento Mesa',
+    'Aguardando Confirmação'
+  ]
+  console.log('detalhess', props.pedidoDetalhe);
+  if (status.includes(props.pedidoDetalhe.status_pedido)) {
+    return true
+  }
+  return false
 })
 
 const showCancelButton = computed(() => {
-  // const status = [
-  //   'Pago',
-  //   'Aguardando Pagamento Mesa',
-  //   'Aguardando Confirmação',
-  //   'Aguardando Preparo',
-  //   'Em preparo',
-  // ]
+  const status = [
+    'Pago',
+    'Aguardando Pagamento Mesa',
+    'Aguardando Confirmação',
+    'Aguardando Preparo',
+    'Em preparo',
+  ]
 
-  // if (status.includes(props.pedidoDetalhe.status_pedido)) {
-  //   return true
-  // }
-  return true
+  if (status.includes(props.pedidoDetalhe.status_pedido)) {
+    return true
+  }
+  return false
 })
 
 // const showButtonConfirmPayment = computed(() => {

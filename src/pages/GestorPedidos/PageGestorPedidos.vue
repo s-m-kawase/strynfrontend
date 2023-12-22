@@ -43,6 +43,7 @@
               <h1 class="text-title-3 titulo">Detalhes do pedido</h1>
             </div>
 
+            {{ pedidoDetalhe }}
             <PedidoDetalhes
               v-if="pedidoDetalhe"
               :pedidoDetalhe="pedidoDetalhe"
@@ -99,6 +100,7 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
+  console.log('page gestor ped.', id, status, pedidoDetalhe.value);
   await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 }
 
