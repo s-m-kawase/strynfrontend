@@ -1,5 +1,5 @@
 <template>
-  <q-card-actions class="mt-24 justify-end !px-0" v-if="log">
+  <q-card-actions class="mt-24 justify-end !px-0" v-if="hasButtonToShow">
     <OButton
       v-if="showCancelButton"
       size="lg"
@@ -90,14 +90,6 @@ const showButtonAccept = computed(() => {
     return true
   }
   return false
-})
-
-const log = computed(() => {
-  console.log('detalhess', props.pedidoDetalhe);
-  console.log('showButtonAccept', showButtonAccept.value);
-  console.log('showCancelButton', showCancelButton.value);
-
-  return true
 })
 
 const showCancelButton = computed(() => {
