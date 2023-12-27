@@ -40,9 +40,15 @@
                 v-model="inputsCupom.cod_cupom"
               />
 
+              <q-toggle
+                class="w-full col-span-4"
+                v-model="inputsCupom.valor_fixo"
+                :label="inputsCupom.valor_fixo ? 'R$' : '%'"
+              />
+
               <o-input
                 class="w-full col-span-4"
-                label="Desconto (em %)"
+                :label="inputsCupom.valor_fixo ? 'Desconto (em R$)' : 'Desconto (em %)'"
                 size="lg"
                 type="number"
                 name="desconto"
@@ -58,8 +64,6 @@
                 :rules="[(val) => !!val || 'Esse campo não pode ser vazio']"
                 v-model="inputsCupom.descricao"
               />
-
-
 
               <OInputDateTime
                 :data="inputsCupom.validado_ate"
