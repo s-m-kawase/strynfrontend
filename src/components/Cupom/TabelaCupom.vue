@@ -58,7 +58,7 @@
               <p
                 class="text-paragraph-2 leading-[-0.02em] text-neutral-100 mr-64"
               >
-                {{ Number(props.row.porcentagem).toFixed(2) }}%
+                {{ Number(props.row.porcentagem).toFixed(2) }} {{ props.row.valor_fixo ? 'R$' : '%' }}
               </p>
             </div>
           </q-td>

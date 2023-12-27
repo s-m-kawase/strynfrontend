@@ -16,6 +16,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
     porcentagem: '',
     cod_cupom: '',
     validado_ate: '',
+    valor_fixo: true,
   })
   const inputsCupomEdit = ref({
     nome: '',
@@ -23,6 +24,7 @@ export const useCupomStore = defineStore('cupomStore', () => {
     porcentagem: '',
     cod_cupom: '',
     validado_ate: '',
+    valor_fixo: true,
   })
 
   const errorsObj = ref(null)
@@ -72,7 +74,10 @@ export const useCupomStore = defineStore('cupomStore', () => {
         cod_cupom: cupom.cod_cupom,
         validado_ate: cupom.validado_ate,
         restaurante: idRestaurante,
+        valor_fixo: cupom.valor_fixo,
       })
+
+      console.log('ress', response);
 
       if (!response.data.success) {
         NotifyError(`Erro ao salvar: ${response.data.error}`)

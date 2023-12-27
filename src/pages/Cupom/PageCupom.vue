@@ -99,7 +99,7 @@ const columns = [
   {
     name: 'porcentagem',
     align: 'left',
-    label: '% Desconto e Opções',
+    label: 'Desconto e Opções',
     field: 'porcentagem',
     sortable: true,
   },
