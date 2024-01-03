@@ -21,6 +21,7 @@ import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import { usePermissions } from 'stores/usuarios/permissoes.store'
 import router from '.'
 
 // import { useMesaStore } from 'stores/useMesa.store'
@@ -31,14 +32,137 @@ function needAllParams(arr) {
     return verif ? true : { name: '404' }
   }
 }
-async function ifSuperUser(route, from) {
+
+// async function listPermissions() {
+//   const { getAllPermissions, setPermissions } = usePermissions()
+//   try {
+//     const response = await getAllPermissions(100, 0)
+//     setPermissions(response.results)
+//   } catch (error) {
+//     console.log(error)
+//   }
+//   // const response = await getAllPermissions(100, 0)
+//   // setPermissions(response.results)
+// }
+
+// async function ifSuperUser(route, from) {
+//   const usuarioStore = useUsuarioStore()
+//   const usuarioLogado = usuarioStore.usuarioLogado
+
+//   if (!usuarioLogado?.usuario?.id) {
+//     await usuarioStore.getUsuarioLogado()
+//   }
+
+//   const isSuperUser = usuarioLogado?.usuario.is_superuser
+
+//   if (isSuperUser) {
+//     return true
+//   }
+
+//   return { name: '404' }
+// }
+
+async function ifSuperUser(to, from, next) {
   const usuarioStore = useUsuarioStore()
-  if (!usuarioStore.usuarioLogado?.usuario?.id)
+  const usuarioLogado = usuarioStore.usuarioLogado
+  const { getAllPermissions, setPermissions } = usePermissions()
+
+  if (!usuarioLogado.usuario.id) {
     await usuarioStore.getUsuarioLogado()
-  if (usuarioStore.usuarioLogado?.usuario.is_superuser) return true
-  else {
-    return { name: '404' }
   }
+  
+  // this permission limit & offset count needs to be fixed later
+  // add try-catch block later
+  const response = await getAllPermissions(400, 0)
+  setPermissions(response.results)
+
+  const permissionsMapping = {}
+
+  const permissions = response.results
+
+  // filter permissions according to user_permissions
+  const filteredPermissions = permissions.filter((permission) => {
+    return usuarioLogado?.usuario?.user_permissions?.includes(permission.id)
+      ? permission
+      : null
+  }).map((permission) => {
+    return {
+      id: permission.id,
+      codename: permission.codename,
+    }
+  })
+
+  permissions.forEach((permission) => {
+    permissionsMapping[permission.codename] = permission.id;
+  });
+
+  // Define the content type based on your logic
+  const contentType = 1;
+
+  // Define the required actions for the specific route
+  const actions = ['add', 'change', 'delete', 'view'];
+
+  // Create the requiredCodenames based on content type and route name
+  const requiredCodenames = actions.map((action) => `${action}_${to.name}`);
+
+  // check if theres "admin" in the requiredCodenames
+  const isAdmin = requiredCodenames.some((codename) => codename.includes('admin'));
+
+  // if theres "admin" in the requiredCodenames, check if the user is superuser
+  if (isAdmin && usuarioLogado?.usuario?.is_superuser) {
+    next();
+  }
+
+  // Check if the user has any of the required permissions
+  const userHasPermission = requiredCodenames.some((codename) => {
+    const requiredPermissionId = permissionsMapping[codename];
+    return usuarioLogado?.usuario?.user_permissions?.includes(requiredPermissionId);
+  });
+
+  console.log('req', {
+    requiredCodenames,
+    userHasPermission,
+  });
+
+  if (userHasPermission || usuarioLogado?.usuario?.is_superuser) {
+    next();
+  } else {
+    next({ name: '404' });
+  }
+
+  // const requiredPermissionCodename = to.meta.requiredPermissionCodename;
+
+  // // Check if the user has the required permission
+  // const requiredPermissionId = permissionsMapping[requiredPermissionCodename];
+  // const userHasPermission = usuarioLogado?.usuario?.user_permissions
+  //   ?.includes(requiredPermissionId);
+
+  // console.log('perm', requiredPermissionId);
+
+  // if (userHasPermission || usuarioLogado?.usuario?.is_superuser) {
+  //   // User has the required permission or is a superuser
+  //   next();
+  // } else {
+  //   // User doesn't have the required permission, redirect to 404 or another route
+  //   next({ name: '404' });
+  // }
+
+  // map permissions to route names
+  // filteredPermissions.forEach((permission) => {
+  //   permissionsMapping[permission.codename] = permission.id
+  // })
+
+  // console.log('perm', {
+  //   permissionsMapping,
+  // });
+
+  // // check if user is superuser
+  // if (usuarioLogado?.usuario?.is_superuser) {
+  //   console.log('caiu aq', usuarioLogado?.usuario?.is_superuser);
+  //   next()
+  // }
+
+  // next({ name: '404' })
 }
 
 const routes = [
@@ -67,6 +191,7 @@ const routes = [
             { label: 'Cardápio', name: 'cardapio' },
           ],
           isAdmin: true,
+          codename: 'view_cardapio',
         },
       },
       {
@@ -79,6 +204,7 @@ const routes = [
             { label: 'Pedidos', name: 'pedidos' },
           ],
           isAdmin: true,
+          codename: 'view_pedido',
         },
       },
       {
