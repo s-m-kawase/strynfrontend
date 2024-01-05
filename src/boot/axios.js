@@ -31,8 +31,7 @@ const api = axios.create({
     cupom: 'cupom/',
     pagamentos: 'pagamento/',
     usuarios: 'usuario/',
-    
-    
+    permissoes: 'permission/',
   },
 })
 
