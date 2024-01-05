@@ -365,12 +365,13 @@ async function submitPagamentoPIX() {
     console.log('dados', dadosUsuario);
 
     const url = `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`
+    console.log('user', user.value);
     const body = user.value.access ? dadosUsuario : null
-    debugger
+    // debugger
     const response = await api.patch(url, body)
-    debugger
+    // debugger
     console.log('response PIX', response);
-    debugger
+    // debugger
     await getURLAsaas()
     props.close()
   } catch (error) {
