@@ -160,13 +160,13 @@
                   @click="handleClickFormaPagamento"
                 >
                   <span class="text-paragraph-3 !font-normal">
-                    Selecione uma forma de pagamento</span
-                  >
+                    Selecione uma forma de pagamento
+                  </span>
                 </OButton>
                 <OButton v-else size="lg" primary type="submit" class="w-full">
                   <span class="text-paragraph-3 !font-normal">
-                    Finalizar pagamento</span
-                  >
+                    Finalizar pagamento
+                  </span>
                 </OButton>
               </q-item-section>
             </q-item>
@@ -340,14 +340,10 @@ async function getURLAsaas() {
     const { data } = await api.get(
       `pedido/${sacola.value.id}/criar_cobranca_asaas/`
     )
-    console.log(data)
+    console.log('URL =>', data)
 
     if (!data.checkout_url) {
-      NotifyError(
-        'Erro ao criar sessão de pagamento PIX',
-        'Não foi possível criar a sessão de pagamento PIX'
-      )
-      throw new Error('Não foi possível criar a sessão de pagamento PIX')
+      NotifyError('Erro ao criar sessão de pagamento PIX')
     }
 
     window.location.href = data.checkout_url
@@ -366,10 +362,15 @@ async function submitPagamentoPIX() {
       email: dadosCliente.value.email,
       cpf: dadosCliente.value.cpf,
     }
-    const { data } = await api.patch(
-      `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`,
-      user.value.access ? dadosUsuario : null
-    )
+    console.log('dados', dadosUsuario);
+
+    const url = `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`
+    const body = user.value.access ? dadosUsuario : null
+    debugger
+    const response = await api.patch(url, body)
+    debugger
+    console.log('response PIX', response);
+    debugger
     await getURLAsaas()
     props.close()
   } catch (error) {

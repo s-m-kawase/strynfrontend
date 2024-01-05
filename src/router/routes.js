@@ -7,22 +7,21 @@ import PageLogin from 'src/pages/Login/PageLogin.vue'
 import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
-import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
-import PageBusca from 'src/pages/Busca/PageBusca.vue'
+// import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
+// import PageBusca from 'src/pages/Busca/PageBusca.vue'
 import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
 import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
-import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
-import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
+// import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
+// import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
 import PageCupom from 'pages/Cupom/PageCupom.vue'
-import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import { usePermissions } from 'stores/usuarios/permissoes.store'
-import router from '.'
+// import { usePermissions } from 'stores/usuarios/permissoes.store'
+// import router from '.'
 
 // import { useMesaStore } from 'stores/useMesa.store'
 
@@ -33,136 +32,21 @@ function needAllParams(arr) {
   }
 }
 
-// async function listPermissions() {
-//   const { getAllPermissions, setPermissions } = usePermissions()
-//   try {
-//     const response = await getAllPermissions(100, 0)
-//     setPermissions(response.results)
-//   } catch (error) {
-//     console.log(error)
-//   }
-//   // const response = await getAllPermissions(100, 0)
-//   // setPermissions(response.results)
-// }
-
-// async function ifSuperUser(route, from) {
-//   const usuarioStore = useUsuarioStore()
-//   const usuarioLogado = usuarioStore.usuarioLogado
-
-//   if (!usuarioLogado?.usuario?.id) {
-//     await usuarioStore.getUsuarioLogado()
-//   }
-
-//   const isSuperUser = usuarioLogado?.usuario.is_superuser
-
-//   if (isSuperUser) {
-//     return true
-//   }
-
-//   return { name: '404' }
-// }
-
-async function ifSuperUser(to, from, next) {
+async function ifSuperUser(route, from) {
   const usuarioStore = useUsuarioStore()
   const usuarioLogado = usuarioStore.usuarioLogado
-  const { getAllPermissions, setPermissions } = usePermissions()
 
-  if (!usuarioLogado.usuario.id) {
+  if (!usuarioLogado?.usuario?.id) {
     await usuarioStore.getUsuarioLogado()
   }
-  
-  // this permission limit & offset count needs to be fixed later
-  // add try-catch block later
-  const response = await getAllPermissions(400, 0)
-  setPermissions(response.results)
 
-  const permissionsMapping = {}
+  const isSuperUser = usuarioLogado?.usuario.is_superuser
 
-  const permissions = response.results
-
-  // filter permissions according to user_permissions
-  const filteredPermissions = permissions.filter((permission) => {
-    return usuarioLogado?.usuario?.user_permissions?.includes(permission.id)
-      ? permission
-      : null
-  }).map((permission) => {
-    return {
-      id: permission.id,
-      codename: permission.codename,
-    }
-  })
-
-  permissions.forEach((permission) => {
-    permissionsMapping[permission.codename] = permission.id;
-  });
-
-  // Define the content type based on your logic
-  const contentType = 1;
-
-  // Define the required actions for the specific route
-  const actions = ['add', 'change', 'delete', 'view'];
-
-  // Create the requiredCodenames based on content type and route name
-  const requiredCodenames = actions.map((action) => `${action}_${to.name}`);
-
-  // check if theres "admin" in the requiredCodenames
-  const isAdmin = requiredCodenames.some((codename) => codename.includes('admin'));
-
-  // if theres "admin" in the requiredCodenames, check if the user is superuser
-  if (isAdmin && usuarioLogado?.usuario?.is_superuser) {
-    next();
+  if (isSuperUser) {
+    return true
   }
 
-  // Check if the user has any of the required permissions
-  const userHasPermission = requiredCodenames.some((codename) => {
-    const requiredPermissionId = permissionsMapping[codename];
-    return usuarioLogado?.usuario?.user_permissions?.includes(requiredPermissionId);
-  });
-
-  console.log('req', {
-    requiredCodenames,
-    userHasPermission,
-  });
-
-  if (userHasPermission || usuarioLogado?.usuario?.is_superuser) {
-    next();
-  } else {
-    next({ name: '404' });
-  }
-
-  // const requiredPermissionCodename = to.meta.requiredPermissionCodename;
-
-  // // Check if the user has the required permission
-  // const requiredPermissionId = permissionsMapping[requiredPermissionCodename];
-  // const userHasPermission = usuarioLogado?.usuario?.user_permissions
-  //   ?.includes(requiredPermissionId);
-
-  // console.log('perm', requiredPermissionId);
-
-  // if (userHasPermission || usuarioLogado?.usuario?.is_superuser) {
-  //   // User has the required permission or is a superuser
-  //   next();
-  // } else {
-  //   // User doesn't have the required permission, redirect to 404 or another route
-  //   next({ name: '404' });
-  // }
-
-  // map permissions to route names
-  // filteredPermissions.forEach((permission) => {
-  //   permissionsMapping[permission.codename] = permission.id
-  // })
-
-  // console.log('perm', {
-  //   permissionsMapping,
-  // });
-
-  // // check if user is superuser
-  // if (usuarioLogado?.usuario?.is_superuser) {
-  //   console.log('caiu aq', usuarioLogado?.usuario?.is_superuser);
-  //   next()
-  // }
-
-  // next({ name: '404' })
+  return { name: '404' }
 }
 
 const routes = [
