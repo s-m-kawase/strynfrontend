@@ -42,6 +42,7 @@ onMounted(async () => {
   await getRestaurante()
   await getCardapios()
 
+  console.log('usuarioLogado', usuarioLogado.value)
 })
 
 

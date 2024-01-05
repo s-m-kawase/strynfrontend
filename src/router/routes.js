@@ -7,21 +7,21 @@ import PageLogin from 'src/pages/Login/PageLogin.vue'
 import PageHomeCliente from 'src/pages/HomeCliente/PageHomeCliente.vue'
 import LayoutAdministrativoVue from 'src/layouts/LayoutAdministrativo.vue'
 import LayoutCliente from 'src/layouts/LayoutCliente.vue'
-import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
-import PageBusca from 'src/pages/Busca/PageBusca.vue'
+// import SelecionarFormaPagamento from 'src/pages/FormaPagamento/PageFormaPagamento.vue'
+// import PageBusca from 'src/pages/Busca/PageBusca.vue'
 import PagePedidosCliente from 'src/pages/PedidosCliente/PagePedidosCliente.vue'
 import PagePerfilCliente from 'src/pages/PerfilCliente/PagePerfilCliente.vue'
 import PageGestorPedidos from 'src/pages/GestorPedidos/PageGestorPedidos.vue'
 import PageCozinha from 'src/pages/Cozinha/PageCozinha.vue'
 import BlankPage from 'src/pages/BlankPage/BlankPage.vue'
 import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.vue'
-import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
-import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
+// import ModalSacolaResumoItem from 'src/components/ModaisVisaoCliente/ModalSacolaResumoItem.vue'
+// import PageClienteLogin from 'pages/ClienteLogin/PageClienteLogin.vue'
 import PageCupom from 'pages/Cupom/PageCupom.vue'
-import { inject, ref } from 'vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import router from '.'
+// import { usePermissions } from 'stores/usuarios/permissoes.store'
+// import router from '.'
 
 // import { useMesaStore } from 'stores/useMesa.store'
 
@@ -31,14 +31,22 @@ function needAllParams(arr) {
     return verif ? true : { name: '404' }
   }
 }
+
 async function ifSuperUser(route, from) {
   const usuarioStore = useUsuarioStore()
-  if (!usuarioStore.usuarioLogado?.usuario?.id)
+  const usuarioLogado = usuarioStore.usuarioLogado
+
+  if (!usuarioLogado?.usuario?.id) {
     await usuarioStore.getUsuarioLogado()
-  if (usuarioStore.usuarioLogado?.usuario.is_superuser) return true
-  else {
-    return { name: '404' }
   }
+
+  const isSuperUser = usuarioLogado?.usuario.is_superuser
+
+  if (isSuperUser) {
+    return true
+  }
+
+  return { name: '404' }
 }
 
 const routes = [
@@ -67,6 +75,7 @@ const routes = [
             { label: 'Cardápio', name: 'cardapio' },
           ],
           isAdmin: true,
+          codename: 'view_cardapio',
         },
       },
       {
@@ -79,6 +88,7 @@ const routes = [
             { label: 'Pedidos', name: 'pedidos' },
           ],
           isAdmin: true,
+          codename: 'view_pedido',
         },
       },
       {

@@ -111,8 +111,6 @@ const { inputsCupom, inputsCupomEdit, isLoading, cupomEdit } = storeToRefs(
 const { editCupom, getCupons, clearInputsCupom } = useCupomStore()
 const { restaurante } = storeToRefs(useRestauranteStore())
 
-
-
 async function handleSubmit() {
   if (!inputsCupom.value) return
   const camposAlterados = Object.keys(inputsCupom.value).reduce((acc, key) => {
@@ -121,6 +119,7 @@ async function handleSubmit() {
     }
     return acc
   }, {})
+  console.log('alt', camposAlterados);
   try {
     const response = await editCupom(
       camposAlterados,
