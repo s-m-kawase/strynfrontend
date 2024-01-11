@@ -358,8 +358,8 @@ async function getURLAsaas() {
 async function submitPagamentoPIX() {
   try {
     const dadosUsuario = {
-      nome: dadosCliente.value.nome,
-      email: dadosCliente.value.email,
+      nome_cliente: dadosCliente.value.nome,
+      email_cliente: dadosCliente.value.email,
       cpf: dadosCliente.value.cpf,
     }
     console.log('dados', dadosUsuario);
