@@ -337,18 +337,18 @@ async function submitPagamentoNaMesa() {
 
 async function getURLAsaas() {
   try {
-    const { data } = await api.get(
+    const response = await api.get(
       `pedido/${sacola.value.id}/criar_cobranca_asaas/`
     )
-    console.log('URL =>', data)
-
-    if (!data.checkout_url) {
+    console.log('URL =>', response)
+    if (!response.data.checkout_url) {
       NotifyError('Erro ao criar sessão de pagamento PIX')
     }
 
-    window.location.href = data.checkout_url
+    window.location.href = response.data.checkout_url
     sacola.value = null
     idPedido.value = null
+    console.log('response PIX', response);
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
@@ -365,13 +365,15 @@ async function submitPagamentoPIX() {
     console.log('dados', dadosUsuario);
 
     const url = `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`
-    console.log('user', user.value);
-    const body = user.value.access ? dadosUsuario : null
-    // debugger
-    const response = await api.patch(url, body)
-    // debugger
-    console.log('response PIX', response);
-    // debugger
+    
+    if (!user.value.access) {
+      console.log('entrou');
+      const response = await api.patch(url,  dadosUsuario)
+      console.log('response pix if', response);
+    } else {
+      const response = await api.patch(url, user.value.access)
+      console.log('response pix else', response);
+    }
     await getURLAsaas()
     props.close()
   } catch (error) {
