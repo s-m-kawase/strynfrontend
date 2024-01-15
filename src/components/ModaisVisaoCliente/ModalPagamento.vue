@@ -362,17 +362,14 @@ async function submitPagamentoPIX() {
       email_cliente: dadosCliente.value.email,
       cpf: dadosCliente.value.cpf,
     }
-    console.log('dados', dadosUsuario);
 
     const url = `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`
     
     if (!user.value.access) {
       console.log('entrou');
-      const response = await api.patch(url,  dadosUsuario)
-      console.log('response pix if', response);
+      await api.patch(url,  dadosUsuario)
     } else {
-      const response = await api.patch(url, user.value.access)
-      console.log('response pix else', response);
+      await api.patch(url, user.value.access)
     }
     await getURLAsaas()
     props.close()

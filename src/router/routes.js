@@ -20,7 +20,7 @@ import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.v
 import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-// import { usePermissions } from 'stores/usuarios/permissoes.store'
+import { usePermissions } from 'stores/usuarios/permissoes.store'
 // import router from '.'
 
 // import { useMesaStore } from 'stores/useMesa.store'
@@ -32,22 +32,110 @@ function needAllParams(arr) {
   }
 }
 
-async function ifSuperUser(route, from) {
+// async function ifSuperUser(route, from) {}
+
+function hasPermissions(route, usuarioLogado) {}
+
+function getPermissionId(codeName) {}
+
+
+function hasPermission(route, usuarioLogado) {
+  if (route.name) {
+    const permissionId = getPermissionIdByRouteName(route.name);
+    console.log(permissionId);
+    // return usuarioLogado.usuario.permissions_by_user.includes(permissionId);
+  }
+
+  return true;
+}
+
+function getPermissionIdByRouteName(routeName) {
+  return parseInt(routeName.replace(/\D/g, ''), 10);
+}
+
+async function ifSuperUser(to, from, next) {
   const usuarioStore = useUsuarioStore()
   const usuarioLogado = usuarioStore.usuarioLogado
 
-  if (!usuarioLogado?.usuario?.id) {
-    await usuarioStore.getUsuarioLogado()
+  if (hasPermission(to, usuarioLogado)) {
+    next();
+  } else {
+    next("/login");
   }
-
-  const isSuperUser = usuarioLogado?.usuario.is_superuser
-
-  if (isSuperUser) {
-    return true
-  }
-
-  return { name: '404' }
 }
+
+// async function ifSuperUser(route, from) {
+//   const permissoesStore = usePermissions()
+//   const { permissoes, getAllPermissions } = permissoesStore
+//   const usuarioStore = useUsuarioStore()
+//   const usuarioLogado = usuarioStore.usuarioLogado
+//   const user_permissions = usuarioLogado?.groups
+
+//   const permissionsResponse = await getAllPermissions(100, 0)
+
+//   console.log(permissionsResponse);
+
+//   if (!usuarioLogado?.usuario?.id) {
+//     await usuarioStore.getUsuarioLogado()
+//   }
+
+//   console.log(usuarioLogado);
+//   // const isSuperUser = usuarioLogado?.usuario.is_superuser
+//   const isActive = usuarioLogado?.usuario.is_active
+
+//   if (!isActive) {
+//     return { name: '404' }
+//   }
+
+//   return true
+// }
+
+// async function ifSuperUser(route, from) {
+//   const permissoesStore = usePermissions()
+//   const { permissoes, getAllPermissions } = permissoesStore
+//   const usuarioStore = useUsuarioStore()
+//   const usuarioLogado = usuarioStore.usuarioLogado
+//   const user_permissions = usuarioLogado?.usuario?.groups
+
+//   console.log('user_permissions', usuarioLogado);
+
+//   if (!usuarioLogado?.usuario?.id) {
+//     await usuarioStore.getUsuarioLogado()
+//   }
+
+//   const isSuperUser = usuarioLogado?.usuario.is_superuser
+//   const isActive = usuarioLogado?.usuario.is_active
+
+//   if (!isActive) {
+//     return { name: '404' }
+//   }
+
+//   if (isSuperUser) {
+//     return true
+//   }
+
+//   const permissionsResponse = await getAllPermissions(100, 0)
+
+//   const permissions = permissionsResponse.results
+
+//   console.log('results', permissions);
+
+//   const permissionsUser = permissions.filter((p) => {
+//     return user_permissions.some((up) => up.id === p.id)
+//   })
+
+//   console.log('permissionsUser', permissionsUser);
+
+//   const permissionsUserCodenames = permissionsUser.map((p) => p.codename)
+
+//   const routeCodename = route.meta.codename
+
+//   if (routeCodename && !permissionsUserCodenames.includes(routeCodename)) {
+//     return { name: '404' }
+//   }
+
+//   return true
+// }
 
 const routes = [
   {
@@ -75,7 +163,7 @@ const routes = [
             { label: 'Cardápio', name: 'cardapio' },
           ],
           isAdmin: true,
-          codename: 'view_cardapio',
+          codename: 'cardapio',
         },
       },
       {
@@ -88,7 +176,7 @@ const routes = [
             { label: 'Pedidos', name: 'pedidos' },
           ],
           isAdmin: true,
-          codename: 'view_pedido',
+          codename: 'pedido',
         },
       },
       {
@@ -101,6 +189,7 @@ const routes = [
             { label: 'Cupons', name: 'cupons' },
           ],
           isAdmin: true,
+          codename: 'cupom',
         },
       },
       {
