@@ -13,7 +13,7 @@
     <section>
       <q-list class="Nv0-ul" tag="ul">
         <MenuLi
-          v-for="(Nv0, index) in props.menu"
+          v-for="(Nv0, index) in hasPermissions"
           :key="Nv0.title + index"
           :data="Nv0"
           :sidebar="sidebar"
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch, onUnmounted, nextTick } from 'vue'
+import { onMounted, ref, watch, onUnmounted, nextTick , computed } from 'vue'
 import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 import MenuLogo from './MenuLogo.vue'
@@ -79,9 +79,39 @@ const props = defineProps({
   menu: Array,
 })
 
+const menuList = ref(props.menu)
 const showHeader = ref(true)
-
 const sidebar = ref(null)
+
+const hasPermissions = computed(() => {
+  const permissionsAllowed = [
+    'cozinha',
+    'gestor de pedidos',
+    'gestor restaurante',
+  ]
+
+  const allPermissions = menuList.value.map((i) => {
+    return i.permission
+  })
+
+  const settedPermissions = allPermissions.forEach((i, idx) => {
+    const hasPermission = i.some((j) => {
+      return permissionsAllowed.includes(j)
+    })
+
+    if (!hasPermission) {
+      menuList.value.splice(idx, 1)
+    }
+
+    console.log('permi', hasPermission);
+
+    return hasPermission
+  })
+
+  console.log('hasPermissions', settedPermissions);
+
+  return menuList.value
+})
 
 let $ = {}
 let animate
