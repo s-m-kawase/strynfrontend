@@ -46,7 +46,7 @@ const menuList = [
     icon: 'svguse:/icons.svg#icon-cozinha',
     name: 'cozinha',
     show: true,
-    permission: ['cozinha', 'gestor de pedidos', 'gestor restaurante'],
+    permission: ['cozinha', 'gestor restaurante'],
   },
   {
     title: 'Cupons',

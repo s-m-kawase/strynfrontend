@@ -13,7 +13,7 @@
     <section>
       <q-list class="Nv0-ul" tag="ul">
         <MenuLi
-          v-for="(Nv0, index) in hasPermissions"
+          v-for="(Nv0, index) in menuItemsAllowed"
           :key="Nv0.title + index"
           :data="Nv0"
           :sidebar="sidebar"
@@ -59,12 +59,12 @@ import { useMenuStore } from 'src/stores/menu/menu.store'
 import { storeToRefs } from 'pinia'
 import { encode } from 'utils/crypto'
 import { useCardapioStore } from 'stores/cardapio/cardapio.store'
+import { useUsuarioStore } from 'src/stores/usuarios/usuarios.store'
 
+const { usuarioLogado } = storeToRefs(useUsuarioStore())
 const { handleUpdateState } = useMenuStore()
 const { state } = storeToRefs(useMenuStore())
 const {ultimoCardapio} = storeToRefs(useCardapioStore())
-
-
 
 const liProps = (obj) => {
   if (obj.external) {
@@ -83,34 +83,14 @@ const menuList = ref(props.menu)
 const showHeader = ref(true)
 const sidebar = ref(null)
 
-const hasPermissions = computed(() => {
-  const permissionsAllowed = [
-    'cozinha',
-    'gestor de pedidos',
-    'gestor restaurante',
-  ]
+const menuItemsAllowed = computed(() => {
+  const userGroups = usuarioLogado.value.usuario.groups
 
-  const allPermissions = menuList.value.map((i) => {
-    return i.permission
+  const newMenuListUserGroupsBased = menuList.value.filter((item) => {
+    return item.permission.some((r) => userGroups.includes(r))
   })
 
-  const settedPermissions = allPermissions.forEach((i, idx) => {
-    const hasPermission = i.some((j) => {
-      return permissionsAllowed.includes(j)
-    })
-
-    if (!hasPermission) {
-      menuList.value.splice(idx, 1)
-    }
-
-    console.log('permi', hasPermission);
-
-    return hasPermission
-  })
-
-  console.log('hasPermissions', settedPermissions);
-
-  return menuList.value
+  return newMenuListUserGroupsBased;
 })
 
 let $ = {}
