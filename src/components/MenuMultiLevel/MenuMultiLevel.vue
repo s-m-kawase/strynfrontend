@@ -85,6 +85,11 @@ const sidebar = ref(null)
 
 const menuItemsAllowed = computed(() => {
   const userGroups = usuarioLogado.value.usuario.groups
+  const isSuperUser = usuarioLogado.value.usuario.is_superuser
+
+  if (isSuperUser) {
+    return menuList.value
+  }
 
   const newMenuListUserGroupsBased = menuList.value.filter((item) => {
     return item.permission.some((r) => userGroups.includes(r))

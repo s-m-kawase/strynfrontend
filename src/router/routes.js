@@ -32,7 +32,7 @@ function needAllParams(arr) {
   }
 }
 
-async function ifSuperUser(route, from) {
+async function ifSuperUser(route, from, next) {
   const usuarioStore = useUsuarioStore()
   const usuarioLogado = usuarioStore.usuarioLogado
 
@@ -42,10 +42,30 @@ async function ifSuperUser(route, from) {
 
   const isSuperUser = usuarioLogado?.usuario.is_superuser
 
-  if (isSuperUser) { return true }
+  if (isSuperUser) {
+    next()
+    return
+  }
+
+  const userGroups = usuarioLogado?.usuario?.groups
+  const userGroupsNames = userGroups.map((g) => g.toLowerCase())
+  const routeName = route.name
+  const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
+
+  console.log('Route:', routeName);
+
+  const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
+
+  if (hasMainGroup) {
+    console.log('Permission granted. Redirecting to:', routeName);
+    next()
+  } else {
+    console.log('Permission denied. Returning null.');
+    next({ name: '404' })
+  }
 }
 
-async function ifMainGroup(route, from) {
+async function ifMainGroup(route, from, next) {
   const usuarioStore = useUsuarioStore()
   const usuarioLogado = usuarioStore.usuarioLogado
 
@@ -63,11 +83,13 @@ async function ifMainGroup(route, from) {
   console.log('User Groups:', userGroupsNames); // output: ['cozinha']
 
   const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
+  
+  console.log('Has main group:', hasMainGroup);
 
-  if (hasMainGroup) {
-    console.log('Permission granted. Redirecting to:', routeName);
-    return routeName; // Return the route name for redirection
-  }
+  // if (hasMainGroup) {
+  //   console.log('Permission granted. Redirecting to:', routeName);
+  //   return routeName; // Return the route name for redirection
+  // }
 
   console.log('Permission denied. Returning null.');
   return null;
@@ -91,7 +113,7 @@ const routes = [
     path: '/',
     component: LayoutAdministrativoVue,
     redirect: '/admin',
-    beforeEnter: checkBeforeEnter,
+    beforeEnter: [ifSuperUser || checkBeforeEnter],
     children: [
       {
         name: 'admin',
