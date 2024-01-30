@@ -20,95 +20,8 @@ import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.v
 import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import { usePermissions } from 'stores/usuarios/permissoes.store'
 // import { useUserStore } from 'stores/usuarios/user.store'
 import {menuList} from 'utils/menuList'
-// import router from '.'
-
-// import { useMesaStore } from 'stores/useMesa.store'
-
-// function needAllParams(arr) {
-//   return function (to) {
-//     const verif = arr.every((i) => !!to.params[i])
-//     return verif ? true : { name: '404' }
-//   }
-// }
-
-// async function ifSuperUser(route, from, next) {
-//   const usuarioStore = useUsuarioStore()
-//   const usuarioLogado = usuarioStore.usuarioLogado
-
-//   if (!usuarioLogado?.usuario?.id) {
-//     await usuarioStore.getUsuarioLogado()
-//   }
-
-//   const isSuperUser = usuarioLogado?.usuario.is_superuser
-
-//   if (isSuperUser) {
-//     next()
-//     return
-//   }
-
-//   const userGroups = usuarioLogado?.usuario?.groups
-//   const userGroupsNames = userGroups?.map((g) => g)
-//   const routeName = route.name
-//   const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
-
-//   console.log('Route:', routeName);
-
-//   const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
-
-//   if (hasMainGroup) {
-//     console.log('Permission granted. Redirecting to:', routeName);
-//     next()
-//   } else {
-//     console.log('Permission denied. Returning null.');
-//     next({ name: '404' })
-//   }
-// }
-
-// async function ifMainGroup(route, from, next) {
-//   const usuarioStore = useUsuarioStore()
-//   const usuarioLogado = usuarioStore.usuarioLogado
-
-//   if (!usuarioLogado?.usuario?.id) {
-//     await usuarioStore.getUsuarioLogado()
-//   }
-
-//   const userGroups = usuarioLogado?.usuario?.groups
-//   const userGroupsNames = userGroups.map((g) => g.toLowerCase())
-//   const routeName = route.name
-
-//   const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
-
-//   console.log('Route:', routeName); // output: admin
-//   console.log('User Groups:', userGroupsNames); // output: ['cozinha']
-
-//   const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
-  
-//   console.log('Has main group:', hasMainGroup);
-
-//   // if (hasMainGroup) {
-//   //   console.log('Permission granted. Redirecting to:', routeName);
-//   //   return routeName; // Return the route name for redirection
-//   // }
-
-//   console.log('Permission denied. Returning null.');
-//   return null;
-// }
-
-// async function checkBeforeEnter(to, from, next) {
-//   const res = await ifMainGroup(to, from)
-//   console.log('gp', res);
-
-//   if (res) {
-//     next();
-//   } else {
-//     next({
-//       name: res || '404',
-//     });
-//   }
-// }
 
 /**
  * Pega as permissoes no menulist
@@ -142,13 +55,9 @@ function getPermissions(routeName) {
     }
 
     if(to.name === 'login') return true
-
     if (notHaveUser()) await userStore.getUsuarioLogado()
-    // if (notHaveUser()) return { name: 'login'}
-
 
     const superGroups = userStore.superGroups
-
     const isSuperGroups = superGroups.some((item) =>
       userStore.user.groups
         ?.map(({name}) => name.toLowerCase())
