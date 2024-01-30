@@ -20,123 +20,170 @@ import PageGeneratorQRCode from 'src/pages/GeneratorQRCode/PageGeneratorQRCode.v
 import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-// import { usePermissions } from 'stores/usuarios/permissoes.store'
-// import router from '.'
+// import { useUserStore } from 'stores/usuarios/user.store'
+import {menuList} from 'utils/menuList'
 
-// import { useMesaStore } from 'stores/useMesa.store'
+/**
+ * Pega as permissoes no menulist
+ * verifica se o usuario tem alguma dessas permissoes
+ * caso o usuario seja permitido, libera a navegacao
+ * @param {string} routeName
+ * @returns {function}
+ */
 
-function needAllParams(arr) {
-  return function (to) {
-    const verif = arr.every((i) => !!to.params[i])
-    return verif ? true : { name: '404' }
+const userTypes = {
+  'cozinha': 'cozinha',
+  'gestor-pedidos':  'gestor-pedidos',
+  'gestor_restaurante':  'admin',
+
+}
+
+
+function getPermissions(routeName) {
+  // lista de permissoes e ver se rota atende a algum item da lista
+  const list = menuList.value
+  const routeActive = list.find((i) => i.name === routeName)
+  const routePermissions = routeActive?.permission
+
+  return async (to, from) => {
+    const userStore = useUsuarioStore()
+    const notHaveUser = () => !userStore.user?.id
+    const userHavePermission = (name) => {
+      return userStore.user.groups
+        ?.map(({name}) => name.toLowerCase())
+        .includes(name.toLowerCase())
+    }
+
+    if(to.name === 'login') return true
+    if (notHaveUser()) await userStore.getUsuarioLogado()
+
+    const superGroups = userStore.superGroups
+    const isSuperGroups = superGroups.some((item) =>
+      userStore.user.groups
+        ?.map(({name}) => name.toLowerCase())
+        .includes(item.toLowerCase())
+    )
+
+    const user = userStore.user
+    const permissionType = user.groups?.at()?.name
+
+    if (isSuperGroups || userStore.user.is_superuser ) return true
+    else if (!routePermissions) return userTypes[permissionType] || {name:'404'}
+
+    const validation = routePermissions.filter((name) => {
+      const havePermission = userHavePermission(name)
+      return havePermission
+    })
+  // debugger
+    if (validation?.length) return true
+    else return userTypes[permissionType] || {name:'404'}
   }
 }
 
-async function ifSuperUser(route, from) {
-  const usuarioStore = useUsuarioStore()
-  const usuarioLogado = usuarioStore.usuarioLogado
-
-  if (!usuarioLogado?.usuario?.id) {
-    await usuarioStore.getUsuarioLogado()
-  }
-
-  const isSuperUser = usuarioLogado?.usuario.is_superuser
-
-  if (isSuperUser) {
-    return true
-  }
-
-  return { name: '404' }
-}
 
 const routes = [
   {
     path: '/',
     component: LayoutAdministrativoVue,
     redirect: '/admin',
-    beforeEnter: [ifSuperUser],
     children: [
       {
         name: 'admin',
         path: '/admin',
         component: PageHome,
+        beforeEnter: [getPermissions('admin')],
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'admin' }],
           isAdmin: true,
+          permission: ['cozinha', 'gestor de pedidos', 'gestor restaurante'],
         },
       },
       {
         name: 'cardapio',
         path: '/cardapio',
         component: PageCardapio,
+        beforeEnter: [getPermissions('cardapio')],
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Cardápio', name: 'cardapio' },
           ],
           isAdmin: true,
-          codename: 'view_cardapio',
+          permission: ['cozinha', 'gestor de pedidos', 'gestor restaurante'], // cozinha?
         },
       },
       {
         name: 'pedidos',
         path: '/pedidos',
         component: PagePedidos,
+        beforeEnter: [getPermissions('pedidos')],
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Pedidos', name: 'pedidos' },
           ],
           isAdmin: true,
-          codename: 'view_pedido',
+          permission: ['gestor de pedidos', 'gestor restaurante'],
         },
       },
       {
         name: 'cupons',
         path: '/cupons',
         component: PageCupom,
+        beforeEnter: [getPermissions('cupons')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Cupons', name: 'cupons' },
           ],
           isAdmin: true,
+          permission: ['gestor de pedidos', 'gestor restaurante'],
         },
       },
       {
         name: 'financeiro',
         path: '/financeiro',
         component: PageFinanceiro,
+        beforeEnter: [getPermissions('financeiro')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Financeiro', name: 'financeiro' },
           ],
           isAdmin: true,
+          permission: ['gestor de pedidos', 'gestor restaurante'],
         },
       },
       {
         name: 'gestor-pedidos',
         path: '/gestor-pedidos',
         component: PageGestorPedidos,
+        beforeEnter: [getPermissions('gestor-pedidos')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Gestor de Pedidos', name: 'gestor-pedidos' },
           ],
           isAdmin: true,
+          permission: ['gestor de pedidos', 'gestor restaurante'],
         },
       },
       {
         name: 'cozinha',
         path: '/cozinha',
         component: PageCozinha,
+        beforeEnter: [getPermissions('cozinha')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
             { label: 'Cozinha', name: 'cozinha' },
           ],
           isAdmin: true,
+          permission: ['cozinha', 'gestor restaurante'],
         },
       },
     ],
@@ -149,13 +196,14 @@ const routes = [
     path: '/cliente/:cardapio/:restaurante',
     component: LayoutCliente,
     meta: { public: true },
+    // beforeEnter: [ifMainGroup],
     redirect: (route) => ({ name: 'cardapio-cliente', params: route.params }),
     children: [
       {
         name: 'cardapio-cliente',
         path: 'cardapio',
         component: PageHomeCliente,
-        beforeEnter: [needAllParams(['cardapio', 'restaurante'])],
+        // beforeEnter: [needAllParams(['cardapio', 'restaurante'])],
 
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'cardapio-cliente' }],

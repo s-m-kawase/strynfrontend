@@ -13,7 +13,7 @@
     <section>
       <q-list class="Nv0-ul" tag="ul">
         <MenuLi
-          v-for="(Nv0, index) in props.menu"
+          v-for="(Nv0, index) in menuItemsAllowed"
           :key="Nv0.title + index"
           :data="Nv0"
           :sidebar="sidebar"
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch, onUnmounted, nextTick } from 'vue'
+import { onMounted, ref, watch, onUnmounted, nextTick , computed } from 'vue'
 import { useRoute, onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router'
 
 import MenuLogo from './MenuLogo.vue'
@@ -59,12 +59,12 @@ import { useMenuStore } from 'src/stores/menu/menu.store'
 import { storeToRefs } from 'pinia'
 import { encode } from 'utils/crypto'
 import { useCardapioStore } from 'stores/cardapio/cardapio.store'
+import { useUsuarioStore } from 'src/stores/usuarios/usuarios.store'
 
+const { usuarioLogado } = storeToRefs(useUsuarioStore())
 const { handleUpdateState } = useMenuStore()
 const { state } = storeToRefs(useMenuStore())
 const {ultimoCardapio} = storeToRefs(useCardapioStore())
-
-
 
 const liProps = (obj) => {
   if (obj.external) {
@@ -79,9 +79,15 @@ const props = defineProps({
   menu: Array,
 })
 
+const menuList = ref(props.menu)
 const showHeader = ref(true)
-
 const sidebar = ref(null)
+
+
+const menuItemsAllowed = computed(() => {
+  return menuList.value.filter(i => !i.hidden)
+})
+
 
 let $ = {}
 let animate

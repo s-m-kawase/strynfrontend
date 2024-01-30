@@ -13,6 +13,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   const usuarios = ref([])
   const usuarioLogado = ref({})
+
   const novoCliente = ref({
     nome_cliente: '',
     cpf: '',
@@ -21,6 +22,14 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     username: '',
     password: '',
   })
+
+  const superGroups = ['gestor_restaurante']
+
+  const user = computed(() => usuarioLogado.value?.usuario)
+
+  const groupsNames = computed(() =>
+    usuarioLogado.value?.usuario.groups?.map(({name}) => name.toLowerCase())
+  )
 
   const senha = ref({
     senha_atual: '',
@@ -301,6 +310,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     isLoading,
     solicitarRecuperacaoSenha,
     alterarUserName,
-    redefinirSenhaUsuario
+    redefinirSenhaUsuario,
+    user,
+    superGroups
   }
 })

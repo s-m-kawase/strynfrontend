@@ -20,6 +20,11 @@ export const useUserStore = defineStore('userStore', () => {
     return foto
   })
 
+
+  const groupsNames = computed(() =>
+  user.value?.groups?.map(({name}) => name.toLowerCase())
+)
+
   async function getUser() {
     isLoading.value = true
     user.value = []
@@ -108,5 +113,6 @@ export const useUserStore = defineStore('userStore', () => {
     user,
     userFoto,
     userProfile,
+    groupsNames
   }
 })

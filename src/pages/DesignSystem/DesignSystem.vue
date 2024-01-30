@@ -133,7 +133,7 @@ import BaseHeaderMenu from 'src/components/Header/BaseHeaderMenu.vue'
 import MenuLogo from 'src/components/MenuMultiLevel/MenuLogo.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
 import logoAnimation from 'src/utils/animation/logo'
-import menuList from 'src/utils/menuList'
+import {menuList} from 'src/utils/menuList'
 
 const sectionActive = ref('intro')
 const leftDrawerOpen = ref(true)

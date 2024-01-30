@@ -20,7 +20,7 @@ import { ref } from 'vue'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import KanbanHeader from 'src/components/Kanban/KanbanHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
+import {menuList} from 'src/utils/menuList.js'
 import KanbanModalRight from 'src/components/Kanban/KanbanModalRight.vue'
 
 const modalRight = ref(null)
