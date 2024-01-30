@@ -21,104 +21,168 @@ import PageCupom from 'pages/Cupom/PageCupom.vue'
 import { decode } from 'utils/crypto'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 import { usePermissions } from 'stores/usuarios/permissoes.store'
+// import { useUserStore } from 'stores/usuarios/user.store'
+import {menuList} from 'utils/menuList'
 // import router from '.'
 
 // import { useMesaStore } from 'stores/useMesa.store'
 
-function needAllParams(arr) {
-  return function (to) {
-    const verif = arr.every((i) => !!to.params[i])
-    return verif ? true : { name: '404' }
-  }
-}
+// function needAllParams(arr) {
+//   return function (to) {
+//     const verif = arr.every((i) => !!to.params[i])
+//     return verif ? true : { name: '404' }
+//   }
+// }
 
-async function ifSuperUser(route, from, next) {
-  const usuarioStore = useUsuarioStore()
-  const usuarioLogado = usuarioStore.usuarioLogado
+// async function ifSuperUser(route, from, next) {
+//   const usuarioStore = useUsuarioStore()
+//   const usuarioLogado = usuarioStore.usuarioLogado
 
-  if (!usuarioLogado?.usuario?.id) {
-    await usuarioStore.getUsuarioLogado()
-  }
+//   if (!usuarioLogado?.usuario?.id) {
+//     await usuarioStore.getUsuarioLogado()
+//   }
 
-  const isSuperUser = usuarioLogado?.usuario.is_superuser
+//   const isSuperUser = usuarioLogado?.usuario.is_superuser
 
-  if (isSuperUser) {
-    next()
-    return
-  }
+//   if (isSuperUser) {
+//     next()
+//     return
+//   }
 
-  const userGroups = usuarioLogado?.usuario?.groups
-  const userGroupsNames = userGroups.map((g) => g.toLowerCase())
-  const routeName = route.name
-  const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
+//   const userGroups = usuarioLogado?.usuario?.groups
+//   const userGroupsNames = userGroups?.map((g) => g)
+//   const routeName = route.name
+//   const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
 
-  console.log('Route:', routeName);
+//   console.log('Route:', routeName);
 
-  const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
+//   const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
 
-  if (hasMainGroup) {
-    console.log('Permission granted. Redirecting to:', routeName);
-    next()
-  } else {
-    console.log('Permission denied. Returning null.');
-    next({ name: '404' })
-  }
-}
+//   if (hasMainGroup) {
+//     console.log('Permission granted. Redirecting to:', routeName);
+//     next()
+//   } else {
+//     console.log('Permission denied. Returning null.');
+//     next({ name: '404' })
+//   }
+// }
 
-async function ifMainGroup(route, from, next) {
-  const usuarioStore = useUsuarioStore()
-  const usuarioLogado = usuarioStore.usuarioLogado
+// async function ifMainGroup(route, from, next) {
+//   const usuarioStore = useUsuarioStore()
+//   const usuarioLogado = usuarioStore.usuarioLogado
 
-  if (!usuarioLogado?.usuario?.id) {
-    await usuarioStore.getUsuarioLogado()
-  }
+//   if (!usuarioLogado?.usuario?.id) {
+//     await usuarioStore.getUsuarioLogado()
+//   }
 
-  const userGroups = usuarioLogado?.usuario?.groups
-  const userGroupsNames = userGroups.map((g) => g.toLowerCase())
-  const routeName = route.name
+//   const userGroups = usuarioLogado?.usuario?.groups
+//   const userGroupsNames = userGroups.map((g) => g.toLowerCase())
+//   const routeName = route.name
 
-  const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
+//   const threeMainGroups = ['cozinha', 'gestor de pedidos', 'gestor restaurante']
 
-  console.log('Route:', routeName); // output: admin
-  console.log('User Groups:', userGroupsNames); // output: ['cozinha']
+//   console.log('Route:', routeName); // output: admin
+//   console.log('User Groups:', userGroupsNames); // output: ['cozinha']
 
-  const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
+//   const hasMainGroup = threeMainGroups.some(group => userGroupsNames.includes(group));
   
-  console.log('Has main group:', hasMainGroup);
+//   console.log('Has main group:', hasMainGroup);
 
-  // if (hasMainGroup) {
-  //   console.log('Permission granted. Redirecting to:', routeName);
-  //   return routeName; // Return the route name for redirection
-  // }
+//   // if (hasMainGroup) {
+//   //   console.log('Permission granted. Redirecting to:', routeName);
+//   //   return routeName; // Return the route name for redirection
+//   // }
 
-  console.log('Permission denied. Returning null.');
-  return null;
+//   console.log('Permission denied. Returning null.');
+//   return null;
+// }
+
+// async function checkBeforeEnter(to, from, next) {
+//   const res = await ifMainGroup(to, from)
+//   console.log('gp', res);
+
+//   if (res) {
+//     next();
+//   } else {
+//     next({
+//       name: res || '404',
+//     });
+//   }
+// }
+
+/**
+ * Pega as permissoes no menulist
+ * verifica se o usuario tem alguma dessas permissoes
+ * caso o usuario seja permitido, libera a navegacao
+ * @param {string} routeName
+ * @returns {function}
+ */
+
+const userTypes = {
+  'cozinha': 'cozinha',
+  'gestor-pedidos':  'gestor-pedidos',
+  'gestor_restaurante':  'admin',
+
 }
 
-async function checkBeforeEnter(to, from, next) {
-  const res = await ifMainGroup(to, from)
-  console.log('gp', res);
 
-  if (res) {
-    next();
-  } else {
-    next({
-      name: res || '404',
-    });
+function getPermissions(routeName) {
+  // lista de permissoes e ver se rota atende a algum item da lista
+  const list = menuList.value
+  const routeActive = list.find((i) => i.name === routeName)
+  const routePermissions = routeActive?.permission
+
+  return async (to, from) => {
+    const userStore = useUsuarioStore()
+    const notHaveUser = () => !userStore.user?.id
+    const userHavePermission = (name) => {
+      return userStore.user.groups
+        ?.map(({name}) => name.toLowerCase())
+        .includes(name.toLowerCase())
+    }
+
+    if(to.name === 'login') return true
+
+    if (notHaveUser()) await userStore.getUsuarioLogado()
+    // if (notHaveUser()) return { name: 'login'}
+
+
+    const superGroups = userStore.superGroups
+
+    const isSuperGroups = superGroups.some((item) =>
+      userStore.user.groups
+        ?.map(({name}) => name.toLowerCase())
+        .includes(item.toLowerCase())
+    )
+
+    const user = userStore.user
+    const permissionType = user.groups?.at()?.name
+
+    if (isSuperGroups || userStore.user.is_superuser ) return true
+    else if (!routePermissions) return userTypes[permissionType] || {name:'404'}
+
+    const validation = routePermissions.filter((name) => {
+      const havePermission = userHavePermission(name)
+      return havePermission
+    })
+  // debugger
+    if (validation?.length) return true
+    else return userTypes[permissionType] || {name:'404'}
   }
 }
+
 
 const routes = [
   {
     path: '/',
     component: LayoutAdministrativoVue,
     redirect: '/admin',
-    beforeEnter: [ifSuperUser || checkBeforeEnter],
     children: [
       {
         name: 'admin',
         path: '/admin',
         component: PageHome,
+        beforeEnter: [getPermissions('admin')],
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'admin' }],
           isAdmin: true,
@@ -129,6 +193,7 @@ const routes = [
         name: 'cardapio',
         path: '/cardapio',
         component: PageCardapio,
+        beforeEnter: [getPermissions('cardapio')],
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -142,6 +207,7 @@ const routes = [
         name: 'pedidos',
         path: '/pedidos',
         component: PagePedidos,
+        beforeEnter: [getPermissions('pedidos')],
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -155,6 +221,8 @@ const routes = [
         name: 'cupons',
         path: '/cupons',
         component: PageCupom,
+        beforeEnter: [getPermissions('cupons')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -168,6 +236,8 @@ const routes = [
         name: 'financeiro',
         path: '/financeiro',
         component: PageFinanceiro,
+        beforeEnter: [getPermissions('financeiro')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -181,6 +251,8 @@ const routes = [
         name: 'gestor-pedidos',
         path: '/gestor-pedidos',
         component: PageGestorPedidos,
+        beforeEnter: [getPermissions('gestor-pedidos')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -194,6 +266,8 @@ const routes = [
         name: 'cozinha',
         path: '/cozinha',
         component: PageCozinha,
+        beforeEnter: [getPermissions('cozinha')],
+
         meta: {
           breadcrumbs: [
             { label: 'Home', name: 'admin' },
@@ -213,14 +287,14 @@ const routes = [
     path: '/cliente/:cardapio/:restaurante',
     component: LayoutCliente,
     meta: { public: true },
-    beforeEnter: [ifMainGroup],
+    // beforeEnter: [ifMainGroup],
     redirect: (route) => ({ name: 'cardapio-cliente', params: route.params }),
     children: [
       {
         name: 'cardapio-cliente',
         path: 'cardapio',
         component: PageHomeCliente,
-        beforeEnter: [needAllParams(['cardapio', 'restaurante'])],
+        // beforeEnter: [needAllParams(['cardapio', 'restaurante'])],
 
         meta: {
           breadcrumbs: [{ label: 'Home', name: 'cardapio-cliente' }],

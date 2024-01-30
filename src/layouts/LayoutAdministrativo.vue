@@ -1,5 +1,9 @@
 <template>
-  <q-layout view="hHh Lpr fFf" class="layout-home">
+  <q-layout v-if="!mounted">
+    <OLoading :showing="true" class="w-full h-full" />
+  </q-layout>
+
+  <q-layout v-else view="hHh Lpr fFf" class="layout-home" >
     <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
     <BaseHeader></BaseHeader>
     <q-page-container 
@@ -18,10 +22,12 @@ import { storeToRefs } from 'pinia'
 import { useCardapioStore } from 'stores/cardapio/cardapio.store'
 import BaseHeader from 'src/components/Header/BaseHeader.vue'
 import MenuMultiLevel from 'src/components/MenuMultiLevel/MenuMultiLevel.vue'
-import menuList from 'src/utils/menuList.js'
+import { menuList, getMenuList } from 'src/utils/menuList.js'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+import OLoading from 'components/OLoading/OLoading.vue'
 
+const mounted = ref(false)
 
 const { getCardapios } = useCardapioStore()
 
@@ -30,7 +36,7 @@ const { ultimoCardapio } = storeToRefs(useCardapioStore())
 const {getRestaurante } = useRestauranteStore()
 const { getUsuarioLogado } = useUsuarioStore()
 
-const { usuarioLogado } = storeToRefs(useUsuarioStore())
+const { usuarioLogado, user } = storeToRefs(useUsuarioStore())
 
 provide('ultimoCardapio', ultimoCardapio)
 
@@ -39,6 +45,8 @@ provide('usuarioLogado', usuarioLogado)
 
 onMounted(async () => {
   await getUsuarioLogado()
+  menuList.value = await getMenuList(user.value)
+  mounted.value = true
   await getRestaurante()
   await getCardapios()
 
