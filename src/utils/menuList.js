@@ -7,7 +7,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-home-house-price-chart-analytics',
     name: 'admin',
     show: true,
-    permission: [ 'gestor de pedidos', 'gestor restaurante'],
+    permission: ['Administrador (Acesso completo)'],
   },
   {
     title: 'Pedidos',
@@ -15,7 +15,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-Notes',
     name: 'pedidos',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Administrador (Acesso completo)'],
   },
   {
     title: 'Financeiro',
@@ -23,7 +23,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-dollar-cash-circle',
     name: 'financeiro',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Administrador (Acesso completo)'],
   },
 
   {
@@ -32,7 +32,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-menu-restaurant',
     name: 'cardapio',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Administrador (Acesso completo)'],
   },
   {
     title: 'Gestão de Pedidos',
@@ -40,7 +40,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-gestor-pedidos',
     name: 'gestor-pedidos',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Caixa', 'Administrador (Acesso completo)'],
   },
   {
     title: 'Cozinha',
@@ -48,7 +48,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-cozinha',
     name: 'cozinha',
     show: true,
-    permission: ['cozinha', 'gestor restaurante'],
+    permission: ['Cozinha', 'Administrador (Acesso completo)', 'Caixa & Cozinha'],
   },
   {
     title: 'Cupons',
@@ -56,7 +56,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-sale',
     name: 'cupons',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Administrador (Acesso completo)'],
   },
   {
     title: 'Visão Cliente',
@@ -64,7 +64,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-mobile',
     name: 'cardapio-cliente',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Caixa', 'Administrador (Acesso completo)'],
   },
   {
     title: 'Gerador de QR Code',
@@ -72,7 +72,7 @@ const menuList = ref([
     icon: 'qr_code',
     name: 'generate-qr-code',
     show: true,
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Caixa', 'Administrador (Acesso completo)'],
   },
   {
     title: 'Design System',
@@ -80,7 +80,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-design',
     name: 'design-system',
     show: process.env.NODE_ENV === 'development',
-    permission: ['gestor de pedidos', 'gestor restaurante'],
+    permission: ['Caixa', 'Administrador (Acesso completo)'],
   },
 ])
 
