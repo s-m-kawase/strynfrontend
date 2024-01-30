@@ -32,10 +32,10 @@ import {menuList} from 'utils/menuList'
  */
 
 const userTypes = {
-  'cozinha': 'cozinha',
-  'gestor-pedidos':  'gestor-pedidos',
-  'gestor_restaurante':  'admin',
-
+  'Cozinha': 'cozinha',
+  'Caixa':  'gestor-pedidos',
+  'Administrador (Acesso completo)':  'admin',
+  'Caixa & Cozinha': 'cozinha',
 }
 
 
