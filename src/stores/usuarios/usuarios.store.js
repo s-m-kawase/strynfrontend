@@ -23,7 +23,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     password: '',
   })
 
-  const superGroups = ['gestor_restaurante']
+  const superGroups = ['Administrador (Acesso completo)']
 
   const user = computed(() => usuarioLogado.value?.usuario)
 

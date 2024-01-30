@@ -48,7 +48,7 @@ function getPermissions(routeName) {
   return async (to, from) => {
     const userStore = useUsuarioStore()
     const notHaveUser = () => !userStore.user?.id
-    const userHavePermission = (name) => {
+    const userHasPermission = (name) => {
       return userStore.user.groups
         ?.map(({name}) => name.toLowerCase())
         .includes(name.toLowerCase())
@@ -68,10 +68,10 @@ function getPermissions(routeName) {
     const permissionType = user.groups?.at()?.name
 
     if (isSuperGroups || userStore.user.is_superuser ) return true
-    else if (!routePermissions) return userTypes[permissionType] || {name:'404'}
+    else if (!routePermissions) return userTypes[permissionType] || { name:'404' }
 
     const validation = routePermissions.filter((name) => {
-      const havePermission = userHavePermission(name)
+      const havePermission = userHasPermission(name)
       return havePermission
     })
   // debugger
