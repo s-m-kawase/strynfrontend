@@ -64,7 +64,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-mobile',
     name: 'cardapio-cliente',
     show: true,
-    permission: ['Caixa', 'Administrador (Acesso completo)'],
+    permission: ['tudo'],
   },
   {
     title: 'Gerador de QR Code',
@@ -72,7 +72,7 @@ const menuList = ref([
     icon: 'qr_code',
     name: 'generate-qr-code',
     show: true,
-    permission: ['Caixa', 'Administrador (Acesso completo)'],
+    permission: ['tudo'],
   },
   {
     title: 'Design System',

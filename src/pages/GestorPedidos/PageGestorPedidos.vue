@@ -19,7 +19,7 @@
               <h1 class="text-title-3 titulo">Lista de pedidos</h1>
             </div>
             <q-list class="h-full">
-              <template v-if="pedidos.length">
+              <template v-if="pedidos.length > 0">
                 <div class="mt-24">
                   <CardItemPedido
                     v-for="pedido in pedidos"
@@ -99,13 +99,14 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
-  console.log('page gestor', id, status, pedidoDetalhe.value);
+  // console.log('page gestor', id, status, pedidoDetalhe.value);
   await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
 }
 
 watch(
   () => pedidoDetalhe.value?.status_pedido,
   (v) => {
+    console.log('watch status pedido', v);
     if (v === 'Pago') {
       setTimeout(async () => {
         await alterarStatusPedido(
@@ -131,7 +132,7 @@ async function atualizarPedidos(idRestaurante) {
 
 async function handleClickUpdatePedido() {
   loading.value.pedidos = true
-  await atualizarPedidos()
+  await atualizarPedidos(restaurante.value.id)
   loading.value.pedidos = false
 }
 
