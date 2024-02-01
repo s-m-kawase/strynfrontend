@@ -50,7 +50,6 @@
                     v-model="dadosCliente.nome"
                     @rules="[(val) => !!val || 'Campo Obrigatorio']"
                   />
-
                   <o-input
                     size="md"
                     type="email"
@@ -83,7 +82,7 @@
             <CardResumoValores
               :subtotal="sacola.subtotal"
               :taxa_atendimento="taxa_atendimento"
-              :cupom="sacola.cupom"
+              :cupom="sacola.cupom_read"
               :total="sacola.total"
             />
             <q-card class="card-pagamento" flat>
@@ -116,6 +115,7 @@
               </div>
             </q-card>
             <!---->
+            {{ cupom }}
             <AreaCupom
               v-model:cupom="cupom"
               :loading="isLoading"
@@ -340,15 +340,21 @@ async function getURLAsaas() {
     const response = await api.get(
       `pedido/${sacola.value.id}/criar_cobranca_asaas/`
     )
+    debugger
     console.log('URL =>', response)
     if (!response.data.checkout_url) {
       NotifyError('Erro ao criar sessão de pagamento PIX')
     }
 
+    debugger
+
     window.location.href = response.data.checkout_url
     sacola.value = null
     idPedido.value = null
+    debugger
     console.log('response PIX', response);
+
+    debugger
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
@@ -511,6 +517,7 @@ async function handleClickAddGorjeta() {
 watch(
   () => sacola.value,
   (v) => {
+    console.log('watch sacola', v);
     if (v.taxa_de_atendimento) {
       taxa_atendimento.value = v.taxa_de_atendimento
     }
