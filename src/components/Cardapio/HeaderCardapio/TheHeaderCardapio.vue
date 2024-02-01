@@ -41,7 +41,7 @@
 
     <div class="mt-32">
       <div class="select-box md:w-full md:max-w-full md:min-w-full mb-10">
-        <o-select
+        <!-- <o-select
           v-model="cardapioSelecionado"
           :options="cardapioOptions"
           option-value="id"
@@ -54,7 +54,7 @@
           @update:model-value="
             $emit('cardapioSelecionado', cardapioSelecionado)
           "
-        ></o-select>
+        ></o-select> -->
       </div>
       <div class="flex sm:flex-col gap-24 lg:items-center">
         <div class="select-box md:w-full md:max-w-full md:min-w-full min-w-[320px] max-w-[320px]">
