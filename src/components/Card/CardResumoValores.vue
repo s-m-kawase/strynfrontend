@@ -30,8 +30,7 @@
           Cupom
         </p>
         <p class="text-alert-green text-title-9 ml-2">
-          - <span class=" text-paragraph-4">R$</span>
-          {{ FMoney(cupom) }}
+          {{ formattedCupom }}
         </p>
       </div>
 
@@ -48,19 +47,17 @@
 
 <script setup>
 import GLOBAL from 'src/utils/GLOBAL'
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 
 const { FMoney } = GLOBAL
 
 const props = defineProps({
-
-
   subtotal: {
     type: Number,
   },
 
   cupom: {
-    type: [Number, String],
+    type: Object,
   },
 
   total: {
@@ -69,6 +66,12 @@ const props = defineProps({
   taxa_atendimento: {
     type: [Number, String],
   },
+})
+
+const formattedCupom = computed(() => {
+  return props.cupom.valor_fixo
+    ? `R$ ${props.cupom.porcentagem}`
+    : `${props.cupom.porcentagem} %`
 })
 
 

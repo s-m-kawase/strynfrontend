@@ -53,7 +53,7 @@
                 :name="'categoria' + index"
                 :label="categoria.categoria_read.nome"
                 @click="scrollToSection(`${categoria.categoria_read.id}`)"
-                v-if="categoriaComProdutos[index].produtos.length"
+                v-if="categoriaComProdutos[index].produtos.length && categoria.categoria_read.status"
               >
               </q-tab>
             </template>
@@ -68,7 +68,7 @@
               :name="'categoria' + index"
               ref="sectionRef"
               :id="categoria.categoria_read.id"
-              v-if="produtos.length"
+              v-if="produtos.length && categoria.categoria_read.status"
               class="bg-white"
             >
               <div class="titulo-categoria border-b border-neutral-30">
@@ -128,14 +128,6 @@ import CardProduto from 'src/components/VisaoCliente/CardProduto.vue'
 import OTabs from 'src/components/Tabs/OTabs.vue'
 import { useHomeClienteStore } from 'src/stores/homeCliente/homeCliente.store'
 import { useCategoriasStore } from 'src/stores/categorias/categorias.store'
-import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
-import {useRouter, useRoute} from 'vue-router'
-import useUrlParams from 'composables/useUrlParams'
-import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-
-const {getSearchParam} =  useUrlParams()
-
-
 
 const { modalProduto } = inject('modalProduto')
 
@@ -144,12 +136,10 @@ const { getProdutos, getCardapio } = useHomeClienteStore()
 const { categoriaComProdutos, ultimoCardapio, isLoading,restauranteAtual } = storeToRefs(
   useHomeClienteStore()
 )
-const { getUsuarioLogado } = useUsuarioStore()
 
 const props = defineProps({
   cardapio: {type:Number, required:true},
   restaurante: {type:Number, required:true},
-
 })
 
 const { getRandomInt } = GLOBAL
@@ -171,7 +161,6 @@ function scrollToSection(sectionId) {
 
 provide('ultimoCardapio', ultimoCardapio.value)
 
-
 function refresh(done) {
   setTimeout( () => {
     requests()
@@ -182,19 +171,14 @@ async function requests() {
   await getCategorias(props.cardapio)
   await getCardapio(props.cardapio, props.restaurante)
   await getProdutos()
-
 } 
 
 onMounted(async () => {
- await  requests()
-
+ await requests()
 })
 
 const removeEventsWrapper = ref(false)
-
 const enableDragScroll = GLOBAL.enableDragScroll(removeEventsWrapper)
-
-
 </script>
 
 <style lang="sass" scoped>
