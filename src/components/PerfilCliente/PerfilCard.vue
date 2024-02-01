@@ -36,9 +36,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { computed, ref, inject } from 'vue'
 
 const router = useRouter()
-
 const emits = defineEmits(['trocar-avatar'])
-
 const route = useRoute()
 
 const props = defineProps({
