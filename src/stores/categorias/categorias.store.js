@@ -1,16 +1,10 @@
 import { defineStore, storeToRefs } from 'pinia'
-import { ref, onMounted, computed } from 'vue'
+import { ref } from 'vue'
 import { api } from 'src/boot/axios'
-import { data } from 'autoprefixer'
-import { useModalStore } from 'src/stores/modal/useModal.store'
-import { useCardapioStore } from 'stores/cardapio/cardapio.store'
-import GLOBAL from 'src/utils/GLOBAL'
 import { NotifyError, NotifySucess } from 'src/boot/Notify'
 
 export const useCategoriasStore = defineStore('categoriasStore', () => {
   const { URLS } = api.defaults
-
-  const { cardapios, ultimoCardapio } = storeToRefs(useCardapioStore())
 
   const categorias = ref([])
   const categoriaSelecionada = ref(null)
@@ -54,17 +48,11 @@ export const useCategoriasStore = defineStore('categoriasStore', () => {
 
   /**
    * @summary Função que recebe as categorias da API
-   *
    */
   async function getCategorias(idCardapio) {
     console.log('idCardapio', idCardapio);
     try {
-      const { data } = await api.get(
-        `${URLS.categoria_cardapio}?cardapio=${idCardapio}`,
-        {
-          method: 'GET',
-        }
-      )
+      const { data } = await api.get(`${URLS.categoria_cardapio}?cardapio=${idCardapio}`)
       await setCategorias(data.results)
       return data.value
     } catch (e) {

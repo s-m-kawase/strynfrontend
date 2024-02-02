@@ -36,9 +36,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { computed, ref, inject } from 'vue'
 
 const router = useRouter()
-
 const emits = defineEmits(['trocar-avatar'])
-
 const route = useRoute()
 
 const props = defineProps({
@@ -56,7 +54,7 @@ const foto = computed(() => {
   if (process.env.DEV && props.usuario_logado?.cliente?.foto) {
     return `http://localhost:8000${props.usuario_logado.cliente.foto}`
   } else if (!process.env.DEV && props.usuario_logado?.cliente?.foto) {
-    return `${process.env.API_URL}${props.usuario_logado?.cliente?.foto}`
+    return `${props.usuario_logado?.cliente?.foto}`
   }
   return 'https://upload.wikimedia.org/wikipedia/commons/3/3f/Placeholder_view_vector.svg'
 })
