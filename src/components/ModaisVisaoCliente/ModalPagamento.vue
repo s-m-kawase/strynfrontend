@@ -115,7 +115,6 @@
               </div>
             </q-card>
             <!---->
-            {{ cupom }}
             <AreaCupom
               v-model:cupom="cupom"
               :loading="isLoading"
