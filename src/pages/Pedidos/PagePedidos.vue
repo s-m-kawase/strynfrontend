@@ -83,9 +83,9 @@ const columns = [
   },
   {
     style: ['paddingTop: 8px', 'paddingBottom: 8px'],
-    name: 'incentivo_promocional',
+    name: 'porcentagem',
     label: 'Incentivo promocional',
-    field: 'desconto',
+    field: 'porcentagem',
     align: 'left',
   },
   {
