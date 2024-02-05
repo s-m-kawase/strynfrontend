@@ -339,21 +339,16 @@ async function getURLAsaas() {
     const response = await api.get(
       `pedido/${sacola.value.id}/criar_cobranca_asaas/`
     )
-    debugger
     console.log('URL =>', response)
     if (!response.data.checkout_url) {
       NotifyError('Erro ao criar sessão de pagamento PIX')
     }
 
-    debugger
-
     window.location.href = response.data.checkout_url
     sacola.value = null
     idPedido.value = null
-    debugger
     console.log('response PIX', response);
 
-    debugger
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
     console.log(error)
