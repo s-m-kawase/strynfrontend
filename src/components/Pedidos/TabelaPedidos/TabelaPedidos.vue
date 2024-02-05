@@ -57,10 +57,14 @@
             </o-badge>
           </div>
         </q-td>
-        <q-td key="incentivo_promocional" :props="props">
+        <q-td key="porcentagem" :props="props">
           <div class="flex items-center flex-nowrap">
             <p class="mr-64">
-              {{ props.row.desconto }}
+              {{
+                props.row.cupom_read.valor_fixo
+                  ? `R$ ${props.row.cupom_read.porcentagem}`
+                  : `${props.row.cupom_read.porcentagem}%`
+              }}
             </p>
           </div>
         </q-td>
