@@ -414,7 +414,7 @@ const animationForm = () => {
   })
 }
 const data = ref({
-  login: dev ? 'admin' : '',
+  login: dev ? 'emanuel_novadata' : '',
   senha: dev ? 'papa1539' : '',
 })
 
