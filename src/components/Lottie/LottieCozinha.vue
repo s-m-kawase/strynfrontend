@@ -1,5 +1,5 @@
 <template>
-  <Transition name="fade" >
+  <Transition name="fade">
     <div class="animation-container" v-if="loaded">
       <q-card
         v-show="loaded"
@@ -7,12 +7,12 @@
       >
         <Vue3Lottie
           :animation-data="animateCozinha"
-          @on-animation-loaded="loaded = true"
+          @on-animation-loaded="onLottieAnimationLoaded"
           style="width: 200px; height: 200px"
         />
         <h3
           ref="textRef"
-          class="text-neutral-100 opacity-100 text-title-3 text-center mt-auto"
+          class="text-neutral-100 opacity-0 text-title-3 text-center mt-auto"
         >
           {{ text }}
         </h3>
@@ -23,41 +23,26 @@
 
 <script setup>
 import animateCozinha from 'assets/lotties/cozinha.json'
-
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
 import { Vue3Lottie } from 'vue3-lottie'
 import gsap from 'gsap/dist/gsap'
 
 const loaded = ref(false)
-
-const props = defineProps({
-  arrTextos: {
-    type: Array,
-    required: true,
-    default: () => [
-      'Estamos preparando tudo para você...',
-      'Só mais um pouquinho, adicionando o sal e temperos...',
-      'Está quase no ponto...',
-      'Hummm, que cheirinho bom...',
-    ],
-  },
-})
-
 const text = ref('')
-
 const currentIndex = ref(0)
+const randomizedTextArray = ref([])
+
+const arrTextos = [
+  'Estamos preparando tudo para você...',
+  'Só mais um pouquinho, adicionando o sal e temperos...',
+  'Está quase no ponto...',
+  'Hummm, que cheirinho bom...',
+]
 
 const textRef = ref(null)
 
-const randomizedTextArray = []
-
-/**
- * Coloca os textos em ordem aleatória
- */
 const randomizeTextArray = () => {
-  randomizedTextArray.value = [...props.arrTextos].sort(
-    () => Math.random() - 0.5
-  )
+  randomizedTextArray.value = [...arrTextos].sort(() => Math.random() - 0.5)
 }
 
 const changeText = () => {
@@ -67,24 +52,21 @@ const changeText = () => {
     onComplete: () => {
       text.value = randomizedTextArray.value[currentIndex.value]
       gsap.to(textRef.value, { opacity: 1, duration: 0.5, delay: 0.2 })
-      currentIndex.value =
-        (currentIndex.value + 1) % randomizedTextArray.value.length
+      currentIndex.value = (currentIndex.value + 1) % randomizedTextArray.value.length
       setTimeout(changeText, 5000)
     },
   })
 }
-onMounted(() => {
+
+const onLottieAnimationLoaded = () => {
+  loaded.value = true
   gsap.set(textRef.value, { opacity: 0 })
   randomizeTextArray()
   changeText()
-})
+}
 </script>
 
 <style lang="sass" scoped>
-svg
-  width: 100% important
-
-
 .animation-container
   display: flex
   justify-content: center
