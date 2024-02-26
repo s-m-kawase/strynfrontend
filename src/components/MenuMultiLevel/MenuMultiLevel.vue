@@ -139,10 +139,10 @@ watch(
 
 watch(
   () => state,
-  (v) => {
-    console.log('passive', v.value.passive)
-  },
-  { deep: true }
+  // (v) => {
+  //   console.log('passive', v.value.passive)
+  // },
+  // { deep: true }
 )
 
 onBeforeRouteLeave(() => {
