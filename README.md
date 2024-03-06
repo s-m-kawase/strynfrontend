@@ -1,3 +1,4 @@
+
 # Stryn
 
 Front-end do projeto Stryn.
