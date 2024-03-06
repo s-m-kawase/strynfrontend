@@ -61,11 +61,13 @@
           <div class="flex items-center flex-nowrap">
             <p class="mr-64">
               {{
-                props.row.cupom_read.valor_fixo
-                  ? `R$ ${props.row.cupom_read.porcentagem}`
-                  : `${props.row.cupom_read.porcentagem}%`
+                props.row.cupom_read
+                  ? props.row.cupom_read.valor_fixo
+                    ? `R$ ${props.row.cupom_read.porcentagem}`
+                    : `${props.row.cupom_read.porcentagem}%`
+                  : "R$ 0.00"
               }}
-            </p>
+          </p>
           </div>
         </q-td>
         <q-td key="valor_itens" :props="props">
@@ -75,7 +77,8 @@
         </q-td>
         <q-td key="total_pedido" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p class="mr-64">R$ {{ props.row.total.toFixed(2) }}</p>
+            <p v-if="props.row.total.toFixed(2)" class="mr-64">R$ {{ props.row.total.toFixed(2) }}</p>
+            <p v-else class="mr-64">R$ 0.00</p>
           </div>
         </q-td>
 

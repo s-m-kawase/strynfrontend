@@ -40,7 +40,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-gestor-pedidos',
     name: 'gestor-pedidos',
     show: true,
-    permission: ['Caixa', 'Administrador (Acesso completo)'],
+    permission: ['Administrador (Acesso completo)', 'Caixa', 'Caixa & Cozinha'],
   },
   {
     title: 'Cozinha',
@@ -48,7 +48,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-cozinha',
     name: 'cozinha',
     show: true,
-    permission: ['Cozinha', 'Administrador (Acesso completo)', 'Caixa & Cozinha'],
+    permission: ['Administrador (Acesso completo)', 'Cozinha', 'Caixa & Cozinha'],
   },
   {
     title: 'Cupons',
@@ -80,7 +80,7 @@ const menuList = ref([
     icon: 'svguse:/icons.svg#icon-design',
     name: 'design-system',
     show: process.env.NODE_ENV === 'development',
-    permission: ['Caixa', 'Administrador (Acesso completo)'],
+    permission: ['Administrador (Acesso completo)'],
   },
 ])
 

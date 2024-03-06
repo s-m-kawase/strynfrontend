@@ -76,22 +76,18 @@
 </template>
 
 <script setup>
-import { ref, inject, onMounted, computed, watch} from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { addMinutes, format } from 'date-fns'
-import OButton from 'src/components/Button/OButton.vue'
-import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardDetalhesPedido from './CardDetalhesPedido.vue'
+import CardPagamento from 'src/components/Card/CardPagamento.vue'
 import CardResumoValores from 'src/components/Card/CardResumoValores.vue'
 import CardStatusPedido from 'components/PedidosCliente/CardStatusPedido.vue'
-import OLoading from 'components/OLoading/OLoading.vue'
-import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
-import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
 import ModalConfirm from 'src/components/ModaisVisaoCliente/ModalConfirm.vue'
+import NaoEncontrado from 'components/NaoEncontrado/NaoEncontrado.vue'
+import OButton from 'src/components/Button/OButton.vue'
 import { Cookies, useQuasar } from 'quasar'
-import { useAuthStore } from 'stores/auth.store'
-import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
-import { storeToRefs } from 'pinia'
+import { addMinutes, format } from 'date-fns'
+import { ref, inject, onMounted, computed, watch, onUnmounted} from 'vue'
+import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
+import { useRoute, useRouter } from 'vue-router'
 
 const $q = useQuasar()
 const tab = ref('pedido-1')
@@ -100,15 +96,8 @@ const tempoEstimado = ref(null)
 const horarioPedido = ref(null)
 const tempoEstimadoRestauranteFormatado = ref(null)
 
-const { user } = useAuthStore()
-
-
-
 const route = useRoute()
-
 const router = useRouter()
-
-const {novoCliente} = storeToRefs(useUsuarioStore())
 const { alterarStatusPedido } = usePedidosClientesStore()
 
 const { isLoading, getPedidosCliente, pedidosCliente } =
@@ -129,19 +118,6 @@ const pedidosEmAndamento = computed(() => {
   return pedidosFiltrados
 })
 
-
-/**
- * description - Altera o status do pedido para cancelado
- * @param {*} id
- * @param {*} status
- */
-async function handleClickCancelarPedido(id, status) {
-  await alterarStatusPedido(id, status)
-  pedidoAtual.value = pedidosCliente.value.find((pedido) => pedido.id === id)
-}
-
-
-
 function setTempoEstimado() {
   if (!pedidoAtual.value.restaurante_read.tempo_estimado_read) return
   const tempoEstimadoRestaurante = Number(
@@ -161,18 +137,13 @@ function setTempoEstimado() {
   const dataAgora = new Date();
   const diferencaMilissegundos = dataAgora.getTime() - dataAtual.getTime();
   const diferencaMinutos = Math.floor(diferencaMilissegundos / 1000 / 60);
-
-
-  
 }
 
 const atualizarPedidos = async () => {
   await getPedidosCliente()
-  if (pedidosEmAndamento.value.length > 0) {
-    pedidoAtual.value = pedidosEmAndamento.value[0]
-    setTempoEstimado()
-  }
 }
+
+setInterval(atualizarPedidos, 10000);
 
 async function openModal() {
   $q.dialog({
@@ -189,27 +160,22 @@ async function openModal() {
    handleClickLoginCliente()
   })
   .onCancel(() => {
-
-        console.log('>>>> Cancel')
-      })
-
+    console.log('>>>> Cancel')
+  })
 }
 
 
 watch(
   () => pedidosEmAndamento.value,
   (v) => {
-
     handleClickTabPedido(v[0]?.id);
   },
   { immediate: true }
 );
 
-
 function handleClickLoginCliente(){
   router.push({ name: 'login', params: route.params })
 }
-
 
 onMounted(async () => {
   await getPedidosCliente()
@@ -221,21 +187,23 @@ onMounted(async () => {
     pedidoAtual.value = pedidosEmAndamento.value[0]
     setTempoEstimado()
   }
-
 })
 
+onMounted(() => {
+  // Definir o intervalo para chamar a função atualizarPedidos a cada 10 segundos
+  const interval = setInterval(atualizarPedidos, 10000)
 
-
+  // Limpar o intervalo quando o componente for desmontado para evitar vazamentos de memória
+  onUnmounted(() => clearInterval(interval))
+})
 </script>
 
 <style lang="sass" scoped>
-
 .card-mesa
   background-color: rgba(var(--white), 1)
   padding: .75rem
   border: 1px solid rgba(var(--neutral-30), 1)
   border-radius: .375rem
-
 
 .tab-personalizada
   border: 1px solid rgba(var(--neutral-30), 1)
@@ -246,7 +214,6 @@ onMounted(async () => {
   min-height: auto !important
   & + .tab-personalizada
     margin-left: .5rem
-
 
 .active-tab
   color: rgba(var(--primary), 1)

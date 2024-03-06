@@ -42,7 +42,8 @@
                 <p class="mr-64">R$ {{ props.row.valor_dos_itens }}</p>
               </q-td>
               <q-td key="taxa_servico" :props="props">
-                <p class="mr-64">R$ {{ props.row.taxa_servico }}</p>
+                <p v-if="props.row.taxa_servico" class="mr-64">R$ {{ props.row.taxa_servico }}</p>
+                <p v-else class="mr-64">R$ 0.00</p>
               </q-td>
               <q-td key="incentivo" :props="props">
                 <p class="mr-64">R$ {{ props.row.incentivo }}</p>
