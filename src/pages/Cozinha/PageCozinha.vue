@@ -187,7 +187,7 @@ function handleClickTab(tab) {
 }
 
 async function handleClickButtonPedido(id, val) {
-  await alterarStatusPedido(id, val)
+  await alterarStatusPedido(id, val, statusPedido.value)
 
 }
 

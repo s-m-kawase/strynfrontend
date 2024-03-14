@@ -17,11 +17,11 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
 
 
 
-  async function reembolsarPedido(id) {
+  async function reembolsarPedido(id, statusAnterior) {
     try {
-
+      const url = statusAnterior === 'Pagamento no PIX' ? `${URLS.pedidos}${id}/reembolso_asaas/` : `${URLS.pedidos}${id}/solicitar_reembolso/`
       const { data } = await api.get(
-        `${URLS.pedidos}${id}/solicitar_reembolso/`
+        url
       )
       if (data) {
         getPedidosCozinha()
@@ -32,14 +32,15 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
     } 
   }
 
-  async function alterarStatusPedido(id, status) {
+  async function alterarStatusPedido(id, status, statusAnterior) {
     try {
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
       })
       if (data) {
+        console.log({data})
         if (status === 'Cancelado') {
-          await reembolsarPedido(id)
+          await reembolsarPedido(id, statusAnterior)
           return
         }
         getPedidosCozinha()

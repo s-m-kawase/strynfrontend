@@ -100,7 +100,7 @@ async function handleClickPedido(id) {
 
 async function handleClickStatusPedido(id, status) {
   // console.log('page gestor', id, status, pedidoDetalhe.value);
-  await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao)
+  await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao, pedidoDetalhe.value.status)
 }
 
 watch(
@@ -112,7 +112,8 @@ watch(
         await alterarStatusPedido(
           pedidoDetalhe.value.id,
           'Em preparo',
-          pedidoDetalhe.value.data_atualizacao
+          pedidoDetalhe.value.data_atualizacao,
+          pedidoDetalhe.value.status
         )
       }, 500)
     }
