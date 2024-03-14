@@ -2,7 +2,7 @@ import { api } from 'src/boot/axios'
 import { ref, computed, watch } from 'vue'
 import { defineStore, storeToRefs } from 'pinia'
 import { usePedidosClientesStore } from 'stores/pedidosCliente/pedidosCliente.store'
-import { NotifySucess, NotifyError } from 'boot/Notify'
+import { NotifySucess, NotifyError, NotifyAlert } from 'boot/Notify'
 import { get } from '@vueuse/core'
 import { useAuthStore } from 'src/stores/auth.store'
 
@@ -301,6 +301,9 @@ export const useSacolaStore = defineStore('sacolaStore', () => {
         pedido_id: idPedido,
       })
       if (!data) return
+      if(!data.cupom_valido){
+        NotifyAlert(data.mensagem)
+      }
       cupomObj.value = data
       getPedidoAtual(idPedido)
     } catch (err) {

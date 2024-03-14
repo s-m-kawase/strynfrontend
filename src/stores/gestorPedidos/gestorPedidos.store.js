@@ -57,10 +57,12 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     pedidoDetalhe.value = value
   }
 
-  async function reembolsarPedido(id) {
+  async function reembolsarPedido(id, statusAnterior) {
     try {
+      const url = statusAnterior === 'Pagamento no PIX' ? `${URLS.pedidos}${id}/reembolso_asaas/` : `${URLS.pedidos}${id}/solicitar_reembolso/`
+ 
       const { data } = await api.get(
-        `${URLS.pedidos}${id}/solicitar_reembolso/`
+       url
       )
       if (data) {
         getPedidos()
@@ -71,15 +73,16 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
     } 
   }
 
-  async function alterarStatusPedido(id, status, horario_atualizacao) {
+  async function alterarStatusPedido(id, status, horario_atualizacao, statusAnterior) {
     try {
       const { data } = await api.patch(`${URLS.pedidos}${id}/`, {
         status_pedido: status,
         hora_status_aguardando_preparo: status === 'Em preparo' ? horario_atualizacao : null
       })
+      console.log('aqui', data)
       if (data) {
         if (status === 'Cancelado') {
-          await reembolsarPedido(id)
+          await reembolsarPedido(id, statusAnterior)
           getPedidos()
           return
         }
