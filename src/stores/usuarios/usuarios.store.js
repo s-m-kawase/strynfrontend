@@ -13,6 +13,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   const usuarios = ref([])
   const usuarioLogado = ref({})
+  const userInteraction = ref(false)
 
   const novoCliente = ref({
     nome_cliente: '',
@@ -28,7 +29,7 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
   const user = computed(() => usuarioLogado.value?.usuario)
 
   const groupsNames = computed(() =>
-    usuarioLogado.value?.usuario.groups?.map(({name}) => name.toLowerCase())
+    usuarioLogado.value?.usuario.groups?.map(({ name }) => name.toLowerCase())
   )
 
   const senha = ref({
@@ -262,16 +263,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   async function redefinirSenhaUsuario(uid, token, newPassword, reNewPassword) {
     try {
-      const response = await api.post(
-        `v1/users/reset_password_confirm/`,
-        {
-          uid,
-          token,
-          new_password: newPassword,
-          re_new_password: reNewPassword,
-        }
-
-      )
+      const response = await api.post(`v1/users/reset_password_confirm/`, {
+        uid,
+        token,
+        new_password: newPassword,
+        re_new_password: reNewPassword,
+      })
       return response
     } catch (e) {
       console.log(e)
@@ -288,6 +285,12 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
 
   function setUsuarios(value) {
     usuarios.value = value
+  }
+
+  function addEventUserInteraction() {
+    document.addEventListener('click', () => {
+      userInteraction.value = true
+    })
   }
 
   function $reset() {
@@ -312,6 +315,8 @@ export const useUsuarioStore = defineStore('usuarioStore', () => {
     alterarUserName,
     redefinirSenhaUsuario,
     user,
-    superGroups
+    superGroups,
+    userInteraction,
+    addEventUserInteraction,
   }
 })

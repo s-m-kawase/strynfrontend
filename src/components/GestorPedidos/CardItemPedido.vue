@@ -145,9 +145,12 @@ onMounted(() => {
   &:not(:first-child)
     margin-top: .75rem
   &:hover
-    border-color: rgba(var(--neutral-100), 1)
-    box-shadow: 0px 6px 10px rgba(1, 7, 27, 0.08), 0px 1px 18px rgba(1, 7, 27, 0.06), 0px 3px 5px rgba(1, 7, 27, 0.1)
+    border-color: rgba(var(--primary-pure), 1)
+    // box-shadow: 0px 6px 10px rgba(1, 7, 27, 0.08), 0px 1px 18px rgba(1, 7, 27, 0.06), 0px 3px 5px rgba(1, 7, 27, 0.1)
+    :deep(.q-focus-helper)
+      background: transparent !important
   &.active
-    border-color: rgba(var(--neutral-100), 1)
+    border-color: rgba(var(--primary-pure), 1)
     box-shadow: 0px 6px 10px rgba(1, 7, 27, 0.08), 0px 1px 18px rgba(1, 7, 27, 0.06), 0px 3px 5px rgba(1, 7, 27, 0.1)
+    background: linear-gradient(90deg, rgba(51, 119, 255, 0.1) 0%, rgba(51, 119, 255, 0) 100%)
 </style>

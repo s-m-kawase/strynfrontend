@@ -1,59 +1,34 @@
 <template>
   <div class="cozinha-page-container">
     <div class="main-container">
-
       <template v-if="!loading.inicial">
         <div class="flex items-center justify-between mt-20">
           <div class="tabs flex items-center">
-            <OButton
-              class="btn-tab mr-8"
-              size="md"
-              :class="{ ativo: activeTab === 'Na fila' }"
-              @click="handleClickTab('Na fila')"
-              >Na fila</OButton
-            >
-            <OButton
-              class="btn-tab mr-8"
-              size="md"
-              :class="{ ativo: activeTab === 'Concluído' }"
-              @click="handleClickTab('Concluído')"
-              >Concluídos</OButton
-            >
-            <OButton
-              class="btn-tab"
-              size="md"
-              :class="{ ativo: activeTab === 'Cancelado' }"
-              @click="handleClickTab('Cancelado')"
-              >Cancelados</OButton
-            >
+            <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'Na fila' }"
+              @click="handleClickTab('Na fila')">Na fila</OButton>
+            <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'Concluído' }"
+              @click="handleClickTab('Concluído')">Concluídos</OButton>
+            <OButton class="btn-tab" size="md" :class="{ ativo: activeTab === 'Cancelado' }"
+              @click="handleClickTab('Cancelado')">Cancelados</OButton>
           </div>
           <div class="ml-32 flex items-center">
-            <OAtualizar
-              :horario-atualizacao="horarioAtualizacao"
-              @atualizar="handleClickUpdatePedido"
-              :loading="loading.pedidosCozinha"
-            />
+            <OAtualizar :horario-atualizacao="horarioAtualizacao" @atualizar="handleClickUpdatePedido"
+              :loading="loading.pedidosCozinha" />
           </div>
         </div>
         <div class="mt-24">
           <Carousel v-bind="settings">
             <Slide v-for="pedido in pedidos" :key="pedido.id">
-              <CardCozinha
-                :horarioEntrega="horarioEntrega"
-                :pedido="pedido"
-                class="w-full"
-                :situacaoPedido="pedido.situacaoPedido"
-                @atualizar-status="handleClickButtonPedido"
-                @atualizar-item-pedido="
-                  (id, status) =>
-                    handleClickStatusItemPedido(pedido, id, status)
-                "
-              />
+              <CardCozinha :horarioEntrega="horarioEntrega" :pedido="pedido" class="w-full"
+                :situacaoPedido="pedido.situacaoPedido" @atualizar-status="handleClickButtonPedido"
+                @atualizar-item-pedido="(id, status) =>
+        handleClickStatusItemPedido(pedido, id, status)
+        " />
             </Slide>
           </Carousel>
         </div>
       </template>
-      <LottieCozinha v-else/>
+      <LottieCozinha v-else />
     </div>
   </div>
 </template>
@@ -73,12 +48,16 @@ import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
+import { Notify, useQuasar } from 'quasar'
+import { useIntervalFn } from '@vueuse/core'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+const { notificationSound } = GLOBAL
+const { statusPedido, pedidosCozinha, loading } = storeToRefs(useCozinhaStore())
+const { playSound, openModalInteraction } = notificationSound()
 
-const { statusPedido, pedidosCozinha, loading} = storeToRefs(useCozinhaStore())
-
-const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido} =
+const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } =
   useCozinhaStore()
-
+  const { userInteraction } = storeToRefs(useUsuarioStore())
 const { getRestaurante } = useRestauranteStore()
 const horarioAtualizacao = ref('')
 const interval = 5000 // Intervalo de tempo em milissegundos
@@ -168,22 +147,19 @@ function gerirHorarioPedidos(arrPedidos) {
   })
 }
 
-
-function testeNotify(){
-
-}
-
 /**
  * @summary Busca todos os pedidos do cliente
  */
-
 async function atualizarPedidos() {
-  
+  controls.value?.pause && controls.value?.pause()
   await getPedidosCozinha()
+  // console.log(oldPedidosLength, pedidosCozinha?.value?.length)
+  // verificaNovoPedido(oldPedidosLength, pedidosCozinha?.value?.length)
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+  controls.value?.resume && controls.value?.resume()
 }
 
 function handleClickTab(tab) {
@@ -193,7 +169,6 @@ function handleClickTab(tab) {
 
 async function handleClickButtonPedido(id, val) {
   await alterarStatusPedido(id, val, statusPedido.value)
-
 }
 
 async function handleClickUpdatePedido() {
@@ -208,6 +183,28 @@ watch(
     gerirHorarioPedidos(v)
   }
 )
+
+// armazena o id do ultimo pedido da requisicao
+const ultimoPedidoID = ref(null)
+
+watch(() => pedidos.value, emitSound, { deep: true })
+
+function emitSound(v) {
+ 
+  const firstID = v.at()?.id
+
+  if (!ultimoPedidoID.value) {
+    ultimoPedidoID.value = firstID
+    return
+  }
+  
+ console.log({firstID, ultimoPedidoID: ultimoPedidoID.value})
+  if (firstID !== ultimoPedidoID.value) {
+    console.log('entrouuu')
+    playSound()
+    ultimoPedidoID.value = firstID
+  }
+}
 
 watch(
   () => pedidosCozinha.value,
@@ -256,27 +253,29 @@ async function handleClickStatusItemPedido(pedido, id, status) {
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
+const controls = ref({})
+const startLoopPedidos = () => {
+  const intervalControls = useIntervalFn( () => atualizarPedidos(),
+    10000)
 
-const startAPICalls = () => {
-  timer.value = setInterval(atualizarPedidos, interval)
+    controls.value = {...intervalControls.value}
 }
 
-const stopAPICalls = () => {
-  clearInterval(timer.value)
-}
+
 
 onUnmounted(() => {
-  stopAPICalls()
+  controls.value?.pause && controls.value?.pause()
 })
-
+const $q = useQuasar()
 onMounted(async () => {
+  if (!userInteraction.value) openModalInteraction($q)
   loading.value.inicial = true
   await getRestaurante()
   await atualizarPedidos()
   statusPedido.value = activeTab.value
   loading.value.inicial = false
 
-  startAPICalls()
+  startLoopPedidos()
 })
 </script>
 

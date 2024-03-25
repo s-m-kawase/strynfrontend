@@ -3,12 +3,10 @@
     <OLoading :showing="true" class="w-full h-full" />
   </q-layout>
 
-  <q-layout v-else view="hHh Lpr fFf" class="layout-home" >
+  <q-layout v-else view="hHh Lpr fFf" class="layout-home">
     <MenuMultiLevel :menu="menuList"></MenuMultiLevel>
     <BaseHeader></BaseHeader>
-    <q-page-container 
-      style="padding-top: var(--top-size); margin-left: var(--Nv0-sidebar-width)"
-    >
+    <q-page-container style="padding-top: var(--top-size); margin-left: var(--Nv0-sidebar-width)">
       <router-view />
     </q-page-container>
   </q-layout>
@@ -33,10 +31,11 @@ const { getCardapios } = useCardapioStore()
 
 const { ultimoCardapio } = storeToRefs(useCardapioStore())
 
-const {getRestaurante } = useRestauranteStore()
+const { getRestaurante } = useRestauranteStore()
 const { getUsuarioLogado } = useUsuarioStore()
 
 const { usuarioLogado, user } = storeToRefs(useUsuarioStore())
+const { addEventUserInteraction } = useUsuarioStore()
 
 provide('ultimoCardapio', ultimoCardapio)
 
@@ -44,6 +43,7 @@ provide('usuarioLogado', usuarioLogado)
 
 
 onMounted(async () => {
+  addEventUserInteraction()
   await getUsuarioLogado()
   menuList.value = await getMenuList(user.value)
   mounted.value = true
@@ -56,3 +56,23 @@ onMounted(async () => {
 
 
 </script>
+
+<style lang="scss">
+
+
+* {
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        background: rgba(var(--neutral-10), 1);
+        
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(var(--neutral-30), 1);
+    }
+
+ 
+
+}
+</style>

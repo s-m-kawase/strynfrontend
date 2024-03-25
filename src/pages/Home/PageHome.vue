@@ -29,6 +29,7 @@ import useModal from 'src/composables/useModal'
 import ModalPhotoUpload from 'components/ModaisVisaoAdm/ModalPhotoUpload.vue'
 import GLOBAL from 'utils/GLOBAL.js'
 import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
+import Emitter from 'boot/emitter'
 
 
 const {getRestaurante} = useRestauranteStore();

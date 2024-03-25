@@ -1,8 +1,8 @@
 <template>
-  <div class="gestor-pedidos-page-container">
+  <div class="gestor-pedidos-page-container !pt-8">
     <div class="main-container">
       <template v-if="!loading.inicial">
-        <div class="flex justify-end mb-32">
+        <div class="flex justify-end mb-8">
           <OAtualizar
             :horario-atualizacao="horarioAtualizacao"
             @atualizar="handleClickUpdatePedido"
@@ -11,14 +11,14 @@
         </div>
         <div class="gestor-pedidos-wrapper" style="min-height: 80vh">
           <section class="section-card col-1">
-            <div class="section-card-titulo" v-show="$q.screen.gt.md">
+            <div class="section-card-titulo px-24 pt-24" v-show="$q.screen.gt.md">
               <q-icon
                 size="1.5rem"
                 name="svguse:/icons.svg#icon-menu-restaurant"
               ></q-icon>
               <h1 class="text-title-3 titulo">Lista de pedidos</h1>
             </div>
-            <q-list class="h-full">
+            <q-list class="h-full max-h-[calc(100vh_-_179px)] overflow-auto px-24" >
               <template v-if="pedidos.length > 0">
                 <div class="mt-24">
                   <CardItemPedido
@@ -34,8 +34,8 @@
               <NotFound v-else />
             </q-list>
           </section>
-          <section class="section-card col-2" v-if="$q.screen.gt.sm">
-            <div class="section-card-titulo" v-if="pedidoDetalhe">
+          <section class="section-card col-2 !p-24 h-full max-h-[calc(100vh_-_120px)] overflow-auto" v-if="$q.screen.gt.sm">
+            <div class="section-card-titulo " v-if="pedidoDetalhe">
               <q-icon
                 size="1.5rem"
                 name="svguse:/icons.svg#icon-search-text-loupe"
@@ -77,21 +77,27 @@ import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
 import { format } from 'date-fns'
 import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 import NotFound from 'components/NaoEncontrado/NotFound.vue'
-
+import Emitter from 'boot/emitter'
+import GLOBAL from 'utils/GLOBAL'
+import { useInterval, useIntervalFn } from '@vueuse/core'
+import { useUserStore } from 'stores/usuarios/user.store'
+import { useQuasar } from 'quasar'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
 const { pedidos, loading, activeId, pedidoDetalhe } = storeToRefs(
   useGestorPedidosStore()
 )
+const { userInteraction } = storeToRefs(useUsuarioStore())
 
 const { getPedidos, alterarStatusPedido } = useGestorPedidosStore()
 const { getRestaurante } = useRestauranteStore()
 
 const { restaurante } = storeToRefs(useRestauranteStore())
-
+const { notificationSound } = GLOBAL
 const active = ref(false)
-provide('pedidos', pedidos)
 
-const interval = 5000 // Intervalo de tempo em milissegundos
-const timer = ref(null)
+const interval = 10000 // Intervalo de tempo em milissegundos
+
+const { playSound, openModalInteraction } = notificationSound()
 
 async function handleClickPedido(id) {
   activeId.value = id
@@ -99,14 +105,19 @@ async function handleClickPedido(id) {
 }
 
 async function handleClickStatusPedido(id, status) {
-  // console.log('page gestor', id, status, pedidoDetalhe.value);
-  await alterarStatusPedido(id, status, pedidoDetalhe.value.data_atualizacao, pedidoDetalhe.value.status)
+  console.log('page gestor', id, status, pedidoDetalhe.value)
+  await alterarStatusPedido(
+    id,
+    status,
+    pedidoDetalhe.value.data_atualizacao,
+    pedidoDetalhe.value.status
+  )
 }
 
 watch(
   () => pedidoDetalhe.value?.status_pedido,
   (v) => {
-    console.log('watch status pedido', v);
+    console.log('watch status pedido', v)
     if (v === 'Pago') {
       setTimeout(async () => {
         await alterarStatusPedido(
@@ -116,19 +127,50 @@ watch(
           pedidoDetalhe.value.status
         )
       }, 500)
+      // notificationSound()
     }
   },
   { immediate: true, deep: true }
 )
 
+// armazena o id do ultimo pedido da requisicao
+const ultimoPedidoID = ref(null)
+
+watch(() => pedidos.value, emitSound, { deep: true })
+
+function emitSound(v) {
+  const firstID = v.at().id
+
+  if (!ultimoPedidoID.value) {
+    ultimoPedidoID.value = firstID
+    return
+  }
+  //  console.log({ firstID, ultimoPedidoID: ultimoPedidoID.value })
+  console.log({
+    firstID,
+    ultimoPedidoID: ultimoPedidoID.value,
+  })
+  if (firstID > ultimoPedidoID.value) {
+    console.log('entrou')
+    playSound()
+    ultimoPedidoID.value = firstID
+  }
+}
+
 const horarioAtualizacao = ref('')
 
 async function atualizarPedidos(idRestaurante) {
+ 
+  controls.value?.pause && controls.value?.pause()
+
   await getPedidos(idRestaurante)
+  
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+  controls.value?.resume && controls.value?.resume()
+  
 }
 
 async function handleClickUpdatePedido() {
@@ -137,25 +179,35 @@ async function handleClickUpdatePedido() {
   loading.value.pedidos = false
 }
 
-const startAPICalls = () => {
-  timer.value = setInterval(atualizarPedidos, interval)
-}
+const controls = ref({})
 
-const stopAPICalls = () => {
-  clearInterval(timer.value)
+const startLoopPedidos = () => {
+  const intervalControls = useIntervalFn(
+    () => atualizarPedidos(restaurante.value.id),
+    10000
+  )
+
+  controls.value = { ...intervalControls.value }
 }
 
 onUnmounted(() => {
-  stopAPICalls()
+  
+  controls.value?.pause && controls.value?.pause()
 })
 
+const $q = useQuasar()
 onMounted(async () => {
+  if (!userInteraction.value) openModalInteraction($q)
+ 
+
   loading.value.inicial = true
   await getRestaurante()
   await atualizarPedidos()
-  startAPICalls()
   loading.value.inicial = false
+  startLoopPedidos()
 })
+
+provide('pedidos', pedidos)
 </script>
 
 <style lang="sass" scoped>
@@ -167,7 +219,7 @@ body
 .gestor-pedidos-page-container
   // margin-left: var(--Nv0-sidebar-width)
   min-height: calc(100vh - var(--top-size))
-  padding-bottom: var(--bottom-size) !important
+  // padding-bottom: var(--bottom-size) !important
   padding-top: 3rem
   @media (max-width: 1023px)
     padding-top: 1.25rem
@@ -184,7 +236,7 @@ body
     grid-gap: 0
 
   .section-card
-    padding: 1.5rem
+    padding: 0
     background: rgb(var(--white))
     border: 1px solid rgba(var(--neutral-30))
     border-radius: 6px

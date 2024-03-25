@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import { NotifyError, NotifySucess } from 'boot/Notify'
 
 import {useRestauranteStore} from 'stores/restaurante/restaurante.store.js'
+import emitter from 'boot/emitter'
 
 
 export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
@@ -86,7 +87,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
           getPedidos()
           return
         }
-
+       
         getPedidos()
       }
     } catch (err) {
