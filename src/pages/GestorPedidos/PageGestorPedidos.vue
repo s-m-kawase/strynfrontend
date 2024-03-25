@@ -95,7 +95,7 @@ const { restaurante } = storeToRefs(useRestauranteStore())
 const { notificationSound } = GLOBAL
 const active = ref(false)
 
-const interval = 10000 // Intervalo de tempo em milissegundos
+
 
 const { playSound, openModalInteraction } = notificationSound()
 
@@ -145,13 +145,9 @@ function emitSound(v) {
     ultimoPedidoID.value = firstID
     return
   }
-  //  console.log({ firstID, ultimoPedidoID: ultimoPedidoID.value })
-  console.log({
-    firstID,
-    ultimoPedidoID: ultimoPedidoID.value,
-  })
+ 
   if (firstID > ultimoPedidoID.value) {
-    console.log('entrou')
+   
     playSound()
     ultimoPedidoID.value = firstID
   }
@@ -184,7 +180,7 @@ const controls = ref({})
 const startLoopPedidos = () => {
   const intervalControls = useIntervalFn(
     () => atualizarPedidos(restaurante.value.id),
-    10000
+    5000
   )
 
   controls.value = { ...intervalControls.value }

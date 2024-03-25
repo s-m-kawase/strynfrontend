@@ -4,26 +4,50 @@
       <template v-if="!loading.inicial">
         <div class="flex items-center justify-between mt-20">
           <div class="tabs flex items-center">
-            <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'Na fila' }"
-              @click="handleClickTab('Na fila')">Na fila</OButton>
-            <OButton class="btn-tab mr-8" size="md" :class="{ ativo: activeTab === 'Concluído' }"
-              @click="handleClickTab('Concluído')">Concluídos</OButton>
-            <OButton class="btn-tab" size="md" :class="{ ativo: activeTab === 'Cancelado' }"
-              @click="handleClickTab('Cancelado')">Cancelados</OButton>
+            <OButton
+              class="btn-tab mr-8"
+              size="md"
+              :class="{ ativo: activeTab === 'Na fila' }"
+              @click="handleClickTab('Na fila')"
+              >Na fila</OButton
+            >
+            <OButton
+              class="btn-tab mr-8"
+              size="md"
+              :class="{ ativo: activeTab === 'Concluído' }"
+              @click="handleClickTab('Concluído')"
+              >Concluídos</OButton
+            >
+            <OButton
+              class="btn-tab"
+              size="md"
+              :class="{ ativo: activeTab === 'Cancelado' }"
+              @click="handleClickTab('Cancelado')"
+              >Cancelados</OButton
+            >
           </div>
           <div class="ml-32 flex items-center">
-            <OAtualizar :horario-atualizacao="horarioAtualizacao" @atualizar="handleClickUpdatePedido"
-              :loading="loading.pedidosCozinha" />
+            <OAtualizar
+              :horario-atualizacao="horarioAtualizacao"
+              @atualizar="handleClickUpdatePedido"
+              :loading="loading.pedidosCozinha"
+            />
           </div>
         </div>
         <div class="mt-24">
           <Carousel v-bind="settings">
             <Slide v-for="pedido in pedidos" :key="pedido.id">
-              <CardCozinha :horarioEntrega="horarioEntrega" :pedido="pedido" class="w-full"
-                :situacaoPedido="pedido.situacaoPedido" @atualizar-status="handleClickButtonPedido"
-                @atualizar-item-pedido="(id, status) =>
-        handleClickStatusItemPedido(pedido, id, status)
-        " />
+              <CardCozinha
+                :horarioEntrega="horarioEntrega"
+                :pedido="pedido"
+                class="w-full"
+                :situacaoPedido="pedido.situacaoPedido"
+                @atualizar-status="handleClickButtonPedido"
+                @atualizar-item-pedido="
+                  (id, status) =>
+                    handleClickStatusItemPedido(pedido, id, status)
+                "
+              />
             </Slide>
           </Carousel>
         </div>
@@ -57,11 +81,9 @@ const { playSound, openModalInteraction } = notificationSound()
 
 const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } =
   useCozinhaStore()
-  const { userInteraction } = storeToRefs(useUsuarioStore())
+const { userInteraction } = storeToRefs(useUsuarioStore())
 const { getRestaurante } = useRestauranteStore()
 const horarioAtualizacao = ref('')
-const interval = 5000 // Intervalo de tempo em milissegundos
-const timer = ref(null)
 
 const horarioEntrega = ref(null)
 
@@ -190,17 +212,14 @@ const ultimoPedidoID = ref(null)
 watch(() => pedidos.value, emitSound, { deep: true })
 
 function emitSound(v) {
- 
-  const firstID = v.at()?.id
+  const firstID = v.slice(-1)[0].id
 
   if (!ultimoPedidoID.value) {
     ultimoPedidoID.value = firstID
     return
   }
-  
- console.log({firstID, ultimoPedidoID: ultimoPedidoID.value})
+
   if (firstID !== ultimoPedidoID.value) {
-    console.log('entrouuu')
     playSound()
     ultimoPedidoID.value = firstID
   }
@@ -248,20 +267,16 @@ watch(
 )
 
 async function handleClickStatusItemPedido(pedido, id, status) {
-  console.log(pedido)
   if (pedido.status_pedido !== 'Em preparo') return
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
 const controls = ref({})
 const startLoopPedidos = () => {
-  const intervalControls = useIntervalFn( () => atualizarPedidos(),
-    10000)
+  const intervalControls = useIntervalFn(() => atualizarPedidos(), 5000)
 
-    controls.value = {...intervalControls.value}
+  controls.value = { ...intervalControls.value }
 }
-
-
 
 onUnmounted(() => {
   controls.value?.pause && controls.value?.pause()
