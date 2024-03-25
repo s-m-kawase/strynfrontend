@@ -1,7 +1,6 @@
 <template>
   <div class="cozinha-page-container">
     <div class="main-container">
-
       <template v-if="!loading.inicial">
         <div class="flex items-center justify-between mt-20">
           <div class="tabs flex items-center">
@@ -53,7 +52,7 @@
           </Carousel>
         </div>
       </template>
-      <LottieCozinha v-else/>
+      <LottieCozinha v-else />
     </div>
   </div>
 </template>
@@ -73,16 +72,18 @@ import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
 
 import { format } from 'date-fns'
 import OAtualizar from 'components/OAtualizar/OAtualizar.vue'
+import { Notify, useQuasar } from 'quasar'
+import { useIntervalFn } from '@vueuse/core'
+import { useUsuarioStore } from 'stores/usuarios/usuarios.store'
+const { notificationSound } = GLOBAL
+const { statusPedido, pedidosCozinha, loading } = storeToRefs(useCozinhaStore())
+const { playSound, openModalInteraction } = notificationSound()
 
-const { statusPedido, pedidosCozinha, loading} = storeToRefs(useCozinhaStore())
-
-const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido} =
+const { alterarStatusPedido, getPedidosCozinha, alterarStatusItemPedido } =
   useCozinhaStore()
-
+const { userInteraction } = storeToRefs(useUsuarioStore())
 const { getRestaurante } = useRestauranteStore()
 const horarioAtualizacao = ref('')
-const interval = 5000 // Intervalo de tempo em milissegundos
-const timer = ref(null)
 
 const horarioEntrega = ref(null)
 
@@ -168,22 +169,19 @@ function gerirHorarioPedidos(arrPedidos) {
   })
 }
 
-
-function testeNotify(){
-
-}
-
 /**
  * @summary Busca todos os pedidos do cliente
  */
-
 async function atualizarPedidos() {
-  
+  controls.value?.pause && controls.value?.pause()
   await getPedidosCozinha()
+  // console.log(oldPedidosLength, pedidosCozinha?.value?.length)
+  // verificaNovoPedido(oldPedidosLength, pedidosCozinha?.value?.length)
   const dataAtual = new Date()
   const dataFormatada = format(dataAtual, 'dd/MM/yy')
   const horarioFormatado = format(dataAtual, 'HH:mm:ss')
   horarioAtualizacao.value = `${dataFormatada} às ${horarioFormatado}`
+  controls.value?.resume && controls.value?.resume()
 }
 
 function handleClickTab(tab) {
@@ -193,7 +191,6 @@ function handleClickTab(tab) {
 
 async function handleClickButtonPedido(id, val) {
   await alterarStatusPedido(id, val, statusPedido.value)
-
 }
 
 async function handleClickUpdatePedido() {
@@ -208,6 +205,25 @@ watch(
     gerirHorarioPedidos(v)
   }
 )
+
+// armazena o id do ultimo pedido da requisicao
+const ultimoPedidoID = ref(null)
+
+watch(() => pedidos.value, emitSound, { deep: true })
+
+function emitSound(v) {
+  const firstID = v.slice(-1)[0].id
+
+  if (!ultimoPedidoID.value) {
+    ultimoPedidoID.value = firstID
+    return
+  }
+
+  if (firstID !== ultimoPedidoID.value) {
+    playSound()
+    ultimoPedidoID.value = firstID
+  }
+}
 
 watch(
   () => pedidosCozinha.value,
@@ -251,32 +267,30 @@ watch(
 )
 
 async function handleClickStatusItemPedido(pedido, id, status) {
-  console.log(pedido)
   if (pedido.status_pedido !== 'Em preparo') return
   await alterarStatusItemPedido(id, status)
   await atualizarPedidos()
 }
+const controls = ref({})
+const startLoopPedidos = () => {
+  const intervalControls = useIntervalFn(() => atualizarPedidos(), 5000)
 
-const startAPICalls = () => {
-  timer.value = setInterval(atualizarPedidos, interval)
-}
-
-const stopAPICalls = () => {
-  clearInterval(timer.value)
+  controls.value = { ...intervalControls.value }
 }
 
 onUnmounted(() => {
-  stopAPICalls()
+  controls.value?.pause && controls.value?.pause()
 })
-
+const $q = useQuasar()
 onMounted(async () => {
+  if (!userInteraction.value) openModalInteraction($q)
   loading.value.inicial = true
   await getRestaurante()
   await atualizarPedidos()
   statusPedido.value = activeTab.value
   loading.value.inicial = false
 
-  startAPICalls()
+  startLoopPedidos()
 })
 </script>
 

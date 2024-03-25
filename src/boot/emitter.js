@@ -1,6 +1,7 @@
 
-import mitt from 'mitt'
+import { EventBus } from 'quasar'
 
-const emitter = mitt()
+const Emitter = new EventBus()
 
-export default emitter
+window.$emitter = Emitter
+export default Emitter

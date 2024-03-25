@@ -1,3 +1,6 @@
+import { NotifyAlert } from 'boot/Notify'
+import ModalInteraction from 'components/ModaisVisaoAdm/ModalInteraction.vue'
+import ModalConfirm from 'components/ModaisVisaoCliente/ModalConfirm.vue'
 import gsap from 'gsap/dist/gsap'
 import { Notify, date } from 'quasar'
 export default {
@@ -178,28 +181,45 @@ export default {
     return Math.floor(Math.random() * (max - min + 1)) + min
   },
 
-/**
- * @summary Converte o horário de entrega do pedido para minutos
- * @param {String} tempoString
- * @returns {Number} minutosTotais
- */
+  /**
+   * @summary Converte o horário de entrega do pedido para minutos
+   * @param {String} tempoString
+   * @returns {Number} minutosTotais
+   */
 
- converterHoraParaMinutos(tempoString) {
-  if(!tempoString) return 0
-  const tempoArray = tempoString.split(':')
+  converterHoraParaMinutos(tempoString) {
+    if (!tempoString) return 0
+    const tempoArray = tempoString.split(':')
 
-  const horas = parseInt(tempoArray[0], 10)
-  const minutos = parseInt(tempoArray[1], 10)
-  const segundos = parseInt(tempoArray[2], 10)
+    const horas = parseInt(tempoArray[0], 10)
+    const minutos = parseInt(tempoArray[1], 10)
+    const segundos = parseInt(tempoArray[2], 10)
 
-  const minutosTotais = horas * 60 + minutos
+    const minutosTotais = horas * 60 + minutos
 
-  return minutosTotais
-},
+    return minutosTotais
+  },
 
-currencyIntlNotPrefix: (v) => {
-  const value = v
-  return new Intl.NumberFormat('pt', { style: 'currency', currency: 'BRL' }).format(v).replace('R$', '');
-},
+  currencyIntlNotPrefix: (v) => {
+    const value = v
+    return new Intl.NumberFormat('pt', { style: 'currency', currency: 'BRL' })
+      .format(v)
+      .replace('R$', '')
+  },
+
+  notificationSound: () => {
+    const audio = new Audio()
+    audio.src = 'sons/som.mp3'
+    function playSound() {
+      audio.play()
+    }
+    function openModalInteraction($q) {
+      $q.dialog({ component: ModalInteraction })
+    }
+
+    return {
+      playSound,
+      openModalInteraction,
+    }
+  },
 }
-

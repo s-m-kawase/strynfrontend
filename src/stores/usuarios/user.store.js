@@ -20,10 +20,9 @@ export const useUserStore = defineStore('userStore', () => {
     return foto
   })
 
-
   const groupsNames = computed(() =>
-  user.value?.groups?.map(({name}) => name.toLowerCase())
-)
+    user.value?.groups?.map(({ name }) => name.toLowerCase())
+  )
 
   async function getUser() {
     isLoading.value = true
@@ -83,7 +82,6 @@ export const useUserStore = defineStore('userStore', () => {
     }
   }
 
-
   function setUser(value) {
     user.value = value
   }
@@ -103,6 +101,8 @@ export const useUserStore = defineStore('userStore', () => {
     user.value = {}
   }
 
+
+
   return {
     $reset,
     getUser,
@@ -113,6 +113,6 @@ export const useUserStore = defineStore('userStore', () => {
     user,
     userFoto,
     userProfile,
-    groupsNames
+    groupsNames,
   }
 })

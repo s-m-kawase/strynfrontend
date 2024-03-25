@@ -53,7 +53,9 @@ export const useCozinhaStore = defineStore('CozinhaStore', () => {
 
   async function getPedidosCozinha() {
     try {
-      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`);
+      const { data } = await api.get(
+        `${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999&cozinha=True`
+      )
       setPedidosCozinha(data.results);
     } catch (err) {
       console.log(err);

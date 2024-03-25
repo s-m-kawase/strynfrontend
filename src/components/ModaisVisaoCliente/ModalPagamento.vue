@@ -1,112 +1,48 @@
 <template>
-  <q-dialog
-    transition-show="slide-left"
-    transition-hide="slide-right"
-    transition-duration="250"
-    :seamless="false"
-    :maximized="true"
-    :class="{ 'height-footer': heightFooter }"
-    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile"
-    :model-value="state.open"
-    @update:model-value="close()"
-  >
+  <q-dialog transition-show="slide-left" transition-hide="slide-right" transition-duration="250" :seamless="false"
+    :maximized="true" :class="{ 'height-footer': heightFooter }"
+    class="!h-[calc(100vh_-_var(--q-footer-height))] modal-mobile" :model-value="state.open"
+    @update:model-value="close()">
     <q-pull-to-refresh @refresh="refresh">
       <q-layout view="hHh lpr lFf" style="background-color: #f8f9fa">
-        <HeaderMobile
-          title="Sacola"
-          :showButton="true"
-          @click:close="close()"
-          @click:limpar="handleClickRemoverTodosPedidos"
-        />
+        <HeaderMobile title="Sacola" :showButton="true" @click:close="close()"
+          @click:limpar="handleClickRemoverTodosPedidos" />
         <q-form ref="form" @submit.prevent="submitAForm">
-          <q-list
-            v-if="sacola"
-            class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12"
-          >
-            <ItemSacola
-              subtitle="Nº da sua mesa"
-              :title="mesaSelecionada ? mesaSelecionada : '-'"
-              :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'"
-              :showIcon="false"
-              @click:open="handleClickModalMesa"
-            />
-            <q-item
-              class="border border-neutral-30 bg-white !p-0"
-              v-if="!user.access"
-            >
+          <q-list v-if="sacola"
+            class="border-b border-b-neutral-30 pt-[76px] pb-[100px] rounded-md mx-20 overflow-hidden flex flex-col gap-12">
+            <ItemSacola subtitle="Nº da sua mesa" :title="mesaSelecionada ? mesaSelecionada : '-'"
+              :buttonMessage="mesaSelecionada ? 'Alterar' : 'Selecione'" :showIcon="false"
+              @click:open="handleClickModalMesa" />
+            <q-item class="border border-neutral-30 bg-white !p-0" v-if="!user.access">
               <q-item-section>
                 <div class="border-b border-b-neutral-30 border-dashed p-12">
                   <h3 class="text-neutral-100 text-title-6">Dados cliente</h3>
                 </div>
                 <div class="p-12">
-                  <o-input
-                    size="md"
-                    class="mb-16"
-                    type="text"
-                    name="name"
-                    label="Nome"
-                    color="primary"
-                    required
-                    v-model="dadosCliente.nome"
-                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
-                  />
-                  <o-input
-                    size="md"
-                    type="email"
-                    name="email"
-                    label="E-mail"
-                    color="primary"
-                    required
-                    ref="emailRef"
-                    v-model="dadosCliente.email"
-                    @rules="[(val) => !!val || 'Campo Obrigatorio']"
-                  />
-                  <o-input
-                    v-if="pagamentoNoPix"
-                    class="mt-16"
-                    size="md"
-                    type="text"
-                    name="cpf"
-                    label="CPF"
-                    color="primary"
-                    required
-                    mask="###.###.###-##"
-                    unmasked-value
-                    v-model="dadosCliente.cpf"
-                    @rules=";[(val) => !!val || 'Campo Obrigatorio']"
-                  />
+                  <o-input size="md" class="mb-16" type="text" name="name" label="Nome" color="primary" required
+                    v-model="dadosCliente.nome" @rules="[(val) => !!val || 'Campo Obrigatorio']" />
+                  <o-input size="md" type="email" name="email" label="E-mail" color="primary" required ref="emailRef"
+                    v-model="dadosCliente.email" @rules="[(val) => !!val || 'Campo Obrigatorio']" />
+                  <o-input v-if="pagamentoNoPix" class="mt-16" size="md" type="text" name="cpf" label="CPF"
+                    color="primary" required mask="###.###.###-##" unmasked-value v-model="dadosCliente.cpf"
+                    @rules=";[(val) => !!val || 'Campo Obrigatorio']" />
                 </div>
               </q-item-section>
             </q-item>
 
-            <CardResumoValores
-              :subtotal="sacola.subtotal"
-              :taxa_atendimento="taxa_atendimento"
-              :cupom="sacola.cupom_read"
-              :total="sacola.total"
-            />
+            <CardResumoValores :subtotal="sacola.subtotal" :taxa_atendimento="taxa_atendimento"
+              :cupom="sacola.cupom_read" :total="sacola.total" />
             <q-card class="card-pagamento" flat>
-              <div
-                class="card-pagamento-header border-b border-b-neutral-30 border-dashed"
-              >
+              <div class="card-pagamento-header border-b border-b-neutral-30 border-dashed">
                 <h3 class="text-neutral-100 text-title-6">
                   Formas de pagamento
                 </h3>
-                <OButton
-                  tertiary
-                  size="sm"
-                  height="md"
-                  class="text-title-9"
-                  @click="handleClickFormaPagamento"
-                >
+                <OButton tertiary size="sm" height="md" class="text-title-9" @click="handleClickFormaPagamento">
                   Selecionar
                 </OButton>
               </div>
               <div class="card-pagamento-content" v-if="formaPagamento">
-                <q-icon
-                  size="1.5rem"
-                  name="svguse:/icons.svg#icon-card"
-                ></q-icon>
+                <q-icon size="1.5rem" name="svguse:/icons.svg#icon-card"></q-icon>
                 <div class="flex flex-col ml-12">
                   <p class="text-neutral-75 paragraph-8">
                     {{ formaPagamento }}
@@ -115,49 +51,23 @@
               </div>
             </q-card>
             <!---->
-            <AreaCupom
-              v-model:cupom="cupom"
-              :loading="isLoading"
-              @validar-cupom="handleClickValidarCupom"
-              @remover-cupom="handleClickRemoverCupom"
-            />
-            <AreaGorjeta
-              v-model:gorjeta="taxa_atendimento"
-              :taxa_atendimento="taxa_atendimento"
-              :loading="isLoading"
-              @adicionar-gorjeta="handleClickAddGorjeta"
-            />
+            <AreaCupom v-model:cupom="cupom" :loading="isLoading" @validar-cupom="handleClickValidarCupom"
+              @remover-cupom="handleClickRemoverCupom" />
+            <AreaGorjeta v-model:gorjeta="taxa_atendimento" :taxa_atendimento="taxa_atendimento" :loading="isLoading"
+              @adicionar-gorjeta="handleClickAddGorjeta" />
           </q-list>
 
-          <q-footer
-            bordered
-            class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto"
-          >
+          <q-footer bordered class="bg-white text-primary px-20 pt-8 pb-32 lg:max-w-[350px] lg:mx-auto">
             <q-item clickable v-ripple class="flex flex-col !p-0">
               <q-item-section class="!ml-0">
-                <OButton
-                  size="lg"
-                  primary
-                  type="button"
-                  class="w-full"
-                  v-if="
-                    !mesaSelecionada &&
-                    ultimoCardapio?.restaurante_read.num_obrigatorio
-                  "
-                  @click="handleClickModalMesa"
-                >
+                <OButton size="lg" primary type="button" class="w-full" v-if="!mesaSelecionada &&
+    ultimoCardapio?.restaurante_read.num_obrigatorio
+    " @click="handleClickModalMesa">
                   <span class="text-paragraph-3 !font-normal">
-                    Selecione a mesa</span
-                  >
+                    Selecione a mesa</span>
                 </OButton>
-                <OButton
-                  size="lg"
-                  primary
-                  type="button"
-                  class="w-full"
-                  v-else-if="!formaPagamento"
-                  @click="handleClickFormaPagamento"
-                >
+                <OButton size="lg" primary type="button" class="w-full" v-else-if="!formaPagamento"
+                  @click="handleClickFormaPagamento">
                   <span class="text-paragraph-3 !font-normal">
                     Selecione uma forma de pagamento
                   </span>
@@ -174,18 +84,11 @@
       </q-layout>
     </q-pull-to-refresh>
   </q-dialog>
-  <ModalFormaPagamento
-    :state="stateModalFormaPagamento"
-    :open="openModalFormaPagamento"
-    :close="closeModalFormaPagamento"
-  />
+  <ModalFormaPagamento :state="stateModalFormaPagamento" :open="openModalFormaPagamento"
+    :close="closeModalFormaPagamento" />
 
-  <ModalSelecaoMesa
-    :state="stateModalSelecaoMesa"
-    :open="openModalSelecaoMesa"
-    :close="closeModalSelecaoMesa"
-    @update:mesa_selecionada="handleMesaSelecionada"
-  />
+  <ModalSelecaoMesa :state="stateModalSelecaoMesa" :open="openModalSelecaoMesa" :close="closeModalSelecaoMesa"
+    @update:mesa_selecionada="handleMesaSelecionada" />
 </template>
 
 <script setup>
@@ -236,7 +139,7 @@ const { sacola, cupomObj, isLoading } = storeToRefs(useSacolaStore())
 const { ultimoCardapio } = storeToRefs(useHomeClienteStore())
 const { cliente } = storeToRefs(useUsuarioStore())
 const { user } = storeToRefs(useAuthStore())
-
+const { notificationSound } = GLOBAL
 const props = defineProps({
   /**
    *  Estado que vem do composable
@@ -281,10 +184,9 @@ async function redirectToAndamentoTab() {
 async function stripeSubmit() {
   try {
     const { data } = await api.get(
-      `${process.env.API_URL}pedido/${sacola.value.id}/${
-        sacola.value.hash_cliente
-          ? `create_checkout_session/?hash_pedido=${sacola.value.hash_cliente}/`
-          : 'create_checkout_session/'
+      `${process.env.API_URL}pedido/${sacola.value.id}/${sacola.value.hash_cliente
+        ? `create_checkout_session/?hash_pedido=${sacola.value.hash_cliente}/`
+        : 'create_checkout_session/'
       }`
     )
     await alterarDadosPedido(
@@ -322,6 +224,7 @@ async function submitPagamentoNaMesa() {
     await api.get(`pedido/${idPedido.value}/criar_pagamento_na_mesa/`)
     await props.close()
     await redirectToAndamentoTab()
+
     sacola.value = null
     idPedido.value = null
   } catch (error) {
@@ -364,14 +267,15 @@ async function submitPagamentoPIX() {
     }
 
     const url = `pedido/${sacola.value.id}/?hash_pedido=${sacola.value.hash_cliente}`
-    
+
     if (!user.value.access) {
       console.log('entrou');
-      await api.patch(url,  dadosUsuario)
+      await api.patch(url, dadosUsuario)
     } else {
       await api.patch(url, user.value.access)
     }
     await getURLAsaas()
+
     props.close()
   } catch (error) {
     NotifyError('Erro ao criar sessão de pagamento PIX', error)
@@ -398,10 +302,13 @@ function resetValues() {
 async function submitAForm() {
   if (formaPagamento.value === 'Pagamento online') {
     await stripeSubmit()
+
   } else if (formaPagamento.value === 'Pagamento na mesa') {
     await submitPagamentoNaMesa()
+
   } else if (formaPagamento.value === 'Pagamento no PIX') {
     await submitPagamentoPIX()
+
   }
   if (!user.value.access) {
     Cookies.set('usuario_novo', true)
