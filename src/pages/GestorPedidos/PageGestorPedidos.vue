@@ -139,7 +139,7 @@ const ultimoPedidoID = ref(null)
 watch(() => pedidos.value, emitSound, { deep: true })
 
 function emitSound(v) {
-  const firstID = v.at().id
+  const firstID = v.at()?.id
 
   if (!ultimoPedidoID.value) {
     ultimoPedidoID.value = firstID
