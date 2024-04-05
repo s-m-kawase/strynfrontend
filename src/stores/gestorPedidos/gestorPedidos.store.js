@@ -24,7 +24,7 @@ export const useGestorPedidosStore = defineStore('gestorPedidosStore', () => {
 
   async function getPedidos() {
     try {
-      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999`)
+      const { data } = await api.get(`${URLS.pedidos}?restaurante=${restaurante.value.id}&page_size=999&gestor=True`)
       setPedidos(data.results)
     } catch (err) {
       return err
