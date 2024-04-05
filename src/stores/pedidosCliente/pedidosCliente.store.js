@@ -49,8 +49,8 @@ export const usePedidosClientesStore = defineStore(
         const { data } = await api.get(
           `${URLS.pedidos}${
             hashCliente.value && usuarioLogado.value
-              ? `?hash_pedido=${hashCliente.value}&page_size=999&loading`
-              : `?page_size=999/?&cliente=${usuarioLogado.value.cliente.id}&hash_pedido=${hashCliente.value}&loading`
+              ? `?hash_pedido=${hashCliente.value}&page_size=999&loading&tela_cli=True`
+              : `?page_size=999&cliente=${usuarioLogado.value.cliente.id}&hash_pedido=${hashCliente.value}&loading&tela_cli=True`
           }`
         )
 
