@@ -18,7 +18,7 @@
           <section class="p-24">
             <div class="flex items-center">
               <h3 class="text-title-8 text-neutral-100">
-                Pedido nº {{ currentOrder.id }}
+                Pedido nº {{ currentOrder?.id }}
               </h3>
               <o-badge
                 size="lg"
@@ -27,7 +27,7 @@
                 :style="{ 'background-color': `rgba(var(${colorBadge}), 1)` }"
               >
                 <template v-slot:content>
-                  <p class="text-white">{{ currentOrder.status_pedido }}</p>
+                  <p class="text-white">{{ currentOrder?.status_pedido }}</p>
                 </template>
               </o-badge>
             </div>
@@ -37,7 +37,7 @@
                 {{ data }} | {{ horario }}
               </p>
               <p class="text-paragraph-5 text-neutral-75">
-                {{ currentOrder.itens_read.length }} pedidos realizados
+                {{ currentOrder?.itens_read?.length }} pedidos realizados
               </p>
             </div>
           </section>
@@ -59,7 +59,7 @@
             <h3 class="text-title-8 text-neutral-100">Detalhes</h3>
             <div class="tabela mt-24">
               <o-table
-                :rows="currentOrder.itens_read"
+                :rows="currentOrder?.itens_read"
                 :columns="columns"
                 row-key="name"
                 secondary
@@ -72,7 +72,7 @@
               >
                 <p class="text-paragraph-2 text-neutral-75">Subtotal</p>
                 <span class="block text-paragraph-5 text-neutral-75">{{
-                  GLOBAL.FMoney(currentOrder.subtotal)
+                  GLOBAL.FMoney(currentOrder?.subtotal)
                 }}</span>
               </li>
               <li
@@ -162,20 +162,23 @@ import OTable from 'src/components/Table/OTable.vue'
 import OAccordion from 'src/components/Accordion/OAccordion.vue'
 import GLOBAL from 'src/utils/GLOBAL'
 const { pedidos } = storeToRefs(usePedidosStore())
+const {getPedidos} = usePedidosStore()
 const modal = ref(null)
 
 const props = defineProps({
   id: [Number, String],
+  restaurante: Number
 })
 const currentOrder = ref()
 
 watch(
   () => props.id,
-  () => {
+  async () => {
+   // await getPedidos(props.restaurante)
     currentOrder.value = pedidos.value.find((pedido) => pedido.id === props.id)
     console.log(currentOrder.value)
   }
-)
+, {deep:true, immediate:true})
 
 const { FMoney } = GLOBAL
 
@@ -260,20 +263,20 @@ const horario = computed(() => {
 })
 
 const colorBadge = computed(() => {
-  if (currentOrder.value.status_pedido === 'Aguardando Preparo') {
+  if (currentOrder.value?.status_pedido === 'Aguardando Preparo') {
     return '--cor-status-aguardando-preparo'
-  } else if (currentOrder.value.status_pedido === 'Em preparo') {
+  } else if (currentOrder.value?.status_pedido === 'Em preparo') {
     return '--cor-status-em-preparo'
-  } else if (currentOrder.value.status_pedido === 'Aguardando Pagamento Mesa') {
+  } else if (currentOrder.value?.status_pedido === 'Aguardando Pagamento Mesa') {
     return '--cor-aguardando-pagamento-mesa'
   } else if (
-    currentOrder.value.status_pedido === 'Concluído' ||
-    currentOrder.value.status_pedido === 'Pago'
+    currentOrder.value?.status_pedido === 'Concluído' ||
+    currentOrder.value?.status_pedido === 'Pago'
   ) {
     return '--cor-status-concluido'
   } else if (
-    currentOrder.value.status_pedido === 'Cancelado' ||
-    currentOrder.value.status_pedido === 'Estornado'
+    currentOrder.value?.status_pedido === 'Cancelado' ||
+    currentOrder.value?.status_pedido === 'Estornado'
   ) {
     return '--cor-status-cancelado'
   } else {

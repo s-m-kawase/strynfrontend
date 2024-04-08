@@ -23,14 +23,16 @@
       </div>
     </div>
   </div>
-  <o-table
-    :rows="pedidos"
+  <OtableServerSideBase
+  @update:table-updated="(v) => setPedidos(v)"
+    ref="tableRef"
     :columns="columns"
-    row-key="name"
-    primary
-    v-model:pagination="pagination"
-    hide-pagination
-    :loading="isLoading"
+    api-url="pedidos"
+    :filters="`data_final=${dataFinal}&data_inicial=${dataInicial}&restaurante=${props.restaurante}&search=${pedidosFilter.search}&status_pedido=${statusPedido}`"
+    :show-print-button="false"
+    :show-download-button="false"
+    :header="false"
+  
   >
     <template v-slot:body="props">
       <q-tr :props="props">
@@ -43,7 +45,7 @@
             </p>
           </div>
         </q-td>
-        <q-td key="status" :props="props" >
+        <q-td key="status" :props="props">
           <div class="flex items-center flex-nowrap">
             <o-badge
               size="lg"
@@ -65,9 +67,9 @@
                   ? props.row.cupom_read.valor_fixo
                     ? `R$ ${props.row.cupom_read.porcentagem}`
                     : `${props.row.cupom_read.porcentagem}%`
-                  : "R$ 0.00"
+                  : 'R$ 0.00'
               }}
-          </p>
+            </p>
           </div>
         </q-td>
         <q-td key="valor_itens" :props="props">
@@ -77,7 +79,9 @@
         </q-td>
         <q-td key="total_pedido" :props="props">
           <div class="flex items-center flex-nowrap">
-            <p v-if="props.row.total.toFixed(2)" class="mr-64">R$ {{ props.row.total.toFixed(2) }}</p>
+            <p v-if="props.row.total.toFixed(2)" class="mr-64">
+              R$ {{ props.row.total.toFixed(2) }}
+            </p>
             <p v-else class="mr-64">R$ 0.00</p>
           </div>
         </q-td>
@@ -94,19 +98,19 @@
         </q-td>
       </q-tr>
     </template>
-  </o-table>
-  <div class="mt-16 flex justify-end">
+  </OtableServerSideBase>
+  <!-- <div class="mt-16 flex justify-end">
     <o-pagination
       v-model="pagination.page"
       :max="pagesNumber"
       direction-links
       gutter="6px"
     />
-  </div>
+  </div> -->
 </template>
 
 <script setup>
-import { ref, inject, computed, watch } from 'vue'
+import { ref, inject, computed, watch, provide } from 'vue'
 import { useQuasar, exportFile } from 'quasar'
 import { storeToRefs } from 'pinia'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
@@ -114,14 +118,16 @@ import OButton from 'src/components/Button/OButton.vue'
 import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
 import OPagination from 'src/components/OPagination/OPagination.vue'
+import OtableServerSideBase from 'components/Table/OtableServerSideBase.vue'
+import Emitter from 'boot/emitter'
 
-const {  dataInicial, dataFinal, isLoading } = storeToRefs(
-  usePedidosStore()
-)
-
+const { dataInicial, dataFinal, isLoading, statusPedido, pedidosFilter } = storeToRefs(usePedidosStore())
+const {setPedidos} = usePedidosStore()
 const props = defineProps({
   rows: [],
   columns: [],
+  count: Number,
+  restaurante: Number,
 })
 
 const pedidos = ref(props.rows)
@@ -139,6 +145,8 @@ watch(
     pedidos.value = props.columns
   }
 )
+const tableRef = ref(null)
+console.log(tableRef)
 
 const $q = useQuasar()
 // const visibleColumns = ref(['item', 'status_venda', 'preco', 'acoes'])
@@ -149,14 +157,12 @@ const pagination = ref({
   descending: false,
   page: 1,
   rowsPerPage: 10,
-
 })
 
-const pagesNumber = computed(() =>
-  Math.ceil(props.rows.length / pagination.value.rowsPerPage)
-)
-
-
+const pagesNumber = computed(() => {
+  console.log(props.rows.length)
+  return Math.ceil(props.count / pagination.value.rowsPerPage)
+})
 
 function colorClass(status) {
   if (status === 'Aguardando Preparo') {
@@ -175,8 +181,6 @@ function colorClass(status) {
     return ''
   }
 }
-
-
 
 </script>
 
@@ -215,5 +219,4 @@ tr
 
 .tr-status-sacola
  background-color: rgba(230,230,230, 1)
-
 </style>
