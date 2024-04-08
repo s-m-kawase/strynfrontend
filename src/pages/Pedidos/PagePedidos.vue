@@ -14,6 +14,8 @@
           <TabelaPedidos
             :rows="pedidos"
             :columns="columns"
+            :count="count_pedidos"
+            :restaurante="restaurante.id"
             @modalPedido="(id) => handleOpenModal(id)"
           />
         </div>
@@ -26,28 +28,30 @@
     :position="position"
     v-model="modalPedidoViewIsOpen"
     :id="idAtivo"
+    :restaurante="restaurante.id"
   />
   <!-- <router-link to="/"></router-link> -->
 </template>
 
 <script setup>
-import { ref, onMounted, watch, provide } from 'vue'
+import { ref, onMounted, watch, provide, inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import TheHeaderPedidos from 'src/components/Pedidos/HeaderPedidos/TheHeaderPedidos.vue'
 import TabelaPedidos from 'src/components/Pedidos/TabelaPedidos/TabelaPedidos.vue'
 import ModalPedido from 'src/components/ModaisVisaoAdm/ModalPedido.vue'
-
+import OTableServerSideBase from 'src/components/Table/OtableServerSideBase.vue'
 import { useModalStore } from 'src/stores/modal/useModal.store'
 import { usePedidosStore } from 'src/stores/pedidos/pedidos.store'
 import { useRestauranteStore } from 'stores/restaurante/restaurante.store'
 import { useQuasar, exportFile } from 'quasar'
 import LottieCozinha from 'components/Lottie/LottieCozinha.vue'
+import Emitter from 'boot/emitter'
 
 const { openPedidoViewModal } = useModalStore()
 const { position, modalPedidoViewIsOpen } = storeToRefs(useModalStore())
 
-const { getPedidos, clearFilterPedidos } = usePedidosStore()
-const { loading, pedidos } = storeToRefs(usePedidosStore())
+const { getPedidos, clearFilterPedidos, setfilters } = usePedidosStore()
+const { loading, pedidos, count_pedidos } = storeToRefs(usePedidosStore())
 
 const { restaurante } = storeToRefs(useRestauranteStore())
 
@@ -112,12 +116,14 @@ const columns = [
 ]
 
 const handleClickBuscarPedidos = async () => {
-  getPedidos(restaurante.value.id)
+  // getPedidos(restaurante.value.id)
+  setfilters()
+  Emitter.emit('update:table')
 }
 
 const handleClickLimparFiltroPedidos = async () => {
   clearFilterPedidos()
-  getPedidos(restaurante.value.id)
+  Emitter.emit('update:table')
 }
 
 function wrapCsvValue(val, formatFn, row) {
@@ -158,7 +164,7 @@ provide('openPedidoViewModal', openPedidoViewModal)
 onMounted(async () => {
   loading.value.inicial = true
   await getRestaurante()
-  await getPedidos(restaurante.value.id)
+ // await getPedidos(restaurante.value.id)
   loading.value.inicial = false
 })
 </script>

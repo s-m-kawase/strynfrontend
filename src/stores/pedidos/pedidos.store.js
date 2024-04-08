@@ -8,8 +8,10 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
   const pedidos = ref([])
   const dataInicial = ref('')
   const dataFinal = ref('')
+  const statusPedido = ref('')
+  const count_pedidos = ref(0)
   const loading = ref({
-    inicial:false,
+    inicial: false,
     pedidos: false,
   })
   const pedidosFilter = ref({
@@ -29,6 +31,13 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     { value: 'Com erro', label: 'Com erro' },
   ])
 
+  function setfilters() {
+    const filter = pedidosFilter.value
+    dataInicial.value = filter.data_inicial
+    dataFinal.value = filter.data_final
+    statusPedido.value = filter.status_pedido
+  }
+
   async function getPedidos(idRestaurante) {
     console.log(idRestaurante)
     const filter = pedidosFilter.value
@@ -44,6 +53,7 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
       )
 
       setPedidos(data.results)
+      count_pedidos.value = data.count
     } catch (err) {
       return err
     }
@@ -67,9 +77,13 @@ export const usePedidosStore = defineStore('pedidosStore', () => {
     loading,
     pedidos,
     pedidosFilter,
+    statusPedido,
+    setPedidos,
     optionsStatusPedido,
     clearFilterPedidos,
     dataInicial,
     dataFinal,
+    count_pedidos,
+    setfilters,
   }
 })
