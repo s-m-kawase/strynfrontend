@@ -119,14 +119,14 @@ async function handleSubmit() {
     }
     return acc
   }, {})
-  console.log('alt', camposAlterados);
+  // console.log('alt', camposAlterados);
   try {
     const response = await editCupom(
       camposAlterados,
       cupomEdit.value.id,
       restaurante.value?.id
     )
-    if (response.data.success) {
+    if (response) {
       getCupons(restaurante.value?.id)
       clearInputsCupom()
       modal.value.dialogRef.hide()

@@ -17,10 +17,13 @@
           reverse-fill-mask
           mask="###.###.###.###.###,##"
           :model-value="taxa_atendimento"
-          @update:model-value="(value) => $emit('update:gorjeta', value)"
+          @update:model-value="(value) => {
+             $emit('update:gorjeta', value)
+             adicionarGorjeta()
+          }"
         />
 
-        <OButton
+        <!-- <OButton
           primary
           size="md"
           type="button"
@@ -30,7 +33,7 @@
           @click="$emit('adicionar-gorjeta')"
         >
           <span class="text-paragraph-3 !font-normal"> Adicionar</span>
-        </OButton>
+        </OButton> -->
         
       </div>
     </div>
@@ -38,7 +41,7 @@
 </template>
 
 <script setup>
-import { inject } from 'vue'
+import { inject, onMounted, watch } from 'vue'
 import OButton from 'components/Button/OButton.vue'
 import OInput from 'components/Input/OInput.vue'
 
@@ -56,6 +59,15 @@ const props = defineProps({
 })
 
 const emits = defineEmits(['update:gorjeta', 'adicionar-gorjeta'])
+
+const adicionarGorjeta = () => {
+  setTimeout(()=> emits('adicionar-gorjeta'), 300)
+}
+
+// onMounted(() => {
+//   adicionarGorjeta()
+// })
+
 </script>
 
 <style scoped lang="sass">
@@ -72,6 +84,6 @@ const emits = defineEmits(['update:gorjeta', 'adicionar-gorjeta'])
     padding: .75rem
     &-wrapper
       display: grid
-      grid-template-columns: 1fr 5rem
+      grid-template-columns: 1fr 
       gap: .375rem
 </style>

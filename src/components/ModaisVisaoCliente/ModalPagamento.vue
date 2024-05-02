@@ -407,7 +407,7 @@ async function handleClickRemoverTodosPedidos() {
 async function handleClickAddGorjeta() {
   await adicionarTaxaAtendimento(
     sacola.value.id,
-    taxa_atendimento.value.replace(/\./g, '').replace(',', '.'),
+    taxa_atendimento.value?.replace(/\./g, '')?.replace(',', '.'),
     sacola.value.hash_cliente
   )
 }
@@ -418,8 +418,7 @@ async function handleClickAddGorjeta() {
 watch(
   () => sacola.value,
   (v) => {
-    console.log('watch sacola', v);
-    if (v.taxa_de_atendimento) {
+    if (v.taxa_de_atendimento && Number(v.taxa_de_atendimento) !== Number(taxa_atendimento.value?.replace(/\./g, '')?.replace(',', '.'))) {
       taxa_atendimento.value = v.taxa_de_atendimento
     }
   },

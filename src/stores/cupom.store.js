@@ -96,10 +96,10 @@ export const useCupomStore = defineStore('cupomStore', () => {
   const editCupom = async (cupom, idCupom) => {
     try {
       const response = await api.patch(`${URLS.cupom}${idCupom}/`, cupom)
-      if (!response.data.success) {
-        NotifyError(`Erro ao salvar: ${response.data.error}`)
-        return response.data
-      }
+      // if (!response.data.success) {
+      //   NotifyError(`Erro ao salvar: ${response.data.error}`)
+      //   return response.data
+      // }
 
       NotifySucess('Cupom editado com sucesso!')
       return response
