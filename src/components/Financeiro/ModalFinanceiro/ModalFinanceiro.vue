@@ -1,12 +1,13 @@
 <template>
   <o-modal ref="modal" @hide="null">
     <o-card class="modal-content q-dialog-plugin">
+
       <div class="px-24">
         <div class="header-modal">
           <div class="flex flex-col">
             <h1 class="text-title-3">Detalhes do período</h1>
             <p class="text-paragraph-5 text-neutral-75">
-              Vendas de {{ dadosTabelaPorDia[0]?.periodo }}
+              Vendas de {{dadosTabelaPorDia[0]?.periodo }}
             </p>
           </div>
 
@@ -20,12 +21,7 @@
         </div>
       </div>
       <section class="pt-32 px-24">
-        <o-table
-          :rows="dadosTabelaPorDia"
-          :columns="columns"
-          row-key="name"
-          primary
-        >
+        <o-table :rows="dadosTabelaPorDia" :columns="columns" row-key="name" primary>
           <template v-slot:body="props">
             <q-tr :props="props">
               <q-td key="pedido" :props="props">
@@ -35,17 +31,19 @@
                   >
                     {{ props.row.id }}
                   </p>
+                  <!-- <p
+                    class="text-paragraph-3 leading-[-0.02em] !font-light text-neutral-75 mr-64"
+                  >
+                    {{ props.row.pedido.horario }}
+                  </p> -->
                 </div>
               </q-td>
               <q-td key="valor_itens" :props="props">
-                <p class="mr-64">
-                  R$ {{ props.row.valor_dos_itens || Number(0).toFixed(2) }}
-                </p>
+                <p class="mr-64">R$ {{ props.row.valor_dos_itens }}</p>
               </q-td>
               <q-td key="taxa_servico" :props="props">
-                <p class="mr-64">
-                  R$ {{ props.row.taxa_de_atendimento || Number(0).toFixed(2) }}
-                </p>
+                <p v-if="props.row.taxa_servico" class="mr-64">R$ {{ props.row.taxa_servico }}</p>
+                <p v-else class="mr-64">R$ 0.00</p>
               </q-td>
               <q-td key="incentivo" :props="props">
                 <p class="mr-64">R$ {{ props.row.incentivo }}</p>
@@ -64,9 +62,7 @@
           <OButton size="lg" secondary @click="modal.dialogRef.hide()"
             >Cancelar</OButton
           >
-          <OButton size="lg" primary @click="modal.dialogRef.hide()"
-            >Salvar</OButton
-          >
+          <OButton size="lg" primary @click="modal.dialogRef.hide()">Salvar</OButton>
         </q-card-actions>
       </q-form>
     </o-card>
@@ -74,16 +70,20 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted, inject } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useQuasar } from 'quasar'
+import { useCardapioStore } from 'src/stores/cardapio/cardapio.store.js'
+import { exportFile, useQuasar } from 'quasar'
 import OModal from 'src/components/ModaisVisaoCliente/OModal.vue'
 import OCard from 'src/components/Card/BaseCard.vue'
 import OButton from 'src/components/Button/OButton.vue'
+import OBadge from 'src/components/Badge/OBadge.vue'
 import OTable from 'src/components/Table/OTable.vue'
+import OAccordion from 'src/components/Accordion/OAccordion.vue'
 import { useFinanceiroStore } from 'stores/financeiro/financeiro.store'
 
 const modal = ref(null)
+
 
 const $q = useQuasar()
 const visibleColumns = ref([
@@ -160,7 +160,7 @@ const rows = [
   },
 ]
 
-const { dadosTabelaPorDia } = storeToRefs(useFinanceiroStore())
+const { dadosTabelaPorDia } = storeToRefs(useFinanceiroStore()) 
 </script>
 
 <style lang="sass">

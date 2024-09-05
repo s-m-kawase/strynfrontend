@@ -10,10 +10,8 @@
 
 const { configure } = require('quasar/wrappers')
 const path = require('path')
-const dotenv = require('dotenv')
 
 module.exports = configure(function (ctx) {
-  const env = ctx.dev ? dotenv.config().parsed : process.env
   return {
     eslint: {
       // fix: true,
@@ -68,11 +66,16 @@ module.exports = configure(function (ctx) {
       // publicPath: 'dist/spa',
       // analyze: true,
       env: {
-        API_URL: env.API_URL,
-        BACKEND_URL: env.BACKEND_URL,
+        API_URL: ctx.dev
+          ? 'http://localhost:8000/api/'
+          : 'https://stryn.dokku.outboxsistemas.com/api/',
+        BACKEND_URL: ctx.dev
+          ? 'http://localhost:8000/api/'
+          : 'https://stryn.dokku.outboxsistemas.com/api/',
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
-        STRIPE_PUBLIC_KEY: env.STRIPE_PUBLIC_KEY,
+        STRIPE_PUBLIC_KEY:
+          'pk_test_51KPvN8GDTWYeXfjOHtw2KoRVyFsjlDZef2gDWhp39meCZqN6C6rhHucpugTq4qtxw2PkA0vK0MTzuDGezYIQOT0c00MgMgIEai',
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
