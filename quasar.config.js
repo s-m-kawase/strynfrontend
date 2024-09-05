@@ -75,7 +75,7 @@ module.exports = configure(function (ctx) {
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
         STRIPE_PUBLIC_KEY:
-          'pk_test_51KPvN8GDTWYeXfjOHtw2KoRVyFsjlDZef2gDWhp39meCZqN6C6rhHucpugTq4qtxw2PkA0vK0MTzuDGezYIQOT0c00MgMgIEai',
+          'pk_test_51PiM8mDS9xRkZQqW2dqw30KOPl5ofLS5cFQjksaY5WsZZybIQbvh7GpzAqWP2e1alH53CS1NNzpLyRV65bWMsQQU00xU6bDTXD',
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
