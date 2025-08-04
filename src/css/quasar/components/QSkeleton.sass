@@ -3,16 +3,14 @@
   background: $separator-color
   border-radius: $generic-border-radius
 
+  /*
+    maintain size even with border
+    for types that have height specified
+  */
+  box-sizing: border-box
+
   &--anim
     cursor: wait
-
-  & {
-    /*
-      maintain size even with border
-      for types that have height specified
-    */
-    box-sizing: border-box
-  }
 
   &:before
     // content: '\00a0'
