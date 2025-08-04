@@ -1,2 +1,1 @@
-export const stripePublicKey =
-  'pk_test_51PiM8mDS9xRkZQqW2dqw30KOPl5ofLS5cFQjksaY5WsZZybIQbvh7GpzAqWP2e1alH53CS1NNzpLyRV65bWMsQQU00xU6bDTXD'
+export const stripePublicKey = process.env.VUE_APP_STRIPE_PUBLIC_KEY;
