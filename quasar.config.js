@@ -14,41 +14,16 @@ const path = require('path')
 module.exports = configure(function (ctx) {
   return {
     eslint: {
-      // fix: true,
-      // include = [],
-      // exclude = [],
-      // rawOptions = {},
       warnings: true,
       errors: true,
     },
 
-    // https://v2.quasar.dev/quasar-cli/prefetch-feature
-    // preFetch: true,
-
-    // app boot file (/src/boot)
-    // --> boot files are part of "main.js"
-    // https://v2.quasar.dev/quasar-cli/boot-files
     boot: ['i18n', 'axios', 'apexcharts', 'LoadingBar', 'Notify'],
 
-    // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ['app.sass'],
 
-    // https://github.com/quasarframework/quasar/tree/dev/extras
-    extras: [
-      // 'material-symbols-rounded',
-      // 'ionicons-v4',
-      // 'mdi-v5',
-      // 'fontawesome-v6',
-      // 'eva-icons',
-      // 'themify',
-      // 'line-awesome',
-      // 'roboto-font-latin-ext', // this or either 'roboto-font', NEVER both!
-      //  'roboto-font', // optional, you are not bound to it
-      // 'material-icons-round' // optional, you are not bound to it
-      // 'svg-mdi-v6'
-    ],
+    extras: [],
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#build
     build: {
       target: {
         browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
@@ -56,34 +31,16 @@ module.exports = configure(function (ctx) {
       },
       showProgress: true,
 
-      vueRouterMode: 'history', // available values: 'hash', 'history'
-      // vueRouterBase,
-      // vueDevtools,
-      // vueOptionsAPI: false,
+      vueRouterMode: 'history',
 
-      // rebuildCache: true, // rebuilds Vite/linter/etc cache on startup
-
-      // publicPath: 'dist/spa',
-      // analyze: true,
       env: {
-        API_URL: ctx.dev
-          ? 'http://localhost:8000/api/'
-          : 'https://stryn.dokku.outboxsistemas.com/api/',
-        BACKEND_URL: ctx.dev
-          ? 'http://localhost:8000/api/'
-          : 'https://stryn.dokku.outboxsistemas.com/api/',
+        API_URL: process.env.VUE_APP_API_URL || (ctx.dev ? 'http://localhost:8000/api/' : ''),
+        BACKEND_URL: process.env.VUE_APP_API_URL || (ctx.dev ? 'http://localhost:8000/api/' : ''),
         HTTPS_MODE: !ctx.dev,
         development: ctx.dev,
-        STRIPE_PUBLIC_KEY:
-          'pk_test_51KPvN8GDTWYeXfjOHtw2KoRVyFsjlDZef2gDWhp39meCZqN6C6rhHucpugTq4qtxw2PkA0vK0MTzuDGezYIQOT0c00MgMgIEai',
+        STRIPE_PUBLIC_KEY: process.env.VUE_APP_STRIPE_PUBLIC_KEY || '',
       },
-      // rawDefine: {}
-      // ignorePublicFolder: true,
-      // minify: false,
-      // polyfillModulePreload: true,
-      // distDir
 
-      // extendViteConf (viteConf) {},dev
       extendViteConf(viteConf) {
         console.log('⚡ ⠂ DEV')
         const empty = '../src/assets/empty.js'
@@ -103,110 +60,59 @@ module.exports = configure(function (ctx) {
           stories: url('./src/stories'),
         }
       },
-      // viteVuePluginOptions: {},
 
       vitePlugins: [
         [
           '@intlify/vite-plugin-vue-i18n',
           {
-            // if you want to use Vue I18n Legacy API, you need to set `compositionOnly: false`
-            // compositionOnly: false,
-
-            // you need to set i18n resource including paths !
             include: path.resolve(__dirname, './src/i18n/**'),
           },
         ],
       ],
-    },
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#devServer
-    devServer: {
-      // https: true
-      open: false, // opens browser window automatically,
-      // options: {
-      //   usePolling: true
-      // }
-    },
-
-    // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#framework
-    framework: {
-      config: {
-        loading: {
-          /* look at QuasarConfOptions from the API card */
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            apexcharts: ['apexcharts'],
+            vendor: ['vue', 'quasar'],
+            axios: ['axios'],
+            i18n: ['vue-i18n'],
+          },
         },
       },
+    },
 
-      // iconSet: 'material-icons', // Quasar icon set
-      lang: 'pt-BR', // Quasar language pack
+    devServer: {
+      open: false,
+    },
 
-      // For special cases outside of where the auto-import strategy can have an impact
-      // (like functional components as one of the examples),
-      // you can manually specify Quasar components/directives to be available everywhere:
-      //
-      // components: [],
-      // directives: [],
+    framework: {
+      config: {
+        loading: {},
+      },
+      lang: 'pt-BR',
       iconSet: 'svg-mdi-v6',
-      // Quasar plugins
       plugins: ['Notify', 'Dialog', 'LoadingBar', 'Loading'],
     },
 
-    // animations: 'all', // --- includes all animations
-    // https://v2.quasar.dev/options/animations
     animations: ['fadeIn', 'fadeOut', 'fadeInRight', 'fadeOutRight', 'shakeX'],
 
-    // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#property-sourcefiles
-    // sourceFiles: {
-    //   rootComponent: 'src/App.vue',
-    //   router: 'src/router/index',
-    //   store: 'src/store/index',
-    //   registerServiceWorker: 'src-pwa/register-service-worker',
-    //   serviceWorker: 'src-pwa/custom-service-worker',
-    //   pwaManifestFile: 'src-pwa/manifest.json',
-    //   electronMain: 'src-electron/electron-main',
-    //   electronPreload: 'src-electron/electron-preload'
-    // },
-
-    // https://v2.quasar.dev/quasar-cli/developing-ssr/configuring-ssr
     ssr: {
-      // ssrPwaHtmlFilename: 'offline.html', // do NOT use index.html as name!
-      // will mess up SSR
-
-      // extendSSRWebserverConf (esbuildConf) {},
-      // extendPackageJson (json) {},
-
       pwa: false,
-
-      // manualStoreHydration: true,
-      // manualPostHydrationTrigger: true,
-
-      prodPort: 3000, // The default port that the production server should use
-      // (gets superseded if process.env.PORT is specified at runtime)
-
-      middlewares: [
-        'render', // keep this as last one
-      ],
+      prodPort: 3000,
+      middlewares: ['render'],
     },
 
-    // https://v2.quasar.dev/quasar-cli/developing-pwa/configuring-pwa
     pwa: {
-      workboxMode: 'generateSW', // or 'injectManifest'
+      workboxMode: 'generateSW',
       injectPwaMetaTags: true,
       swFilename: 'sw.js',
       manifestFilename: 'manifest.json',
       useCredentialsForManifestTag: false,
-      // useFilenameHashes: true,
-      // extendGenerateSWOptions (cfg) {}
-      // extendInjectManifestOptions (cfg) {},
-      // extendManifestJson (json) {}
-      // extendPWACustomSWConf (esbuildConf) {}
     },
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli/developing-cordova-apps/configuring-cordova
-    cordova: {
-      // noIosLegacyBuildFlag: true, // uncomment only if you know what you are doing
-    },
+    cordova: {},
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli/developing-capacitor-apps/configuring-capacitor
     capacitor: {
       hideSplashscreen: false,
       appName: 'stryn',
@@ -214,58 +120,23 @@ module.exports = configure(function (ctx) {
       description: 'stryn versão administrativa',
     },
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli/developing-electron-apps/configuring-electron
     electron: {
-      // extendElectronMainConf (esbuildConf)
-      // extendElectronPreloadConf (esbuildConf)
-
       inspectPort: 5858,
-
-      bundler: 'builder', // 'packager' or 'builder'
-
-      packager: {
-        // https://github.com/electron-userland/electron-packager/blob/master/docs/api.md#options
-        // OS X / Mac App Store
-        // appBundleId: '',
-        // appCategoryType: '',
-        // osxSign: '',
-        // protocol: 'myapp://path',
-        // Windows only
-        // win32metadata: { ... }
-      },
-
-      // bundler: 'builder', // set here instead of using command line flag --bundler
-      // builder: {
-      //   appId: 'com.electron.myelectronapp',
-      //   win: {
-      //     target: 'nsis'
-      //   },
-      //   publish: {
-      //     'provider': 's3',
-      //     'bucket': 'myS3bucket'
-      //   }
-      // }
-
+      bundler: 'builder',
+      packager: {},
       builder: {
-        // https://www.electron.build/configuration/configuration
-
         appId: 'stryn.administrativo',
         win: {
           target: 'portable',
         },
-
         linux: {
-          target: 'AppImage ',
+          target: 'AppImage',
         },
       },
     },
 
-    // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-browser-extensions/configuring-bex
     bex: {
       contentScripts: ['my-content-script'],
-
-      // extendBexScriptsConf (esbuildConf) {}
-      // extendBexManifestJson (json) {}
     },
   }
 })
